@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:10f1adfd-037f-45e3-8b58-661e84c18b66",
+  "serialNumber": "urn:uuid:6a99610a-4f76-4283-9d6a-1517c34a177b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-29T15:15:50Z",
+    "timestamp": "2026-12-29T18:56:32Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,11 +16,11 @@
         {
           "type": "application",
           "name": "qnsqy-cbom",
-          "version": "1.1.0",
+          "version": "1.2.0",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "4280cfd13260a1e273ef1fe0da9450006dde2aeb63c4f5235f979c0a78d784c7"
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
             }
           ]
         }
@@ -43,11 +43,11 @@
     "properties": [
       {
         "name": "qnsqy-cbom:scan.started",
-        "value": "2026-12-29T15:15:50Z"
+        "value": "2026-12-29T18:56:32Z"
       },
       {
         "name": "qnsqy-cbom:scan.finished",
-        "value": "2026-12-29T15:15:50Z"
+        "value": "2026-12-29T18:56:32Z"
       },
       {
         "name": "qnsqy-cbom:scan.filesExamined",
@@ -2598,82 +2598,6 @@
         {
           "name": "qnsqy-cbom:seenIn",
           "value": "protected-data"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto/algorithm/unknown-pgp-signature-not-read",
-      "name": "Unknown (PGP SIGNATURE not read)",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      },
-      "evidence": {
-        "identity": [
-          {
-            "field": "name",
-            "confidence": 0.0,
-            "methods": [
-              {
-                "technique": "other",
-                "confidence": 0.0,
-                "value": "assumed, unresolved"
-              }
-            ]
-          }
-        ],
-        "occurrences": [
-          {
-            "location": "backend/src/api/handlers/debian.rs",
-            "line": 10450,
-            "additionalContext": "PEM block 2: PGP SIGNATURE"
-          },
-          {
-            "location": "backend/src/api/handlers/helm.rs",
-            "line": 1778,
-            "additionalContext": "PEM block 2: PGP SIGNATURE"
-          }
-        ]
-      },
-      "properties": [
-        {
-          "name": "qnsqy-cbom:managed",
-          "value": "true"
-        },
-        {
-          "name": "qnsqy-cbom:basis",
-          "value": "assumed"
-        },
-        {
-          "name": "qnsqy-cbom:evidence",
-          "value": "unresolved"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "unknown"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:read",
-          "value": "false"
-        },
-        {
-          "name": "qnsqy-cbom:read.reason",
-          "value": "the OpenPGP armor could not be decoded"
-        },
-        {
-          "name": "qnsqy-cbom:seenIn",
-          "value": "key-or-certificate-file"
         }
       ]
     },
@@ -6993,6 +6917,60 @@
           }
         ],
         "occurrences": [
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.2.0-py3-none-any.whl!/sigstore/_internal/trust.py",
+            "line": 102,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.2.0-py3-none-any.whl!/sigstore/_utils.py",
+            "line": 76,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.2.0-py3-none-any.whl!/sigstore/_utils.py",
+            "line": 102,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.5.0-py3-none-any.whl!/sigstore/_internal/trust.py",
+            "line": 102,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.5.0-py3-none-any.whl!/sigstore/_utils.py",
+            "line": 76,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.5.0-py3-none-any.whl!/sigstore/_utils.py",
+            "line": 102,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.5.0.tar.gz!/sigstore-4.5.0.tar!/sigstore-4.5.0/sigstore/_internal/trust.py",
+            "line": 102,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.5.0.tar.gz!/sigstore-4.5.0.tar!/sigstore-4.5.0/sigstore/_utils.py",
+            "line": 76,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "backend/src/services/curation/attestation_verify/testdata/pypi-sigstore-4.5.0.tar.gz!/sigstore-4.5.0.tar!/sigstore-4.5.0/sigstore/_utils.py",
+            "line": 102,
+            "symbol": "ed25519.Ed25519PublicKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
           {
             "location": "backend/src/services/wasm_plugin_replicas.rs",
             "line": 456,
@@ -27796,7 +27774,6 @@
     {
       "ref": "qnsqy-cbom/scan",
       "dependsOn": [
-        "crypto/algorithm/unknown-pgp-signature-not-read",
         "crypto/certificate/03a38ffb1f450100c2596d1d10b900ac",
         "crypto/certificate/06f4ffe047feb35999b733b0d7a32350",
         "crypto/certificate/139b498cf9f0f6e73e852b74bc34aa75",

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:91f3bf13-499a-41c7-afb5-5f24972084cf",
+  "serialNumber": "urn:uuid:6d6b8149-3dfe-4956-b4c4-65b16ed71a25",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-29T15:15:50Z",
+    "timestamp": "2026-12-29T18:56:32Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -22,11 +22,11 @@
         {
           "type": "application",
           "name": "qnsqy-cbom",
-          "version": "1.1.0",
+          "version": "1.2.0",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "4280cfd13260a1e273ef1fe0da9450006dde2aeb63c4f5235f979c0a78d784c7"
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
             }
           ]
         }
@@ -49,11 +49,11 @@
     "properties": [
       {
         "name": "qnsqy-cbom:scan.started",
-        "value": "2026-12-29T15:15:50Z"
+        "value": "2026-12-29T18:56:32Z"
       },
       {
         "name": "qnsqy-cbom:scan.finished",
-        "value": "2026-12-29T15:15:50Z"
+        "value": "2026-12-29T18:56:32Z"
       },
       {
         "name": "qnsqy-cbom:scan.filesExamined",
@@ -2161,87 +2161,6 @@
         {
           "name": "qnsqy-cbom:read.reason",
           "value": "the block is not valid base64"
-        },
-        {
-          "name": "qnsqy-cbom:seenIn",
-          "value": "key-or-certificate-file"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto/algorithm/unknown-pem-block-private-key-not-read",
-      "name": "Unknown (PEM block PRIVATE KEY not read)",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      },
-      "evidence": {
-        "identity": [
-          {
-            "field": "name",
-            "confidence": 0.0,
-            "methods": [
-              {
-                "technique": "other",
-                "confidence": 0.0,
-                "value": "assumed, unresolved"
-              }
-            ]
-          }
-        ],
-        "occurrences": [
-          {
-            "location": "src/common/http/transport_test.go",
-            "line": 78,
-            "additionalContext": "PEM block 1: PRIVATE KEY"
-          },
-          {
-            "location": "src/common/http/transport_test.go",
-            "line": 154,
-            "additionalContext": "PEM block 5: PRIVATE KEY"
-          },
-          {
-            "location": "src/common/http/transport_test.go",
-            "line": 296,
-            "additionalContext": "PEM block 7: PRIVATE KEY"
-          }
-        ]
-      },
-      "properties": [
-        {
-          "name": "qnsqy-cbom:managed",
-          "value": "true"
-        },
-        {
-          "name": "qnsqy-cbom:basis",
-          "value": "assumed"
-        },
-        {
-          "name": "qnsqy-cbom:evidence",
-          "value": "unresolved"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "unknown"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:read",
-          "value": "false"
-        },
-        {
-          "name": "qnsqy-cbom:read.reason",
-          "value": "the key structure could not be read"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -7246,10 +7165,6 @@
           "value": "protocol-settings"
         },
         {
-          "name": "qnsqy-cbom:protocol.weakVersion",
-          "value": "TLS 1.1 is enabled"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         },
@@ -7753,10 +7668,6 @@
         {
           "name": "qnsqy-cbom:kind",
           "value": "protocol-settings"
-        },
-        {
-          "name": "qnsqy-cbom:protocol.weakVersion",
-          "value": "TLS 1.1 is enabled"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -8758,7 +8669,6 @@
       "ref": "qnsqy-cbom/scan",
       "dependsOn": [
         "crypto/algorithm/unknown-pem-block-certificate-not-read",
-        "crypto/algorithm/unknown-pem-block-private-key-not-read",
         "crypto/certificate/14aa1e66a09a532899ef25ffd775ec17",
         "crypto/certificate/81469d68ddae5533a5a793390a5dabfe",
         "crypto/certificate/8e5a41b1fd09721ee8a24b3af30e5298",

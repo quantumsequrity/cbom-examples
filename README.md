@@ -7,6 +7,8 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 | [Harbor](harbor/2.16.0) | 2.16.0 | [harbor.cbom.json](harbor/2.16.0/harbor.cbom.json) |
 | [Artifact Keeper](artifact-keeper/1.13.5) | 1.13.5 | [artifact-keeper.cbom.json](artifact-keeper/1.13.5/artifact-keeper.cbom.json) |
 | [ThunderID](thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](thunderid/main-18e4f2d/thunderid.cbom.json) |
+| [Apache CloudStack](cloudstack/main-2358f5f) | main, 29 December 2026 | [cloudstack.cbom.json](cloudstack/main-2358f5f/cloudstack.cbom.json) |
+| [CCF](ccf/7.0.13) | 7.0.13 | [ccf.cbom.json](ccf/7.0.13/ccf.cbom.json) |
 
 ## Make one for your project
 
@@ -18,7 +20,7 @@ npx qnsqy-cbom scan . --output cbom.json
 
 ## About these files
 
-* Each list was made from the public source of the project, with the command on its page.
-* Findings, private keys, password hashes and switched-off checks are left out of the files here. You see them when you run the tool yourself.
+* Each list was made from the public source or package of the project, with the command on its page.
+* Findings, private keys, keystores, password hashes, signatures and switched-off checks are left out of the files here. You see them when you run the tool yourself.
 * The projects did not make or check these files.
 * You maintain one of these projects, or want yours in the list? [Open an issue](https://github.com/quantumsequrity/cbom-examples/issues).

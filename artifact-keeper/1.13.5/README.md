@@ -1,6 +1,6 @@
 # Artifact Keeper 1.13.5
 
-The cryptography in the source of [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) 1.13.5, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) on 29 December 2026.
+The cryptography in the source of [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) 1.13.5, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 29 December 2026.
 
 **[artifact-keeper.cbom.json](artifact-keeper.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
 
@@ -52,17 +52,7 @@ npx qnsqy-cbom scan artifact-keeper --target-name "Artifact Keeper" --target-ver
 | Protocol | Set in | Where |
 |---|---|---|
 | TLS | code | [backend/src/services/crypto_report.rs:305](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/backend/src/services/crypto_report.rs#L305)<br>[backend/src/services/ldap_service.rs:642](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/backend/src/services/ldap_service.rs#L642) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend.alpine:33](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend.alpine#L33) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend:1078](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend#L1078) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend:1152](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend#L1152) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend:1153](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend#L1153) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend:46](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend#L46) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend:50](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend#L50) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend:54](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend#L54) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.redteam:31](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.redteam#L31) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.redteam:32](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.redteam#L32) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.redteam:38](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.redteam#L38) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.redteam:39](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.redteam#L39) |
+| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend.alpine:33](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend.alpine#L33)<br>[docker/Dockerfile.backend:1078](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend#L1078)<br>[docker/Dockerfile.backend:1152](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/docker/Dockerfile.backend#L1152)<br>and 8 more |
 
 ## Libraries of cryptography
 
