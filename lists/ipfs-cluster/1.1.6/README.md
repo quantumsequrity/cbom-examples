@@ -37,6 +37,8 @@ npx qnsqy-cbom scan ipfs-cluster.tar --target-name "IPFS Cluster" --target-versi
 | `usr/lib/engines-3/afalg.so` | linked with OpenSSL |  | 1 |
 | `usr/lib/engines-3/padlock.so` | linked with OpenSSL |  | 1 |
 
+Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.
+
 ## Certificates and public keys
 
 | File | Certificates | Other public keys |

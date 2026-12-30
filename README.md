@@ -12,6 +12,8 @@ npx qnsqy-cbom scan . --output cbom.json
 
 Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](docs/GITLAB.md). In Harbor: [keep the list beside the image](docs/HARBOR.md).
 
+To test how a program matches names of algorithms: [all names in these lists](names/README.md).
+
 ## Post-quantum algorithms in the source
 
 From the newest list of each project, without tests. The page of a project says where each one stands. A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.
@@ -19,7 +21,7 @@ From the newest list of each project, without tests. The page of a project says 
 | Project | Version | Algorithms |
 |---|---|---|
 | [age](lists/age/1.4.0) | 1.4.0 | ML-KEM-768, ML-KEM-768-X25519, MLKEM768-P256 |
-| [Artifact Keeper](lists/artifact-keeper/1.13.5) | 1.13.5 | ML-KEM-768, X25519MLKEM768 |
+| [Artifact Keeper](lists/artifact-keeper/1.13.6) | 1.13.6 | ML-KEM-768, X25519MLKEM768 |
 | [Authelia](lists/authelia/4.39.28) | 4.39.28 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
 | [authentik](lists/authentik/2026.11.1) | 2026.11.1 | ML-DSA-44, ML-DSA-65, ML-DSA-87, ML-KEM-768, X25519MLKEM768 |
 | [Boulder](lists/boulder/0.20261214.0) | 0.20261214.0 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
@@ -48,7 +50,7 @@ From the newest list of each project, without tests. The page of a project says 
 | [Apache Server Configs](lists/server-configs-apache/6.0.0) | 6.0.0 | [server-configs-apache.cbom.json](lists/server-configs-apache/6.0.0/server-configs-apache.cbom.json) |  |
 | [Apache Tomcat](lists/tomcat/11.0.30) | 11.0.30 | [tomcat.cbom.json](lists/tomcat/11.0.30/tomcat.cbom.json) |  |
 | [Argo CD](lists/argo-cd/3.6.7) | 3.6.7 | [argo-cd.cbom.json](lists/argo-cd/3.6.7/argo-cd.cbom.json) |  |
-| [Artifact Keeper](lists/artifact-keeper/1.13.5) | 1.13.5 | [artifact-keeper.cbom.json](lists/artifact-keeper/1.13.5/artifact-keeper.cbom.json) |  |
+| [Artifact Keeper](lists/artifact-keeper/1.13.6) | 1.13.6 | [artifact-keeper.cbom.json](lists/artifact-keeper/1.13.6/artifact-keeper.cbom.json) | [1.13.5](lists/artifact-keeper/1.13.5) |
 | [Authelia](lists/authelia/4.39.28) | 4.39.28 | [authelia.cbom.json](lists/authelia/4.39.28/authelia.cbom.json) |  |
 | [authentik](lists/authentik/2026.11.1) | 2026.11.1 | [authentik.cbom.json](lists/authentik/2026.11.1/authentik.cbom.json) |  |
 | [Boulder](lists/boulder/0.20261214.0) | 0.20261214.0 | [boulder.cbom.json](lists/boulder/0.20261214.0/boulder.cbom.json) |  |

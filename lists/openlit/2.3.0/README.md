@@ -60,6 +60,8 @@ npx qnsqy-cbom scan openlit.tar --target-name OpenLIT --target-version 2.3.0 --o
 
 And 49 more files with one algorithm each.
 
+Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.
+
 ## Certificates and public keys
 
 | File | Certificates | Other public keys |

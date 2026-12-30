@@ -176,6 +176,10 @@ class Packages(unittest.TestCase):
         self.assertIn(' libraries included. Right may use only a part of it.\n', text)
         self.assertFalse(told(program, entry('a', 'SHA-256', 'right-linux', line=None))[1])
         text, said = told(facts_of(RIGHT, '1.0'), go('go.mod')); self.assertFalse(said); self.assertIn(' file. The tables below leave out tests.\n', text)
+        # The same for a program in an image, when no later layer has replaced it.
+        image, there = {**facts_of(RIGHT, '1.0'), 'images': [{'key': 'right', 'name': 'Right', 'version': '1.0', 'image': 'example.com/right/right:1.0', 'sha256': 'a' * 64, 'date': '2026-12-29'}]}, go('usr/bin/x')
+        for words, wanted in ('is built in, by the text "go1.27.3" (ELF, x86-64, 64 bits)', True), ('is built in, by the text "go1.27.3" (ELF, x86-64, 64 bits), replaced by layer 9 of image 1', False):
+            there['evidence']['occurrences'][0]['additionalContext'] = words; self.assertEqual(told(image, there)[1], wanted)
 
     def test_programs_that_name_no_function_are_told(self):
         facts = {**{k: v for k, v in facts_of(RIGHT, '1.0').items() if k != 'commit'}, 'package': 'a.rpm', 'sha256': 'a' * 64}
@@ -451,14 +455,14 @@ class Changes(unittest.TestCase):
             '| y | not in the list | &#62;= 4, &#60; 6 (asked for) |',
             '| TLS 1.2, nginx | `usr/n.conf`, line 1 | not in the list |',
             '| TLS, groups in `usr/n.conf`, line 1 | X25519 | X25519MLKEM768, X25519 |'])
-        self.assertIn('\n1 entry is in both versions, but not in the same files. ', text)
+        self.assertIn('\nThis compares the two lists. What the source only says in another way than before can look new or gone here. 1 entry is in both versions, but not in the same files. ', text)
         self.assertNotIn('SHA-256', text); self.assertNotIn('EC-P-384', text)
 
     def test_what_stood_in_tests_before_is_not_called_new_to_the_list(self):
         old, new = document(RIGHT, '1.0', entry('a', 'DES', 'tests/a.go')), document(RIGHT, '2.0', entry('a', 'DES', 'a.go'))
         with changed(compared=lambda *args: {'a'}):
             text = L.changes(RIGHT, *((pathlib.Path(v), facts_of(RIGHT, v), {'right': d}) for v, d in (('1.0', old), ('2.0', new))), None)
-        self.assertEqual(len(self.rows(text)), 1); self.assertTrue(self.rows(text)[0].startswith('| DES | only in tests | [a.go:1]('))
+        self.assertEqual(len(self.rows(text)), 1); self.assertTrue(self.rows(text)[0].startswith('| DES | in the list only in tests | [a.go:1]('))
 
     def test_nothing_new_is_said_in_one_sentence(self):
         doc = document(RIGHT, '1.0', entry('a', 'DES'))
@@ -473,6 +477,29 @@ class Changes(unittest.TestCase):
         new = document(RIGHT, '2.0', *(library('1.10', layer('b') + at) for at in ('bin/a', 'bin/b', 'site-packages/libx-1.10.info/M')), library('7.1', layer('b') + 'same'), library('3.0', layer('b') + 'more'))
         text = L.image_changes(RIGHT, *((None, {'version': v}, {'right': d}) for v, d in (('1.0', old), ('2.0', new))), None)
         self.assertEqual(self.rows(text), ['| Library | File | Before | Now |', '| libx | `bin/a`<br>`bin/b`<br>`site-packages/libx-1.10.info/M` | 1.9 | 1.10 |', '| libx | `more` | not there | 3.0 |'])
+
+
+class Names(unittest.TestCase):
+    spec = importlib.util.spec_from_file_location('names', HERE.parent / 'names' / 'names.py')
+    N = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(N)
+
+    def made(self, *lists):
+        """The two files that come out of these lists, each a series of (name, primitive, family)."""
+        def of(name, primitive, family=None): return {'type': 'cryptographic-asset', 'name': name, 'cryptoProperties': {'assetType': 'algorithm', 'algorithmProperties': {'primitive': primitive, **({'algorithmFamily': family} if family else {})}}}
+        with tempfile.TemporaryDirectory() as t:
+            for n, rows in enumerate(lists):
+                (pathlib.Path(t) / str(n)).mkdir(); (pathlib.Path(t) / str(n) / 'a.cbom.json').write_text(json.dumps({'components': [{'type': 'library', 'name': 'a', 'components': [of(*rows[0])]}, *(of(*r) for r in rows[1:]), {'type': 'cryptographic-asset', 'name': 'k', 'cryptoProperties': {'assetType': 'certificate'}}]}))
+            quiet(self.N.main, t, t); return (pathlib.Path(t) / 'names.csv').read_text(), json.loads((pathlib.Path(t) / 'names.cdx.json').read_text())
+
+    def test_every_name_is_counted_once_for_each_entry_and_each_list(self):
+        rsa, sign = ('RSA-PKCS1-1.5', 'pke', 'RSAES-PKCS1'), ('RSA-PKCS1-1.5', 'signature', 'RSASSA-PKCS1')
+        table, doc = self.made([rsa, sign, sign, ('Unknown (a|b.go)', 'unknown')], [sign, ('EC, explicit', 'unknown'), ('Unknown (c)', 'unknown')])
+        self.assertEqual(table.split('\n'), ['name,primitive,algorithmFamily,lists,entries', 'RSA-PKCS1-1.5,signature,RSASSA-PKCS1,2,3', 'Unknown (...),unknown,,2,2', '"EC, explicit",unknown,,1,1', 'RSA-PKCS1-1.5,pke,RSAES-PKCS1,1,1', ''])
+        self.assertEqual([(c['name'], c['cryptoProperties']['algorithmProperties']['primitive']) for c in doc['components']], [('RSA-PKCS1-1.5', 'signature'), ('EC, explicit', 'unknown'), ('RSA-PKCS1-1.5', 'pke')])
+
+    def test_a_name_that_is_no_name_is_stopped(self):
+        for name in *HOSTILE, '=1+1', '-1', 'a\nb', '': self.assertRaises(SystemExit, self.made, [(name, 'hash')])
 
 
 class Index(unittest.TestCase):
@@ -567,7 +594,7 @@ class Index(unittest.TestCase):
         after = [self.algorithm('ML-KEM-768', quantum='post-quantum'), self.algorithm('ML-KEM-1024', quantum='post-quantum'), self.algorithm('X25519MLKEM768', quantum='hybrid'), self.algorithm('AES-256-GCM')]
         test, layer = self.algorithm('ML-DSA-44', 'tests/a.go', quantum='post-quantum'), self.algorithm('ML-DSA-65', 'right-image.tar!/' + 'a' * 64 + '.tar!/bin/x', quantum='post-quantum', said='is built in')
         text = self.made((WRONG, '1.0', [test, self.algorithm('SHA-256')]), (RIGHT, '2.0', [*after, test]), (RIGHT, '1.0', [self.algorithm('ML-DSA-87', quantum='post-quantum')]), (self.IMAGE, '1.0', [layer]), ({**RIGHT, 'key': 'first', 'name': 'A first'}, '3.0', after[:1]), front=True)
-        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '(docs/HARBOR.md)', '\n## Post-quantum algorithms in the source\n', L.MISSING, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
+        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '(docs/HARBOR.md)', '(names/README.md)', '\n## Post-quantum algorithms in the source\n', L.MISSING, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
         self.assertEqual([text.count(part) for part in parts], [1] * len(parts))
         self.assertEqual(sorted(parts, key=text.index), parts)
         # The newest list of each source, without tests, and with a link to its page.
@@ -581,7 +608,7 @@ class Index(unittest.TestCase):
     def test_every_link_leads_somewhere(self):
         def anchors(text): return {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in re.findall(r'^#+ (.+)$', text, re.M)}
         root, seen = HERE.parent, 0
-        for page in sorted([*root.glob('*.md'), *root.glob('docs/*.md'), *root.glob('tools/*.md'), *root.glob('*/*/README.md'), *root.glob('lists/*/*/README.md')]):
+        for page in sorted([*root.glob('*.md'), *root.glob('docs/*.md'), *root.glob('tools/*.md'), *root.glob('names/*.md'), *root.glob('*/*/README.md'), *root.glob('lists/*/*/README.md')]):
             text = page.read_text(encoding='utf-8')
             for link in re.findall(r'\]\((?!https://)([^)]*)\)', text) + re.findall(r'^\[[\w-]+\]: (.+)$', text, re.M):
                 name, _, part = link.partition('#'); at = (page.parent / name).resolve() if name else page; seen += 1

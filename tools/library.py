@@ -700,7 +700,7 @@ class View:
 
     def files(self, name): return {self.places.file(o) for o in self.found.get(name, [])}
 
-    def cell(self, name): return self.places.cell(self.found[name]) if self.found.get(name) else 'only in tests' if name in self.names else 'not in the list'
+    def cell(self, name): return self.places.cell(self.found[name]) if self.found.get(name) else 'in the list only in tests' if name in self.names else 'not in the list'
 
 
 def compared(p, before, now, program):
@@ -740,7 +740,7 @@ def changes(p, before, now, program):
         if set(left) != set(right): rows.append((f"{plain(at[0])}, {at[1]} in {new.places.show(next(iter(right.values())))}", *('<br>'.join(map(plain, sorted(x))) for x in (left, right))))
     moved = sum(1 for n in names if n[0] != 'library' and old.found.get(n) and new.found.get(n) and old.files(n) != new.files(n))
     text = f'## What changed since {version_shown(before[1])}\n\n'
-    if rows: text += '| | Before | Now |\n|---|---|---|\n' + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:40]) + (f'| and {len(rows) - 40} more | | |\n' if len(rows) > 40 else '') + '\n'
+    if rows: text += '| | Before | Now |\n|---|---|---|\n' + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:40]) + (f'| and {len(rows) - 40} more | | |\n' if len(rows) > 40 else '') + '\nThis compares the two lists. What the source only says in another way than before can look new or gone here. '
     else: text += 'No algorithm, library or setting is new, gone or of another version. '
     if moved: text += f"{moved} {'entry is' if moved == 1 else 'entries are'} in both versions, but not in the same files. "
     return text + f"Tests are left out here. The whole comparison:\n\n```\nnpx qnsqy-cbom diff ../{before[0].name}/{p['key']}.cbom.json {p['key']}.cbom.json\n```\n\n"
@@ -789,6 +789,12 @@ def brings_more(c):
     return bool(m) and (int(m[1]), int(m[2])) >= (3, 5)
 
 
+def unseen(doc, there):
+    """The sentences on what the tool does not see yet in the libraries of a program. THERE tells which places of an entry count."""
+    here = [c for c in doc['components'] if kind(c) == 'library' and there(c)]
+    return (UNSEEN if any(map(brings_more, here)) else '') + (MODULES if any(c['name'].startswith('Go standard library ') for c in here) else '')
+
+
 def held(file):
     """The libraries in a file, each once: a "3" beside a "3.5.10" says nothing more."""
     return sorted((n, v) for n, v in file['library'] if not any(n == m and w != v and (not v or w.startswith(v + '.')) for m, w in file['library']))
@@ -817,7 +823,7 @@ def image_tables(doc, mark, most=25):
     if len(order) > last:
         n = len(rest[order[last]]['algorithm'])
         text += f"And {len(order) - last} more file{'s' if len(order) - last > 1 else ''} with {'at most ' + str(n) + ' algorithms each' if n > 1 else 'one algorithm each'}.\n\n"
-    if any(brings_more(c) and [o for o in spots(c) if not LATER.search(o.get('additionalContext') or '')] for c in doc['components']): text += UNSEEN
+    text += unseen(doc, lambda c: [o for o in spots(c) if not LATER.search(o.get('additionalContext') or '')])
     folders = collections.defaultdict(list)
     for path in keys: folders[path.rsplit('/', 1)[0] + '/' if '/' in path else ''].append(path)
     rows = []
@@ -926,8 +932,7 @@ Make it yourself:
         + table('Certificates', ('Name', 'Key', 'Signed with', 'Valid until', 'Where'), sorted(certificates)) \
         + table('TLS settings' if all(r[0].startswith('TLS') for r in protocols) else 'Settings of TLS and other protocols', ('Protocol', 'Set in', 'Where'), protocols) \
         + table('Libraries of cryptography', ('Library', 'Version', 'Where'), libraries) \
-        + (UNSEEN if any(brings_more(c) and where.real(c) for c in doc['components']) else '') \
-        + (MODULES if inside(facts) and any(c['name'].startswith('Go standard library ') and where.real(c) for c in doc['components']) else '') \
+        + (unseen(doc, where.real) if inside(facts) else '') \
         + 'See [about these files](../../../README.md#about-these-files).\n'
 
 
@@ -960,6 +965,8 @@ npx qnsqy-cbom scan . --output cbom.json
 ```
 
 Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](docs/GITLAB.md). In Harbor: [keep the list beside the image](docs/HARBOR.md).
+
+To test how a program matches names of algorithms: [all names in these lists](names/README.md).
 
 """ + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each project, without tests. The page of a project says where each one stands. {MISSING}') + f"""## All projects
 

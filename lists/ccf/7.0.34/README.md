@@ -18,7 +18,7 @@ npx qnsqy-cbom scan ccf_devel_7.0.34_x86_64.rpm --deep --target-name CCF --targe
 | RSA-2048, now RSA-3072 | `opt/ccf/bin/keygenerator.sh`, line 89 | `opt/ccf/bin/keygenerator.sh`, line 89 |
 | pyca/cryptography | not in the list | &#62;= 49, &#60; 51 (asked for) |
 
-30 entries are in both versions, but not in the same files. Tests are left out here. The whole comparison:
+This compares the two lists. What the source only says in another way than before can look new or gone here. 30 entries are in both versions, but not in the same files. Tests are left out here. The whole comparison:
 
 ```
 npx qnsqy-cbom diff ../7.0.13/ccf.cbom.json ccf.cbom.json

@@ -61,6 +61,8 @@ And 34 more files with one algorithm each.
 
 Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
 
+Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.
+
 ## Certificates and public keys
 
 | File | Certificates | Other public keys |
