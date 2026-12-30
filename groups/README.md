@@ -23,6 +23,21 @@ Four tables of 30 December 2026. They came out of a question of the research gro
 * A larger suite without a test vector: P-384 in RFC 9180 (HPKE), P-384, P-521 and edwards448 in RFC 9382 (SPAKE2), Ed448 in the draft on key blinding.
 * The column with the test vectors is read by hand, twice.
 
+## Who builds on them
+
+The active drafts and the RFCs that reference these eight documents normatively, from the IETF Datatracker on 30 December 2026. The link in the first column shows the state of today.
+
+| Document | Drafts of IETF working groups | Drafts of CFRG | Individual drafts |
+|---|---|---|---|
+| [RFC 9381 (VRF)](https://datatracker.ietf.org/doc/rfc9381/referencedby/) | [draft-ietf-keytrans-protocol](https://datatracker.ietf.org/doc/draft-ietf-keytrans-protocol/) | none | [draft-santhoshmohan-keytrans-private-labels](https://datatracker.ietf.org/doc/draft-santhoshmohan-keytrans-private-labels/) |
+| [BBS signatures](https://datatracker.ietf.org/doc/draft-irtf-cfrg-bbs-signatures/referencedby/) | [draft-ietf-jose-json-proof-algorithms](https://datatracker.ietf.org/doc/draft-ietf-jose-json-proof-algorithms/), [draft-ietf-jose-jwp-modular-bbs](https://datatracker.ietf.org/doc/draft-ietf-jose-jwp-modular-bbs/) | Blind BBS, BBS per verifier linkability | none |
+| [Blind BBS signatures](https://datatracker.ietf.org/doc/draft-irtf-cfrg-bbs-blind-signatures/referencedby/) | [draft-ietf-jose-jwp-modular-bbs](https://datatracker.ietf.org/doc/draft-ietf-jose-jwp-modular-bbs/) | BBS per verifier linkability | none |
+| [Sigma protocols](https://datatracker.ietf.org/doc/draft-irtf-cfrg-sigma-protocols/referencedby/) | none | Blind BBS, BBS per verifier linkability | [draft-cllz-cfrg-ecdsa-pop](https://datatracker.ietf.org/doc/draft-cllz-cfrg-ecdsa-pop/), [draft-schlesinger-mole-ec-act](https://datatracker.ietf.org/doc/draft-schlesinger-mole-ec-act/) |
+| [Fiat-Shamir](https://datatracker.ietf.org/doc/draft-irtf-cfrg-fiat-shamir/referencedby/) | none | Sigma protocols, blind BBS, BBS per verifier linkability | [draft-cllz-cfrg-ecdsa-pop](https://datatracker.ietf.org/doc/draft-cllz-cfrg-ecdsa-pop/), [draft-schlesinger-mole-ec-act](https://datatracker.ietf.org/doc/draft-schlesinger-mole-ec-act/) |
+| [BLS signatures](https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/referencedby/) | none | none | [draft-premont-lamps-drl-stapling](https://datatracker.ietf.org/doc/draft-premont-lamps-drl-stapling/), [draft-reddy-wimse-aggregate-signatures](https://datatracker.ietf.org/doc/draft-reddy-wimse-aggregate-signatures/) |
+| [RFC 9807 (OPAQUE)](https://datatracker.ietf.org/doc/rfc9807/referencedby/) | none | none | [draft-santesson-r2ps](https://datatracker.ietf.org/doc/draft-santesson-r2ps/) |
+| [BBS per verifier linkability](https://datatracker.ietf.org/doc/draft-irtf-cfrg-bbs-per-verifier-linkability/referencedby/) | none | none | none |
+
 ## TLS groups in the projects
 
 * 23 of 116 projects have a list of TLS groups of their own. 12 of these name a hybrid with ML-KEM, 11 do not.
