@@ -968,6 +968,8 @@ Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK
 
 To test how a program matches names of algorithms: [all names in these lists](names/README.md).
 
+How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
+
 """ + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each project, without tests. The page of a project says where each one stands. {MISSING}') + f"""## All projects
 
 | Project | Version | CycloneDX file |{' Older lists |' if older else ''}

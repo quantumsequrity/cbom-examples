@@ -1,0 +1,519 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:ffcd857b-e2dc-4cd5-8de4-a1ee2d055649",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T08:00:00Z",
+    "component": { "type": "application", "bom-ref": "openssh@10.7p2", "name": "OpenSSH", "version": "10.7p2" }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/ssh@2.0",
+      "name": "SSH settings of the server",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh",
+          "version": "2.0",
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "crypto/algorithm/mlkem768x25519-sha256" },
+            { "type": "algorithm", "ref": "crypto/algorithm/aes-256-gcm@2.16.840.1.101.3.4.1.46" },
+            { "type": "publicKey", "ref": "crypto/key/ssh_host_ed25519_key.pub" },
+            { "type": "publicKey", "ref": "crypto/key/ssh_host_mldsa44_ed25519_key.pub" },
+            { "type": "publicKey", "ref": "crypto/key/user_ca.pub" }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          { "location": "/etc/ssh/sshd_config" }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/ssh_host_ed25519_key.pub",
+      "name": "ssh_host_ed25519_key.pub",
+      "description": "Host key of the server",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:vMbaARqVciRgXyZPNHDo+P5p5WK5yWG1Oo6VC35Bomw",
+          "size": 256,
+          "format": "OpenSSH",
+          "fingerprint": { "alg": "SHA-256", "content": "bcc6da011a957224605f264f3470e8f8fe69e562b9c961b53a8e950b7e41a26c" },
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "crypto/algorithm/ed25519@1.3.101.112" }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          { "location": "/etc/ssh/ssh_host_ed25519_key.pub", "line": 1 }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/ssh_host_mldsa44_ed25519_key.pub",
+      "name": "ssh_host_mldsa44_ed25519_key.pub",
+      "description": "Second host key of the server, a hybrid of ML-DSA-44 and Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:PwdCORll4fc1VZuqA0RN3k0MLS16G7vc0KffRBzIiHw",
+          "format": "OpenSSH",
+          "fingerprint": { "alg": "SHA-256", "content": "3f0742391965e1f735559baa03444dde4d0c2d2d7a1bbbdcd0a7df441cc8887c" },
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "crypto/algorithm/ssh-mldsa44-ed25519" }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          { "location": "/etc/ssh/ssh_host_mldsa44_ed25519_key.pub", "line": 1 }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/user_ca.pub",
+      "name": "user_ca.pub",
+      "description": "Key of the authority that signs the certificates of users",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:MyshOPfi2FLY0EJ4L9nuh5toZDFiqxSErJRk6IYJOzM",
+          "size": 4096,
+          "format": "OpenSSH",
+          "fingerprint": { "alg": "SHA-256", "content": "332b2138f7e2d852d8d042782fd9ee879b68643162ab1484ac9464e886093b33" },
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.1" }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          { "location": "/etc/ssh/user_ca.pub", "line": 1 }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/id_ed25519",
+      "name": "id_ed25519",
+      "description": "Private key of user1, protected by a passphrase",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "id": "SHA256:L3k/oJubblSY0lB9Ulsl7emDMnRPKm/8udf2ccwk560",
+          "size": 256,
+          "format": "OpenSSH",
+          "securedBy": { "mechanism": "Software", "algorithmRef": "crypto/algorithm/aes-256-ctr" },
+          "fingerprint": { "alg": "SHA-256", "content": "2f793fa09b9b6e5498d2507d525b25ede98332744f2a6ffcb9d7f671cc24e7ad" },
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "crypto/algorithm/ed25519@1.3.101.112" },
+            { "type": "algorithm", "ref": "crypto/algorithm/bcrypt-pbkdf" },
+            { "type": "publicKey", "ref": "crypto/key/id_ed25519.pub" }
+          ]
+        }
+      },
+      "properties": [
+        { "name": "internal:ssh:file_mode", "value": "0600" },
+        { "name": "internal:ssh:first_seen", "value": "2026-12-01T06:00:00Z" },
+        { "name": "internal:ssh:last_seen", "value": "2026-12-30T06:00:00Z" }
+      ],
+      "evidence": {
+        "occurrences": [
+          { "location": "/var/lib/user1/.ssh/id_ed25519", "line": 1 }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/id_ed25519.pub",
+      "name": "ED25519 test key #1",
+      "description": "Public key that may log in as user1",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:L3k/oJubblSY0lB9Ulsl7emDMnRPKm/8udf2ccwk560",
+          "size": 256,
+          "format": "OpenSSH",
+          "fingerprint": { "alg": "SHA-256", "content": "2f793fa09b9b6e5498d2507d525b25ede98332744f2a6ffcb9d7f671cc24e7ad" },
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "crypto/algorithm/ed25519@1.3.101.112" }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/var/lib/user1/.ssh/authorized_keys",
+            "line": 1,
+            "additionalContext": "from=\"10.0.0.0/8\",restrict"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/id_rsa.pub",
+      "name": "id_rsa.pub",
+      "description": "Second key of user1, inside the certificate",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:e7T5YooK5xzZVykJvE76RhWUe4XTibCgKZxhUT6UbJA",
+          "size": 3072,
+          "format": "OpenSSH",
+          "fingerprint": { "alg": "SHA-256", "content": "7bb4f9628a0ae71cd9572909bc4efa4615947b85d389b0a0299c61513e946c90" },
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.1" }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          { "location": "/var/lib/user1/.ssh/id_rsa-cert.pub", "line": 1 }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/id_rsa-cert.pub",
+      "name": "hugo",
+      "description": "SSH certificate of a user",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "1",
+          "subjectName": "user1,user2",
+          "issuerName": "SHA256:MyshOPfi2FLY0EJ4L9nuh5toZDFiqxSErJRk6IYJOzM",
+          "notValidBefore": "1998-12-31T13:00:00Z",
+          "notValidAfter": "2010-12-31T13:00:00Z",
+          "certificateFormat": "OpenSSH",
+          "certificateFileExtension": "pub",
+          "certificateState": [
+            { "state": "deactivated", "reason": "expired" }
+          ],
+          "certificateExtensions": [
+            { "customExtensionName": "force-command", "customExtensionValue": "/bin/ls" },
+            { "customExtensionName": "source-address", "customExtensionValue": "10.0.0.0/8" },
+            { "customExtensionName": "permit-X11-forwarding" },
+            { "customExtensionName": "permit-agent-forwarding" },
+            { "customExtensionName": "permit-pty" },
+            { "customExtensionName": "permit-user-rc" }
+          ],
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "crypto/algorithm/rsa-sha2-512@1.2.840.113549.1.1.13" },
+            { "type": "publicKey", "ref": "crypto/key/id_rsa.pub" }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          { "location": "/var/lib/user1/.ssh/id_rsa-cert.pub", "line": 1 }
+        ]
+      }
+    },
+    {
+      "type": "file",
+      "bom-ref": "file/authorized_keys",
+      "name": "/var/lib/user1/.ssh/authorized_keys",
+      "description": "Key store: the public keys that may log in as user1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519@1.3.101.112",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [ "sign", "verify" ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ssh-mldsa44-ed25519",
+      "name": "ML-DSA-44-Ed25519-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [ "sign", "verify" ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-dsa-44@2.16.840.1.101.3.4.3.17",
+      "name": "ML-DSA-44",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ML-DSA",
+          "parameterSetIdentifier": "44",
+          "cryptoFunctions": [ "sign", "verify" ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.3.17"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+      "name": "RSA-PKCS1-1.5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [ "sign", "verify" ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-sha2-512@1.2.840.113549.1.1.13",
+      "name": "RSA-PKCS1-1.5-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [ "sign", "verify" ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.13"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/mlkem768x25519-sha256",
+      "name": "mlkem768x25519-sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner",
+          "cryptoFunctions": [ "encapsulate", "decapsulate" ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "algorithmFamily": "ML-KEM",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [ "encapsulate", "decapsulate" ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+      "name": "x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "cryptoFunctions": [ "keyderive" ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256@2.16.840.1.101.3.4.2.1",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [ "digest" ]
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-512@2.16.840.1.101.3.4.2.3",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [ "digest" ]
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-gcm@2.16.840.1.101.3.4.1.46",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": [ "encrypt", "decrypt" ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-ctr",
+      "name": "AES-256-CTR",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "ctr",
+          "cryptoFunctions": [ "encrypt", "decrypt" ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/bcrypt-pbkdf",
+      "name": "bcrypt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "bcrypt",
+          "cryptoFunctions": [ "keyderive" ]
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "openssh@10.7p2",
+      "dependsOn": [
+        "crypto/protocol/ssh@2.0",
+        "file/authorized_keys",
+        "crypto/key/id_ed25519",
+        "crypto/certificate/id_rsa-cert.pub"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/ssh@2.0",
+      "dependsOn": [
+        "crypto/algorithm/mlkem768x25519-sha256",
+        "crypto/algorithm/aes-256-gcm@2.16.840.1.101.3.4.1.46",
+        "crypto/key/ssh_host_ed25519_key.pub",
+        "crypto/key/ssh_host_mldsa44_ed25519_key.pub",
+        "crypto/key/user_ca.pub"
+      ]
+    },
+    {
+      "ref": "file/authorized_keys",
+      "dependsOn": [ "crypto/key/id_ed25519.pub" ]
+    },
+    {
+      "ref": "crypto/certificate/id_rsa-cert.pub",
+      "dependsOn": [
+        "crypto/algorithm/rsa-sha2-512@1.2.840.113549.1.1.13",
+        "crypto/key/id_rsa.pub",
+        "crypto/key/user_ca.pub"
+      ]
+    },
+    {
+      "ref": "crypto/key/id_ed25519",
+      "dependsOn": [
+        "crypto/algorithm/ed25519@1.3.101.112",
+        "crypto/algorithm/aes-256-ctr",
+        "crypto/algorithm/bcrypt-pbkdf",
+        "crypto/key/id_ed25519.pub"
+      ]
+    },
+    {
+      "ref": "crypto/key/id_ed25519.pub",
+      "dependsOn": [ "crypto/algorithm/ed25519@1.3.101.112" ]
+    },
+    {
+      "ref": "crypto/key/id_rsa.pub",
+      "dependsOn": [ "crypto/algorithm/rsa@1.2.840.113549.1.1.1" ]
+    },
+    {
+      "ref": "crypto/key/user_ca.pub",
+      "dependsOn": [ "crypto/algorithm/rsa@1.2.840.113549.1.1.1" ]
+    },
+    {
+      "ref": "crypto/key/ssh_host_ed25519_key.pub",
+      "dependsOn": [ "crypto/algorithm/ed25519@1.3.101.112" ]
+    },
+    {
+      "ref": "crypto/key/ssh_host_mldsa44_ed25519_key.pub",
+      "dependsOn": [ "crypto/algorithm/ssh-mldsa44-ed25519" ]
+    },
+    {
+      "ref": "crypto/algorithm/ssh-mldsa44-ed25519",
+      "dependsOn": [
+        "crypto/algorithm/ml-dsa-44@2.16.840.1.101.3.4.3.17",
+        "crypto/algorithm/ed25519@1.3.101.112",
+        "crypto/algorithm/sha-512@2.16.840.1.101.3.4.2.3"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/rsa-sha2-512@1.2.840.113549.1.1.13",
+      "dependsOn": [ "crypto/algorithm/sha-512@2.16.840.1.101.3.4.2.3" ]
+    },
+    {
+      "ref": "crypto/algorithm/mlkem768x25519-sha256",
+      "dependsOn": [
+        "crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2",
+        "crypto/algorithm/x25519@1.3.101.110",
+        "crypto/algorithm/sha-256@2.16.840.1.101.3.4.2.1"
+      ]
+    }
+  ]
+}

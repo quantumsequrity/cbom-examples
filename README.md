@@ -14,6 +14,8 @@ Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK
 
 To test how a program matches names of algorithms: [all names in these lists](names/README.md).
 
+How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
+
 ## Post-quantum algorithms in the source
 
 From the newest list of each project, without tests. The page of a project says where each one stands. A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.
