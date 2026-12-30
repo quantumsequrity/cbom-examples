@@ -1,0 +1,14 @@
+# Test vectors for suites above 128 bits
+
+Some specifications define a suite above the 128-bit level and have no test vector for it. These folders have vectors for such suites, and for two suites that nobody has defined yet. At least two programs that share no code computed each set.
+
+| Folder | Suites | Defined in | Vectors | Same values from |
+|---|---|---|---|---|
+| [hpke-p384](hpke-p384) | HPKE with DHKEM(P-384, HKDF-SHA384) | [RFC 9180](https://www.rfc-editor.org/rfc/rfc9180), [draft-ietf-hpke-hpke](https://datatracker.ietf.org/doc/draft-ietf-hpke-hpke/) | 24 | OpenSSL and the working group's reference code. Go, CIRCL and BoringSSL for the modes and algorithms that they have. [Run](https://github.com/quantumsequrity/qnsqy-cbom-tests/actions/runs/52820314452) |
+| [vrf-p384](vrf-p384) | ECVRF with P-384 and SHA-384, TAI and SSWU | A proposal, by the rules of [RFC 9381](https://www.rfc-editor.org/rfc/rfc9381) | 6 | Two programs. [Run](https://github.com/quantumsequrity/qnsqy-cbom-tests/actions/runs/52822245805) |
+
+Each folder has the program that makes its vectors. Before it makes new ones, it has to give back the vectors that the document already has for its other suites.
+
+All keys here are public. Use them for tests only.
+
+Which documents of CFRG have a suite above 128 bits, and which of these lack a vector: [the table](../groups/documents.csv), with [its page](../groups/README.md).

@@ -1057,6 +1057,8 @@ To test how a program matches names of algorithms: [all names in these lists](na
 
 Which TLS groups and which curves for signature keys 116 projects have in their code, and which documents of CFRG go above 128 bits: [four tables](groups/README.md).
 
+Test vectors for suites above 128 bits: [HPKE and others](vectors/README.md).
+
 How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
 
 """ + table('Lists that name a post-quantum algorithm', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. {MISSING}') + f"""## All projects
