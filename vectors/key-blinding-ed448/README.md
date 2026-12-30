@@ -65,4 +65,4 @@ All keys here are public. Use them for tests only.
   `verify.go` also those of `bk` and `context`. Each change has to be refused or to give another value.
 - Each program knows how many comparisons there have to be, and fails when one is missing or different.
 
-A public [run](https://github.com/quantumsequrity/qnsqy-cbom-tests/actions/runs/52823785393) did all of this and has the numbers in its summary.
+A public [run](https://github.com/quantumsequrity/qnsqy-cbom-tests/actions/runs/52824182759) did all of this and has the numbers in its summary.
