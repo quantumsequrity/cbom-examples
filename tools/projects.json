@@ -138,6 +138,14 @@
       "tests": "(^|/)(test|tests|testdata)/|^(\\.github|tools|developer)/|/simulator/|/debug/"
     },
     {
+      "key": "codex",
+      "name": "Codex CLI",
+      "repo": "openai/codex",
+      "find": "tag",
+      "tag": "rust-v{version}",
+      "tests": "{usual}|/custom_ca_probe\\.rs$"
+    },
+    {
       "key": "containerd",
       "name": "containerd",
       "repo": "containerd/containerd",
@@ -392,6 +400,16 @@
       "find": "release",
       "tag": "{version}",
       "tests": "{usual}|^(spec|t)/|^(UPGRADE|CHANGELOG)"
+    },
+    {
+      "key": "kubeedge",
+      "name": "KubeEdge",
+      "repo": "kubeedge/kubeedge",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "vendor"
+      ]
     },
     {
       "key": "kubernetes",
@@ -840,6 +858,19 @@
       "repo": "smallstep/certificates",
       "find": "release",
       "tag": "v{version}"
+    },
+    {
+      "key": "strongswan",
+      "name": "strongSwan",
+      "repo": "strongswan/strongswan",
+      "find": "release",
+      "tag": "{version}",
+      "ignore": [
+        "testing",
+        "src/libcharon/plugins/vici/vici_control.c",
+        "src/libcharon/plugins/vici/vici_query.c"
+      ],
+      "tests": "{usual}|\\.pod$"
     },
     {
       "key": "synapse",

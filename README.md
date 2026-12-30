@@ -35,6 +35,7 @@ From the newest list of each project, without tests. The page of a project says 
 | [Nginx Server Configs](lists/server-configs-nginx/5.0.2) | 5.0.2 | ML-KEM-768, X25519MLKEM768 |
 | [Open WebUI](lists/open-webui/0.14.3) | 0.14.3 | ML-KEM |
 | [SPIRE](lists/spire/1.17.0) | 1.17.0 | ML-DSA-44, ML-DSA-65, ML-DSA-87, ML-KEM-768, ML-KEM-1024, SecP256r1MLKEM768, SecP384r1MLKEM1024, X25519MLKEM768 |
+| [strongSwan](lists/strongswan/6.2.0) | 6.2.0 | ML-DSA, ML-KEM |
 | [Tailscale](lists/tailscale/1.106.7) | 1.106.7 | ML-KEM-768, ML-KEM-1024, SecP256r1MLKEM768, SecP384r1MLKEM1024, X25519MLKEM768 |
 | [ThunderID](lists/thunderid/main-18e4f2d) | main, 24 December 2026 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
 | [Warpgate](lists/warpgate/0.32.0) | 0.32.0 | ML-DSA-65, ML-KEM-768, ML-KEM-1024, SecP256r1MLKEM768, X25519MLKEM768 |
@@ -62,6 +63,7 @@ From the newest list of each project, without tests. The page of a project says 
 | [Chroma](lists/chroma/1.5.9) | 1.5.9 | [chroma.cbom.json](lists/chroma/1.5.9/chroma.cbom.json) |  |
 | [Cilium](lists/cilium/1.20.6) | 1.20.6 | [cilium.cbom.json](lists/cilium/1.20.6/cilium.cbom.json) |  |
 | [ClickHouse](lists/clickhouse/26.12.11.7-stable) | 26.12.11.7-stable | [clickhouse.cbom.json](lists/clickhouse/26.12.11.7-stable/clickhouse.cbom.json) |  |
+| [Codex CLI](lists/codex/0.180.0) | 0.180.0 | [codex.cbom.json](lists/codex/0.180.0/codex.cbom.json) |  |
 | [containerd](lists/containerd/2.4.4) | 2.4.4 | [containerd.cbom.json](lists/containerd/2.4.4/containerd.cbom.json) |  |
 | [CoreDNS](lists/coredns/1.15.0) | 1.15.0 | [coredns.cbom.json](lists/coredns/1.15.0/coredns.cbom.json) |  |
 | [Cosign](lists/cosign/3.1.7) | 3.1.7 | [cosign.cbom.json](lists/cosign/3.1.7/cosign.cbom.json) |  |
@@ -93,6 +95,7 @@ From the newest list of each project, without tests. The page of a project says 
 | [K3s](lists/k3s/1.37.4+k3s1) | 1.37.4+k3s1 | [k3s.cbom.json](lists/k3s/1.37.4+k3s1/k3s.cbom.json) |  |
 | [Keycloak](lists/keycloak/26.8.4) | 26.8.4 | [keycloak.cbom.json](lists/keycloak/26.8.4/keycloak.cbom.json) |  |
 | [Kong Gateway](lists/kong/3.9.5) | 3.9.5 | [kong.cbom.json](lists/kong/3.9.5/kong.cbom.json) |  |
+| [KubeEdge](lists/kubeedge/1.23.1) | 1.23.1 | [kubeedge.cbom.json](lists/kubeedge/1.23.1/kubeedge.cbom.json) |  |
 | [Kubernetes](lists/kubernetes/1.38.0) | 1.38.0 | [kubernetes.cbom.json](lists/kubernetes/1.38.0/kubernetes.cbom.json) |  |
 | [Langfuse](lists/langfuse/4.107.0) | 4.107.0 | [langfuse.cbom.json](lists/langfuse/4.107.0/langfuse.cbom.json) |  |
 | [Lego](lists/lego/5.10.3) | 5.10.3 | [lego.cbom.json](lists/lego/5.10.3/lego.cbom.json) |  |
@@ -139,6 +142,7 @@ From the newest list of each project, without tests. The page of a project says 
 | [SPIRE](lists/spire/1.17.0) | 1.17.0 | [spire.cbom.json](lists/spire/1.17.0/spire.cbom.json) |  |
 | [Squid](lists/squid/7.8) | 7.8 | [squid.cbom.json](lists/squid/7.8/squid.cbom.json) |  |
 | [step-ca](lists/step-ca/0.31.0) | 0.31.0 | [step-ca.cbom.json](lists/step-ca/0.31.0/step-ca.cbom.json) |  |
+| [strongSwan](lists/strongswan/6.2.0) | 6.2.0 | [strongswan.cbom.json](lists/strongswan/6.2.0/strongswan.cbom.json) |  |
 | [Synapse](lists/synapse/1.167.1) | 1.167.1 | [synapse.cbom.json](lists/synapse/1.167.1/synapse.cbom.json) |  |
 | [Syncthing](lists/syncthing/2.2.0) | 2.2.0 | [syncthing.cbom.json](lists/syncthing/2.2.0/syncthing.cbom.json) |  |
 | [Tailscale](lists/tailscale/1.106.7) | 1.106.7 | [tailscale.cbom.json](lists/tailscale/1.106.7/tailscale.cbom.json) |  |
