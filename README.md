@@ -12,8 +12,11 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 | [Gitea](gitea/29.0.0) | 29.0.0 | [gitea.cbom.json](gitea/29.0.0/gitea.cbom.json) |
 | [Harbor](harbor/2.16.0) | 2.16.0 | [harbor.cbom.json](harbor/2.16.0/harbor.cbom.json) |
 | [HestiaCP](hestiacp/1.10.11) | 1.10.11 | [hestiacp.cbom.json](hestiacp/1.10.11/hestiacp.cbom.json) |
+| [IPFS Cluster](ipfs-cluster/1.1.6) | 1.1.6 | [ipfs-cluster.cbom.json](ipfs-cluster/1.1.6/ipfs-cluster.cbom.json) |
 | [OpenCost](opencost/1.122.0) | 1.122.0 | [opencost.cbom.json](opencost/1.122.0/opencost.cbom.json)<br>[opencost-ui.cbom.json](opencost/1.122.0/opencost-ui.cbom.json)<br>[opencost-parquet-exporter.cbom.json](opencost/1.122.0/opencost-parquet-exporter.cbom.json) |
+| [OpenLIT](openlit/2.3.0) | 2.3.0 | [openlit.cbom.json](openlit/2.3.0/openlit.cbom.json) |
 | [RabbitMQ](rabbitmq/4.4.2) | 4.4.2 | [rabbitmq.cbom.json](rabbitmq/4.4.2/rabbitmq.cbom.json) |
+| [RabbitMQ, container image](rabbitmq-image/4.4.2) | 4.4.2 | [rabbitmq-image.cbom.json](rabbitmq-image/4.4.2/rabbitmq-image.cbom.json) |
 | [ThunderID](thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](thunderid/main-18e4f2d/thunderid.cbom.json) |
 | [TinyPilot](tinypilot/2.5.0) | 2.5.0 | [tinypilot.cbom.json](tinypilot/2.5.0/tinypilot.cbom.json) |
 | [Vaultwarden](vaultwarden/1.38.0) | 1.38.0 | [vaultwarden.cbom.json](vaultwarden/1.38.0/vaultwarden.cbom.json) |

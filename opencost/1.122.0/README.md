@@ -151,7 +151,7 @@ npx qnsqy-cbom scan opencost-parquet-exporter.tar --target-name "OpenCost Parque
 | `app/.venv/lib/python3.11/site-packages/pip/` |  |  | 5 |
 | `etc/ssl/openssl.cnf` |  |  | 5 |
 
-And 107 more files, each with 5 algorithms or fewer.
+And 107 more files with at most 5 algorithms each.
 
 ### Certificates and public keys
 
