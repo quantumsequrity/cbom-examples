@@ -121,14 +121,14 @@ class Failures(unittest.TestCase):
             self.assertEqual(said, 'right: left out, an error of the kind ValueError\n')
 
     def test_one_bad_list_does_not_stop_the_others(self):
-        with tempfile.TemporaryDirectory() as t, changed(ROOT=pathlib.Path(t) / 'library', valid=lambda file, program: None):
+        with tempfile.TemporaryDirectory() as t, changed(LISTS=pathlib.Path(t) / 'library', valid=lambda file, program: None):
             came = pathlib.Path(t) / 'came'
             store(came / 'list-wrong', WRONG, '1.0', document(WRONG, '1.0', entry('a', 'RSA-2048 private key', kind='related-crypto-material')), facts_of(WRONG, '1.0'))
             store(came / 'list-right', RIGHT, '1.0', document(RIGHT, '1.0', entry('a', 'SHA-256')), facts_of(RIGHT, '1.0'))
             # A job that brings a list of another project is not listened to.
             store(came / 'list-wrong', RIGHT, '9.0', document(RIGHT, '9.0', entry('a', 'SHA-1')), facts_of(RIGHT, '9.0'))
             _, said = quiet(L.take, {'tool': TOOL, 'projects': [WRONG, RIGHT]}, came, lambda: 'program', None)
-            self.assertEqual(sorted(str(f.relative_to(L.ROOT)) for f in L.ROOT.rglob('*') if f.is_file()), ['right/1.0/right.cbom.json', 'right/1.0/source.json'])
+            self.assertEqual(sorted(str(f.relative_to(L.LISTS)) for f in L.LISTS.rglob('*') if f.is_file()), ['right/1.0/right.cbom.json', 'right/1.0/source.json'])
             self.assertIn('1 taken in, 1 left out', said)
 
 
@@ -222,10 +222,16 @@ class Private(unittest.TestCase):
                  'DNS:a.example, URI:mailto:joe@example.com, email:joe@example.com, email:b.smi': 'DNS:a.example, URI:mailto:(left out), email:(left out), email:(left out)'}
     NO_ADDRESSES = ['C=US, O=A + B, Inc., CN=Email and more, E=', 'CN=localhost@1496330654', 'CN=127.0.0.1-ca@1721199115, O=x', 'URI:https://github.com/o/r/.github/workflows/release.yml@refs/heads/main', 'URI:https://github.com/o/r/.github/workflows/a.yml@' + 'a1' * 20, 'CN=x, Email=(left out)', '@cert-authority']
 
-    def test_mail_addresses_are_left_out_of_names(self):
-        for name, wanted in self.ADDRESSES.items():
+    PEOPLE = {'CN=x, surname=Smith, givenName=Joe, O=y': 'CN=x, surname=(left out), givenName=(left out), O=y', 'CN=Joe Smith, SN=Smith, GN=Joe': 'CN=(left out) (left out), SN=(left out), GN=(left out)', 'C=US/SN=Smith/GN=Joe/CN=x': 'C=US/SN=(left out)/GN=(left out)/CN=x',
+              'CN=JOE VAN DER BERG, SURNAME=van der Berg+GIVENNAME=Joe': 'CN=(left out) (left out), SURNAME=(left out)+GIVENNAME=(left out)', '2.5.4.4=#13054a6f65, OID.2.5.4.42=Joe, CN=x': '2.5.4.4=(left out), OID.2.5.4.42=(left out), CN=x', 'surname=Smith, Jr., CN=x': 'surname=(left out), CN=x',
+              'CN=Smithson & Smith\u2026, SN=Smith': 'CN=Smithson & (left out)\u2026, SN=(left out)', 'SN=Out, CN=Left Out, Email=joe@example.com': 'SN=(left out), CN=Left (left out), Email=(left out)', 'CN=x, SN=joe@example.com': 'CN=x, SN=(left out)', 'SN=Joe joe@example.com': 'SN=(left out)', 'CN=Ho Chi, SN=Ho, GN=Ho Chi': 'CN=(left out), SN=(left out), GN=(left out)',
+              ', '.join(f'SN=a{n}' for n in range(10)) + ', CN=a1': 'SN=(left out), ' * 10 + 'CN=a1'}
+    NO_PEOPLE = ['serialNumber=12, CN=x', 'CN=SN, O=GN, name=moby, uid=joe', '2.5.4.41=x, 2.5.4.5=y, 12.5.4.4=z', 'CN=x, SN=(left out)', 'CN=surname, GN=']
+
+    def test_mail_addresses_and_names_of_people_are_left_out(self):
+        for name, wanted in {**self.ADDRESSES, **self.PEOPLE}.items():
             self.assertEqual(L.without_address(name), wanted); self.assertEqual(L.without_address(wanted), wanted)
-        for name in self.NO_ADDRESSES: self.assertEqual(L.without_address(name), name)
+        for name in self.NO_ADDRESSES + self.NO_PEOPLE: self.assertEqual(L.without_address(name), name)
 
     def certificate(self, ref, name, **more):
         made = entry(ref, name, 'certs/joe@example.com.pem', 'certificate', **more)
@@ -255,19 +261,19 @@ class Private(unittest.TestCase):
         self.assertEqual([q['value'] for q in made['metadata']['properties']], ['certs/joe@example.com: why', '(left out)'])
         L.look(json.dumps(made), 'Right', '1.0', facts_of(RIGHT, '1.0'), TOOL)
 
-    def test_a_list_with_a_mail_address_is_stopped(self):
+    def test_a_list_with_a_mail_address_or_the_name_of_a_person_is_stopped(self):
         facts = facts_of(RIGHT, '1.0')
         def stopped(c):
-            with self.assertRaisesRegex(L.Stop, 'a mail address is left', msg=c['name']): L.look(json.dumps(document(RIGHT, '1.0', c)), 'Right', '1.0', facts, TOOL)
-        for name in self.ADDRESSES:
+            with self.assertRaisesRegex(L.Stop, 'a mail address or the name of a person is left', msg=c['name']): L.look(json.dumps(document(RIGHT, '1.0', c)), 'Right', '1.0', facts, TOOL)
+        for name in [*self.ADDRESSES, *self.PEOPLE]:
             stopped(entry('a', name, kind='certificate'))
             if 'openssh.com' not in name: stopped(entry('a', name + ' public key', kind='related-crypto-material'))
         for place in ('subjectName', 'issuerName'): c = entry('a', 'CN=x', kind='certificate'); c['cryptoProperties']['certificateProperties'] = {place: 'CN=joe@example.com'}; stopped(c)
-        for name in self.NO_ADDRESSES: L.look(json.dumps(document(RIGHT, '1.0', entry('a', name, 'joe@example.com.pem', 'certificate'))), 'Right', '1.0', facts, TOOL)
+        for name in self.NO_ADDRESSES + self.NO_PEOPLE: L.look(json.dumps(document(RIGHT, '1.0', entry('a', name, 'joe@example.com.pem', 'certificate'))), 'Right', '1.0', facts, TOOL)
         L.look(json.dumps(document(RIGHT, '1.0', entry('a', 'hmac-sha2-256-etm@openssh.com'), entry('b', 'ssh-rsa-cert-v01@openssh.com public key', kind='related-crypto-material'))), 'Right', '1.0', facts, TOOL)
 
     def test_a_long_name_takes_no_long_time(self):
-        for name in ('a' * 300_000, 'Email=' + ' ' * 300_000, '@' * 300_000, 'a@b ' + 'a' * 300_000, 'a@' + '1' * 300_000 + 'x', 'E=' + ',a' * 150_000 + '=', 'a@b (' * 60_000, '"' * 300_000):
+        for name in ('a' * 300_000, 'Email=' + ' ' * 300_000, '@' * 300_000, 'a@b ' + 'a' * 300_000, 'a@' + '1' * 300_000 + 'x', 'E=' + ',a' * 150_000 + '=', 'a@b (' * 60_000, '"' * 300_000, 'SN=' + ' ' * 300_000, 'SN=a, ' * 60_000, ', '.join(f'SN=a{n}' for n in range(40_000))):
             start = time.monotonic(); L.without_address(name); self.assertLess(time.monotonic() - start, 5, name[:9])
 
     def test_a_list_with_something_private_is_stopped(self):
@@ -290,13 +296,13 @@ class Private(unittest.TestCase):
             with self.assertRaises((L.Stop, ValueError, TypeError), msg=change): L.look_facts(RIGHT, {**facts_of(RIGHT, '1.0'), **change}, '1.0')
         with self.assertRaises(L.Stop): L.look_facts(RIGHT, facts_of(RIGHT, '1.0'), '1.1')
 
-    def test_a_folder_of_ours_is_no_project(self):
-        with tempfile.TemporaryDirectory() as t, changed(ROOT=pathlib.Path(t)):
-            for key, right in (('right', True), ('tools', False), ('gitlab', False), ('../x', False)):
-                (L.ROOT / 'projects.json').write_text(json.dumps({'tool': TOOL, 'projects': [{**RIGHT, 'key': key}]}), encoding='utf-8')
+    def test_a_key_has_its_form_and_stands_there_once(self):
+        with tempfile.TemporaryDirectory() as t, changed(HERE=pathlib.Path(t)):
+            for keys, right in ((['right'], True), (['right', 'wrong'], True), (['right', 'right'], False), (['../x'], False), (['a/b'], False), (['Right'], False), ([''], False)):
+                (L.HERE / 'projects.json').write_text(json.dumps({'tool': TOOL, 'projects': [{**RIGHT, 'key': key} for key in keys]}), encoding='utf-8')
                 if right: L.load()
                 else:
-                    with self.assertRaises(L.Stop, msg=key): L.load()
+                    with self.assertRaises(L.Stop, msg=keys): L.load()
 
     def test_a_link_instead_of_a_file_is_not_read(self):
         with tempfile.TemporaryDirectory() as t:
@@ -359,10 +365,10 @@ class Pages(unittest.TestCase):
 
     def test_a_second_row_of_a_project_says_what_it_is(self):
         image, package = {**RIGHT, 'key': 'right-image', 'images': [{'key': 'right-image'}]}, {**RIGHT, 'key': 'right-package', 'package': 'a.rpm'}
-        with tempfile.TemporaryDirectory() as t, changed(ROOT=pathlib.Path(t), lists=lambda key: [(pathlib.Path('1.0'), {'version': '1.0', **({'images': [{'key': key, 'name': 'Right', 'version': '1.0'}]} if key == 'right-image' else {})})]):
-            self.assertEqual(re.findall(r'^\| \[(.*?)\]', L.front({'projects': [image, package, RIGHT]}), re.M), ['Right', 'Right, package of the release', 'Right, container image'])
-            self.assertEqual(re.findall(r'^\| \[(.*?)\]', L.front({'projects': [package]}), re.M), ['Right'])
-            for name in re.findall(r'\]\(([\w.-]+)\)', L.front({'projects': [package]})): self.assertTrue((HERE.parent / name).is_file(), name)
+        def rows(*projects): data = {'tool': TOOL, 'projects': list(projects)}; return re.findall(r'^\| \[(.*?)\]', L.front(data, L.gathered(data)), re.M)
+        with changed(lists=lambda key: [(pathlib.Path('1.0'), {'version': '1.0', **({'images': [{'key': key, 'name': 'Right', 'version': '1.0'}]} if key == 'right-image' else {})})]):
+            self.assertEqual(rows(image, package, RIGHT), ['Right', 'Right, package of the release', 'Right, container image'])
+            self.assertEqual(rows(package), ['Right'])
 
     def test_an_image_counts_what_is_in_it(self):
         layer = 'right.tar!/' + 'a' * 64 + '.tar!/'
@@ -438,8 +444,8 @@ class Index(unittest.TestCase):
         return {'type': 'library', 'bom-ref': name + where, 'name': name, **({'version': version} if version else {}), **({'purl': purl} if purl else {}),
                 'evidence': {'occurrences': [{'location': where, **({'additionalContext': said} if said else {})}]}}
 
-    def made(self, *given):
-        """The index of a library that holds these lists: (project, version, entries)."""
+    def made(self, *given, front=False):
+        """The index of a library that holds these lists, or its front page: (project, version, entries)."""
         with tempfile.TemporaryDirectory() as t, changed(lists=lambda key, real=L.lists: real(key, pathlib.Path(t))):
             for p, version, entries in given:
                 facts = facts_of(p, version)
@@ -447,7 +453,8 @@ class Index(unittest.TestCase):
                     facts = {k: v for k, v in facts.items() if k not in ('commit', 'date')}
                     facts['images'] = [{'key': p['key'], 'name': 'Right', 'version': version, 'image': 'example.com/right/right:' + version, 'sha256': 'a' * 64, 'date': '2026-12-29'}]
                 store(pathlib.Path(t), p, version, document(p, version, *entries), facts)
-            return L.index({'tool': TOOL, 'projects': list({p['key']: p for p, _, _ in given}.values())})
+            data = {'tool': TOOL, 'projects': list({p['key']: p for p, _, _ in given}.values())}
+            return L.front(data, L.gathered(data)) if front else L.index(L.gathered(data))
 
     def rows(self, text, title):
         part = text.split(f'\n## {title}\n')[1].split('\n## ')[0] if f'\n## {title}\n' in text else ''
@@ -476,12 +483,12 @@ class Index(unittest.TestCase):
         self.assertEqual(self.rows(text, 'Other algorithms'), ['| AES-256 | [Right][right] (CBC, GCM) |'])
         self.assertEqual(self.rows(text, 'Libraries in one or two projects'), ['| [Right][right] | liba (npm) 2.1 |'])
         self.assertEqual(self.rows(text, 'In packages and images'), ['| [Right][right-image] | liby.so.2 2; OpenSSL 3.5.10-r0 | X25519MLKEM768, ARIA |'])
-        self.assertTrue(text.endswith('\n[right]: right/1.0\n[right-image]: right-image/1.0\n'))
+        self.assertTrue(text.endswith('\n[right]: lists/right/1.0\n[right-image]: lists/right-image/1.0\n'))
 
     def test_only_the_newest_list_counts_and_a_broken_one_stops_nothing(self):
         text = self.made((RIGHT, '1.9', [self.algorithm('DES')]), (RIGHT, '1.10', [self.algorithm('SHA-256')]), (WRONG, '1.0', [self.algorithm('MD5'), entry('k', 'RSA-2048 private key', kind='related-crypto-material')]))
         self.assertEqual(self.rows(text, 'Other algorithms'), ['| SHA-256 | [Right][right] |'])
-        self.assertTrue(text.endswith('\n[right]: right/1.10\n'))
+        self.assertTrue(text.endswith('\n[right]: lists/right/1.10\n'))
 
     def test_a_long_row_opens_with_a_click_and_loses_no_project(self):
         many = [{**RIGHT, 'key': f'p{n}', 'name': f'P{n}'} for n in range(10, 35)]
@@ -511,9 +518,43 @@ class Index(unittest.TestCase):
             outside = re.sub(r'(?<=\| )\[Right\]\[right(-image)?\]|\[P\d+\]\[p\d+\]|</?details>|<summary>and \d+ more</summary>', '', '\n'.join(rows))
             self.assertNotRegex(outside, r'[\[\]<>`\\$*~]|://|www\.|\u202e', name)
 
+    def test_the_front_page_begins_with_what_a_visitor_can_do(self):
+        after = [self.algorithm('ML-KEM-768', quantum='post-quantum'), self.algorithm('ML-KEM-1024', quantum='post-quantum'), self.algorithm('X25519MLKEM768', quantum='hybrid'), self.algorithm('AES-256-GCM')]
+        test, layer = self.algorithm('ML-DSA-44', 'tests/a.go', quantum='post-quantum'), self.algorithm('ML-DSA-65', 'right-image.tar!/' + 'a' * 64 + '.tar!/bin/x', quantum='post-quantum', said='is built in')
+        text = self.made((WRONG, '1.0', [test, self.algorithm('SHA-256')]), (RIGHT, '2.0', [*after, test]), (RIGHT, '1.0', [self.algorithm('ML-DSA-87', quantum='post-quantum')]), (self.IMAGE, '1.0', [layer]), ({**RIGHT, 'key': 'first', 'name': 'A first'}, '3.0', after[:1]), front=True)
+        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '\n## Post-quantum algorithms in the source\n', L.MISSING, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
+        self.assertEqual([text.count(part) for part in parts], [1] * len(parts))
+        self.assertEqual(sorted(parts, key=text.index), parts)
+        # The newest list of each source, without tests, and with a link to its page.
+        self.assertEqual(self.rows(text, 'Post-quantum algorithms in the source'), ['| [A first](lists/first/3.0) | 3.0 | ML-KEM-768 |', '| [Right](lists/right/2.0) | 2.0 | ML-KEM-768, ML-KEM-1024, X25519MLKEM768 |'])
+        self.assertEqual(self.rows(text, 'All projects')[1:3], ['| [Right](lists/right/2.0) | 2.0 | [right.cbom.json](lists/right/2.0/right.cbom.json) | [1.0](lists/right/1.0) |', '| [Right, container image](lists/right-image/1.0) | 1.0 | [right-image.cbom.json](lists/right-image/1.0/right-image.cbom.json) |  |'])
+        self.assertNotIn('Post-quantum', self.made((WRONG, '1.0', [test]), front=True))
+        for name in HOSTILE:
+            row, = self.rows(self.made((RIGHT, '1.0', [self.algorithm(name, quantum='hybrid')]), front=True), 'Post-quantum algorithms in the source')
+            self.assertEqual(len(re.findall(r'(?<!\\)\|', row)), 4, name); self.assertNotRegex(row.replace('[Right](lists/right/1.0)', ''), r'[\[\]<>`\\$*~]|://|www\.|\u202e', name)
+
+    def test_every_link_leads_somewhere(self):
+        def anchors(text): return {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in re.findall(r'^#+ (.+)$', text, re.M)}
+        root, seen = HERE.parent, 0
+        for page in sorted([*root.glob('*.md'), *root.glob('docs/*.md'), *root.glob('tools/*.md'), *root.glob('*/*/README.md'), *root.glob('lists/*/*/README.md')]):
+            text = page.read_text(encoding='utf-8')
+            for link in re.findall(r'\]\((?!https://)([^)]*)\)', text) + re.findall(r'^\[[\w-]+\]: (.+)$', text, re.M):
+                name, _, part = link.partition('#'); at = (page.parent / name).resolve() if name else page; seen += 1
+                self.assertTrue(at.exists() and at.is_relative_to(root), f'{page.relative_to(root)}: {link}')
+                if part: self.assertIn(part, anchors(at.read_text(encoding='utf-8')), f'{page.relative_to(root)}: {link}')
+        self.assertGreater(seen, 100)
+
+    def test_an_address_that_stands_in_our_texts_still_leads_to_its_list(self):
+        for at in ('artifact-keeper/1.13.5', 'ccf/7.0.13', 'cloudstack/main-2358f5f', 'harbor/2.16.0', 'thunderid/main-18e4f2d'):
+            page, key = HERE.parent / at / 'README.md', at.split('/')[0]
+            self.assertEqual([x.name for x in page.parent.iterdir()], ['README.md'], at)
+            links = re.findall(r'\]\((.*?)\)', page.read_text(encoding='utf-8')); self.assertEqual(links, [f'../../lists/{at}', f'../../lists/{at}/{key}.cbom.json'])
+            for name in ('README.md', f'{key}.cbom.json'): self.assertTrue((page.parent / links[0] / name).is_file(), at)
+
     def test_every_name_leads_to_a_page(self):
         text = (HERE.parent / 'INDEX.md').read_text(encoding='utf-8')
         leads = dict(re.findall(r'^\[([\w-]+)\]: (.+)$', text, re.M))
+        self.assertEqual({key: at for key, at in leads.items() if L.lists(key)[0][0] == HERE.parent / at}, leads)
         self.assertEqual(set(re.findall(r'\]\[([\w-]+)\]', text)), set(leads))
         for at in leads.values(): self.assertTrue((HERE.parent / at / 'README.md').is_file(), at)
 

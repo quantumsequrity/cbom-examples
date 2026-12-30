@@ -15,7 +15,9 @@ so each of them is looked at before it gets into a command, a path or a page, an
 import argparse, collections, concurrent.futures, datetime, hashlib, json, os, pathlib, re, shlex, subprocess, sys, tarfile, tempfile, time, traceback, unicodedata
 import urllib.error, urllib.parse, urllib.request
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+LISTS = ROOT / 'lists'
 SITE = 'https://github.com/'
 TOOL = SITE + 'quantumsequrity/qnsqy-cbom'
 MEGABYTE = 1024 * 1024
@@ -57,14 +59,14 @@ def fit(pattern, word, what):
 
 def load():
     """The table of projects, checked."""
-    table = json.loads((ROOT / 'projects.json').read_text(encoding='utf-8'))
+    table = json.loads((HERE / 'projects.json').read_text(encoding='utf-8'))
     fit(WORD, table['tool']['version'], 'the version of the program')
     fit(SHA256, table['tool']['archive'], 'the SHA-256 of the archive')
     fit(SHA256, table['tool']['program'], 'the SHA-256 of the program')
-    seen = {'tools', 'gitlab'}
+    seen = set()
     for p in table['projects']:
         key = fit(KEY, p.get('key'), 'a key')
-        if key in seen: raise Stop(f'{key}: this key stands in the table twice, or is the name of a folder of ours')
+        if key in seen: raise Stop(f'{key}: this key stands in the table twice')
         seen.add(key)
         if set(p) - FIELDS: raise Stop(f'{key}: a field that is not known')
         fit(REPO, p.get('repo'), key + ': repo')
@@ -185,7 +187,7 @@ def newest(p):
     return best, found[best]
 
 
-def lists(key, root=ROOT):
+def lists(key, root=LISTS):
     """What the library has of a project: folder and facts of each list, the newest first."""
     have = []
     for f in sorted((root / key).glob('*/source.json')): have.append((f.parent, json.loads(f.read_text(encoding='utf-8'))))
@@ -377,24 +379,32 @@ def clean(doc):
     return doc
 
 
-# A mail address of a person can stand in the name of a certificate. Nobody needs it to read a list of cryptography.
+# The mail address or the name of a person can stand in a certificate. Nobody needs them to read a list of cryptography.
 # MAIL is a field made for one, whatever stands in it, because a name can be cut before its "@". ADDRESS is every other one, with the name of its
 # owner behind it when it stands there: joe@laptop (Joe Smith). No address is "localhost@1496330654", a host and a time as Kubernetes writes them,
 # and neither is "release.yml@refs/heads/main", a workflow on GitHub. Each pattern takes one look at a character, however long a name is.
+# PERSON is a field made for a first or last name, which OpenSSL calls GN and SN.
 LEFT_OUT = '(left out)'
-MAIL = re.compile(r'(?<![^\s,/+;])((?:(?:OID\.)?(?:1\.2\.840\.113549\.1\.9\.1|0\.9\.2342\.19200300\.100\.1\.3)|E|E-?mail|EmailAddress|Mail|RFC822Mailbox)\s*+=|(?:E-?mail|RFC822(?: ?Name)?)\s*+:)\s*+((?:[^,/+;]|[,/+;](?!\s*+[\w.-]++\s*+[=:]))++)', re.I)
+VALUE = r'\s*+((?:[^,/+;]|[,/+;](?!\s*+[\w.-]++\s*+[=:]))++)'
+MAIL = re.compile(r'(?<![^\s,/+;])((?:(?:OID\.)?(?:1\.2\.840\.113549\.1\.9\.1|0\.9\.2342\.19200300\.100\.1\.3)|E|E-?mail|EmailAddress|Mail|RFC822Mailbox)\s*+=|(?:E-?mail|RFC822(?: ?Name)?)\s*+:)' + VALUE, re.I)
 ADDRESS = re.compile(r'(?<![^\s,;:=<>()"/\\])(?:"[^"]*+"|[^\s,;:=<>()"/\\]+)(?:[@\uff20\ufe6b]|%40)(?!\d++(?![^\s,;:=<>()"/\\])|refs/|[0-9a-f]{40}(?![^\s,;:=<>()"/\\]))[^\s,;:=<>()"/\\]*+(?: \([^()]*+\))?', re.I)
+PERSON = re.compile(r'(?<![^\s,/+;])((?:(?:OID\.)?2\.5\.4\.42?|surname|givenName|SN|GN)\s*+=)' + VALUE, re.I)
 # An algorithm of SSH has a name of the same form: hmac-sha2-256-etm@openssh.com.
 SSH_NAME = re.compile(r'[a-z0-9.-]+@(?:openssh\.com|libssh\.org)')
 
 
 def without_address(text, found=None, ssh=False):
-    """The text with "(left out)" in the place of each mail address. The addresses go into FOUND. With SSH, its names of algorithms stay."""
+    """The text with "(left out)" in the place of each mail address and of the name of a person. The addresses go into FOUND. With SSH, its names of algorithms stay."""
     def out(what):
         if ssh and SSH_NAME.fullmatch(what): return what
         if found is not None: found.add(what)
         return LEFT_OUT
-    return ADDRESS.sub(lambda m: out(m[0]), MAIL.sub(lambda m: m[1] + out(m[2]), text))
+    text = ADDRESS.sub(lambda m: out(m[0]), MAIL.sub(lambda m: m[1] + out(m[2]), text))
+    names = {m[2].strip() for m in PERSON.finditer(text)}
+    if not names: return text
+    text = PERSON.sub(lambda m: m[1] + LEFT_OUT, text)
+    # The common name often says it once more: CN=Joe Smith, surname=Smith, givenName=Joe. More than a few names are no person.
+    return text if len(names) > 9 else re.sub(rf"{re.escape(LEFT_OUT)}|(?<!\w)(?:{'|'.join(re.escape(x) for x in sorted(names, key=len, reverse=True))})(?!\w)", LEFT_OUT, text, flags=re.I)
 
 
 def mapped(x, f, but):
@@ -406,7 +416,7 @@ def mapped(x, f, but):
 
 
 def without_addresses(c, found=None, refs=()):
-    """A certificate or a public key without the mail addresses in its texts. Paths and references stay."""
+    """A certificate or a public key without the mail addresses and names of people in its texts. Paths and references stay."""
     if kind(c) not in ('certificate', 'related-crypto-material'): return c
     return mapped(c, lambda s: s if s in refs else without_address(s, found, kind(c) != 'certificate'), ('location',))
 
@@ -440,7 +450,7 @@ def look(text, name, version, facts, tool):
     doc = json.loads(text)
     if any(private(c) for c in doc['components']): raise Stop('a private entry is left in the list')
     if not doc['components']: raise Stop('the list is empty')
-    if any(without_addresses(c) != c for c in doc['components']): raise Stop('a mail address is left in the list')
+    if any(without_addresses(c) != c for c in doc['components']): raise Stop('a mail address or the name of a person is left in the list')
     made, what = doc['metadata']['tools']['components'][0], doc['metadata']['component']
     if doc.get('bomFormat') != 'CycloneDX' or (made['name'], made['version'], made['hashes'][0]['content']) != ('qnsqy-cbom', facts['tool'], tool['program'] if facts['tool'] == tool['version'] else made['hashes'][0]['content']):
         raise Stop('the list was not made by the released program')
@@ -833,7 +843,7 @@ Make it yourself:
 {(chr(10) * 2).join(calls)}
 ```
 
-{change}""" + ''.join((f"## {i['image'].rsplit(':', 1)[0].rsplit('/', 1)[1]}\n\n" if several else '') + image_tables(docs[i['key']], '###' if several else '##') for i in images) + 'See [about these files](../../README.md#about-these-files).\n'
+{change}""" + ''.join((f"## {i['image'].rsplit(':', 1)[0].rsplit('/', 1)[1]}\n\n" if several else '') + image_tables(docs[i['key']], '###' if several else '##') for i in images) + 'See [about these files](../../../README.md#about-these-files).\n'
 
 
 def call(target, facts, key, name, version):
@@ -900,38 +910,44 @@ Make it yourself:
         + table('Certificates', ('Name', 'Key', 'Signed with', 'Valid until', 'Where'), sorted(certificates)) \
         + table('TLS settings' if all(r[0].startswith('TLS') for r in protocols) else 'Settings of TLS and other protocols', ('Protocol', 'Set in', 'Where'), protocols) \
         + table('Libraries of cryptography', ('Library', 'Version', 'Where'), libraries) \
-        + 'See [about these files](../../README.md#about-these-files).\n'
+        + 'See [about these files](../../../README.md#about-these-files).\n'
 
 
-def front(table):
+def front(data, got):
     """The front page, from what lies in the folders."""
-    have = {p['key']: lists(p['key']) for p in table['projects']}
+    have = {p['key']: lists(p['key']) for p in data['projects']}
     older = any(len(x) > 1 for x in have.values())
-    rows, names = [], collections.Counter(p['name'] for p in table['projects'])
-    for p in sorted(table['projects'], key=lambda p: (p['name'].lower(), 'images' in p, 'package' in p)):
+    rows, twice = [], collections.Counter(p['name'] for p in data['projects'])
+    for p in sorted(data['projects'], key=lambda p: (p['name'].lower(), 'images' in p, 'package' in p)):
         if not have[p['key']]: continue
         (folder, facts), *rest = have[p['key']]
-        at = f"{p['key']}/{folder.name}"
+        at = f"lists/{p['key']}/{folder.name}"
         # The first row of a project is its source. A second one says what it is.
         sort = ', container image' if 'images' in p else ', package of the release' if 'package' in p else ''
-        rows.append(f"| [{p['name']}{sort if names[p['name']] > 1 else ''}]({at}) | {version_shown(facts)} | {'<br>'.join(f'[{key}.cbom.json]({at}/{key}.cbom.json)' for key, _, _ in files(p, facts))} |" + (' ' + '<br>'.join(f"[{version_shown(f)}]({p['key']}/{d.name})" for d, f in rest) + ' |' if older else '') + '\n')
+        rows.append(f"| [{p['name']}{sort if twice[p['name']] > 1 else ''}]({at}) | {version_shown(facts)} | {'<br>'.join(f'[{key}.cbom.json]({at}/{key}.cbom.json)' for key, _, _ in files(p, facts))} |" + (' ' + '<br>'.join(f"[{version_shown(f)}](lists/{p['key']}/{d.name})" for d, f in rest) + ' |' if older else '') + '\n')
+    names, folders, found = got
+    after = found[True, 'quantum']
+    those = [(f'[{names[key]}]({folders[key]})', version_shown(have[key][0][1]), ', '.join(plain(row) for row in sorted(after, key=natural) if key in after[row]))
+             for key in sorted({key for at in after.values() for key in at}, key=lambda key: names[key].lower())]
     return f"""# CBOM examples
 
 Lists of the cryptography inside open-source projects: algorithms, certificates, public keys, TLS settings and libraries, each with its place in the code. Such a list is called a Cryptography Bill of Materials (CBOM).
 
 Find an algorithm or a library: [INDEX.md](INDEX.md).
 
-| Project | Version | CycloneDX file |{' Older lists |' if older else ''}
-|---|---|---|{'---|' if older else ''}
-{''.join(rows)}
-## Make one for your project
+Make a list of your own project with [qnsqy-cbom]({TOOL}). It is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows:
 
 ```
 npx qnsqy-cbom scan . --output cbom.json
 ```
 
-[qnsqy-cbom]({TOOL}) is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows. Such a list also goes into OWASP Dependency-Track 5: [how](DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](GITLAB.md).
+Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](docs/GITLAB.md).
 
+""" + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000).replace('\n\n', f"\n\nFrom the newest list of each project, without tests. The page of a project says where each one stands. {MISSING}\n\n", 1) + f"""## All projects
+
+| Project | Version | CycloneDX file |{' Older lists |' if older else ''}
+|---|---|---|{'---|' if older else ''}
+{''.join(rows)}
 ## About these files
 
 * Each list was made from the public source or package of the project, with the command on its page.
@@ -980,8 +996,8 @@ def folded(items, most=10, sign=', '):
     return sign.join(items[:most]) + f" <details><summary>and {len(items) - most} more</summary>{sign.join(items[most:])}</details>"
 
 
-def index(data):
-    """The page on which a reader finds the projects with an algorithm or a library: from the newest list of each project, without tests."""
+def gathered(data):
+    """What the newest list of each project names, without tests: the names of the projects, their folders, and what is found."""
     # What stands in a source and what is in a package or an image are two things: (is it a source, sort) -> row -> project -> the rest of the name, or versions.
     names, folders = {}, {}
     found = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(set)))
@@ -990,7 +1006,7 @@ def index(data):
             try: docs = read_lists(p, folder, facts, data['tool'])
             except Exception: continue  # "check" says which list has a fault.
             key, where, source = p['key'], Places(p, facts), 'commit' in facts
-            names[key], folders[key] = p['name'], f'{key}/{folder.name}'
+            names[key], folders[key] = p['name'], f'lists/{key}/{folder.name}'
             for c in (c for doc in docs.values() for c in doc['components']):
                 what = label(c)
                 if not what or what[0] == 'protocol': continue
@@ -1001,7 +1017,16 @@ def index(data):
                     found[source, 'library'][name][key].add((version, asked))
                 else:
                     for row, rest in rows_of(c): found[source, 'quantum' if after_quantum(c) else 'other'][row][key].add(rest)
+    return names, folders, found
 
+
+# Without this sentence a reader could take a table of names in the source for a list of who is protected.
+MISSING = 'A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.'
+
+
+def index(got):
+    """The page on which a reader finds the projects with an algorithm or a library."""
+    names, folders, found = got
     def rests(those): return sorted((plain(x) for x in those if x), key=natural)
     def versions(those):
         """A version that is only asked for counts when no file settles one, and a "3" beside a "3.5.10" says nothing more."""
@@ -1024,7 +1049,7 @@ Made from the newest list of each project in [the library](README.md), without t
 
 What a project names in its source and what only sits in a library inside a package or an image are two different things, so packages and images have [a table of their own](#in-packages-and-images).
 
-""" + part('Post-quantum algorithms', 'A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.', ('Algorithm', 'In the source of'), by_row(found[True, 'quantum'], rests)) \
+""" + part('Post-quantum algorithms', MISSING, ('Algorithm', 'In the source of'), by_row(found[True, 'quantum'], rests)) \
         + part('Other algorithms', '', ('Algorithm', 'In the source of'), by_row(found[True, 'other'], rests)) \
         + part('Libraries', 'Where no file of a project settles the version, the range that it asks for stands there, such as &gt;= 2.1.', ('Library', 'In the source of'), by_row(many, versions)) \
         + part('Libraries in one or two projects', '', ('Project', 'Libraries'), single) \
@@ -1045,7 +1070,7 @@ def read_lists(p, folder, facts, tool):
     return {key: look(read(folder / f'{key}.cbom.json'), name, version, facts, tool) for key, name, version in files(p, facts)}
 
 
-def write_pages(p, tool, program, root=ROOT):
+def write_pages(p, tool, program, root=LISTS):
     """The pages of one project. A list is compared with the one before it when the same version of the program made both."""
     have = [(folder, facts, read_lists(p, folder, facts, tool)) for folder, facts in lists(p['key'], root)]
     for sort in ('tag', 'branch'):
@@ -1134,7 +1159,7 @@ def take(table, folder, program, also):
         for source in sorted([*(folder / f"list-{p['key']}" / p['key']).glob('*/source.json'), *(folder / p['key']).glob('*/source.json')]):
             try: facts = accept(p, source.parent, table['tool'], program, also)
             except Exception as e: failed += 1; say(p['key'], e); continue
-            put(source.parent, ROOT / p['key'] / facts['version'], [key for key, _, _ in files(p, facts)])
+            put(source.parent, LISTS / p['key'] / facts['version'], [key for key, _, _ in files(p, facts)])
             print(f"{p['key']} {facts['version']}: taken in"); done += 1
     print(f'{done} taken in, {failed} left out')
 
@@ -1154,7 +1179,7 @@ def words(given=None):
     a.add_argument('command', choices=('newer', 'one', 'take', 'pages', 'check'))
     a.add_argument('what', nargs='?', help='the key of a project, or a folder with lists')
     a.add_argument('--ref', help='one: this tag or commit and not the newest')
-    a.add_argument('--out', type=pathlib.Path, default=ROOT, help='one: write into this folder and not into the library')
+    a.add_argument('--out', type=pathlib.Path, default=LISTS, help='one: write into this folder and not into the library')
     a.add_argument('--tool', type=pathlib.Path, help='the program qnsqy-cbom. Without it the released one is loaded and checked')
     a.add_argument('--also', type=pathlib.Path, help='take, check: the program cyclonedx-cli, for a second check of each list')
     a.add_argument('--matrix', type=pathlib.Path, help='newer: add the result to this file, as "due=" with JSON for GitHub')
@@ -1175,7 +1200,8 @@ def run(a, table, holder):
         if not loaded: loaded.append(a.tool.resolve() if a.tool else released_program(tool, holder))
         return loaded[0]
     def write_front():
-        for name, text in (('README.md', front(table)), ('INDEX.md', index(table))): (ROOT / name).write_text(text, encoding='utf-8')
+        got = gathered(table)
+        for name, text in (('README.md', front(table, got)), ('INDEX.md', index(got))): (ROOT / name).write_text(text, encoding='utf-8')
     if a.command in ('one', 'take') and not a.what: raise Stop('name the project, or the folder')
     some = [project(table, a.what)] if a.what and a.command != 'take' else table['projects']
     if a.command == 'newer':
@@ -1196,7 +1222,7 @@ def run(a, table, holder):
         p = some[0]
         try:
             version = one(p, tool, program, a.out, a.ref)
-            if a.out == ROOT: write_pages(p, tool, program); write_front()
+            if a.out == LISTS: write_pages(p, tool, program); write_front()
         except Exception as e: say(p['key'], e); return 1
         print(f"{p['key']} {version}: the list is made and checked")
         return 0

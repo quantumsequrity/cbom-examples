@@ -1,6 +1,6 @@
 # How the lists are made
 
-[`projects.json`](../projects.json) names the projects, and [`library.py`](library.py) makes a list and a page for each of them. It needs Python 3.12 or newer and git. For container images it also needs [skopeo](https://github.com/containers/skopeo).
+[`projects.json`](projects.json) names the projects, and [`library.py`](library.py) makes a list and a page for each of them, in the folder `lists/KEY/VERSION`. It needs Python 3.12 or newer and git. For container images it also needs [skopeo](https://github.com/containers/skopeo).
 
 ```
 python3 -I tools/library.py newer          # which projects have a version that the library lacks
@@ -35,9 +35,9 @@ Add an entry to `projects.json` and run `one` with its key.
 
 ## What is left out
 
-A list in this library holds no findings, private keys, keystores, password hashes, signatures, switched-off checks and mail addresses, and it does not name the places of private keys and passwords. Where the name of a certificate has a mail address in it, the list says "(left out)" there. The pages also leave out tests, examples and documentation. Everything else stands in the list as the program wrote it. When something in it is wrong, that is a fault of the program: [tell us](https://github.com/quantumsequrity/qnsqy-cbom/issues), and the next version of the program corrects the list.
+A list in this library holds no findings, private keys, keystores, password hashes, signatures, switched-off checks and mail addresses, and it does not name the places of private keys and passwords. Where a certificate names a mail address, or the first or last name of a person in a field of its own, the list says "(left out)" there. The pages also leave out tests, examples and documentation. Everything else stands in the list as the program wrote it. When something in it is wrong, that is a fault of the program: [tell us](https://github.com/quantumsequrity/qnsqy-cbom/issues), and the next version of the program corrects the list.
 
-Before a list comes in, it is checked against the official schema of CycloneDX, and it is refused when a private key, a password hash, a signature, a finding or a mail address is left in it.
+Before a list comes in, it is checked against the official schema of CycloneDX, and it is refused when a private key, a password hash, a signature, a finding, a mail address or such a name is left in it.
 
 ## Every night
 
