@@ -481,9 +481,9 @@ def look(text, name, version, facts, tool):
     if doc.get('bomFormat') != 'CycloneDX' or (made['name'], made['version'], made['hashes'][0]['content']) != ('qnsqy-cbom', facts['tool'], tool['program'] if facts['tool'] == tool['version'] else made['hashes'][0]['content']):
         raise Stop('the list was not made by the released program')
     if (what['name'], what['version']) != (name, version): raise Stop('the list is of another project or version')
-    # In a source it is an archive among the tests that is too large. A package or an image would lack a part of itself.
+    # In a source this is a large archive among the tests. A package or an image has to be there as a whole.
     if 'commit' not in facts and any((q['name'], q['value']) == ('qnsqy-cbom:scan.limitReached', 'archive-bytes') for q in doc['metadata'].get('properties', [])):
-        raise Stop('the program did not read all of it, because it is too large for an archive')
+        raise Stop('an archive in it is larger than the limit for one')
     return doc
 
 
@@ -787,7 +787,7 @@ def changes(p, before, now, program):
         if set(left) != set(right): rows.append((f"{plain(at[0])}, {at[1]} in {new.places.show(next(iter(right.values())))}", *('<br>'.join(map(plain, sorted(x))) for x in (left, right))))
     moved = sum(1 for n in names if n[0] != 'library' and old.found.get(n) and new.found.get(n) and old.files(n) != new.files(n))
     text = f'## What changed since {version_shown(before[1])}\n\n'
-    if rows: text += '| | Before | Now |\n|---|---|---|\n' + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:40]) + (f'| and {len(rows) - 40} more | | |\n' if len(rows) > 40 else '') + '\nThis compares the two lists. What the source only says in another way than before can look new or gone here. '
+    if rows: text += '| | Before | Now |\n|---|---|---|\n' + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:40]) + (f'| and {len(rows) - 40} more | | |\n' if len(rows) > 40 else '') + '\nThis compares what the two lists name, so code that is only written in another way can count as a change, too. '
     else: text += 'No algorithm, library or setting is new, gone or of another version. '
     if moved: text += f"{moved} {'entry is' if moved == 1 else 'entries are'} in both versions, but not in the same files. "
     return text + f"What the tables below leave out is left out here, too. The whole comparison:\n\n```\nnpx qnsqy-cbom diff ../{before[0].name}/{p['key']}.cbom.json {p['key']}.cbom.json\n```\n\n"
@@ -828,9 +828,9 @@ def contents(doc):
 # The one name for all calls whose algorithm comes from a variable, a setting or a key. In a source they have a table of their own.
 CHOSEN = 'Unknown (chosen at run time)'
 
-# Without these sentences a reader takes what the tool does not see yet for a no.
-MODULES = 'Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.\n\n'
-UNSEEN = 'Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.\n\n'
+# Where a list ends, these sentences tell the reader where the rest stands.
+MODULES = 'Of the modules in a Go program, this list names only libraries of cryptography, with a release of their own and one main version of each. The program itself names all of its modules: `go version -m FILE`.\n\n'
+OPENSSL = 'Of a compiled OpenSSL, {} the version and many of its algorithms. What else that version offers stands in its [release notes](https://github.com/openssl/openssl/blob/master/NEWS.md): X25519, Ed25519 and TLS 1.3, for example, and from 3.5 on also ML-KEM, ML-DSA and SLH-DSA.'
 
 
 def brings_more(c):
@@ -839,10 +839,10 @@ def brings_more(c):
     return bool(m) and (int(m[1]), int(m[2])) >= (3, 5)
 
 
-def unseen(doc, there):
-    """The sentences on what the tool does not see yet in the libraries of a program. THERE tells which places of an entry count."""
+def elsewhere(doc, there):
+    """The sentences on where the rest of the libraries in a program stands. THERE tells which places of an entry count."""
     here = [c for c in doc['components'] if kind(c) == 'library' and there(c)]
-    return (UNSEEN if any(map(brings_more, here)) else '') + (MODULES if any(c['name'].startswith('Go standard library ') for c in here) else '')
+    return (OPENSSL.format('this list has') + '\n\n' if any(map(brings_more, here)) else '') + (MODULES if any(c['name'].startswith('Go standard library ') for c in here) else '')
 
 
 def in_words(names, most=8):
@@ -875,7 +875,7 @@ def on_the_tables(p, where, doc):
     if inside(where.facts):
         said.append(f"The tables below name {'what' if left or more else 'everything that'} was found inside, libraries included. {p['name']} may use only a part of it.")
         these = 'the tables'
-    if left: said.append(f"{these.capitalize()} leave out {where.told(left)}. The file has all of it{f', and also {listed(more)}, which the tables do not show' if more else ''}.")
+    if left: said.append(f"{these.capitalize()} leave out {where.told(left)}. The file has these places{f' too, and also {listed(more)}, which the tables do not show' if more else ', too'}.")
     elif more: said.append(f'The file also has {listed(more)}, which {these} do not show.')
     elif not said: said.append('The tables below name everything in it.')
     if where.facts.get('ignore'): said.append(f"The scan did not read {listed([code(re.sub(r'^[*][*]/|/[*][*]$', '', x)) for x in where.facts['ignore']])}.")
@@ -910,7 +910,7 @@ def image_tables(doc, mark, most=25):
     if len(order) > last:
         n = len(rest[order[last]]['algorithm'])
         text += f"And {len(order) - last} more file{'s' if len(order) - last > 1 else ''} with {'at most ' + str(n) + ' algorithms each' if n > 1 else 'one algorithm each'}.\n\n"
-    text += unseen(doc, lambda c: [o for o in spots(c) if not LATER.search(o.get('additionalContext') or '')])
+    text += elsewhere(doc, lambda c: [o for o in spots(c) if not LATER.search(o.get('additionalContext') or '')])
     folders = collections.defaultdict(list)
     for path in keys: folders[path.rsplit('/', 1)[0] + '/' if '/' in path else ''].append(path)
     rows = []
@@ -941,7 +941,7 @@ The cryptography in {p['what'] if 'what' in p else 'the ' + ('two', 'three', 'fo
 | Image | Made on | Digest | CycloneDX file |
 |---|---|---|---|
 {''.join('| ' + ' | '.join(r) + ' |' + chr(10) for r in rows)}
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them {p['name']} uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.{f" So do{'es' if len(unknown) == 1 else ''} {listed(unknown)}, which the number leaves out." if unknown else ''}
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them {p['name']} uses. Where no library is named, the file is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.{f" So do{'es' if len(unknown) == 1 else ''} {listed(unknown)}, which the number leaves out." if unknown else ''}
 
 Make it yourself:
 
@@ -968,10 +968,12 @@ def page(p, facts, docs, change=''):
         get, target = f"curl -LO {address(facts['repo'])}/releases/download/{facts['tag']}/{facts['package']}", facts['package']
         if 'unpack' in facts: get, target = f"{get}\nmkdir {key}\ntar -xf {facts['package']} -C {key}", key
     else:
-        name = facts['repo'].split('/')[1]
+        name, at = facts['repo'].split('/')[1], address(facts['repo'])
         of = f"{p.get('what', 'the source')} of {link} " + (f"(`{facts['branch']}`, {day(datetime.date.fromisoformat(facts['date']))})" if 'branch' in facts else version)
-        get = f"git clone --depth 1 {'' if 'branch' in facts else '--branch ' + facts['tag'] + ' '}{address(facts['repo'])}" + (f'\ncd {name}' if 'folder' in facts else '')
-        target = facts.get('folder', name)
+        # A tag stays where it is. A branch moves on, so the commands ask for the commit of the list and not for the newest one.
+        get = f"git clone --depth 1 --branch {facts['tag']} {at}" if 'tag' in facts else f"git init {name}\ngit -C {name} fetch --depth 1 {at} {facts['commit']}\ngit -C {name} checkout FETCH_HEAD"
+        # The commands stay outside of the project: npx reads the package.json of the folder that it is in, and one that asks for pnpm stops it.
+        target = f"{name}/{facts['folder']}" if 'folder' in facts else name
     entries = collections.defaultdict(list)
     for c in doc['components']:
         what = label(c)
@@ -998,7 +1000,7 @@ def page(p, facts, docs, change=''):
         said = {a['type']: names.get(a['ref'], '') for a in of_it.get('relatedCryptographicAssets', []) if a.get('ref')}
         certificates.append((plain(re.sub(r'.*\bCN=', '', c['name'])), plain(said.get('publicKey', '').removesuffix(' public key')), plain(said.get('algorithm', '')), plain(of_it.get('notValidAfter', '')[:10]), where.cell(where.real(c))))
     silent = sum(q['name'] == 'qnsqy-cbom:scan.notUnderstoodPath' and 'only fixed tables tell' in q['value'] for q in doc['metadata'].get('properties', []))
-    note = f'\nPrograms in it that name none of their cryptographic functions: {silent}. The tool finds in them only algorithms with fixed numbers of their own, such as SHA-256, so they can hold more than the list says.\n' if silent and inside(facts) else ''
+    note = f'\nPrograms in it that name none of their cryptographic functions: {silent}. Of these, the list has algorithms with fixed numbers of their own, such as SHA-256. The rest stands in the source.\n' if silent and inside(facts) else ''
     return f"""# {p['name']}{'' if 'branch' in facts else ' ' + version}
 
 The cryptography in {of}, listed with [qnsqy-cbom]({TOOL}) {facts['tool']} on {day(made)}.
@@ -1013,11 +1015,11 @@ Make it yourself:
 ```
 
 {change}""" + table('Algorithms', ('Algorithm', 'Where'), algorithms) \
-        + table('Chosen at run time', ('Call', 'Where'), calls, word='The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".') \
+        + table('Chosen at run time', ('Call', 'Where'), calls, word='The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".') \
         + table('Certificates', ('Name', 'Key', 'Signed with', 'Valid until', 'Where'), sorted(certificates)) \
         + table('TLS settings' if all(r[0].startswith('TLS') for r in protocols) else 'Settings of TLS and other protocols', ('Protocol', 'Set in', 'Where'), protocols) \
         + table('Libraries of cryptography', ('Library', 'Version', 'Where'), libraries) \
-        + (unseen(doc, where.real) if inside(facts) else '') \
+        + (elsewhere(doc, where.real) if inside(facts) else '') \
         + 'See [about these files](../../../README.md#about-these-files).\n'
 
 
@@ -1053,9 +1055,13 @@ Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK
 
 To test how a program matches names of algorithms: [all names in these lists](names/README.md).
 
+Which TLS groups and which curves for signature keys 116 projects have in their code, and which documents of CFRG go above 128 bits: [four tables](groups/README.md).
+
+Test vectors for suites above 128 bits: [HPKE and others](vectors/README.md).
+
 How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
 
-""" + table('Lists that name a post-quantum algorithm', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. {MISSING}') + f"""## All projects
+""" + table('Lists that name a post-quantum algorithm', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. {OTHERS}') + f"""## All projects
 
 | Project | Version | CycloneDX file |{' Older lists |' if older else ''}
 |---|---|---|{'---|' if older else ''}
@@ -1133,7 +1139,7 @@ def gathered(data):
 
 
 # Without this sentence a reader could take a table of names in the source for a list of who is protected.
-MISSING = 'A source can name one that its list does not have. And a project that is missing here can still use one: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.'
+OTHERS = 'A project that is not in this table can use one all the same: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.'
 
 
 def index(got):
@@ -1161,11 +1167,11 @@ Made from the newest list of each project in [the library](README.md), without t
 
 What a project names in its source and what only sits in a library inside a package or an image are two different things, so packages and images have [a table of their own](#in-packages-and-images).
 
-""" + part('Post-quantum algorithms', MISSING, ('Algorithm', 'In the source of'), by_row(found[True, 'quantum'], rests)) \
+""" + part('Post-quantum algorithms', OTHERS, ('Algorithm', 'In the source of'), by_row(found[True, 'quantum'], rests)) \
         + part('Other algorithms', '', ('Algorithm', 'In the source of'), by_row(found[True, 'other'], rests)) \
         + part('Libraries', 'Where no file of a project settles the version, the range that it asks for stands there, such as &gt;= 2.1.', ('Library', 'In the source of'), by_row(many, versions)) \
         + part('Libraries in one or two projects', '', ('Project', 'Libraries'), single) \
-        + part('In packages and images', 'These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them. Of a compiled OpenSSL the tool does not see ML-KEM, ML-DSA, SLH-DSA, X25519 and Ed25519 yet, so an image can have them although they are missing here.', ('Project', 'Libraries', 'Algorithms'), whole) \
+        + part('In packages and images', 'These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them. ' + OPENSSL.format('these pages have'), ('Project', 'Libraries', 'Algorithms'), whole) \
         + ''.join(f'[{key}]: {at}\n' for key, at in folders.items())
 
 

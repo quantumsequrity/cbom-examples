@@ -2,7 +2,7 @@
 
 The cryptography in the source of [OpenEMR](https://github.com/openemr/openemr) 8.6.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[openemr.cbom.json](openemr.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folders `.github`, `ci` and `docker/library`. The file has all of it, and also 2 certificates and 2 public keys, which the tables do not show.
+**[openemr.cbom.json](openemr.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folders `.github`, `ci` and `docker/library`. The file has these places too, and also 2 certificates and 2 public keys, which the tables do not show.
 
 Make it yourself:
 
@@ -43,7 +43,7 @@ npx qnsqy-cbom scan openemr --target-name OpenEMR --target-version 8.6.0 --outpu
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

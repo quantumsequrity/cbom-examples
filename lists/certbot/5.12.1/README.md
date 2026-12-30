@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Certbot](https://github.com/certbot/certbot) 5.12.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[certbot.cbom.json](certbot.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples and documentation. The file has all of it, and also 1 public key, which the tables do not show. The scan did not read `packages`.
+**[certbot.cbom.json](certbot.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples and documentation. The file has these places too, and also 1 public key, which the tables do not show. The scan did not read `packages`.
 
 Make it yourself:
 

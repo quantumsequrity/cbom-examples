@@ -4,7 +4,7 @@ The cryptography in the package `databend-v1.2.969-nightly-x86_64-unknown-linux-
 
 **[databend-programs.cbom.json](databend-programs.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything that was found inside, libraries included. Databend may use only a part of it.
 
-Programs in it that name none of their cryptographic functions: 5. The tool finds in them only algorithms with fixed numbers of their own, such as SHA-256, so they can hold more than the list says.
+Programs in it that name none of their cryptographic functions: 5. Of these, the list has algorithms with fixed numbers of their own, such as SHA-256. The rest stands in the source.
 
 Make it yourself:
 

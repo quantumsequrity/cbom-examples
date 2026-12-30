@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Keycloak](https://github.com/keycloak/keycloak) 26.8.4, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[keycloak.cbom.json](keycloak.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out documentation and the folders `scripts` and `.github`. The file has all of it. The scan did not read `test`, `tests` and `testsuite`.
+**[keycloak.cbom.json](keycloak.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out documentation and the folders `scripts` and `.github`. The file has these places, too. The scan did not read `test`, `tests` and `testsuite`.
 
 Make it yourself:
 
@@ -40,7 +40,7 @@ npx qnsqy-cbom scan keycloak --ignore test --ignore tests --ignore testsuite --t
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

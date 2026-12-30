@@ -2,14 +2,15 @@
 
 The cryptography in the backend of [ThunderID](https://github.com/thunder-id/thunderid) (`main`, 24 December 2026), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 29 December 2026.
 
-**[thunderid.cbom.json](thunderid.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it, and also 1 certificate and 1 public key, which the tables do not show.
+**[thunderid.cbom.json](thunderid.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places too, and also 1 certificate and 1 public key, which the tables do not show.
 
 Make it yourself:
 
 ```
-git clone --depth 1 https://github.com/thunder-id/thunderid
-cd thunderid
-npx qnsqy-cbom scan backend --target-name ThunderID --target-version main-18e4f2d --output thunderid.cbom.json
+git init thunderid
+git -C thunderid fetch --depth 1 https://github.com/thunder-id/thunderid 18e4f2dd8ec4859fefee475d0e208f8d01b05e48
+git -C thunderid checkout FETCH_HEAD
+npx qnsqy-cbom scan thunderid/backend --target-name ThunderID --target-version main-18e4f2d --output thunderid.cbom.json
 ```
 
 ## Algorithms

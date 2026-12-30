@@ -14,11 +14,15 @@ Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK
 
 To test how a program matches names of algorithms: [all names in these lists](names/README.md).
 
+Which TLS groups and which curves for signature keys 116 projects have in their code, and which documents of CFRG go above 128 bits: [four tables](groups/README.md).
+
+Test vectors for suites above 128 bits: [HPKE and others](vectors/README.md).
+
 How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
 
 ## Lists that name a post-quantum algorithm
 
-From the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. A source can name one that its list does not have. And a project that is missing here can still use one: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.
+From the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. A project that is not in this table can use one all the same: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.
 
 | Project | Version | Algorithms |
 |---|---|---|

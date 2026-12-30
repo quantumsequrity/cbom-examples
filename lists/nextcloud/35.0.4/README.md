@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Nextcloud Server](https://github.com/nextcloud/server) 35.0.4, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[nextcloud.cbom.json](nextcloud.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it, and also 3 certificates and 3 public keys, which the tables do not show. The scan did not read `resources/config/ca-bundle.crt`.
+**[nextcloud.cbom.json](nextcloud.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places too, and also 3 certificates and 3 public keys, which the tables do not show. The scan did not read `resources/config/ca-bundle.crt`.
 
 Make it yourself:
 
@@ -33,7 +33,7 @@ npx qnsqy-cbom scan server --ignore resources/config/ca-bundle.crt --target-name
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

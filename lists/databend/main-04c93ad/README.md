@@ -2,12 +2,14 @@
 
 The cryptography in the source of [Databend](https://github.com/databendlabs/databend) (`main`, 29 December 2026), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[databend.cbom.json](databend.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks and the folders `scripts` and `.github`. The file has all of it, and also 1 public key, which the tables do not show.
+**[databend.cbom.json](databend.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks and the folders `scripts` and `.github`. The file has these places too, and also 1 public key, which the tables do not show.
 
 Make it yourself:
 
 ```
-git clone --depth 1 https://github.com/databendlabs/databend
+git init databend
+git -C databend fetch --depth 1 https://github.com/databendlabs/databend 04c93ad8cf9276a5055adf2863c10eb4ce9db466
+git -C databend checkout FETCH_HEAD
 npx qnsqy-cbom scan databend --target-name Databend --target-version main-04c93ad --output databend.cbom.json
 ```
 

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Immich](https://github.com/immich-app/immich) 4.0.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[immich.cbom.json](immich.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it, and also 4 public keys, which the tables do not show.
+**[immich.cbom.json](immich.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places too, and also 4 public keys, which the tables do not show.
 
 Make it yourself:
 
@@ -23,7 +23,7 @@ npx qnsqy-cbom scan immich --target-name Immich --target-version 4.0.1 --output 
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

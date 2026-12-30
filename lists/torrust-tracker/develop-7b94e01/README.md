@@ -2,12 +2,14 @@
 
 The cryptography in the source of [Torrust Tracker](https://github.com/torrust/torrust-tracker) (`develop`, 30 December 2026), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[torrust-tracker.cbom.json](torrust-tracker.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folder `contrib/dev-tools`. The file has all of it.
+**[torrust-tracker.cbom.json](torrust-tracker.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folder `contrib/dev-tools`. The file has these places, too.
 
 Make it yourself:
 
 ```
-git clone --depth 1 https://github.com/torrust/torrust-tracker
+git init torrust-tracker
+git -C torrust-tracker fetch --depth 1 https://github.com/torrust/torrust-tracker 7b94e011aeec67a954ca763ce9a7638c41f7a24a
+git -C torrust-tracker checkout FETCH_HEAD
 npx qnsqy-cbom scan torrust-tracker --target-name "Torrust Tracker" --target-version develop-7b94e01 --output torrust-tracker.cbom.json
 ```
 

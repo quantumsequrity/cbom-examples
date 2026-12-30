@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager) 2.17.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[nginx-proxy-manager.cbom.json](nginx-proxy-manager.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the description of the API. The file has all of it.
+**[nginx-proxy-manager.cbom.json](nginx-proxy-manager.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the description of the API. The file has these places, too.
 
 Make it yourself:
 

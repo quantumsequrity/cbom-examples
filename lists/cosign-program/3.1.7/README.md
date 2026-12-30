@@ -90,6 +90,6 @@ npx qnsqy-cbom scan cosign-linux-amd64 --target-name Cosign --target-version 3.1
 | Go standard library | 1.27.3 | `cosign-linux-amd64` |
 | golang.org/x/crypto | v0.61.0 | `cosign-linux-amd64` |
 
-Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.
+Of the modules in a Go program, this list names only libraries of cryptography, with a release of their own and one main version of each. The program itself names all of its modules: `go version -m FILE`.
 
 See [about these files](../../../README.md#about-these-files).

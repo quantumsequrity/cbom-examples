@@ -2,12 +2,14 @@
 
 The cryptography in the source of [Apache CloudStack](https://github.com/apache/cloudstack) (`main`, 29 December 2026), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[cloudstack.cbom.json](cloudstack.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folders `.github`, `tools` and `developer`. The file has all of it, and also 2 certificates and 3 public keys, which the tables do not show.
+**[cloudstack.cbom.json](cloudstack.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folders `.github`, `tools` and `developer`. The file has these places too, and also 2 certificates and 3 public keys, which the tables do not show.
 
 Make it yourself:
 
 ```
-git clone --depth 1 https://github.com/apache/cloudstack
+git init cloudstack
+git -C cloudstack fetch --depth 1 https://github.com/apache/cloudstack 2358f5ff7aca13e06aeb68eba1ecb69efede8b5a
+git -C cloudstack checkout FETCH_HEAD
 npx qnsqy-cbom scan cloudstack --target-name "Apache CloudStack" --target-version main-2358f5f --output cloudstack.cbom.json
 ```
 
@@ -56,7 +58,7 @@ npx qnsqy-cbom scan cloudstack --target-name "Apache CloudStack" --target-versio
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

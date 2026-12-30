@@ -7,7 +7,7 @@ FOLDER holds the lists (*.cbom.json). OUT gets names.csv and names.cdx.json. Nee
 SPDX-License-Identifier: Apache-2.0"""
 import collections, csv, json, pathlib, re, sys, uuid
 
-OPEN = 'Unknown (...)'  # What qnsqy-cbom could not identify is one row of the table and no name in the list.
+OPEN = 'Unknown (...)'  # All names that begin with "Unknown (" are one row of the table and no name in the list.
 
 
 def algorithms(parts):

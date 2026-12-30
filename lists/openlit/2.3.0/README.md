@@ -6,7 +6,7 @@ The cryptography in the container image of [OpenLIT](https://github.com/openlit/
 |---|---|---|---|
 | `ghcr.io/openlit/openlit:2.3.0` | 24 December 2026 | `sha256:b7543738fceba39eb3361dba63a53caafd9245eb19f6720926bb5873c4a1959c` | [openlit.cbom.json](openlit.cbom.json) |
 
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them OpenLIT uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)`, `Unknown (CTR, block cipher not known)`, `Unknown (HMAC-Streebog-256)`, `Unknown (HMAC-Streebog-512)`, `Unknown (Salsa20/12)`, `Unknown (Streebog-256)`, `Unknown (Streebog-512)` and `Unknown (XSalsa20-Poly1305)`, which the number leaves out.
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them OpenLIT uses. Where no library is named, the file is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)`, `Unknown (CTR, block cipher not known)`, `Unknown (HMAC-Streebog-256)`, `Unknown (HMAC-Streebog-512)`, `Unknown (Salsa20/12)`, `Unknown (Streebog-256)`, `Unknown (Streebog-512)` and `Unknown (XSalsa20-Poly1305)`, which the number leaves out.
 
 Make it yourself:
 
@@ -60,7 +60,7 @@ npx qnsqy-cbom scan openlit.tar --target-name OpenLIT --target-version 2.3.0 --o
 
 And 49 more files with one algorithm each.
 
-Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.
+Of the modules in a Go program, this list names only libraries of cryptography, with a release of their own and one main version of each. The program itself names all of its modules: `go version -m FILE`.
 
 ## Certificates and public keys
 

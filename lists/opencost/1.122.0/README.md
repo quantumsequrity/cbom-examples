@@ -8,7 +8,7 @@ The cryptography in the three container images of [OpenCost](https://github.com/
 | `ghcr.io/opencost/opencost-ui:1.122.0` | 17 December 2026 | `sha256:23d062a258be443980b4e8d428c0abce828767d0d8990e1625dbfe97f760d24a` | [opencost-ui.cbom.json](opencost-ui.cbom.json) |
 | `ghcr.io/opencost/opencost-parquet-exporter:v0.2.3` | 8 December 2026 | `sha256:f10e6397fd3bb162cff4bde3abe5db71d9596467c435408ef4c3ccf1b008b469` | [opencost-parquet-exporter.cbom.json](opencost-parquet-exporter.cbom.json) |
 
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them OpenCost uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)`, `Unknown (CTR, block cipher not known)`, `Unknown (HMAC-Streebog-256)`, `Unknown (HMAC-Streebog-512)`, `Unknown (Salsa20/12)`, `Unknown (Streebog-256)` and `Unknown (Streebog-512)`, which the number leaves out.
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them OpenCost uses. Where no library is named, the file is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)`, `Unknown (CTR, block cipher not known)`, `Unknown (HMAC-Streebog-256)`, `Unknown (HMAC-Streebog-512)`, `Unknown (Salsa20/12)`, `Unknown (Streebog-256)` and `Unknown (Streebog-512)`, which the number leaves out.
 
 Make it yourself:
 
@@ -46,9 +46,9 @@ npx qnsqy-cbom scan opencost-parquet-exporter.tar --target-name "OpenCost Parque
 | `usr/lib/engines-3/padlock.so` | linked with OpenSSL |  | 1 |
 | `usr/lib/libapk.so.3.0.0` | linked with OpenSSL |  | 1 |
 
-Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
+Of a compiled OpenSSL, this list has the version and many of its algorithms. What else that version offers stands in its [release notes](https://github.com/openssl/openssl/blob/master/NEWS.md): X25519, Ed25519 and TLS 1.3, for example, and from 3.5 on also ML-KEM, ML-DSA and SLH-DSA.
 
-Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.
+Of the modules in a Go program, this list names only libraries of cryptography, with a release of their own and one main version of each. The program itself names all of its modules: `go version -m FILE`.
 
 ### Certificates and public keys
 
@@ -92,7 +92,7 @@ Not in this list yet: a module of a Go program that has no release of its own (i
 | `usr/lib/libbsd.so.0.12.2` | linked with libmd |  | 1 |
 | `usr/lib/liblzma.so.5.8.5` |  |  | 1 |
 
-Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
+Of a compiled OpenSSL, this list has the version and many of its algorithms. What else that version offers stands in its [release notes](https://github.com/openssl/openssl/blob/master/NEWS.md): X25519, Ed25519 and TLS 1.3, for example, and from 3.5 on also ML-KEM, ML-DSA and SLH-DSA.
 
 ### Certificates and public keys
 
@@ -159,7 +159,7 @@ Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 o
 
 And 107 more files with at most 5 algorithms each.
 
-Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
+Of a compiled OpenSSL, this list has the version and many of its algorithms. What else that version offers stands in its [release notes](https://github.com/openssl/openssl/blob/master/NEWS.md): X25519, Ed25519 and TLS 1.3, for example, and from 3.5 on also ML-KEM, ML-DSA and SLH-DSA.
 
 ### Certificates and public keys
 

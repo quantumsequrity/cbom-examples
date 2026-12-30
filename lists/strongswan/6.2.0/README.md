@@ -2,7 +2,7 @@
 
 The cryptography in the source of [strongSwan](https://github.com/strongswan/strongswan) 6.2.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[strongswan.cbom.json](strongswan.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folder `scripts`. The file has all of it, and also 1 certificate and 1 public key, which the tables do not show. The scan did not read `testing`, `src/libcharon/plugins/vici/vici_control.c` and `src/libcharon/plugins/vici/vici_query.c`.
+**[strongswan.cbom.json](strongswan.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folder `scripts`. The file has these places too, and also 1 certificate and 1 public key, which the tables do not show. The scan did not read `testing`, `src/libcharon/plugins/vici/vici_control.c` and `src/libcharon/plugins/vici/vici_query.c`.
 
 Make it yourself:
 
@@ -88,7 +88,7 @@ npx qnsqy-cbom scan strongswan --ignore testing --ignore src/libcharon/plugins/v
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

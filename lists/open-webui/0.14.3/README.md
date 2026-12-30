@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Open WebUI](https://github.com/open-webui/open-webui) 0.14.3, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[open-webui.cbom.json](open-webui.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out the folder `scripts`. The file has all of it.
+**[open-webui.cbom.json](open-webui.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out the folder `scripts`. The file has these places, too.
 
 Make it yourself:
 
@@ -42,7 +42,7 @@ npx qnsqy-cbom scan open-webui --target-name "Open WebUI" --target-version 0.14.
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

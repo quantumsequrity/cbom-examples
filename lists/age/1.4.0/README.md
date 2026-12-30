@@ -2,7 +2,7 @@
 
 The cryptography in the source of [age](https://github.com/FiloSottile/age) 1.4.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[age.cbom.json](age.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and documentation. The file has all of it.
+**[age.cbom.json](age.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and documentation. The file has these places, too.
 
 Make it yourself:
 
