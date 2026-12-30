@@ -2,7 +2,7 @@
 """Tests of library.py with hostile and with broken input. Nothing is fetched and nothing in the library is changed.
 
   python3 -I tools/test_library.py"""
-import contextlib, copy, importlib.util, io, json, pathlib, re, sys, tempfile, types, unittest, unittest.mock, urllib.error
+import contextlib, copy, importlib.util, io, json, pathlib, re, sys, tarfile, tempfile, types, unittest, unittest.mock, urllib.error
 
 HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('library', HERE / 'library.py')
@@ -132,6 +132,48 @@ class Failures(unittest.TestCase):
             self.assertIn('1 taken in, 1 left out', said)
 
 
+class Packages(unittest.TestCase):
+    def archive(self, folder, *members):
+        """A tar archive with members (name, content) or (name, type, target)."""
+        with tarfile.open(folder / 'a.tar.gz', 'w:gz') as tar:
+            for name, *what in members:
+                m = tarfile.TarInfo(name)
+                if len(what) == 1: m.size = len(what[0]); tar.addfile(m, io.BytesIO(what[0]))
+                else: m.type, m.linkname = what; tar.addfile(m)
+        return folder / 'a.tar.gz'
+
+    def test_nothing_gets_out_of_the_folder_of_a_package(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t)
+            L.unpack(self.archive(t, ('bin/a', b'x'), ('bin/b', tarfile.SYMTYPE, 'a')), t / 'one' / 'good')
+            self.assertEqual((t / 'one/good/bin/a').read_bytes(), b'x')
+            for n, member in enumerate((('../out', b'x'), ('a/../../out', b'x'), ('b', tarfile.SYMTYPE, '../../out'), ('b', tarfile.SYMTYPE, '/etc/passwd'), ('b', tarfile.LNKTYPE, '../out'), ('b', tarfile.FIFOTYPE, ''), ('b', tarfile.CHRTYPE, ''))):
+                with self.assertRaises(L.Stop, msg=member): L.unpack(self.archive(t, member), t / str(n) / 'bad')
+            L.unpack(self.archive(t, ('/out', b'x')), t / 'two' / 'inside')
+            self.assertEqual([str(x.relative_to(t)) for x in t.rglob('out')], ['two/inside/out'])
+            with self.assertRaisesRegex(L.Stop, 'too much'): L.unpack(self.archive(t, ('a', b'x' * 9), ('b', b'x' * 9)), t / 'three' / 'large', 10)
+
+    def test_a_package_that_was_not_read_whole_is_stopped(self):
+        doc = document(RIGHT, '1.0', entry('a', 'SHA-256')); doc['metadata']['properties'] = [{'name': 'qnsqy-cbom:scan.limitReached', 'value': 'archive-bytes'}]
+        source = facts_of(RIGHT, '1.0'); package = {**{k: v for k, v in source.items() if k != 'commit'}, 'package': 'a.tar.gz', 'sha256': 'a' * 64}
+        L.look(json.dumps(doc), 'Right', '1.0', source, TOOL)
+        with self.assertRaisesRegex(L.Stop, 'did not read all'): L.look(json.dumps(doc), 'Right', '1.0', package, TOOL)
+
+    def test_the_page_of_a_package(self):
+        facts = {**{k: v for k, v in facts_of(RIGHT, '1.0').items() if k != 'commit'}, 'package': 'a-1.0.tar.gz', 'sha256': 'a' * 64}
+        def shown(facts, where): L.look_facts(RIGHT, facts, '1.0'); return L.page(RIGHT, facts, {'right': document(RIGHT, '1.0', entry('a', 'SHA-256', where, line=None))})
+        self.assertIn('\n| SHA-256 | `bin/a` |\n', shown(facts, 'a-1.0.tar.gz!/a-1.0.tar!/bin/a'))
+        text = shown({**facts, 'unpack': True}, 'bin/a')
+        self.assertIn('/releases/download/v1.0/a-1.0.tar.gz\nmkdir right\ntar -xf a-1.0.tar.gz -C right\nnpx qnsqy-cbom scan right --target-name Right ', text)
+        self.assertIn('\n| SHA-256 | `bin/a` |\n', text)
+
+    def test_programs_that_name_no_function_are_told(self):
+        facts = {**{k: v for k, v in facts_of(RIGHT, '1.0').items() if k != 'commit'}, 'package': 'a.rpm', 'sha256': 'a' * 64}
+        doc = document(RIGHT, '1.0', entry('a', 'SHA-256', 'a.rpm!/a')); self.assertNotIn('name none', L.page(RIGHT, facts, {'right': doc}))
+        doc['metadata']['properties'] = [{'name': 'qnsqy-cbom:scan.notUnderstoodPath', 'value': f'{x}: holds cryptography that was built in without the names of its functions: only fixed tables tell that it is there'} for x in 'ab']
+        self.assertIn('cryptographic functions: 2. ', L.page(RIGHT, facts, {'right': doc}))
+
+
 class Private(unittest.TestCase):
     def test_private_things_are_taken_out(self):
         doc = document(RIGHT, '1.0', entry('pub', 'RSA-2048 public key', 'a.pem', 'related-crypto-material'), entry('priv', 'RSA-2048 private key', 'b.pem', 'related-crypto-material'),
@@ -225,6 +267,19 @@ class Pages(unittest.TestCase):
         self.assertEqual(L.rust_tests(rust), [[2, 9], [15, 17]])
         erlang = ['-ifdef(TEST).', 'a.', '-endif.', '-ifdef(X).', '-ifdef(TEST).', '-ifdef(Y).', '-endif.', '-else.', 'b.', '-endif.', '-endif.', '-ifndef(TEST).', 'c.', '-endif.']
         self.assertEqual(L.erlang_tests(erlang), [[1, 3], [5, 8]])
+
+    def test_two_packages_under_one_name_are_told_apart(self):
+        def library(name, version=None): return {'type': 'library', 'bom-ref': name, 'name': name, **({'version': version} if version else {}), 'evidence': {'occurrences': [{'location': 'a.lock', 'line': 1}]}}
+        text = self.shown(facts_of(RIGHT, '1.0'), library('blake3 1.8.5 (crates.io)', '1.8.5'), library('blake3 (PyPI, version not settled)'), library('X for Java 2.1 (Maven package org.x:a)', '2.1'), library('X for Java (Maven package org.x:b, version not settled)'),
+                          library('ring 0.17 (crates.io, asked for)'), library('ring 0.17.14 (crates.io)', '0.17.14'), library('github.com/j/jwt v4.5.2', 'v4.5.2'), library('github.com/j/jwt v5.3.1', 'v5.3.1'))
+        self.assertEqual(re.findall(r'^\| (\S.*?) \| (.*?) \| \[', text, re.M), [('blake3 (crates.io)', '1.8.5'), ('blake3 (PyPI)', 'not named there'), ('github.com/j/jwt', 'v4.5.2'), ('github.com/j/jwt', 'v5.3.1'),
+                         ('ring', '0.17.14'), ('X for Java (org.x:a)', '2.1'), ('X for Java (org.x:b)', 'not named there')])
+
+    def test_a_second_row_of_a_project_says_what_it_is(self):
+        image, package = {**RIGHT, 'key': 'right-image', 'images': [{'key': 'right-image'}]}, {**RIGHT, 'key': 'right-package', 'package': 'a.rpm'}
+        with tempfile.TemporaryDirectory() as t, changed(ROOT=pathlib.Path(t), lists=lambda key: [(pathlib.Path('1.0'), {'version': '1.0', **({'images': [{'key': key, 'name': 'Right', 'version': '1.0'}]} if key == 'right-image' else {})})]):
+            self.assertEqual(re.findall(r'^\| \[(.*?)\]', L.front({'projects': [image, package, RIGHT]}), re.M), ['Right', 'Right, package of the release', 'Right, container image'])
+            self.assertEqual(re.findall(r'^\| \[(.*?)\]', L.front({'projects': [package]}), re.M), ['Right'])
 
     def test_an_image_counts_what_is_in_it(self):
         layer = 'right.tar!/' + 'a' * 64 + '.tar!/'

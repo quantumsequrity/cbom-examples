@@ -1,0 +1,3492 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:9175012a-ba7e-45b5-afe7-698e40175836",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:14:52Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Weaviate",
+      "version": "1.41.3",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/weaviate/weaviate",
+          "comment": "https://github.com/weaviate/weaviate, commit 1f4003d784f4902ad66c5a800a6ce8d7064ddaae; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:14:52Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:14:52Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "6286"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "53"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "60312442"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "75"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "6"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "weaviate"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "6002"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 6002 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "6"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 6 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeNotRead.assembler",
+        "value": "37"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/weaviate/weaviate"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "1f4003d784f4902ad66c5a800a6ce8d7064ddaae"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "weaviate: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "tools/dev/keycloak/weaviate-realm.json:335: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "usecases/auth/authentication/apikey/keys/key_generation.go:20: imports a cryptographic library, and this tool read no call of it: github.com/alexedwards/argon2id"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "usecases/auth/authentication/apikey/keys/key_generation_test.go:19: imports a cryptographic library, and this tool read no call of it: github.com/alexedwards/argon2id"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "usecases/auth/authentication/composer/token_validation.go:18: imports a cryptographic library, and this tool read no call of it: github.com/golang-jwt/jwt"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "usecases/auth/authentication/oidc/middleware_test.go:22: imports a cryptographic library, and this tool read no call of it: github.com/golang-jwt/jwt"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "usecases/config/runtimeconfig_test.go:22: imports a cryptographic library, and this tool read no call of it: github.com/go-jose/go-jose"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128-gcm",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.6"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 269,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 270,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-cfb",
+      "name": "AES-256-CFB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "cfb",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.44"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tools/ci/sa.json.gpg",
+            "additionalContext": "OpenPGP data"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 197 in a mode of the SP 800-38 series"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 267,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 268,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/chacha20-poly1305",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "ChaCha20",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 271,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 272,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdhe",
+      "name": "ECDHE",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 267,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 268,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 269,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 270,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 271,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 272,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdhe-p-256",
+      "name": "ECDHE-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 260,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 267,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 269,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 271,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/composer/token_validation_test.go",
+            "line": 212,
+            "symbol": "token 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 198-1 with an approved hash function"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/openpgp-s2k-iterated-salted-sha-256",
+      "name": "OpenPGP-S2K-iterated-salted-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "parameterSetIdentifier": "iterated-salted",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tools/ci/sa.json.gpg",
+            "additionalContext": "OpenPGP data"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the standing of this function was not checked by this tool"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/oidc_server_for_test.go",
+            "line": 100,
+            "additionalContext": "PEM block 2: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "legacy-use-only"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA below 2048 bits: signature verification only, no key transport (SP 800-131A Rev. 2, Tables 2 and 5)"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/oidc_server_with_certificate_for_test.go",
+            "line": 51,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "4096",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/oidc_server_with_certificate_for_test.go",
+            "line": 51,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sig",
+      "name": "RSA-PKCS1-1.5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 268,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 270,
+            "symbol": "Go program"
+          },
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 272,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/282565bd4ba3a46c61699ef3d64032b0",
+      "name": "CN=mock-oidc",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "5E22773444763A328F0F87F841E847F8D46CBA32",
+          "subjectName": "CN=mock-oidc",
+          "issuerName": "CN=mock-oidc",
+          "notValidBefore": "2025-06-13T17:21:25Z",
+          "notValidAfter": "2026-06-13T17:21:25Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+          "subjectPublicKeyRef": "crypto/public-key/d055a0efbb3ea395c769c773fed764c9",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "go",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "78d2052cf2a327e7250c0c95aac722e9997635605bbadaf31fc02214d8f60678"
+          },
+          "certificateState": [
+            {
+              "state": "deactivated",
+              "reason": "expired at the time of the scan"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "subjectAlternativeName",
+              "commonExtensionValue": "DNS:mock-oidc, IP:127.0.0.1"
+            },
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "d5504c0affdb709ddfa23f407b79916347d781dc"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/d055a0efbb3ea395c769c773fed764c9"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/oidc_server_with_certificate_for_test.go",
+            "line": 51,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "282565bd4ba3a46c61699ef3d64032b067636ee2e6a2bcf3dc0c7dd84856d511"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "edf2c02fd8a9dd49229e49d7c04a2e5456c505e1a24b6f47cbc3d8e0f7407893"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "1781371285"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1749835285"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "edf2c02fd8a9dd49229e49d7c04a2e5456c505e1a24b6f47cbc3d8e0f7407893"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "78d2052cf2a327e7250c0c95aac722e9997635605bbadaf31fc02214d8f60678"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/clients/license/client_test.go",
+            "line": 54,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/clients/license/client_test.go",
+            "line": 93,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/clients/license/client_test.go",
+            "line": 94,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/clients/license/client_test.go",
+            "line": 163,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/clients/license/client_test.go",
+            "line": 164,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/key.go",
+            "line": 60,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/key.go",
+            "line": 131,
+            "symbol": "crypto/ed25519.NewKeyFromSeed",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/key.go",
+            "line": 142,
+            "symbol": "crypto/ed25519.NewKeyFromSeed",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/license_test.go",
+            "line": 185,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/license_test.go",
+            "line": 295,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/license_test.go",
+            "line": 296,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/license_test.go",
+            "line": 363,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/request.go",
+            "line": 90,
+            "symbol": "crypto/ed25519.Sign",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/request.go",
+            "line": 104,
+            "symbol": "crypto/ed25519.Verify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/response.go",
+            "line": 120,
+            "symbol": "crypto/ed25519.Sign",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/response.go",
+            "line": 144,
+            "symbol": "crypto/ed25519.Sign",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/response.go",
+            "line": 178,
+            "symbol": "crypto/ed25519.Verify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/license/checker/checker_test.go",
+            "line": 49,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "modules/generative-aws/clients/signer.go",
+            "line": 87,
+            "symbol": "crypto/hmac.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "modules/generative-aws/clients/signer.go",
+            "line": 102,
+            "symbol": "crypto/hmac.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tools/dev/goreleaser_and_sign.sh",
+            "line": 36,
+            "symbol": "md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tools/dev/windows/create_checksums.sh",
+            "line": 41,
+            "symbol": "md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tools/generate-release-artifacts.sh",
+            "line": 78,
+            "symbol": "md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/acceptance/authz/oidc_test.go",
+            "line": 423,
+            "symbol": "crypto/rsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/docker/mockoidc.go",
+            "line": 119,
+            "symbol": "crypto/rsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/docker/mockoidc/mockoidc.go",
+            "line": 214,
+            "symbol": "crypto/rsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/oidc_server_for_test.go",
+            "line": 68,
+            "symbol": "jose.RS256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/oidc/oidc_server_for_test.go",
+            "line": 108,
+            "symbol": "jwt.SigningMethodRS256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/db_users/handlers_db_users.go",
+            "line": 483,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/repos/db/backup_test.go",
+            "line": 795,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/repos/db/lsmkv/bucket_snapshot.go",
+            "line": 108,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/repos/db/shard_usage/usage.go",
+            "line": 183,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/repos/db/vector/hnsw/compact/snapshot_format_test.go",
+            "line": 202,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cluster/dynusers/dynamic_users_test.go",
+            "line": 164,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/backup/file_source.go",
+            "line": 62,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/backup/file_source_test.go",
+            "line": 40,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/license/response.go",
+            "line": 44,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "entities/schema/data_type_hash.go",
+            "line": 28,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "modules/generative-aws/clients/signer.go",
+            "line": 108,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "modules/text2vec-databricks/clients/databricks.go",
+            "line": 184,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "modules/text2vec-digitalocean/clients/digitalocean.go",
+            "line": 286,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "modules/text2vec-google/clients/google.go",
+            "line": 160,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "modules/text2vec-huggingface/clients/huggingface.go",
+            "line": 244,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "modules/text2vec-mistral/clients/mistral.go",
+            "line": 189,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tools/dev/check_reproducible_build.sh",
+            "line": 20,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tools/dev/check_reproducible_build.sh",
+            "line": 21,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/client.go",
+            "line": 45,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/client.go",
+            "line": 106,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_filter_test.go",
+            "line": 57,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_filter_test.go",
+            "line": 58,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_test.go",
+            "line": 458,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_test.go",
+            "line": 497,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_test.go",
+            "line": 553,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_test.go",
+            "line": 932,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_test.go",
+            "line": 1464,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_test.go",
+            "line": 1507,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_test.go",
+            "line": 1584,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_user_test.go",
+            "line": 1793,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_users.go",
+            "line": 608,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_users.go",
+            "line": 654,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_users.go",
+            "line": 681,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_users.go",
+            "line": 734,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/db_users.go",
+            "line": 751,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/auth/authentication/apikey/wrapper_test.go",
+            "line": 170,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/config/runtime/manager.go",
+            "line": 156,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/config/runtime/manager_test.go",
+            "line": 124,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/config/runtime/manager_test.go",
+            "line": 187,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/config/runtime/manager_test.go",
+            "line": 256,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/file/hardlink.go",
+            "line": 39,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/modulecomponents/clients/cohere/cohere.go",
+            "line": 211,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/modulecomponents/clients/digitalocean/models.go",
+            "line": 168,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/modulecomponents/clients/jinaai/jinaai.go",
+            "line": 317,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/modulecomponents/clients/nvidia/nvidia.go",
+            "line": 191,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/modulecomponents/clients/openai/openai.go",
+            "line": 334,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/modulecomponents/clients/voyageai/voyageai.go",
+            "line": 412,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "usecases/modulecomponents/clients/weaviateembed/weaviate_embed.go",
+            "line": 197,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/github.com-alexedwards-argon2id-v1.0.0",
+      "name": "github.com/alexedwards/argon2id v1.0.0",
+      "version": "v1.0.0",
+      "purl": "pkg:golang/github.com/alexedwards/argon2id@v1.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 10,
+            "symbol": "github.com/alexedwards/argon2id",
+            "additionalContext": "package file: requires this version"
+          },
+          {
+            "location": "test/acceptance_with_go_client/go.mod",
+            "line": 41,
+            "symbol": "github.com/alexedwards/argon2id",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "github.com/alexedwards/argon2id"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "github.com/alexedwards/argon2id"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/github.com/alexedwards/argon2id@v1.0.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/github.com-go-jose-go-jose-v4.1.6",
+      "name": "github.com/go-jose/go-jose v4.1.6",
+      "version": "v4.1.6",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.6",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 36,
+            "symbol": "github.com/go-jose/go-jose/v4",
+            "additionalContext": "package file: requires this version"
+          },
+          {
+            "location": "test/acceptance_with_go_client/go.mod",
+            "line": 94,
+            "symbol": "github.com/go-jose/go-jose/v4",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "github.com/go-jose/go-jose"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "github.com/go-jose/go-jose/v4"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.6"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/github.com-golang-jwt-jwt-v4.5.2",
+      "name": "github.com/golang-jwt/jwt v4.5.2",
+      "version": "v4.5.2",
+      "purl": "pkg:golang/github.com/golang-jwt/jwt/v4@v4.5.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 44,
+            "symbol": "github.com/golang-jwt/jwt/v4",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "github.com/golang-jwt/jwt"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "github.com/golang-jwt/jwt/v4"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/github.com/golang-jwt/jwt/v4@v4.5.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/github.com-golang-jwt-jwt-v5.3.1",
+      "name": "github.com/golang-jwt/jwt v5.3.1",
+      "version": "v5.3.1",
+      "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 45,
+            "symbol": "github.com/golang-jwt/jwt/v5",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "github.com/golang-jwt/jwt"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "github.com/golang-jwt/jwt/v5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/golang.org-x-crypto-v0.58.0",
+      "name": "golang.org/x/crypto v0.58.0",
+      "version": "v0.58.0",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 281,
+            "symbol": "golang.org/x/crypto",
+            "additionalContext": "package file: requires this version"
+          },
+          {
+            "location": "test/acceptance_with_go_client/go.mod",
+            "line": 236,
+            "symbol": "golang.org/x/crypto",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "golang.org/x/crypto"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "golang.org/x/crypto"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/golang.org/x/crypto@v0.58.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/0132404b322279586fad56473d6e6f3a",
+      "name": "TLS 1.3 settings: Go program, server.go",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "relatedCryptographicAssets": [
+            {
+              "type": "keyExchange",
+              "ref": "crypto/algorithm/ecdhe-p-256"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 260,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "the list of cipher suites in this file is for TLS 1.2 and earlier: the TLS library decides which ones TLS 1.3 uses, unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "httpsServer.TLSConfig = &tls.Config, line 254"
+        },
+        {
+          "name": "qnsqy-cbom:tls.groups",
+          "value": "CurveP256"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Go program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/33baaa6507c16f4311ef94c1501e7012",
+      "name": "TLS 1.2 settings: Go program, middleware.go",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/middleware.go",
+            "line": 362,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "tlsCfg := &tls.Config, line 362"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Go program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/3ce2a1b068c1b34a6b32ab2170ab1210",
+      "name": "TLS 1.3 settings: Go program, mockoidc_helper.go",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/docker/mockoidchelper/mockoidc_helper.go",
+            "line": 71,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "TLSClientConfig: &tls.Config, line 69"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Go program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/7c7bb67df4e9db51321a2e7783752616",
+      "name": "TLS 1.3 settings: Go program, mockoidc.go",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/docker/mockoidc/mockoidc.go",
+            "line": 206,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "tlsConfig := &tls.Config, line 204"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Go program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/8347dfe76358e27d58b478ec4aa6299a",
+      "name": "TLS 1.3 settings: Go program, middleware.go",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/middleware.go",
+            "line": 362,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "tlsCfg := &tls.Config, line 362"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Go program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/a466dc4190759774df2869306f13d475",
+      "name": "TLS 1.2 settings: Go program, mockoidc.go",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/docker/mockoidc/mockoidc.go",
+            "line": 206,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "tlsConfig := &tls.Config, line 204"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Go program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/c46525f1c4784d3b1c4f8c8addedf531",
+      "name": "TLS 1.2 settings: Go program, server.go",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ],
+              "tlsGroups": [
+                "CurveP256"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ],
+              "tlsGroups": [
+                "CurveP256"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ],
+              "tlsGroups": [
+                "CurveP256"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ],
+              "tlsGroups": [
+                "CurveP256"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "tlsGroups": [
+                "CurveP256"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "tlsGroups": [
+                "CurveP256"
+              ]
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "keyExchange",
+              "ref": "crypto/algorithm/ecdhe-p-256"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/handlers/rest/server.go",
+            "line": 260,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "httpsServer.TLSConfig = &tls.Config, line 254"
+        },
+        {
+          "name": "qnsqy-cbom:tls.groups",
+          "value": "CurveP256"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Go program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/deb16f44d13fdc718f0493b71bbee112",
+      "name": "TLS 1.2 settings: Go program, mockoidc_helper.go",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/docker/mockoidchelper/mockoidc_helper.go",
+            "line": 71,
+            "symbol": "Go program"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "TLSClientConfig: &tls.Config, line 69"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Go program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/d055a0efbb3ea395c769c773fed764c9",
+      "name": "RSA-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:d055a0efbb3ea395c769c773fed764c9f92e1b793f1f6b7b9819c6fe8a921c19",
+          "algorithmRef": "crypto/algorithm/rsa-4096",
+          "size": 4096,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "d055a0efbb3ea395c769c773fed764c9f92e1b793f1f6b7b9819c6fe8a921c19"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-4096"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/oidc_server_with_certificate_for_test.go",
+            "line": 51,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/e783877406cb32b4c3e80d090a489aed",
+      "name": "RSA-1024 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:e783877406cb32b4c3e80d090a489aed36cc0d88a6b66660b68196c9d2f47c96",
+          "algorithmRef": "crypto/algorithm/rsa-1024",
+          "size": 1024,
+          "format": "PKCS#1 (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "e783877406cb32b4c3e80d090a489aed36cc0d88a6b66660b68196c9d2f47c96"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-1024"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "usecases/auth/authentication/oidc/oidc_server_for_test.go",
+            "line": 100,
+            "additionalContext": "PEM block 2: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/certificate/282565bd4ba3a46c61699ef3d64032b0",
+        "crypto/code/ed25519",
+        "crypto/code/hmac-sha-256",
+        "crypto/code/md5",
+        "crypto/code/rsa-2048",
+        "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/code/sha-256",
+        "crypto/library/github.com-alexedwards-argon2id-v1.0.0",
+        "crypto/library/github.com-go-jose-go-jose-v4.1.6",
+        "crypto/library/github.com-golang-jwt-jwt-v4.5.2",
+        "crypto/library/github.com-golang-jwt-jwt-v5.3.1",
+        "crypto/library/golang.org-x-crypto-v0.58.0",
+        "crypto/protocol/tls/0132404b322279586fad56473d6e6f3a",
+        "crypto/protocol/tls/33baaa6507c16f4311ef94c1501e7012",
+        "crypto/protocol/tls/3ce2a1b068c1b34a6b32ab2170ab1210",
+        "crypto/protocol/tls/7c7bb67df4e9db51321a2e7783752616",
+        "crypto/protocol/tls/8347dfe76358e27d58b478ec4aa6299a",
+        "crypto/protocol/tls/a466dc4190759774df2869306f13d475",
+        "crypto/protocol/tls/c46525f1c4784d3b1c4f8c8addedf531",
+        "crypto/protocol/tls/deb16f44d13fdc718f0493b71bbee112"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/282565bd4ba3a46c61699ef3d64032b0",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+        "crypto/public-key/d055a0efbb3ea395c769c773fed764c9"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/0132404b322279586fad56473d6e6f3a",
+      "dependsOn": [
+        "crypto/algorithm/ecdhe-p-256"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/c46525f1c4784d3b1c4f8c8addedf531",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdhe-p-256",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/d055a0efbb3ea395c769c773fed764c9",
+      "dependsOn": [
+        "crypto/algorithm/rsa-4096"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/e783877406cb32b4c3e80d090a489aed",
+      "dependsOn": [
+        "crypto/algorithm/rsa-1024"
+      ]
+    }
+  ]
+}

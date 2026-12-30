@@ -1,0 +1,851 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:a079bfcd-8b98-4a4a-8fed-69f92cf9e62f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:32:40Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      },
+      {
+        "phase": "post-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Databend",
+      "version": "1.2.969",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it."
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:32:40Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:32:40Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "14"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "5"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "196352365"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "1"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "5"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "databend-programs"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programFiles",
+        "value": "5"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programsReadBy",
+        "value": "Compiled programs: 5 files were read, by the names in their tables only. They say what a program can call and what is built in, not what it uses. What a program loads while it runs is not seen. Code without a name is looked for by the fixed tables of algorithms, in a file where no name tells an algorithm."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "4"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 4 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "bin/databend-query"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "bin/bendsql: holds cryptography that was built in without the names of its functions: only fixed tables tell that it is there"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "bin/databend-meta: holds cryptography that was built in without the names of its functions: only fixed tables tell that it is there"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "bin/databend-metabench: holds cryptography that was built in without the names of its functions: only fixed tables tell that it is there"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "bin/databend-metactl: holds cryptography that was built in without the names of its functions: only fixed tables tell that it is there"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "bin/databend-query: holds cryptography that was built in without the names of its functions: only fixed tables tell that it is there"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/chacha20",
+      "name": "ChaCha20",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "stream-cipher",
+          "algorithmFamily": "ChaCha20",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "implementationPlatform": "x86_64"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/bendsql",
+            "offset": 33884512,
+            "additionalContext": "is built in, by its fixed text (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-meta",
+            "offset": 26551872,
+            "additionalContext": "is built in, by its fixed text (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metabench",
+            "offset": 13367040,
+            "additionalContext": "is built in, by its fixed text (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metactl",
+            "offset": 17239856,
+            "additionalContext": "is built in, by its fixed text (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-query",
+            "offset": 248571360,
+            "additionalContext": "is built in, by its fixed text (ELF, x86-64, 64 bits)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/ec-p-256",
+      "name": "EC-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "ellipticCurve": "nist/P-256",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "implementationPlatform": "x86_64"
+        },
+        "oid": "1.2.840.10045.3.1.7"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/bendsql",
+            "offset": 35465312,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-meta",
+            "offset": 27375712,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metabench",
+            "offset": 14067808,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metactl",
+            "offset": 18012256,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-query",
+            "offset": 248384936,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/ec-p-384",
+      "name": "EC-P-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "ellipticCurve": "nist/P-384",
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 0,
+          "implementationPlatform": "x86_64"
+        },
+        "oid": "1.3.132.0.34"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/bendsql",
+            "offset": 35309984,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-meta",
+            "offset": 27221248,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metabench",
+            "offset": 13911328,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metactl",
+            "offset": 17857312,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-query",
+            "offset": 248385160,
+            "additionalContext": "is built in, by the numbers of the curve (ELF, x86-64, 64 bits)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "implementationPlatform": "x86_64"
+        },
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/databend-meta",
+            "offset": 26936048,
+            "additionalContext": "is built in, by the order of its curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metabench",
+            "offset": 13733904,
+            "additionalContext": "is built in, by the order of its curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metactl",
+            "offset": 17607200,
+            "additionalContext": "is built in, by the order of its curve (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-query",
+            "offset": 196995360,
+            "additionalContext": "is built in, by the order of its curve (ELF, x86-64, 64 bits)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/rsa-pkcs1-1.5-sig",
+      "name": "RSA-PKCS1-1.5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "implementationPlatform": "x86_64"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/bendsql",
+            "offset": 35281594,
+            "additionalContext": "is built in, by the fixed beginnings of its signatures (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-meta",
+            "offset": 26932059,
+            "additionalContext": "is built in, by the fixed beginnings of its signatures (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metabench",
+            "offset": 13729915,
+            "additionalContext": "is built in, by the fixed beginnings of its signatures (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metactl",
+            "offset": 17603211,
+            "additionalContext": "is built in, by the fixed beginnings of its signatures (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-query",
+            "offset": 248972951,
+            "additionalContext": "is built in, by the fixed beginnings of its signatures (ELF, x86-64, 64 bits)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2,
+          "implementationPlatform": "x86_64"
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/bendsql",
+            "offset": 34951216,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-meta",
+            "offset": 26994304,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metabench",
+            "offset": 14069760,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metactl",
+            "offset": 18014208,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-query",
+            "offset": 197255140,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/bendsql",
+            "offset": 34951488,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-meta",
+            "offset": 27375808,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metabench",
+            "offset": 14067904,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-metactl",
+            "offset": 18012352,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          },
+          {
+            "location": "bin/databend-query",
+            "offset": 196995800,
+            "additionalContext": "is built in, by its fixed table (ELF, x86-64, 64 bits)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/program/chacha20",
+        "crypto/program/ec-p-256",
+        "crypto/program/ec-p-384",
+        "crypto/program/ed25519",
+        "crypto/program/rsa-pkcs1-1.5-sig",
+        "crypto/program/sha-256",
+        "crypto/program/sha-512"
+      ]
+    }
+  ]
+}

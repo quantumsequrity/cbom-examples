@@ -94,8 +94,8 @@ npx qnsqy-cbom scan litellm --ignore litellm/rust/crates/python-bridge/src/http.
 | hmac | 0.12.1 | [litellm/rust/Cargo.lock:2844](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/rust/Cargo.lock#L2844) |
 | hmac | 0.13.0 | [litellm/rust/Cargo.lock:2853](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/rust/Cargo.lock#L2853) |
 | ItsDangerous | 2.2.0 | [uv.lock:4162](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/uv.lock#L4162) |
-| jsonwebtoken | 11.1.0 | [litellm/rust/Cargo.lock:3430](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/rust/Cargo.lock#L3430) |
-| jsonwebtoken | 9.0.3 | [litellm/vscode-extension/package-lock.json:2306](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/vscode-extension/package-lock.json#L2306) |
+| jsonwebtoken (crates.io) | 11.1.0 | [litellm/rust/Cargo.lock:3430](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/rust/Cargo.lock#L3430) |
+| jsonwebtoken (npm) | 9.0.3 | [litellm/vscode-extension/package-lock.json:2306](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/vscode-extension/package-lock.json#L2306) |
 | jwa | 2.0.1 | [litellm/vscode-extension/package-lock.json:2329](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/vscode-extension/package-lock.json#L2329) |
 | jws | 4.0.1 | [litellm/vscode-extension/package-lock.json:2341](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/vscode-extension/package-lock.json#L2341) |
 | md-5 | 0.11.0 | [litellm/rust/Cargo.lock:5715](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/rust/Cargo.lock#L5715) |

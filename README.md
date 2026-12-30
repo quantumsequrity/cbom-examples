@@ -13,8 +13,13 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 | [authentik](authentik/2026.11.1) | 2026.11.1 | [authentik.cbom.json](authentik/2026.11.1/authentik.cbom.json) |  |
 | [Caddy](caddy/2.11.9) | 2.11.9 | [caddy.cbom.json](caddy/2.11.9/caddy.cbom.json) |  |
 | [CCF](ccf/7.0.34) | 7.0.34 | [ccf.cbom.json](ccf/7.0.34/ccf.cbom.json) | [7.0.13](ccf/7.0.13) |
+| [Chroma](chroma/1.5.9) | 1.5.9 | [chroma.cbom.json](chroma/1.5.9/chroma.cbom.json) |  |
 | [containerd](containerd/2.4.4) | 2.4.4 | [containerd.cbom.json](containerd/2.4.4/containerd.cbom.json) |  |
 | [CoreDNS](coredns/1.15.0) | 1.15.0 | [coredns.cbom.json](coredns/1.15.0/coredns.cbom.json) |  |
+| [Cosign](cosign/3.1.7) | 3.1.7 | [cosign.cbom.json](cosign/3.1.7/cosign.cbom.json) |  |
+| [Databend](databend/main-04c93ad) | main, 29 December 2026 | [databend.cbom.json](databend/main-04c93ad/databend.cbom.json) | [1.2.969](databend/1.2.969) |
+| [Databend, package of the release](databend-programs/1.2.969) | 1.2.969 | [databend-programs.cbom.json](databend-programs/1.2.969/databend-programs.cbom.json) |  |
+| [Dex](dex/2.46.1) | 2.46.1 | [dex.cbom.json](dex/2.46.1/dex.cbom.json) |  |
 | [Eclipse Mosquitto](mosquitto/2.1.4) | 2.1.4 | [mosquitto.cbom.json](mosquitto/2.1.4/mosquitto.cbom.json) |  |
 | [Envoy](envoy/1.40.2) | 1.40.2 | [envoy.cbom.json](envoy/1.40.2/envoy.cbom.json) |  |
 | [etcd](etcd/3.7.5) | 3.7.5 | [etcd.cbom.json](etcd/3.7.5/etcd.cbom.json) |  |
@@ -33,10 +38,13 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 | [Keycloak](keycloak/26.8.4) | 26.8.4 | [keycloak.cbom.json](keycloak/26.8.4/keycloak.cbom.json) |  |
 | [Kong Gateway](kong/3.9.5) | 3.9.5 | [kong.cbom.json](kong/3.9.5/kong.cbom.json) |  |
 | [Kubernetes](kubernetes/1.38.0) | 1.38.0 | [kubernetes.cbom.json](kubernetes/1.38.0/kubernetes.cbom.json) |  |
+| [Lego](lego/5.10.3) | 5.10.3 | [lego.cbom.json](lego/5.10.3/lego.cbom.json) |  |
+| [Linkerd](linkerd/2.20) | 2.20 | [linkerd.cbom.json](linkerd/2.20/linkerd.cbom.json) |  |
 | [LiteLLM](litellm/1.116.0) | 1.116.0 | [litellm.cbom.json](litellm/1.116.0/litellm.cbom.json) |  |
 | [Mail-Archiver](mail-archiver/2612.1) | 2612.1 | [mail-archiver.cbom.json](mail-archiver/2612.1/mail-archiver.cbom.json) |  |
 | [MariaDB Server](mariadb/13.1.2) | 13.1.2 | [mariadb.cbom.json](mariadb/13.1.2/mariadb.cbom.json) |  |
 | [Mattermost](mattermost/12.2.1) | 12.2.1 | [mattermost.cbom.json](mattermost/12.2.1/mattermost.cbom.json) |  |
+| [Moby](moby/29.10.2) | 29.10.2 | [moby.cbom.json](moby/29.10.2/moby.cbom.json) |  |
 | [NATS Server](nats-server/2.15.4) | 2.15.4 | [nats-server.cbom.json](nats-server/2.15.4/nats-server.cbom.json) |  |
 | [NetBird](netbird/0.86.1) | 0.86.1 | [netbird.cbom.json](netbird/0.86.1/netbird.cbom.json) |  |
 | [Nextcloud Server](nextcloud/35.0.4) | 35.0.4 | [nextcloud.cbom.json](nextcloud/35.0.4/nextcloud.cbom.json) |  |
@@ -45,10 +53,14 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 | [OpenLIT](openlit/2.3.0) | 2.3.0 | [openlit.cbom.json](openlit/2.3.0/openlit.cbom.json) |  |
 | [PostgreSQL](postgresql/19.0) | 19.0 | [postgresql.cbom.json](postgresql/19.0/postgresql.cbom.json) |  |
 | [Prometheus](prometheus/3.17.0) | 3.17.0 | [prometheus.cbom.json](prometheus/3.17.0/prometheus.cbom.json) |  |
+| [Qdrant](qdrant/1.21.0) | 1.21.0 | [qdrant.cbom.json](qdrant/1.21.0/qdrant.cbom.json) |  |
 | [RabbitMQ](rabbitmq/4.4.2) | 4.4.2 | [rabbitmq.cbom.json](rabbitmq/4.4.2/rabbitmq.cbom.json) |  |
 | [RabbitMQ, container image](rabbitmq-image/4.4.2) | 4.4.2 | [rabbitmq-image.cbom.json](rabbitmq-image/4.4.2/rabbitmq-image.cbom.json) |  |
+| [Rancher](rancher/2.16.0) | 2.16.0 | [rancher.cbom.json](rancher/2.16.0/rancher.cbom.json) |  |
+| [Ray](ray/2.61.0) | 2.61.0 | [ray.cbom.json](ray/2.61.0/ray.cbom.json) |  |
 | [Redis](redis/8.12.2) | 8.12.2 | [redis.cbom.json](redis/8.12.2/redis.cbom.json) |  |
 | [RustDesk](rustdesk/1.5.5) | 1.5.5 | [rustdesk.cbom.json](rustdesk/1.5.5/rustdesk.cbom.json) |  |
+| [step-ca](step-ca/0.31.0) | 0.31.0 | [step-ca.cbom.json](step-ca/0.31.0/step-ca.cbom.json) |  |
 | [Synapse](synapse/1.167.1) | 1.167.1 | [synapse.cbom.json](synapse/1.167.1/synapse.cbom.json) |  |
 | [ThunderID](thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](thunderid/main-18e4f2d/thunderid.cbom.json) | [1.1.2](thunderid/1.1.2) |
 | [TinyPilot](tinypilot/2.5.0) | 2.5.0 | [tinypilot.cbom.json](tinypilot/2.5.0/tinypilot.cbom.json) |  |
@@ -56,6 +68,7 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 | [Valkey](valkey/9.2.2) | 9.2.2 | [valkey.cbom.json](valkey/9.2.2/valkey.cbom.json) |  |
 | [Vaultwarden](vaultwarden/1.38.0) | 1.38.0 | [vaultwarden.cbom.json](vaultwarden/1.38.0/vaultwarden.cbom.json) |  |
 | [vLLM](vllm/0.36.0) | 0.36.0 | [vllm.cbom.json](vllm/0.36.0/vllm.cbom.json) |  |
+| [Weaviate](weaviate/1.41.3) | 1.41.3 | [weaviate.cbom.json](weaviate/1.41.3/weaviate.cbom.json) |  |
 | [Zulip](zulip/13.5) | 13.5 | [zulip.cbom.json](zulip/13.5/zulip.cbom.json) |  |
 
 ## Make one for your project

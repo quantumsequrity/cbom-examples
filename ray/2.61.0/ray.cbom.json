@@ -1,0 +1,4840 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:66484595-3ae5-4826-ab25-9b5d6a7773d6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:11:33Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Ray",
+      "version": "2.61.0",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ray-project/ray",
+          "comment": "https://github.com/ray-project/ray, commit 57eb4449db0fd947ffd304817e4e063bcf7adeb3; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:11:33Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:11:33Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "10848"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "96"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "315888156"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "24"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "1097"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "5"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "6"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "ray"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "6956"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 6956 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "91"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 91 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeNotRead.Jupyter notebook",
+        "value": "47"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeNotRead.Windows batch",
+        "value": "1"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/ray-project/ray"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "57eb4449db0fd947ffd304817e4e063bcf7adeb3"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "ray: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "ci/build/bazel_cache_credential.json.enc"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "python/ray/data/examples/data/hudi-tables/v6_trips_8i1u.zip!/__MACOSX/v6_trips_8i1u/.hoodie/._hoodie.properties"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "python/ray/data/examples/data/hudi-tables/v8_nonpartitioned.zip!/__MACOSX/v8_nonpartitioned/.hoodie/._hoodie.properties"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "python/ray/rllib/offline/tests/data/pendulum/enormous.zip!/enormous.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "python/ray/rllib/offline/tests/data/pendulum/pendulum_replay_v1.1.0.zip!/pendulum_replay_v1.1.0.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": ".vale/styles/Google/WordList.yml:73: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "python/ray/autoscaler/vsphere/defaults.yaml:40: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "python/ray/autoscaler/vsphere/example-full.yaml:40: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "python/ray/autoscaler/vsphere/example-minimal.yaml:18: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "src/ray/common/BUILD.bazel:186: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "src/ray/thirdparty/BUILD.bazel:4: names cryptography in a form that this tool does not read: an algorithm"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ffdh-2048",
+      "name": "FFDH-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/tests/tls/redis.dh",
+            "line": 1,
+            "additionalContext": "PEM block 1: DH PARAMETERS"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "finite-field Diffie-Hellman is approved in SP 800-56A Rev. 3 schemes with its approved (safe-prime) groups; the group was not checked"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "parameters"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/source/cluster/kubernetes/configs/static-ray-cluster.tls.yaml!/embedded-pem-1",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/ca.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/server.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/server.csr",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE REQUEST"
+          },
+          {
+            "location": "python/ray/tests/tls/redis.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "8"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/tests/tls/ca.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "2048",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/source/cluster/kubernetes/configs/static-ray-cluster.tls.yaml!/embedded-pem-1",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/ca.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/server.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/server.csr",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE REQUEST"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "8"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "4096",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/tests/tls/ca.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/tests/tls/redis.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/1e6361dc6b2cd9583863dc73bb054b98",
+      "name": "O=Redis Test, CN=Certificate Authority",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "202EA9E46E384FD9905EBE2A726FCFD6605EF334",
+          "subjectName": "O=Redis Test, CN=Certificate Authority",
+          "issuerName": "O=Redis Test, CN=Certificate Authority",
+          "notValidBefore": "2023-10-15T02:11:43Z",
+          "notValidAfter": "2033-10-12T02:11:43Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+          "subjectPublicKeyRef": "crypto/public-key/e028bc32e5c05d9025caa4c593cf696c",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "crt",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "e00d1cf1f28eed7ce100321b212902cd84cea4178d8bde2b52142170eec52075"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "d6fa37bd12bd303130d8f9963336609af9c28f02"
+            },
+            {
+              "commonExtensionName": "authorityKeyIdentifier",
+              "commonExtensionValue": "d6fa37bd12bd303130d8f9963336609af9c28f02"
+            },
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:TRUE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/e028bc32e5c05d9025caa4c593cf696c"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/tests/tls/ca.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "1e6361dc6b2cd9583863dc73bb054b98b82ad477a632f798e93665cf2f53561c"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "3a75cfefc0d61d710a44173236e4ec99440da65d9c27d6a7b8b89ffa24c40ff0"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "2012695903"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1697335903"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "3a75cfefc0d61d710a44173236e4ec99440da65d9c27d6a7b8b89ffa24c40ff0"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "e00d1cf1f28eed7ce100321b212902cd84cea4178d8bde2b52142170eec52075"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/24bfed5dc792be7f45f9caef58c2d754",
+      "name": "O=Redis Test, CN=Server",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "75703BF2CC43AFFC5692C7B72687A196C404059A",
+          "subjectName": "O=Redis Test, CN=Server",
+          "issuerName": "O=Redis Test, CN=Certificate Authority",
+          "notValidBefore": "2024-10-15T04:34:39Z",
+          "notValidAfter": "2034-10-13T04:34:39Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+          "subjectPublicKeyRef": "crypto/public-key/8f4c93400ac1e0fac5a6c6f07eba1b28",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "crt",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "4664821c03160f55e5256df7727a4239c1a5b7776af9c0c0d26618a52ee887c4"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/8f4c93400ac1e0fac5a6c6f07eba1b28"
+            },
+            {
+              "type": "issuerCertificate",
+              "ref": "crypto/certificate/1e6361dc6b2cd9583863dc73bb054b98"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/tests/tls/redis.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "24bfed5dc792be7f45f9caef58c2d754d7c05957c43e8f540cd3579de09667aa"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerLink",
+          "value": "by name only, a key identifier is missing; the signature was not checked"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "3a75cfefc0d61d710a44173236e4ec99440da65d9c27d6a7b8b89ffa24c40ff0"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "2044326879"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1728966879"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "d8e408e8882b3acd92ccf285a86058b742013dbedf50bef1a28e124351cc65c7"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "4664821c03160f55e5256df7727a4239c1a5b7776af9c0c0d26618a52ee887c4"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/2bff40458b1e857441bb363daa30c177",
+      "name": "CN=*.ray.io, C=US, L=San Francisco",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "008D5EB3B7034D2676",
+          "subjectName": "CN=*.ray.io, C=US, L=San Francisco",
+          "issuerName": "CN=*.ray.io, C=US, L=San Francisco",
+          "notValidBefore": "2023-03-27T08:01:41Z",
+          "notValidAfter": "2033-03-24T08:01:41Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+          "subjectPublicKeyRef": "crypto/public-key/0923f167f9f1203b43456113ea9e2b4a",
+          "certificateFormat": "X.509 (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "c41b696d548cfc35799c9b890c487d6ac904d191a7374650dd481b1b548cc85e"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/0923f167f9f1203b43456113ea9e2b4a"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/source/cluster/kubernetes/configs/static-ray-cluster.tls.yaml!/embedded-pem-1",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "2bff40458b1e857441bb363daa30c17723b5be4a8fc1c812596ab729545fd9e1"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "8"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "7f83d38024668946c45a149456d8a24353016d706fb167b38bd85fb67263c783"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "1995264101"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1679904101"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "7f83d38024668946c45a149456d8a24353016d706fb167b38bd85fb67263c783"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "c41b696d548cfc35799c9b890c487d6ac904d191a7374650dd481b1b548cc85e"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/8e79489dc9a508c32bfc2f96b300e33e",
+      "name": "C=US, ST=California, L=San Francisco, O=Ray Serve Test, CN=localhost",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "61C50EB7468DD4C97FD569C53C1F60BDE34D9E24",
+          "subjectName": "C=US, ST=California, L=San Francisco, O=Ray Serve Test, CN=localhost",
+          "issuerName": "C=US, ST=California, L=San Francisco, O=Ray Serve Test, CN=localhost",
+          "notValidBefore": "2025-08-20T18:18:53Z",
+          "notValidAfter": "2026-08-20T18:18:53Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+          "subjectPublicKeyRef": "crypto/public-key/73a473926178f6f32b4ecbf9682e4c5b",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "crt",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "21ce2748f640022c2e2741e950528c8717ce23126c78653ffdb37281dbcfb54f"
+          },
+          "certificateState": [
+            {
+              "state": "deactivated",
+              "reason": "expired at the time of the scan"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "87b2e19068548099ee4009bfb2b9918fd21cfeb0"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/73a473926178f6f32b4ecbf9682e4c5b"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/serve/tests/test_certs/ca.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/server.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "8e79489dc9a508c32bfc2f96b300e33e79a6c9828057757961a45212d4015071"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "ae2bbe85bdbf19bc4018dbefa245e25a593aab6115a46d3bdaba90fef56b9002"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "1787249933"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1755713933"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "ae2bbe85bdbf19bc4018dbefa245e25a593aab6115a46d3bdaba90fef56b9002"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "21ce2748f640022c2e2741e950528c8717ce23126c78653ffdb37281dbcfb54f"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/blake2b-64",
+      "name": "BLAKE2b-64",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "BLAKE2",
+          "parameterSetIdentifier": "64",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/data/dataset.py",
+            "line": 3526,
+            "symbol": "hashlib.blake2b",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/serve/routing_policies/kv_aware/kv_token_tracker.py",
+            "line": 55,
+            "symbol": "hashlib.blake2b",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "release/hello_world_tests/sanity_check_ssh.sh",
+            "line": 13,
+            "symbol": "ssh-keygen",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/autoscaler/_private/_azure/config.py",
+            "line": 614,
+            "symbol": "hashlib.md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/data/_internal/datasource/iceberg_datasink.py",
+            "line": 222,
+            "symbol": "hashlib.md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/data/_internal/datasource/iceberg_datasink.py",
+            "line": 342,
+            "symbol": "hashlib.md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/data/_internal/datasource_v2/common/synthesized_columns.py",
+            "line": 42,
+            "symbol": "hashlib.md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "ci/env/install-hdfs.sh",
+            "line": 48,
+            "symbol": "ssh-keygen",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/_common/tls_utils.py",
+            "line": 35,
+            "symbol": "rsa.generate_private_key",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/util.py",
+            "line": 1017,
+            "symbol": "rsa.generate_private_key",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/vsphere/test_cluster_operator.py",
+            "line": 151,
+            "symbol": "rsa.generate_private_key",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/hello_world_tests/sanity_check_ssh.sh",
+            "line": 17,
+            "symbol": "ssh-keygen",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/autoscaler/_private/vsphere/config.py",
+            "line": 128,
+            "symbol": "rsa.generate_private_key",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/_common/runtime_env_uri.py",
+            "line": 149,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_common/tests/test_runtime_env_uri.py",
+            "line": 10,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_private/runtime_env/conda.py",
+            "line": 210,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_private/runtime_env/conda_utils.py",
+            "line": 83,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_private/runtime_env/packaging.py",
+            "line": 195,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_private/runtime_env/packaging.py",
+            "line": 584,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_private/runtime_env/pip.py",
+            "line": 103,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_private/runtime_env/uv.py",
+            "line": 78,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/tests/serve/cpu/deployments/utils/direct_streaming_utils.py",
+            "line": 115,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/test_runtime_env_packaging.py",
+            "line": 671,
+            "symbol": "hashlib.sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": ".buildkite/release/custom-image-build-and-test-init.sh",
+            "line": 16,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "ci/build/build-manylinux-forge.sh",
+            "line": 59,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "ci/env/install-dependencies.sh",
+            "line": 194,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_common/tls_utils.py",
+            "line": 63,
+            "symbol": "sign with SHA-256",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/_private/function_manager.py",
+            "line": 170,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/air/_internal/filelock.py",
+            "line": 30,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/_azure/config.py",
+            "line": 128,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/aws/cloudwatch/cloudwatch_helper.py",
+            "line": 393,
+            "symbol": "hashlib.new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/command_runner.py",
+            "line": 179,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/command_runner.py",
+            "line": 180,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/commands.py",
+            "line": 377,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/commands.py",
+            "line": 1129,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/util.py",
+            "line": 441,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/util.py",
+            "line": 477,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/autoscaler/_private/util.py",
+            "line": 478,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/data/_internal/usage/collector.py",
+            "line": 513,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/data/examples/data/video_processing/video_processor.py",
+            "line": 53,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/data/preprocessors/utils.py",
+            "line": 65,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/_internal/image_push.py",
+            "line": 76,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/_internal/image_push.py",
+            "line": 293,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/_internal/image_utils.py",
+            "line": 223,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/_internal/image_utils.py",
+            "line": 704,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/_internal/layer_cache.py",
+            "line": 51,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/http/grpc_facade.py",
+            "line": 132,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/http/resolver.py",
+            "line": 34,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_gvisor_backend.py",
+            "line": 1532,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_gvisor_gpu.py",
+            "line": 142,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_image_push.py",
+            "line": 28,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_image_utils.py",
+            "line": 594,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_image_utils.py",
+            "line": 608,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_image_utils.py",
+            "line": 975,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_image_utils.py",
+            "line": 1388,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_image_utils.py",
+            "line": 1545,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/experimental/sandbox/tests/test_registry_auth.py",
+            "line": 55,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/batch/processor/http_request_proc.py",
+            "line": 129,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/batch/processor/sglang_engine_proc.py",
+            "line": 258,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/batch/processor/vllm_engine_proc.py",
+            "line": 332,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/serve/benchmark/runners.py",
+            "line": 866,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/serve/core/ingress/router_application.py",
+            "line": 130,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/serve/core/ingress/router_application.py",
+            "line": 143,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/serve/engines/vllm/kv_transfer/moriio.py",
+            "line": 274,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/llm/_internal/serve/observability/usage_telemetry/usage.py",
+            "line": 341,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/rllib/utils/replay_buffers/episode_replay_buffer.py",
+            "line": 757,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/rllib/utils/replay_buffers/episode_replay_buffer.py",
+            "line": 1011,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/rllib/utils/replay_buffers/multi_agent_episode_buffer.py",
+            "line": 775,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/rllib/utils/replay_buffers/multi_agent_episode_buffer.py",
+            "line": 779,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/rllib/utils/replay_buffers/multi_agent_prioritized_episode_buffer.py",
+            "line": 1007,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/rllib/utils/replay_buffers/multi_agent_prioritized_episode_buffer.py",
+            "line": 1012,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/rllib/utils/replay_buffers/prioritized_episode_buffer.py",
+            "line": 557,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/serve/_private/deploy_utils.py",
+            "line": 202,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/serve/tests/test_haproxy_api.py",
+            "line": 1126,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/serve/tests/test_haproxy_api.py",
+            "line": 3718,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/gcp/test_gcp_tpu_command_runner.py",
+            "line": 48,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/gcp/test_gcp_tpu_command_runner.py",
+            "line": 49,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/gcp/test_gcp_tpu_command_runner.py",
+            "line": 122,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/gcp/test_gcp_tpu_command_runner.py",
+            "line": 123,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/test_command_runner.py",
+            "line": 66,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/test_command_runner.py",
+            "line": 67,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/test_command_runner.py",
+            "line": 226,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tests/test_command_runner.py",
+            "line": 227,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/tune/impl/placeholder.py",
+            "line": 18,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/util/collective/const.py",
+            "line": 21,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/nightly_tests/dataset/profiling/build/build_incremental_ray.sh",
+            "line": 288,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/nightly_tests/dataset/profiling/build/build_incremental_ray.sh",
+            "line": 344,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/nightly_tests/dataset/profiling/build/build_incremental_ray.sh",
+            "line": 372,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/nightly_tests/dataset/profiling/build/build_incremental_ray.sh",
+            "line": 427,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/nightly_tests/stress_tests/test_state_api_scale.py",
+            "line": 254,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/nightly_tests/stress_tests/test_state_api_scale.py",
+            "line": 276,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/ray_release/byod/build_context.py",
+            "line": 101,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/ray_release/byod/build_context.py",
+            "line": 153,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/ray_release/byod/build_context.py",
+            "line": 158,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/ray_release/custom_byod_build_init_helper.py",
+            "line": 25,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/ray_release/glue.py",
+            "line": 420,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "release/ray_release/util.py",
+            "line": 80,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "src/ray/common/id.cc",
+            "line": 43,
+            "symbol": "sha256_init",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/shake128",
+      "name": "SHAKE128",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "xof",
+          "algorithmFamily": "SHA-3",
+          "parameterSetIdentifier": "128",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        },
+        "oid": "2.16.840.1.101.3.4.2.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/_private/function_manager.py",
+            "line": 75,
+            "symbol": "hashlib.shake_128",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ssh",
+      "name": "SSH",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "ci/repro-ci.py",
+            "line": 276,
+            "symbol": "paramiko.client.SSHClient",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/tls",
+      "name": "TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/_common/tests/test_tls_utils.py",
+            "line": 36,
+            "symbol": "ssl.SSLContext",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/dashboard/modules/dashboard_sdk.py",
+            "line": 256,
+            "symbol": "ssl.create_default_context",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/dashboard/modules/job/tests/test_https_connection.py",
+            "line": 18,
+            "symbol": "ssl.SSLContext",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/dashboard/modules/job/tests/test_https_connection.py",
+            "line": 27,
+            "symbol": "ssl.create_default_context",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/serve/tests/test_https_proxy.py",
+            "line": 221,
+            "symbol": "ssl.create_default_context",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "python/ray/serve/tests/test_https_proxy.py",
+            "line": 301,
+            "symbol": "ssl.create_default_context",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/tls-1.2",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "ci/pipeline/fix-windows-bazel.ps1",
+            "line": 3,
+            "symbol": "SecurityProtocolType.Tls12",
+            "additionalContext": "allows TLS 1.2: call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-node-forge-1.3.1",
+      "name": "node-forge 1.3.1 (npm)",
+      "version": "1.3.1",
+      "purl": "pkg:npm/node-forge@1.3.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/dashboard/client/package-lock.json",
+            "line": 12198,
+            "symbol": "node-forge",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "node-forge"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "node-forge"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/node-forge@1.3.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-selfsigned-2.1.1",
+      "name": "selfsigned 2.1.1 (npm)",
+      "version": "2.1.1",
+      "purl": "pkg:npm/selfsigned@2.1.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/dashboard/client/package-lock.json",
+            "line": 16111,
+            "symbol": "selfsigned",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "selfsigned"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "selfsigned"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/selfsigned@2.1.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-argon2-cffi-25.1.0",
+      "name": "argon2-cffi 25.1.0 (PyPI)",
+      "version": "25.1.0",
+      "purl": "pkg:pypi/argon2-cffi@25.1.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 116,
+            "symbol": "argon2-cffi",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 101,
+            "symbol": "argon2-cffi",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "argon2-cffi"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "argon2-cffi"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/argon2-cffi@25.1.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-argon2-cffi-bindings-25.1.0",
+      "name": "argon2-cffi-bindings 25.1.0 (PyPI)",
+      "version": "25.1.0",
+      "purl": "pkg:pypi/argon2-cffi-bindings@25.1.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 118,
+            "symbol": "argon2-cffi-bindings",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 103,
+            "symbol": "argon2-cffi-bindings",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "argon2-cffi-bindings"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "argon2-cffi-bindings"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/argon2-cffi-bindings@25.1.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-cryptography-42.0.5",
+      "name": "pyca/cryptography 42.0.5 (PyPI package cryptography)",
+      "version": "42.0.5",
+      "purl": "pkg:pypi/cryptography@42.0.5",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "release/requirements_py310.txt",
+            "line": 387,
+            "symbol": "cryptography",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyca/cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/cryptography@42.0.5"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-cryptography-44.0.3",
+      "name": "pyca/cryptography 44.0.3 (PyPI package cryptography)",
+      "version": "44.0.3",
+      "purl": "pkg:pypi/cryptography@44.0.3",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 409,
+            "symbol": "cryptography",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "release/ray_release/byod/requirements_ml_byod_3.10.txt",
+            "line": 710,
+            "symbol": "cryptography",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyca/cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/cryptography@44.0.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-cryptography-47.0.0",
+      "name": "pyca/cryptography 47.0.0 (PyPI package cryptography)",
+      "version": "47.0.0",
+      "purl": "pkg:pypi/cryptography@47.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 372,
+            "symbol": "cryptography",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyca/cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/cryptography@47.0.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-cryptography-asked---44.0.3-c8b31b69e59a",
+      "name": "pyca/cryptography >=44.0.3 (PyPI package cryptography, asked for)",
+      "purl": "pkg:pypi/cryptography",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements/test-requirements.txt",
+            "line": 178,
+            "symbol": "cryptography",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyca/cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": ">=44.0.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-cryptography-open",
+      "name": "pyca/cryptography (PyPI package cryptography, version not settled)",
+      "purl": "pkg:pypi/cryptography",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "docker/base-deps/requirements.in",
+            "line": 11,
+            "symbol": "cryptography",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyca/cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/cryptography"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-itsdangerous-2.1.2",
+      "name": "ItsDangerous 2.1.2 (PyPI)",
+      "version": "2.1.2",
+      "purl": "pkg:pypi/itsdangerous@2.1.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "release/ray_release/byod/requirements_ml_byod_3.10.txt",
+            "line": 1447,
+            "symbol": "itsdangerous",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "ItsDangerous"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "itsdangerous"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/itsdangerous@2.1.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-itsdangerous-2.2.0",
+      "name": "ItsDangerous 2.2.0 (PyPI)",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/itsdangerous@2.2.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 899,
+            "symbol": "itsdangerous",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 822,
+            "symbol": "itsdangerous",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "ItsDangerous"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "itsdangerous"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/itsdangerous@2.2.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-joserfc-1.5.0",
+      "name": "joserfc 1.5.0 (PyPI)",
+      "version": "1.5.0",
+      "purl": "pkg:pypi/joserfc@1.5.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 941,
+            "symbol": "joserfc",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 863,
+            "symbol": "joserfc",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "joserfc"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "joserfc"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/joserfc@1.5.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-jwcrypto-1.5.7",
+      "name": "jwcrypto 1.5.7 (PyPI)",
+      "version": "1.5.7",
+      "purl": "pkg:pypi/jwcrypto@1.5.7",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 1016,
+            "symbol": "jwcrypto",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 938,
+            "symbol": "jwcrypto",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jwcrypto"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jwcrypto"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/jwcrypto@1.5.7"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-paramiko-open",
+      "name": "paramiko (PyPI, version not settled)",
+      "purl": "pkg:pypi/paramiko",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "ci/repro-ci-requirements.txt",
+            "line": 4,
+            "symbol": "paramiko",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "paramiko"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "paramiko"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/paramiko"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-pyjwt-2.12.1",
+      "name": "PyJWT 2.12.1 (PyPI)",
+      "version": "2.12.1",
+      "purl": "pkg:pypi/pyjwt@2.12.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 1781,
+            "symbol": "pyjwt",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 1640,
+            "symbol": "pyjwt",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "PyJWT"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pyjwt"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/pyjwt@2.12.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-pyjwt-2.8.0",
+      "name": "PyJWT 2.8.0 (PyPI)",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "release/requirements_py310.txt",
+            "line": 1927,
+            "symbol": "pyjwt",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "PyJWT"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pyjwt"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/pyjwt@2.8.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-pyopenssl-25.0.0",
+      "name": "pyOpenSSL 25.0.0 (PyPI)",
+      "version": "25.0.0",
+      "purl": "pkg:pypi/pyopenssl@25.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "release/ray_release/byod/requirements_ml_byod_3.10.txt",
+            "line": 3101,
+            "symbol": "pyopenssl",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyOpenSSL"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pyopenssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/pyopenssl@25.0.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-pyopenssl-25.1.0",
+      "name": "pyOpenSSL 25.1.0 (PyPI)",
+      "version": "25.1.0",
+      "purl": "pkg:pypi/pyopenssl@25.1.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 1803,
+            "symbol": "pyopenssl",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyOpenSSL"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pyopenssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/pyopenssl@25.1.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-pyopenssl-26.2.0",
+      "name": "pyOpenSSL 26.2.0 (PyPI)",
+      "version": "26.2.0",
+      "purl": "pkg:pypi/pyopenssl@26.2.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 1657,
+            "symbol": "pyopenssl",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyOpenSSL"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pyopenssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/pyopenssl@26.2.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-pyopenssl-asked---25.0.0-fa084e3edd51",
+      "name": "pyOpenSSL >=25.0.0 (PyPI, asked for)",
+      "purl": "pkg:pypi/pyopenssl",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements/test-requirements.txt",
+            "line": 179,
+            "symbol": "pyopenssl",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyOpenSSL"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": ">=25.0.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pyopenssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/pyopenssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-pyopenssl-open",
+      "name": "pyOpenSSL (PyPI, version not settled)",
+      "purl": "pkg:pypi/pyopenssl",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "docker/base-deps/requirements.in",
+            "line": 10,
+            "symbol": "pyopenssl",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "python/requirements.txt",
+            "line": 58,
+            "symbol": "pyopenssl",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "python/requirements/cloud-requirements.txt",
+            "line": 7,
+            "symbol": "pyopenssl",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "release/requirements_windows.in",
+            "line": 22,
+            "symbol": "pyopenssl",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pyOpenSSL"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pyopenssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/pyopenssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-rsa-4.7.2",
+      "name": "Python-RSA 4.7.2 (PyPI package rsa)",
+      "version": "4.7.2",
+      "purl": "pkg:pypi/rsa@4.7.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/requirements_compiled.txt",
+            "line": 2102,
+            "symbol": "rsa",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "python/requirements_compiled_py3.14.txt",
+            "line": 1926,
+            "symbol": "rsa",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "release/ray_release/byod/requirements_ml_byod_3.10.txt",
+            "line": 3593,
+            "symbol": "rsa",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Python-RSA"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "rsa"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/rsa@4.7.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-rsa-4.9",
+      "name": "Python-RSA 4.9 (PyPI package rsa)",
+      "version": "4.9",
+      "purl": "pkg:pypi/rsa@4.9",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "release/requirements_py310.txt",
+            "line": 2260,
+            "symbol": "rsa",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Python-RSA"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "rsa"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/rsa@4.9"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/d89cc1ee28638c0f5c4964f92f8b205d",
+      "name": "TLS 1.3 settings: Istio, istio.md",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/source/kuberay/ecosystem/istio.md",
+            "line": 52,
+            "symbol": "Istio"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "meshMTLS, line 51"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Istio"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/e5990614ce170957a95bdd5fe1742e9d",
+      "name": "TLS settings: TLS settings, test_kafka.py",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/data/tests/datasource/test_kafka.py",
+            "line": 236,
+            "symbol": "TLS settings"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "HIGH:!aNULL"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList.excluded",
+          "value": "aNULL"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList.selectors",
+          "value": "HIGH"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "chosen by the TLS library from the keywords of the cipher list"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "TLS settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "no setting for the versions was found in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/0923f167f9f1203b43456113ea9e2b4a",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:0923f167f9f1203b43456113ea9e2b4a71ec77c0ac6096ba851765e57c85db13",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "0923f167f9f1203b43456113ea9e2b4a71ec77c0ac6096ba851765e57c85db13"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/source/cluster/kubernetes/configs/static-ray-cluster.tls.yaml!/embedded-pem-1",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "8"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/73a473926178f6f32b4ecbf9682e4c5b",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:73a473926178f6f32b4ecbf9682e4c5bf97e6daa2d849f82ba065c3a6c44911e",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "73a473926178f6f32b4ecbf9682e4c5bf97e6daa2d849f82ba065c3a6c44911e"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/serve/tests/test_certs/ca.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/server.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "python/ray/serve/tests/test_certs/server.csr",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE REQUEST"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/8f4c93400ac1e0fac5a6c6f07eba1b28",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:8f4c93400ac1e0fac5a6c6f07eba1b283da92a804a0e3886c65695e4c72f447d",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "8f4c93400ac1e0fac5a6c6f07eba1b283da92a804a0e3886c65695e4c72f447d"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/tests/tls/redis.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/e028bc32e5c05d9025caa4c593cf696c",
+      "name": "RSA-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:e028bc32e5c05d9025caa4c593cf696c8532c4c718b99415fb900ff3c77599d5",
+          "algorithmRef": "crypto/algorithm/rsa-4096",
+          "size": 4096,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "e028bc32e5c05d9025caa4c593cf696c8532c4c718b99415fb900ff3c77599d5"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-4096"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "python/ray/tests/tls/ca.crt",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/algorithm/ffdh-2048",
+        "crypto/certificate/24bfed5dc792be7f45f9caef58c2d754",
+        "crypto/certificate/2bff40458b1e857441bb363daa30c177",
+        "crypto/certificate/8e79489dc9a508c32bfc2f96b300e33e",
+        "crypto/code/blake2b-64",
+        "crypto/code/ed25519",
+        "crypto/code/md5",
+        "crypto/code/rsa",
+        "crypto/code/rsa-2048",
+        "crypto/code/rsa-4096",
+        "crypto/code/sha-1",
+        "crypto/code/sha-256",
+        "crypto/code/shake128",
+        "crypto/code/ssh",
+        "crypto/code/tls",
+        "crypto/code/tls-1.2",
+        "crypto/library/npm-node-forge-1.3.1",
+        "crypto/library/npm-selfsigned-2.1.1",
+        "crypto/library/pypi-argon2-cffi-25.1.0",
+        "crypto/library/pypi-argon2-cffi-bindings-25.1.0",
+        "crypto/library/pypi-cryptography-42.0.5",
+        "crypto/library/pypi-cryptography-44.0.3",
+        "crypto/library/pypi-cryptography-47.0.0",
+        "crypto/library/pypi-cryptography-asked---44.0.3-c8b31b69e59a",
+        "crypto/library/pypi-cryptography-open",
+        "crypto/library/pypi-itsdangerous-2.1.2",
+        "crypto/library/pypi-itsdangerous-2.2.0",
+        "crypto/library/pypi-joserfc-1.5.0",
+        "crypto/library/pypi-jwcrypto-1.5.7",
+        "crypto/library/pypi-paramiko-open",
+        "crypto/library/pypi-pyjwt-2.12.1",
+        "crypto/library/pypi-pyjwt-2.8.0",
+        "crypto/library/pypi-pyopenssl-25.0.0",
+        "crypto/library/pypi-pyopenssl-25.1.0",
+        "crypto/library/pypi-pyopenssl-26.2.0",
+        "crypto/library/pypi-pyopenssl-asked---25.0.0-fa084e3edd51",
+        "crypto/library/pypi-pyopenssl-open",
+        "crypto/library/pypi-rsa-4.7.2",
+        "crypto/library/pypi-rsa-4.9",
+        "crypto/protocol/tls/d89cc1ee28638c0f5c4964f92f8b205d",
+        "crypto/protocol/tls/e5990614ce170957a95bdd5fe1742e9d"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/1e6361dc6b2cd9583863dc73bb054b98",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+        "crypto/public-key/e028bc32e5c05d9025caa4c593cf696c"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/24bfed5dc792be7f45f9caef58c2d754",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/certificate/1e6361dc6b2cd9583863dc73bb054b98",
+        "crypto/public-key/8f4c93400ac1e0fac5a6c6f07eba1b28"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/2bff40458b1e857441bb363daa30c177",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+        "crypto/public-key/0923f167f9f1203b43456113ea9e2b4a"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/8e79489dc9a508c32bfc2f96b300e33e",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+        "crypto/public-key/73a473926178f6f32b4ecbf9682e4c5b"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/0923f167f9f1203b43456113ea9e2b4a",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/73a473926178f6f32b4ecbf9682e4c5b",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/8f4c93400ac1e0fac5a6c6f07eba1b28",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/e028bc32e5c05d9025caa4c593cf696c",
+      "dependsOn": [
+        "crypto/algorithm/rsa-4096"
+      ]
+    }
+  ]
+}

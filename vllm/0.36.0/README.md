@@ -40,7 +40,8 @@ npx qnsqy-cbom scan vllm --target-name vLLM --target-version 0.36.0 --output vll
 
 | Library | Version | Where |
 |---|---|---|
-| blake3 | 1.8.5 | [rust/Cargo.lock:460](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/rust/Cargo.lock#L460) |
+| blake3 (crates.io) | 1.8.5 | [rust/Cargo.lock:460](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/rust/Cargo.lock#L460) |
+| blake3 (PyPI) | not named there | [requirements/common.txt:10](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/requirements/common.txt#L10) |
 | chacha20 | 0.10.2 | [rust/Cargo.lock:604](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/rust/Cargo.lock#L604) |
 | hmac | 0.12.1 | [rust/Cargo.lock:1705](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/rust/Cargo.lock#L1705) |
 | native-tls | 0.2.18 | [rust/Cargo.lock:2645](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/rust/Cargo.lock#L2645) |

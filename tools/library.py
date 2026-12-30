@@ -32,9 +32,9 @@ SHA256 = re.compile(r'[0-9a-f]{64}')
 DATE = re.compile(r'20[0-9]{2}-[01][0-9]-[0-3][0-9]')
 VERSION = r'[0-9]{1,9}(\.[0-9]{1,9}){0,4}'
 
-FIELDS = {'key', 'name', 'about', 'what', 'repo', 'find', 'tag', 'version', 'branch', 'folder', 'package', 'images', 'deep', 'ignore', 'tests'}
+FIELDS = {'key', 'name', 'about', 'what', 'repo', 'find', 'tag', 'version', 'branch', 'folder', 'package', 'unpack', 'images', 'deep', 'ignore', 'tests'}
 IMAGE_FIELDS = {'key', 'name', 'image', 'repo', 'tag', 'version'}
-FACTS = {'version', 'repo', 'tag', 'branch', 'commit', 'date', 'made', 'tool', 'folder', 'package', 'images', 'sha256', 'deep', 'ignore', 'tests'}
+FACTS = {'version', 'repo', 'tag', 'branch', 'commit', 'date', 'made', 'tool', 'folder', 'package', 'unpack', 'images', 'sha256', 'deep', 'ignore', 'tests'}
 IMAGE_FACTS = {'key', 'name', 'version', 'image', 'sha256', 'date'}
 
 # Places that the tables of a page leave out: tests, examples, documentation, the scripts around a project.
@@ -73,6 +73,7 @@ def load():
         elif p.get('tag', '').count('{version}') != 1: raise Stop(f'{key}: tag holds {{version}} once')
         if sum(k in p for k in ('folder', 'package', 'images')) > 1: raise Stop(f'{key}: only one of folder, package and images')
         if p.get('find') == 'branch' and ('package' in p or 'images' in p): raise Stop(f'{key}: a package or an image has a version')
+        if 'unpack' in p and 'package' not in p: raise Stop(f'{key}: only a package is unpacked')
         for i in p.get('images', []):
             fit(KEY, i.get('key'), key + ': the key of an image')
             if set(i) - IMAGE_FIELDS or not i.get('name') or ('repo' in i) != ('tag' in i): raise Stop(f'{key}: an image with a field that is not known, or that lacks one')
@@ -222,7 +223,10 @@ def fetch(p, version, ref, work):
         digest = download(f"{address(p['repo'])}/releases/download/{ref}/{name}", work / name, 2000 * MEGABYTE)
         said = {a['name']: a.get('digest') for a in release['assets']}.get(name)
         if said and said != 'sha256:' + digest: raise Stop('the package is not the one that the release names')
-        return work, name, {**facts, 'package': name, 'sha256': digest, 'date': fit(DATE, release['published_at'][:10], 'the date')}
+        facts |= {'package': name, 'sha256': digest, 'date': fit(DATE, release['published_at'][:10], 'the date')}
+        if not p.get('unpack'): return work, name, facts
+        unpack(work / name, work / 'unpacked' / p['key'])
+        return work / 'unpacked', p['key'], {**facts, 'unpack': True}
     name = p['repo'].split('/')[1]
     at = work / name
     git('init', '-q', '--', str(at))
@@ -240,6 +244,17 @@ def fetch(p, version, ref, work):
     if 'folder' not in p: return work, name, facts
     if not (at / p['folder']).is_dir() or not (at / p['folder']).resolve().is_relative_to(at.resolve()): raise Stop('the folder to scan is not there')
     return at, p['folder'], {**facts, 'folder': p['folder']}
+
+
+def unpack(archive, to, most=8000 * MEGABYTE):
+    """Unpacks a tar archive. Nothing gets out of the folder TO: no path, no link and no device of it."""
+    to.mkdir(parents=True)
+    with tarfile.open(archive) as tar:
+        for n, member in enumerate(tar):
+            most -= member.size
+            if n >= 100_000 or most < 0: raise Stop('the package holds too much')
+            try: tar.extract(member, to, filter='data')
+            except tarfile.FilterError: raise Stop('a file of the package would get out of its folder')
 
 
 def fetch_image(i, version, work):
@@ -376,6 +391,9 @@ def look(text, name, version, facts, tool):
     if doc.get('bomFormat') != 'CycloneDX' or (made['name'], made['version'], made['hashes'][0]['content']) != ('qnsqy-cbom', facts['tool'], tool['program'] if facts['tool'] == tool['version'] else made['hashes'][0]['content']):
         raise Stop('the list was not made by the released program')
     if (what['name'], what['version']) != (name, version): raise Stop('the list is of another project or version')
+    # In a source it is an archive among the tests that is too large. A package or an image would lack a part of itself.
+    if 'commit' not in facts and any((q['name'], q['value']) == ('qnsqy-cbom:scan.limitReached', 'archive-bytes') for q in doc['metadata'].get('properties', [])):
+        raise Stop('the program did not read all of it, because it is too large for an archive')
     return doc
 
 
@@ -470,7 +488,7 @@ def inside(facts): return 'package' in facts
 
 
 # The archives that a package or an image is made of say nothing to a reader.
-WRAPPING = re.compile(r'^[^!/]+(?:!/(?:content|data\.tar(?:\.\w+)?|[0-9a-f]{64}(?:/layer)?(?:\.tar)?|blobs/sha256/[0-9a-f]{64}))*!/(?:\./)?')
+WRAPPING = re.compile(r'^(?:([^!/]+)\.\w+!/\1|[^!/]+)(?:!/(?:content|data\.tar(?:\.\w+)?|[0-9a-f]{64}(?:/layer)?(?:\.tar)?|blobs/sha256/[0-9a-f]{64}))*!/(?:\./)?')
 
 
 # Where a block stands inside a program. The number is another one after every build.
@@ -507,7 +525,9 @@ class Places:
         if path.startswith('/') or {'.', '..'} & set(path.split('/')): return name
         return f"[{name}]({address(self.facts['repo'])}/blob/{self.facts['commit']}/{urllib.parse.quote(path, errors='replace')}{f'#L{line}' if line else ''})"
 
-    def cell(self, places, most=3):
+    def cell(self, places):
+        # The programs of a package are few, and a reader looks for the one in use.
+        most = 5 if inside(self.facts) else 3
         return '<br>'.join(map(self.show, places[:most])) + (f'<br>and {len(places) - most} more' if len(places) > most else '')
 
 
@@ -520,11 +540,27 @@ def table(title, head, rows, most=300, mark='##'):
 ASKED = re.compile(r'(.+?)(?: ([<>=~^!*\d].*?|v\d.*?))? \([^()]*, (asked for|version not settled)\)')
 
 
-def label(c):
-    """How the tables name an entry: (kind, name, what tells two of the same name apart). None when they do not show it."""
+PACKED = re.compile(r'.* \((?:\w+ package )?([^(),]+)(?:, (?:asked for|version not settled))?\)')
+
+
+def twins(*docs):
+    """The names of libraries that more than one package goes by, such as "Bouncy Castle for Java", or "bcrypt" on npm and on PyPI."""
+    packages = collections.defaultdict(set)
+    for c in (c for doc in docs for c in doc['components']):
+        if (what := label(c)) and what[0] == 'library' and (m := PACKED.fullmatch(c['name'])): packages[what[1]].add(m[1])
+    return {name for name, several in packages.items() if len(several) > 1}
+
+
+def label(c, several=()):
+    """How the tables name an entry: (kind, name, what tells two of the same name apart). None when they do not show it.
+    A library whose name is one of "several" gets the name of its package, too."""
     name, version = c['name'], c.get('version') or ''
-    if kind(c) == 'library' and version: return 'library', re.sub(r' \(.*\)$', '', name).removesuffix(' ' + version).strip(), version, ''
-    if kind(c) == 'library' and (m := ASKED.fullmatch(name)): return 'library', m[1], f'{m[2]} ({m[3]})' if m[2] else 'not named there', 'asked for'
+    if kind(c) == 'library':
+        if version: short, shown, asked = re.sub(r' \(.*\)$', '', name).removesuffix(' ' + version).strip(), version, ''
+        elif m := ASKED.fullmatch(name): short, shown, asked = m[1], f'{m[2]} ({m[3]})' if m[2] else 'not named there', 'asked for'
+        else: return None
+        if short in several and (m := PACKED.fullmatch(name)): short += f' ({m[1]})'
+        return 'library', short, shown, asked
     if kind(c) == 'algorithm' and not name.startswith('Unknown'): return 'algorithm', name, ''
     if kind(c) == 'protocol':
         m = re.match(r'^(\S+)(?: ([\d.]+))? settings: (.+?)(?:, [^,]+)?$', name)
@@ -532,9 +568,9 @@ def label(c):
     return None
 
 
-def libraries_of(places, doc):
+def libraries_of(places, doc, several):
     """The libraries of a list outside of tests, with their places. One that is only asked for counts when no file settles its version."""
-    found = [(what, real) for c in doc['components'] if (what := label(c)) and what[0] == 'library' and (real := places.real(c))]
+    found = [(what, real) for c in doc['components'] if (what := label(c, several)) and what[0] == 'library' and (real := places.real(c))]
     settled = {what[1] for what, _ in found if not what[3]}
     return [(what, real) for what, real in found if not what[3] or what[1] not in settled]
 
@@ -567,12 +603,12 @@ SETTINGS = {'tls.groups': 'groups', 'tls.cipherList': 'cipher suites', 'tls.ciph
 
 class View:
     """What a page shows of one list, by name, for the comparison of two versions."""
-    def __init__(self, p, facts, doc, touched):
+    def __init__(self, p, facts, doc, touched, several):
         self.places = Places(p, facts)
         self.names, self.found, self.versions, self.settings = set(), collections.defaultdict(list), collections.defaultdict(set), collections.defaultdict(dict)
-        for what, _ in libraries_of(self.places, doc): self.versions[what[:2]].add(what[2])
+        for what, _ in libraries_of(self.places, doc, several): self.versions[what[:2]].add(what[2])
         for c in doc['components']:
-            what = label(c)
+            what = label(c, several)
             if not what: continue
             name = what[:2] if what[0] == 'library' else what
             real = self.places.real(c)
@@ -582,7 +618,7 @@ class View:
                 for q in c.get('properties', []):
                     word = SETTINGS.get(q['name'].removeprefix('qnsqy-cbom:'))
                     if word: self.settings[what[1], word, self.places.file(real[0])].setdefault(', '.join(re.split(r'\s*[|:,]\s*', q['value'])), real[0])
-        self.touched = {name for c in doc['components'] if c['bom-ref'] in touched and (name := label(c))}
+        self.touched = {name for c in doc['components'] if c['bom-ref'] in touched and (name := label(c, several))}
 
     def files(self, name): return {self.places.file(o) for o in self.found.get(name, [])}
 
@@ -603,7 +639,8 @@ def changes(p, before, now, program):
     """What is different from the list before: algorithms that are new or gone, other versions of libraries, other settings.
     Tests, and entries that only stand in other places, are left out."""
     touched = compared(p, before, now, program)
-    old, new = (View(p, facts, docs[p['key']], touched) for _, facts, docs in (before, now))
+    several = twins(before[2][p['key']], now[2][p['key']])
+    old, new = (View(p, facts, docs[p['key']], touched, several) for _, facts, docs in (before, now))
     names = sorted(old.touched | new.touched, key=lambda n: (n[1].lower(), n))
     def those(sort, there, not_there): return [n for n in names if n[0] == sort and there.found.get(n) and not not_there.found.get(n)]
     def shown(n): return plain(n[1]) + (f' {plain(n[2])}'.rstrip() + f', {plain(n[3] or "code")}' if n[0] == 'protocol' else '')
@@ -745,6 +782,7 @@ def page(p, facts, docs, change=''):
     if 'package' in facts:
         of = f"the package `{facts['package']}` of {link}{', ' + p['about'] if 'about' in p else ''} (SHA-256 `{facts['sha256']}`)"
         get, target = f"curl -LO {address(facts['repo'])}/releases/download/{facts['tag']}/{facts['package']}", facts['package']
+        if 'unpack' in facts: get, target = f"{get}\nmkdir {key}\ntar -xf {facts['package']} -C {key}", key
     else:
         name = facts['repo'].split('/')[1]
         of = f"{p.get('what', 'the source')} of {link} " + (f"(`{facts['branch']}`, {day(datetime.date.fromisoformat(facts['date']))})" if 'branch' in facts else version)
@@ -757,7 +795,7 @@ def page(p, facts, docs, change=''):
     algorithms = collections.defaultdict(list)
     for what, c in entries['algorithm']: algorithms[what[1]].append(c)
     algorithms = sorted(((plain(n), where.cell(where.real(*cs))) for n, cs in algorithms.items() if where.real(*cs)), key=lambda r: r[0].lower())
-    libraries = [(plain(what[1]), plain(what[2]), where.cell(real)) for what, real in sorted(libraries_of(where, doc), key=lambda r: r[0][1].lower())]
+    libraries = [(plain(what[1]), plain(what[2]), where.cell(real)) for what, real in sorted(libraries_of(where, doc, twins(doc)), key=lambda r: r[0][1].lower())]
     settings = collections.defaultdict(set)
     for what, c in entries['protocol']:
         real = where.real(c)
@@ -775,12 +813,14 @@ def page(p, facts, docs, change=''):
         of_it = c['cryptoProperties']['certificateProperties']
         said = {a['type']: names.get(a['ref'], '') for a in of_it.get('relatedCryptographicAssets', []) if a.get('ref')}
         certificates.append((plain(re.sub(r'.*\bCN=', '', c['name'])), plain(said.get('publicKey', '').removesuffix(' public key')), plain(said.get('algorithm', '')), plain(of_it.get('notValidAfter', '')[:10]), where.cell(where.real(c))))
+    silent = sum(q['name'] == 'qnsqy-cbom:scan.notUnderstoodPath' and 'only fixed tables tell' in q['value'] for q in doc['metadata'].get('properties', []))
+    note = f'\nPrograms in it that name none of their cryptographic functions: {silent}. The tool finds in them only algorithms with fixed numbers of their own, such as SHA-256, so they can hold more than the list says.\n' if silent and inside(facts) else ''
     return f"""# {p['name']}{'' if 'branch' in facts else ' ' + version}
 
 The cryptography in {of}, listed with [qnsqy-cbom]({TOOL}) {facts['tool']} on {day(made)}.
 
 **[{key}.cbom.json]({key}.cbom.json)** is the list as a CycloneDX {plain(doc['specVersion'])} file.{'' if inside(facts) else ' The tables below leave out tests.'}
-
+{note}
 Make it yourself:
 
 ```
@@ -800,11 +840,13 @@ def front(table):
     have = {p['key']: lists(p['key']) for p in table['projects']}
     older = any(len(x) > 1 for x in have.values())
     rows, names = [], collections.Counter(p['name'] for p in table['projects'])
-    for p in sorted(table['projects'], key=lambda p: (p['name'].lower(), 'images' in p)):
+    for p in sorted(table['projects'], key=lambda p: (p['name'].lower(), 'images' in p, 'package' in p)):
         if not have[p['key']]: continue
         (folder, facts), *rest = have[p['key']]
         at = f"{p['key']}/{folder.name}"
-        rows.append(f"| [{p['name']}{', container image' if names[p['name']] > 1 and 'images' in p else ''}]({at}) | {version_shown(facts)} | {'<br>'.join(f'[{key}.cbom.json]({at}/{key}.cbom.json)' for key, _, _ in files(p, facts))} |" + (' ' + '<br>'.join(f"[{version_shown(f)}]({p['key']}/{d.name})" for d, f in rest) + ' |' if older else '') + '\n')
+        # The first row of a project is its source. A second one says what it is.
+        sort = ', container image' if 'images' in p else ', package of the release' if 'package' in p else ''
+        rows.append(f"| [{p['name']}{sort if names[p['name']] > 1 else ''}]({at}) | {version_shown(facts)} | {'<br>'.join(f'[{key}.cbom.json]({at}/{key}.cbom.json)' for key, _, _ in files(p, facts))} |" + (' ' + '<br>'.join(f"[{version_shown(f)}]({p['key']}/{d.name})" for d, f in rest) + ' |' if older else '') + '\n')
     return f"""# CBOM examples
 
 Lists of the cryptography inside open-source projects: algorithms, certificates, public keys, TLS settings and libraries, each with its place in the code. Such a list is called a Cryptography Bill of Materials (CBOM).

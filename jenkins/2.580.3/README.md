@@ -37,8 +37,8 @@ npx qnsqy-cbom scan jenkins --target-name Jenkins --target-version 2.580.3 --out
 
 | Library | Version | Where |
 |---|---|---|
-| Apache MINA SSHD | 2.19.0 | [cli/pom.xml:44](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/cli/pom.xml#L44) |
-| Apache MINA SSHD | 2.19.0 | [cli/pom.xml:50](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/cli/pom.xml#L50) |
+| Apache MINA SSHD (org.apache.sshd:sshd-common) | 2.19.0 | [cli/pom.xml:44](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/cli/pom.xml#L44) |
+| Apache MINA SSHD (org.apache.sshd:sshd-core) | 2.19.0 | [cli/pom.xml:50](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/cli/pom.xml#L50) |
 | Bouncy Castle for Java | 1.85.2 | [cli/pom.xml:56](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/cli/pom.xml#L56) |
 
 See [about these files](../../README.md#about-these-files).

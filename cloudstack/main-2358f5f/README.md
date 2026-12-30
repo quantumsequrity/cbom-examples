@@ -74,9 +74,9 @@ npx qnsqy-cbom scan cloudstack --target-name "Apache CloudStack" --target-versio
 
 | Library | Version | Where |
 |---|---|---|
-| Bouncy Castle for Java | 1.83 | [pom.xml:605](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/pom.xml#L605) |
-| Bouncy Castle for Java | 1.83 | [pom.xml:610](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/pom.xml#L610) |
-| Bouncy Castle for Java | 1.83 | [pom.xml:615](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/pom.xml#L615) |
+| Bouncy Castle for Java (org.bouncycastle:bcpkix-jdk18on) | 1.83 | [pom.xml:605](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/pom.xml#L605) |
+| Bouncy Castle for Java (org.bouncycastle:bcprov-jdk18on) | 1.83 | [pom.xml:610](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/pom.xml#L610) |
+| Bouncy Castle for Java (org.bouncycastle:bctls-jdk18on) | 1.83 | [pom.xml:615](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/pom.xml#L615) |
 | browserify-aes | 1.2.0 | [ui/package-lock.json:6857](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/ui/package-lock.json#L6857) |
 | browserify-cipher | 1.0.1 | [ui/package-lock.json:6870](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/ui/package-lock.json#L6870) |
 | browserify-des | 1.0.2 | [ui/package-lock.json:6880](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/ui/package-lock.json#L6880) |

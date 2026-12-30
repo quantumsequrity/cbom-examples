@@ -66,6 +66,14 @@
       "deep": true
     },
     {
+      "key": "chroma",
+      "name": "Chroma",
+      "repo": "chroma-core/chroma",
+      "find": "release",
+      "tag": "{version}",
+      "tests": "{usual}|(^|/)\\.yarn/"
+    },
+    {
       "key": "cloudstack",
       "name": "Apache CloudStack",
       "repo": "apache/cloudstack",
@@ -90,6 +98,37 @@
       "find": "release",
       "tag": "v{version}",
       "version": "\\d+\\.\\d+\\.\\d+"
+    },
+    {
+      "key": "cosign",
+      "name": "Cosign",
+      "repo": "sigstore/cosign",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^specs/"
+    },
+    {
+      "key": "databend",
+      "name": "Databend",
+      "repo": "databendlabs/databend",
+      "find": "release",
+      "tag": "v{version}-nightly"
+    },
+    {
+      "key": "databend-programs",
+      "name": "Databend",
+      "about": "data warehouse",
+      "repo": "databendlabs/databend",
+      "find": "release",
+      "tag": "v{version}-nightly",
+      "package": "databend-v{version}-nightly-x86_64-unknown-linux-gnu.tar.gz"
+    },
+    {
+      "key": "dex",
+      "name": "Dex",
+      "repo": "dexidp/dex",
+      "find": "release",
+      "tag": "v{version}"
     },
     {
       "key": "envoy",
@@ -240,6 +279,20 @@
       "tests": "{usual}|testcerts"
     },
     {
+      "key": "lego",
+      "name": "Lego",
+      "repo": "go-acme/lego",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "linkerd",
+      "name": "Linkerd",
+      "repo": "linkerd/linkerd2",
+      "find": "tag",
+      "tag": "version-{version}"
+    },
+    {
       "key": "litellm",
       "name": "LiteLLM",
       "about": "LLM gateway",
@@ -285,6 +338,16 @@
       "find": "release",
       "tag": "v{version}",
       "tests": "{usual}|^server/build/docker/|^server/docker-compose|\\.github/|\\.spec\\."
+    },
+    {
+      "key": "moby",
+      "name": "Moby",
+      "repo": "moby/moby",
+      "find": "release",
+      "tag": "docker-v{version}",
+      "ignore": [
+        "**/vendor/**"
+      ]
     },
     {
       "key": "mosquitto",
@@ -392,6 +455,13 @@
       "tests": "{usual}|testutil"
     },
     {
+      "key": "qdrant",
+      "name": "Qdrant",
+      "repo": "qdrant/qdrant",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
       "key": "rabbitmq",
       "name": "RabbitMQ",
       "repo": "rabbitmq/rabbitmq-server",
@@ -421,6 +491,21 @@
       ]
     },
     {
+      "key": "rancher",
+      "name": "Rancher",
+      "repo": "rancher/rancher",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "ray",
+      "name": "Ray",
+      "repo": "ray-project/ray",
+      "find": "release",
+      "tag": "ray-{version}",
+      "tests": "{usual}|^(doc|ci|release)/"
+    },
+    {
       "key": "redis",
       "name": "Redis",
       "repo": "redis/redis",
@@ -436,6 +521,13 @@
       "repo": "rustdesk/rustdesk",
       "find": "release",
       "tag": "{version}"
+    },
+    {
+      "key": "step-ca",
+      "name": "step-ca",
+      "repo": "smallstep/certificates",
+      "find": "release",
+      "tag": "v{version}"
     },
     {
       "key": "synapse",
@@ -505,6 +597,13 @@
       "find": "release",
       "tag": "v{version}",
       "tests": "{usual}|^\\.buildkite/"
+    },
+    {
+      "key": "weaviate",
+      "name": "Weaviate",
+      "repo": "weaviate/weaviate",
+      "find": "release",
+      "tag": "v{version}"
     },
     {
       "key": "zulip",
