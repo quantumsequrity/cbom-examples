@@ -1,0 +1,110 @@
+# Looks every night for newer versions of the projects in projects.json, makes their lists, and puts them on the
+# branch "nightly". A person looks at that branch before anything of it comes into "main".
+#
+# The code, tags and file names of other projects can hold anything. So nothing of theirs is run, a job that touches
+# them has no right to write, their names reach a command only through the environment, and only cleaned lists that
+# passed every check leave such a job.
+name: Newer versions
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+    inputs:
+      project:
+        description: The key of one project. Empty means all
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: nightly
+
+jobs:
+  find:
+    name: Find newer versions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      due: ${{ steps.newer.outputs.due }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I tools/test_library.py
+      - id: newer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ inputs.project }}
+        run: python3 -I tools/library.py newer --matrix "$GITHUB_OUTPUT" ${PROJECT:+"$PROJECT"}
+
+  scan:
+    name: Scan ${{ matrix.key }}
+    needs: find
+    if: needs.find.outputs.due != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      # One project that fails stops only itself.
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(needs.find.outputs.due) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ matrix.key }}
+          REF: ${{ matrix.ref }}
+        run: python3 -I tools/library.py one "$KEY" --ref "$REF" --out "$RUNNER_TEMP/lists"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: list-${{ matrix.key }}
+          path: ${{ runner.temp }}/lists
+          if-no-files-found: error
+          retention-days: 3
+
+  collect:
+    name: Put the lists on the branch nightly
+    needs: [find, scan]
+    if: ${{ !cancelled() && needs.find.result == 'success' && needs.find.outputs.due != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      CYCLONEDX_CLI: '0.33.1'
+      CYCLONEDX_CLI_SHA256: bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: list-*
+          path: ${{ runner.temp }}/lists
+      - name: Load cyclonedx-cli
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/cyclonedx" "https://github.com/CycloneDX/cyclonedx-cli/releases/download/v$CYCLONEDX_CLI/cyclonedx-linux-x64"
+          echo "$CYCLONEDX_CLI_SHA256  $RUNNER_TEMP/cyclonedx" | sha256sum --check --quiet
+          chmod +x "$RUNNER_TEMP/cyclonedx"
+      - name: Check every list again and write the pages
+        run: |
+          python3 -I tools/library.py take "$RUNNER_TEMP/lists" --also "$RUNNER_TEMP/cyclonedx"
+          python3 -I tools/library.py pages
+      - name: Push to the branch nightly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add --all
+          if git diff --cached --quiet; then echo 'Nothing is new.'; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --message 'Lists of newer versions'
+          gh auth setup-git
+          git push --quiet --force origin HEAD:refs/heads/nightly

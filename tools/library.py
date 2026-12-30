@@ -1,0 +1,950 @@
+#!/usr/bin/env python3
+"""library.py: makes the lists and the pages of this library.
+
+  python3 -I tools/library.py newer          which projects have a version that the library lacks
+  python3 -I tools/library.py one harbor     one project from start to end: find the newest version, fetch it, scan it,
+                                             leave out what does not belong in a public list, check it, write its page
+  python3 -I tools/library.py take FOLDER    take in the lists that "one --out FOLDER" has made, each one checked again
+  python3 -I tools/library.py pages          write every page and the front page again
+  python3 -I tools/library.py check          check every list in the library
+
+The projects stand in projects.json, and tools/README.md explains its fields. Needs Python 3.12 or newer and git.
+
+Nothing of a scanned project is ever run. Its tags, its file names and the names in its certificates can hold anything,
+so each of them is looked at before it gets into a command, a path or a page, and none of them is ever printed."""
+import argparse, collections, concurrent.futures, datetime, hashlib, json, os, pathlib, re, shlex, subprocess, sys, tarfile, tempfile, time, traceback, unicodedata
+import urllib.parse, urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = 'https://github.com/'
+TOOL = SITE + 'quantumsequrity/qnsqy-cbom'
+MEGABYTE = 1024 * 1024
+
+# What a word may look like before it gets into a command, a path or an address.
+KEY = re.compile(r'[a-z0-9][a-z0-9-]{0,39}')
+REPO = re.compile(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}')
+WORD = re.compile(r'[A-Za-z0-9][A-Za-z0-9._+-]{0,99}')
+TAG = re.compile(r'[A-Za-z0-9][A-Za-z0-9._+-]{0,99}(/[A-Za-z0-9][A-Za-z0-9._+-]{0,99}){0,3}')
+FOLDER = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,99}(/[A-Za-z0-9][A-Za-z0-9._-]{0,99}){0,9}')
+IMAGE = re.compile(r'[a-z0-9][a-z0-9.-]{0,99}(/[a-z0-9][a-z0-9._-]{0,99}){1,5}:[A-Za-z0-9][A-Za-z0-9._-]{0,99}')
+COMMIT = re.compile(r'[0-9a-f]{40}')
+SHA256 = re.compile(r'[0-9a-f]{64}')
+DATE = re.compile(r'20[0-9]{2}-[01][0-9]-[0-3][0-9]')
+VERSION = r'[0-9]{1,9}(\.[0-9]{1,9}){0,4}'
+
+FIELDS = {'key', 'name', 'about', 'what', 'repo', 'find', 'tag', 'version', 'branch', 'folder', 'package', 'images', 'deep', 'ignore', 'tests'}
+IMAGE_FIELDS = {'key', 'name', 'image', 'repo', 'tag', 'version'}
+FACTS = {'version', 'repo', 'tag', 'branch', 'commit', 'date', 'made', 'tool', 'folder', 'package', 'images', 'sha256', 'deep', 'ignore', 'tests'}
+IMAGE_FACTS = {'key', 'name', 'version', 'image', 'sha256', 'date'}
+
+# Places that the tables of a page leave out: tests, examples, documentation, the scripts around a project.
+TESTS = r'(^|[/_.-])(tests?|testing|testdata|testsuite|test_fixtures|fixtures?|mocks?|samples?|examples?|e2e|fuzz|fuzzing|scripts|docs|proof|formal)([/_.-]|$)|\.spec\.\w+$|^\.github/'
+
+# A branch moves every day. A new list of it after this many days is enough.
+BRANCH_DAYS = 30
+
+
+class Stop(Exception):
+    """Why a project is left out, always in our own words: the log of the nightly run is public."""
+
+
+def fit(pattern, word, what):
+    """The word itself, when it has the form that is allowed."""
+    if not isinstance(word, str) or not pattern.fullmatch(word) or '..' in word:
+        raise Stop(f'{what} has a form that is not allowed')
+    return word
+
+
+def load():
+    """The table of projects, checked."""
+    table = json.loads((ROOT / 'projects.json').read_text(encoding='utf-8'))
+    fit(WORD, table['tool']['version'], 'the version of the program')
+    fit(SHA256, table['tool']['archive'], 'the SHA-256 of the archive')
+    fit(SHA256, table['tool']['program'], 'the SHA-256 of the program')
+    seen = {'tools'}
+    for p in table['projects']:
+        key = fit(KEY, p.get('key'), 'a key')
+        if key in seen: raise Stop(f'{key}: this key stands in the table twice, or is the name of a folder of ours')
+        seen.add(key)
+        if set(p) - FIELDS: raise Stop(f'{key}: a field that is not known')
+        fit(REPO, p.get('repo'), key + ': repo')
+        if p.get('find') == 'branch': fit(WORD, p.get('branch'), key + ': branch')
+        elif p.get('find') not in ('release', 'tag'): raise Stop(f'{key}: find is release, tag or branch')
+        elif p.get('tag', '').count('{version}') != 1: raise Stop(f'{key}: tag holds {{version}} once')
+        if sum(k in p for k in ('folder', 'package', 'images')) > 1: raise Stop(f'{key}: only one of folder, package and images')
+        if p.get('find') == 'branch' and ('package' in p or 'images' in p): raise Stop(f'{key}: a package or an image has a version')
+        for i in p.get('images', []):
+            fit(KEY, i.get('key'), key + ': the key of an image')
+            if set(i) - IMAGE_FIELDS or not i.get('name') or ('repo' in i) != ('tag' in i): raise Stop(f'{key}: an image with a field that is not known, or that lacks one')
+        if len({i['key'] for i in p.get('images', [])}) != len(p.get('images', [])): raise Stop(f'{key}: two images with the same key')
+        if 'folder' in p: fit(FOLDER, p['folder'], key + ': folder')
+        re.compile(p.get('version', VERSION)); tests_of(p)
+    return table
+
+
+def tests_of(p):
+    """Which paths of a project are tests: the usual ones, or its own pattern, in which {usual} stands for the usual ones."""
+    return re.compile(p.get('tests', '{usual}').replace('{usual}', TESTS), re.I)
+
+
+def project(table, key):
+    for p in table['projects']:
+        if p['key'] == key: return p
+    raise Stop('there is no project with this key in projects.json')
+
+
+def address(repo): return SITE + repo
+
+
+# ---------------------------------------------------------------- getting things
+
+def clean_env(home, **more):
+    """The surroundings of a program that we start: no settings, no sign-in and no secret of the caller."""
+    return {'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': str(home), 'LC_ALL': 'C.UTF-8', **more}
+
+
+def git(*args, cwd=None, seconds=900):
+    """Git without settings, hooks, large files (LFS) or questions. What it says is not shown."""
+    with tempfile.TemporaryDirectory() as home:
+        env = clean_env(home, GIT_TERMINAL_PROMPT='0', GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL='/dev/null', GIT_ALLOW_PROTOCOL='https', GIT_LFS_SKIP_SMUDGE='1')
+        try: r = subprocess.run(['git', '-c', 'core.hooksPath=/dev/null', *args], cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=seconds)
+        except subprocess.TimeoutExpired: raise Stop(f'git {args[0]} took more than {seconds} seconds')
+    if r.returncode: raise Stop(f'git {args[0]} ended with {r.returncode}')
+    return r.stdout.decode('utf-8', 'replace')
+
+
+def ask(url, **headers):
+    """An answer of a web server. A connection that breaks is tried three times."""
+    for wait in (3, 15, None):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'cbom-examples', **headers}), timeout=30)
+        except OSError as e:
+            if wait is None or getattr(e, 'code', 500) < 500: raise Stop(f'the server did not give what was asked for ({getattr(e, "code", type(e).__name__)})')
+        time.sleep(wait)
+
+
+def api(path):
+    """An answer of GitHub's API. A token in GH_TOKEN allows more questions in an hour; it is not needed."""
+    token = os.environ.get('GH_TOKEN')
+    with ask('https://api.github.com/' + path, Accept='application/vnd.github+json', **({'Authorization': 'Bearer ' + token} if token else {})) as r:
+        return json.load(r)
+
+
+def download(url, to, most):
+    """Loads a file and gives its SHA-256."""
+    h, size = hashlib.sha256(), 0
+    with ask(url) as r, open(to, 'wb') as f:
+        while part := r.read(MEGABYTE):
+            size += len(part)
+            if size > most: raise Stop(f'a file of more than {most // MEGABYTE} MB')
+            h.update(part); f.write(part)
+    return h.hexdigest()
+
+
+def released_program(tool, folder):
+    """The released program for Linux on x86-64, checked against the two SHA-256 in projects.json."""
+    if sys.platform != 'linux' or os.uname().machine != 'x86_64': raise Stop('on this system: name the program with --tool')
+    name = f"qnsqy-cbom-{tool['version']}-linux-x86_64"
+    archive, program = folder / 'archive.tar.gz', folder / 'qnsqy-cbom'
+    if download(f"{TOOL}/releases/download/v{tool['version']}/{name}.tar.gz", archive, 100 * MEGABYTE) != tool['archive']:
+        raise Stop('the archive of the program is not the one that projects.json names')
+    with tarfile.open(archive) as t: data = t.extractfile(f'{name}/qnsqy-cbom').read()
+    if hashlib.sha256(data).hexdigest() != tool['program']: raise Stop('the program is not the one that projects.json names')
+    program.write_bytes(data); program.chmod(0o755)
+    return program
+
+
+# ---------------------------------------------------------------- which version
+
+def number(version): return [int(x) for x in re.findall('[0-9]+', version)]
+
+
+def version_of(p, tag):
+    """The version that a tag of this project stands for, with dots also where the tag has "_". None when the tag is of another kind."""
+    before, after = p['tag'].split('{version}')
+    if not isinstance(tag, str) or not TAG.fullmatch(tag) or '..' in tag: return None
+    if not tag.startswith(before) or not tag.endswith(after) or len(tag) <= len(before) + len(after): return None
+    version = tag[len(before):len(tag) - len(after)]
+    return version.replace('_', '.') if re.fullmatch(p.get('version', VERSION), version) and WORD.fullmatch(version) else None
+
+
+def newest(p):
+    """The newest version of a project and where it is: a tag, or the commit of a branch."""
+    if p['find'] == 'branch':
+        commit = fit(COMMIT, git('ls-remote', '--', address(p['repo']), 'refs/heads/' + p['branch']).split('\t')[0], 'the commit')
+        return f"{p['branch']}-{commit[:7]}", commit
+    if p['find'] == 'release':
+        tags = [r['tag_name'] for r in api(f"repos/{p['repo']}/releases?per_page=100") if not r['draft'] and not r['prerelease']]
+    else:
+        tags = [row.split('\t')[1].removeprefix('refs/tags/') for row in git('ls-remote', '--tags', '--refs', '--', address(p['repo'])).splitlines() if '\t' in row]
+    found = {version_of(p, t): t for t in tags}
+    found.pop(None, None)
+    if not found: raise Stop('no ' + p['find'] + ' that fits the table')
+    best = max(found, key=number)
+    return best, found[best]
+
+
+def lists(key, root=ROOT):
+    """What the library has of a project: folder and facts of each list, the newest first."""
+    have = []
+    for f in sorted((root / key).glob('*/source.json')): have.append((f.parent, json.loads(f.read_text(encoding='utf-8'))))
+    tags = sorted((x for x in have if 'tag' in x[1]), key=lambda x: number(x[1]['version']), reverse=True)
+    branches = sorted((x for x in have if 'tag' not in x[1]), key=lambda x: x[1]['date'], reverse=True)
+    late = branches and (not tags or branches[0][1]['date'] > tags[0][1]['date'])
+    return branches[:1] + tags + branches[1:] if late else tags + branches
+
+
+def lacking(p, tool, today):
+    """The newest version, when the library has no list of it or one that another version of the program made. Else None."""
+    version, ref = newest(p)
+    have = [facts for _, facts in lists(p['key'])]
+    for facts in have:
+        if facts['version'] == version: return None if facts['tool'] == tool['version'] else (version, ref)
+    if p['find'] == 'branch':
+        made = [datetime.date.fromisoformat(f['made']) for f in have if 'branch' in f]
+        if made and (today - max(made)).days < BRANCH_DAYS: return None
+    elif any(number(f['version']) > number(version) for f in have if 'tag' in f): return None
+    return version, ref
+
+
+# ---------------------------------------------------------------- fetch and scan
+
+def fetch(p, version, ref, work):
+    """Puts one version into WORK. Gives the folder to stand in, what to scan there, and the facts for its page."""
+    facts = {'version': version, 'repo': p['repo']}
+    if p['find'] == 'branch': facts['branch'] = p['branch']
+    else: facts['tag'] = ref
+    for k in ('deep', 'ignore'):
+        if p.get(k): facts[k] = p[k]
+    if 'package' in p:
+        name = fit(WORD, p['package'].replace('{version}', version), 'the name of the package')
+        release = api(f"repos/{p['repo']}/releases/tags/{ref}")
+        digest = download(f"{address(p['repo'])}/releases/download/{ref}/{name}", work / name, 2000 * MEGABYTE)
+        said = {a['name']: a.get('digest') for a in release['assets']}.get(name)
+        if said and said != 'sha256:' + digest: raise Stop('the package is not the one that the release names')
+        return work, name, {**facts, 'package': name, 'sha256': digest, 'date': fit(DATE, release['published_at'][:10], 'the date')}
+    name = p['repo'].split('/')[1]
+    at = work / name
+    git('init', '-q', '--', str(at))
+    git('remote', 'add', 'origin', address(p['repo']), cwd=at)
+    for wait in (3, 15, None):
+        try: git('fetch', '-q', '--depth', '1', '--no-tags', '--no-recurse-submodules', 'origin', ref if p['find'] == 'branch' else 'refs/tags/' + ref, cwd=at); break
+        except Stop:
+            if wait is None: raise
+        time.sleep(wait)
+    git('checkout', '-q', *(['-B', p['branch']] if p['find'] == 'branch' else ['--detach']), 'FETCH_HEAD', cwd=at)
+    commit = fit(COMMIT, git('rev-parse', 'HEAD', cwd=at).strip(), 'the commit')
+    if p['find'] == 'branch' and commit != ref: raise Stop('the branch gave another commit than the one asked for')
+    when = datetime.datetime.fromisoformat(git('show', '-s', '--format=%cI', 'HEAD', cwd=at).strip()).astimezone(datetime.timezone.utc)
+    facts |= {'commit': commit, 'date': when.date().isoformat()}
+    if 'folder' not in p: return work, name, facts
+    if not (at / p['folder']).is_dir() or not (at / p['folder']).resolve().is_relative_to(at.resolve()): raise Stop('the folder to scan is not there')
+    return at, p['folder'], {**facts, 'folder': p['folder']}
+
+
+def fetch_image(i, version, work):
+    """Loads an image for Linux on x86-64 as KEY.tar into WORK. Gives its facts."""
+    if 'repo' in i: version, _ = newest({**i, 'find': 'release'})
+    image = fit(IMAGE, i['image'].replace('{version}', version), 'the name of the image')
+    raw = command('skopeo', 'inspect', '--raw', 'docker://' + image)
+    said = json.loads(raw)
+    if 'manifests' in said: digests = [m['digest'] for m in said['manifests'] if m.get('platform', {}).get('os') == 'linux' and m['platform'].get('architecture') == 'amd64']
+    else: digests = ['sha256:' + hashlib.sha256(raw).hexdigest()]
+    if not digests: raise Stop('there is no image for Linux on x86-64')
+    digest = fit(SHA256, digests[0].removeprefix('sha256:'), 'the digest of the image')
+    at = f"docker://{image.rsplit(':', 1)[0]}@sha256:{digest}"
+    made = json.loads(command('skopeo', 'inspect', '--config', at))
+    if (made['os'], made['architecture']) != ('linux', 'amd64'): raise Stop('the image is not for Linux on x86-64')
+    command('skopeo', 'copy', '--quiet', '--retry-times', '3', at, f"docker-archive:{work / i['key']}.tar:{image}")
+    return {'key': i['key'], 'name': i['name'], 'version': version, 'image': image, 'sha256': digest, 'date': fit(DATE, made['created'][:10], 'the date')}
+
+
+def command(*args, seconds=1800):
+    """Another program whose answer we read. What it says to the screen is not shown."""
+    with tempfile.TemporaryDirectory() as home:
+        try: r = subprocess.run(args, env=clean_env(home, XDG_RUNTIME_DIR=home), stdin=subprocess.DEVNULL, capture_output=True, timeout=seconds)
+        except FileNotFoundError: raise Stop(f'{args[0]} is needed for this project')
+        except subprocess.TimeoutExpired: raise Stop(f'{args[0]} took more than {seconds} seconds')
+    if r.returncode:
+        if TRACE: print(r.stderr.decode('utf-8', 'replace')[-2000:], file=sys.stderr)
+        raise Stop(f'{pathlib.Path(args[0]).name} ended with {r.returncode}')
+    return r.stdout
+
+
+def options(facts):
+    return (['--deep'] if facts.get('deep') else []) + [x for pattern in facts.get('ignore', []) for x in ('--ignore', pattern)]
+
+
+def scan(name, version, facts, at, target, work, program):
+    """The list as the program writes it. It holds findings and places of private keys: it stays in WORK, like all that the program says."""
+    raw, home = work / 'raw.cbom.json', work / 'home'
+    home.mkdir(exist_ok=True)
+    args = [str(program), 'scan', target, *options(facts), '--target-name', name, '--target-version', version, '--output', str(raw), '--force']
+    with open(work / 'screen.txt', 'wb') as screen:
+        try: r = subprocess.run(args, cwd=at, env=clean_env(home), stdin=subprocess.DEVNULL, stdout=screen, stderr=screen, timeout=2400)
+        except subprocess.TimeoutExpired: raise Stop('the scan took more than 40 minutes')
+    if r.returncode: raise Stop(f'the scan ended with {r.returncode}')
+    return json.loads(raw.read_text(encoding='utf-8'))
+
+
+# ---------------------------------------------------------------- what stays out of a public list
+
+def kind(c): return c['type'] if c['type'] != 'cryptographic-asset' else c['cryptoProperties']['assetType']
+
+
+def private(c):
+    """Keys, keystores, signatures, password hashes, and a check that is switched off."""
+    if kind(c) == 'related-crypto-material': return not re.search(r'public key', c['name'], re.I)
+    return bool(re.search(r'switched off|^Unknown \(.*\b(private key|keystore|signature)\b.* not read\)$', c['name'], re.I))
+
+
+def spots(c): return c.get('evidence', {}).get('occurrences', [])
+
+
+def walk(x):
+    """Every object and every text in a list, from the outside to the inside."""
+    yield x
+    if isinstance(x, (dict, list)):
+        for v in x.values() if isinstance(x, dict) else x: yield from walk(v)
+
+
+def objects(x): return [v for v in walk(x) if isinstance(v, dict)]
+
+
+def clean(doc):
+    """The list without findings, private keys, unread keys and keystores, signatures, password hashes and switched-off checks."""
+    out = [c for c in doc['components'] if private(c)]
+    gone = {c['bom-ref'] for c in out}
+    # Another entry does not tell the place of a private key or a password, and neither do the notes on files that were not read whole.
+    hidden = {(o['location'], o.get('line')) for c in out if re.search('private|secret|password', c['name'], re.I) for o in spots(c)}
+    files = {o['location'] for c in out if re.search('private|secret|password|keystore', c['name'], re.I) for o in spots(c)}
+    kept = []
+    for c in doc['components']:
+        if c['bom-ref'] in gone: continue
+        if spots(c) and hidden:
+            rest = [o for o in spots(c) if (o['location'], o.get('line')) not in hidden]
+            if not rest: gone.add(c['bom-ref']); continue
+            c['evidence']['occurrences'] = rest
+        kept.append(c)
+    doc['components'] = kept
+    # What other entries say of those that are left out.
+    for x in objects(doc['components']):
+        for k, v in list(x.items()):
+            if isinstance(v, list) and any(isinstance(e, dict) and e.get('ref') in gone for e in v):
+                x[k] = [e for e in v if not (isinstance(e, dict) and e.get('ref') in gone)]
+                if not x[k]: del x[k]
+    if 'dependencies' in doc:
+        doc['dependencies'] = [e for e in doc['dependencies'] if e['ref'] not in gone]
+        for e in doc['dependencies']:
+            for k in ('dependsOn', 'provides'):
+                if k in e:
+                    e[k] = [r for r in e[k] if r not in gone]
+                    if not e[k]: del e[k]
+    for k in ('vulnerabilities', 'annotations', 'compositions'): doc.pop(k, None)
+    def says(q):
+        if q.get('name') in ('qnsqy-cbom:finding', 'qnsqy-cbom:protocol.weakVersion'): return True
+        return q.get('name') in ('qnsqy-cbom:scan.partlyReadPath', 'qnsqy-cbom:scan.notUnderstoodPath') and any(q['value'] == f or q['value'].startswith(f + ':') for f in files)
+    for x in objects(doc):
+        if isinstance(x.get('properties'), list):
+            x['properties'] = [q for q in x['properties'] if not says(q)]
+            if not x['properties']: del x['properties']
+    if any(isinstance(x, str) and x in gone for x in walk(doc)): raise Stop('an entry that was left out is still named in the list')
+    return doc
+
+
+LEFT = re.compile(r'PRIVATE KEY|-----BEGIN|keystore format|SIGNATURE not read|\$2[aby]\$|\$[156]\$|"vulnerabilities"|"annotations"|:finding"|weakVersion"')
+
+
+def files(p, facts):
+    """The lists of one version: its key, and the name and version that stand in it. A project with images has one for each."""
+    return [(i['key'], i['name'], i['version']) for i in facts['images']] if 'images' in facts else [(p['key'], p['name'], facts['version'])]
+
+
+def look(text, name, version, facts, tool):
+    """Stops a list in which something is left that does not belong in public, or that is not what it says. Gives the list."""
+    if LEFT.search(text): raise Stop('something is left in the list that does not belong in public')
+    doc = json.loads(text)
+    if any(private(c) for c in doc['components']): raise Stop('a private entry is left in the list')
+    if not doc['components']: raise Stop('the list is empty')
+    made, what = doc['metadata']['tools']['components'][0], doc['metadata']['component']
+    if doc.get('bomFormat') != 'CycloneDX' or (made['name'], made['version'], made['hashes'][0]['content']) != ('qnsqy-cbom', facts['tool'], tool['program'] if facts['tool'] == tool['version'] else made['hashes'][0]['content']):
+        raise Stop('the list was not made by the released program')
+    if (what['name'], what['version']) != (name, version): raise Stop('the list is of another project or version')
+    return doc
+
+
+def look_facts(p, facts, folder):
+    """Stops facts that do not have their form: a page is made from them."""
+    if set(facts) - FACTS or ('tag' in facts) == ('branch' in facts): raise Stop('the facts have a field that is not known, or lack one')
+    if fit(WORD, facts['version'], 'the version') != folder: raise Stop('the folder has another name than the version')
+    fit(REPO, facts['repo'], 'the repository'); fit(WORD, facts['tool'], 'the version of the program')
+    fit(TAG, facts.get('tag', facts.get('branch')), 'the tag'); fit(DATE, facts['made'], 'the day')
+    for k, pattern in (('commit', COMMIT), ('sha256', SHA256), ('package', WORD), ('folder', FOLDER), ('date', DATE)):
+        if k in facts: fit(pattern, facts[k], k)
+    if sum(k in facts for k in ('commit', 'sha256', 'images')) != 1 or ('images' in facts) == ('date' in facts): raise Stop('the facts name no commit, no SHA-256 and no image')
+    named = {(i['key'], i['name']) for i in p.get('images', [])}
+    for i in facts.get('images', []):
+        if set(i) != IMAGE_FACTS or (i['key'], i['name']) not in named: raise Stop('the facts name an image that is not in the table')
+        fit(WORD, i['version'], 'the version'); fit(IMAGE, i['image'], 'the image'); fit(SHA256, i['sha256'], 'the digest'); fit(DATE, i['date'], 'the date')
+    if len({i['key'] for i in facts.get('images', [])}) != len(facts.get('images', [])): raise Stop('the facts name an image twice')
+    if not all(isinstance(n, int) for blocks in facts.get('tests', {}).values() for first, last in blocks for n in (first, last)): raise Stop('the places of the tests are not numbers')
+
+
+def tests_within(root, doc):
+    """Rust and Erlang keep tests in the source file itself. Gives path -> [[first line, last line], ...]."""
+    found = {}
+    for path in sorted({o['location'] for c in doc['components'] for o in spots(c)}):
+        if not path.endswith(('.rs', '.erl')) or '!/' in path or '..' in path.split('/'): continue
+        f = root / path
+        if not f.is_file() or not f.resolve().is_relative_to(root.resolve()): continue
+        rows = f.read_text(encoding='utf-8', errors='replace').split('\n')
+        blocks = (rust_tests if path.endswith('.rs') else erlang_tests)(rows)
+        if blocks: found[path] = blocks
+    return found
+
+
+def rust_tests(rows):
+    """From #[cfg(test)] in front of a module to the bracket that closes the module."""
+    blocks, end = [], 0
+    for i, row in enumerate(rows):
+        if i < end or not row.startswith('#[cfg(test)]'): continue
+        follows = next((x for x in rows[i + 1:] if x.strip() and not x.startswith(('#[', '//'))), '')
+        if not re.match(r'(?:pub(?:\(\w+\))? )?mod \w+ \{\s*$', follows): continue
+        # A "}" inside a text over several lines does not count: no empty line comes after it.
+        end = next((n + 1 for n in range(i + 1, len(rows)) if rows[n].rstrip() == '}' and not ''.join(rows[n + 1:n + 2]).strip()), len(rows))
+        blocks.append([i + 1, end])
+    return blocks
+
+
+def erlang_tests(rows):
+    """From -ifdef(TEST). to its -else. or -endif."""
+    blocks, open_, begin = [], [], None
+    for n, row in enumerate(rows, 1):
+        word = re.match(r'-\s*(ifdef|ifndef|if|else|elif|endif)\b(?:\s*\(\s*(\w+))?', row)
+        if not word: continue
+        if word[1] in ('ifdef', 'ifndef', 'if'):
+            open_.append(word[1] == 'ifdef' and word[2] == 'TEST' and begin is None)
+            if open_[-1]: begin = n
+        elif open_:
+            if open_[-1]: blocks.append([begin, n]); open_[-1], begin = False, None
+            if word[1] == 'endif': open_.pop()
+    return blocks
+
+
+# ---------------------------------------------------------------- pages
+
+def straight(ch): return unicodedata.category(ch)[0] in 'LN' and unicodedata.bidirectional(ch) in ('L', 'EN')
+
+
+def plain(text, most=200):
+    """Text of a scanned project for a page: no character of it can end a cell, open a link, a tag or a formula, or turn the direction."""
+    text = str(text)
+    if len(text) > most: text = text[:most - 1] + '…'
+    out = []
+    for i, ch in enumerate(text):
+        if ch == '_': out.append('_' if 0 < i < len(text) - 1 and text[i - 1].isalnum() and text[i + 1].isalnum() else '&#95;')
+        elif ch in '\\`*[]<>&|~{}^': out.append(f'&#{ord(ch)};')
+        elif ch.isascii() and ch.isprintable() and ch != '$' or ch == '…' or straight(ch): out.append(ch)
+        else: out.append(urllib.parse.quote(ch, safe='', errors='replace'))
+    text = re.sub(r'(?i)(www)\.', r'\1&#46;', ''.join(out)).replace('://', '&#58;//')
+    return re.sub(r'(?<=[\w.+-])@(?=[\w-]+\.)', '%40', text)
+
+
+def code(text, most=200):
+    """The same inside a code span, where GitHub reads no entities."""
+    text = str(text)
+    if len(text) > most: text = text[:most - 1] + '…'
+    return '`' + ''.join(ch if ch.isascii() and ch.isprintable() and ch not in '`|\\' or ch == '…' or straight(ch) else urllib.parse.quote(ch, safe='', errors='replace') for ch in text) + '`'
+
+
+def day(date): return f'{date.day} {date:%B %Y}'
+
+
+def inside(facts): return 'package' in facts
+
+
+# The archives that a package or an image is made of say nothing to a reader.
+WRAPPING = re.compile(r'^[^!/]+(?:!/(?:content|data\.tar(?:\.\w+)?|[0-9a-f]{64}(?:/layer)?(?:\.tar)?|blobs/sha256/[0-9a-f]{64}))*!/(?:\./)?')
+
+
+class Places:
+    """Where the entries of one list stand, as a page shows it."""
+    def __init__(self, p, facts):
+        self.facts, self.tests, self.within = facts, tests_of(p), facts.get('tests', {})
+
+    def real(self, *entries):
+        """The places outside of tests, each one once."""
+        seen = {}
+        for o in (o for c in entries for o in spots(c)):
+            path, line = o['location'], o.get('line')
+            if self.tests.search(path) or line and any(first <= line <= last for first, last in self.within.get(path, ())): continue
+            seen.setdefault((path, line), o)
+        return list(seen.values())
+
+    def show(self, o):
+        path, line = o['location'], int(o['line']) if o.get('line') else None
+        if inside(self.facts):
+            # There is no page of the source to lead to.
+            path, sign = WRAPPING.sub('', path, count=1), o.get('symbol') or ''
+            return code(path) + (f', line {line}' if line and '!/' not in path else f' ({plain(sign)})' if re.match('[A-Z]+_', sign) else '')
+        if '!/' in path: return code(path)
+        path = (self.facts['folder'] + '/' if 'folder' in self.facts else '') + path
+        name = plain(path) + (f':{line}' if line else '')
+        if path.startswith('/') or {'.', '..'} & set(path.split('/')): return name
+        return f"[{name}]({address(self.facts['repo'])}/blob/{self.facts['commit']}/{urllib.parse.quote(path, errors='replace')}{f'#L{line}' if line else ''})"
+
+    def cell(self, places, most=3):
+        return '<br>'.join(map(self.show, places[:most])) + (f'<br>and {len(places) - most} more' if len(places) > most else '')
+
+
+def table(title, head, rows, most=300, mark='##'):
+    if not rows: return ''
+    more = f'\nAnd {len(rows) - most} more in the file.\n' if len(rows) > most else ''
+    return f"{mark} {title}\n\n| {' | '.join(head)} |\n|{'---|' * len(head)}\n" + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:most]) + more + '\n'
+
+
+def label(c):
+    """How the tables name an entry: (kind, name, what tells two of the same name apart). None when they do not show it."""
+    name, version = c['name'], c.get('version') or ''
+    if kind(c) == 'library' and version: return 'library', re.sub(r' \(.*\)$', '', name).removesuffix(' ' + version).strip(), version
+    if kind(c) == 'algorithm' and not name.startswith('Unknown'): return 'algorithm', name, ''
+    if kind(c) == 'protocol':
+        m = re.match(r'^(\S+)(?: ([\d.]+))? settings: (.+?)(?:, [^,]+)?$', name)
+        return ('protocol', m[1], m[2] or '', m[3]) if m else ('protocol', name, '', '')
+    return None
+
+
+def image_changes(p, before, now, program):
+    """Which libraries in the images are new, gone or of another version."""
+    def view(docs): return {(key, path, name): versions for key, doc in docs.items() for path, file in contents(doc).items() for name, versions in by_name(held(file)).items()}
+    def by_name(libraries): return {name: ', '.join(v for n, v in libraries if n == name) or 'without a version' for name, _ in libraries}
+    was, is_ = view(before[2]), view(now[2])
+    rows = [(plain(at[2]), code(at[1]), plain(was.get(at, 'not there')), plain(is_.get(at, 'not there'))) for at in sorted(was | is_) if was.get(at) != is_.get(at)]
+    title = f"What changed since {version_shown(before[1])}"
+    return table(title, ('Library', 'File', 'Before', 'Now'), rows, 60) or f'## {title}\n\nNo library in the images is new, gone or of another version.\n\n'
+
+
+def changes(p, before, now, program):
+    """What is different from the list before, found by the program itself. Lines that only moved, and tests, are left out."""
+    (old_folder, old_facts, old), (new_folder, new_facts, new) = before, now
+    old, new = old[p['key']], new[p['key']]
+    with tempfile.TemporaryDirectory() as t:
+        out = pathlib.Path(t) / 'diff.json'
+        r = subprocess.run([str(program()), 'diff', str(old_folder / f"{p['key']}.cbom.json"), str(new_folder / f"{p['key']}.cbom.json"), '--format', 'json', '--output', str(out)], env=clean_env(t), stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
+        if r.returncode: raise Stop(f'the comparison ended with {r.returncode}')
+        said = json.loads(out.read_text(encoding='utf-8'))['assets']
+    touched = {a['ref'] for a in said['new'] + said['gone']} | {a['asset']['ref'] for a in said['changed']}
+    def view(facts, doc):
+        """Name of an entry -> its places outside of tests; for a library also its versions."""
+        places, seen, names = Places(p, facts), collections.defaultdict(list), set()
+        for c in doc['components']:
+            what = label(c)
+            if not what: continue
+            name = what[:2] if what[0] == 'library' else what
+            if c['bom-ref'] in touched: names.add(name)
+            real = places.real(c)
+            if real: seen[name].append((what[2] if what[0] == 'library' else '', real))
+        return places, seen, names
+    (old_places, was, a), (new_places, is_, b) = view(old_facts, old), view(new_facts, new)
+    rows = []
+    for name in sorted(a | b, key=lambda n: (n[0], n[1].lower(), n)):
+        x, y = was.get(name, []), is_.get(name, [])
+        if name[0] == 'library':
+            left, right = (sorted({v for v, _ in z}, key=lambda v: (number(v), v)) for z in (x, y))
+            if left != right: rows.append((plain(name[1]), ', '.join(map(plain, left)) or 'not in the list', ', '.join(map(plain, right)) or 'not in the list'))
+            continue
+        shown = plain(name[1]) + (f' {plain(name[2])}, {plain(name[3] or "code")}' if name[0] == 'protocol' else '')
+        left, right = ([o for _, real in z for o in real] for z in (x, y))
+        files = [{o['location'] for o in z} for z in (left, right)]
+        if files[0] == files[1]: continue
+        lost, found = [o for o in left if o['location'] not in files[1]], [o for o in right if o['location'] not in files[0]]
+        also = 'also in ' if left and right else ''
+        rows.append((shown, also + old_places.cell(lost) if lost else '' if left else 'not in the list', also + new_places.cell(found) if found else '' if right else 'not in the list'))
+    called = version_shown(old_facts)
+    text = f'## What changed since {called}\n\n'
+    if rows:
+        text += '| | Before | Now |\n|---|---|---|\n' + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:40]) + (f'| and {len(rows) - 40} more | | |\n' if len(rows) > 40 else '') + '\nTests and lines that only moved are left out here.'
+    else: text += 'Nothing that the tables below show, apart from lines that moved.'
+    return text + f" The whole comparison:\n\n```\nnpx qnsqy-cbom diff ../{old_folder.name}/{p['key']}.cbom.json {p['key']}.cbom.json\n```\n\n"
+
+
+def version_shown(facts):
+    return f"{facts['branch']}, {day(datetime.date.fromisoformat(facts['date']))}" if 'branch' in facts else facts['version']
+
+
+LATER = re.compile(r'\b(?:replaced|removed) by layer \d+ of image \d+')
+PACKAGE = re.compile(r'(.*/(?:site-packages|dist-packages|node_modules)/[^/!]+)/(?!.*\.(?:so|a|node|dll|exe)\b).+')
+
+
+def family(c):
+    """The library that an entry names: OpenSSL for "OpenSSL 3.5.10" and for "libssl.so.3 (OpenSSL)"."""
+    m = re.fullmatch(r'(\S+\.(?:so|a|dll|dylib)\S*) \((.+)\)', c['name'])
+    if m: return m[1] if 'not known to this tool' in m[2] else m[2]
+    return c['name'].replace(' ' + c['version'], '', 1) if c.get('version') else c['name']
+
+
+def contents(doc):
+    """What each file of an image holds: its libraries, those it is linked with, algorithms, certificates and other keys.
+    A file that a later layer replaces or removes is not in the image any more."""
+    found = collections.defaultdict(lambda: collections.defaultdict(set))
+    for c in doc['components']:
+        what = kind(c)
+        for o in spots(c):
+            said = o.get('additionalContext') or ''
+            if LATER.search(said): continue
+            path = WRAPPING.sub('', o['location'], count=1)
+            if what == 'library' and 'is linked with' in said: found[path]['linked'].add(family(c))
+            elif what == 'library': found[path]['library'].add((family(c), c.get('version') or ''))
+            elif what == 'certificate' or what == 'related-crypto-material': found[path][what].add(c['bom-ref'])
+            elif what == 'algorithm' and not c['name'].startswith('Unknown'): found[path][what].add(c['name'])
+    return found
+
+
+def held(file):
+    """The libraries in a file, each once: a "3" beside a "3.5.10" says nothing more."""
+    return sorted((n, v) for n, v in file['library'] if not any(n == m and w != v and (not v or w.startswith(v + '.')) for m, w in file['library']))
+
+
+def image_tables(doc, mark, most=25):
+    """One row for each file of an image, because a library alone has hundreds of algorithms."""
+    found = contents(doc)
+    keys = {path: file for path, file in found.items() if file['certificate'] or file['related-crypto-material']}
+    rest = {}
+    for path, file in found.items():
+        if file['library']: rest[path] = file
+        elif file['algorithm'] and path not in keys:
+            # The source files of a package count as one.
+            m = PACKAGE.fullmatch(path)
+            one = rest.setdefault(m[1] + '/' if m else path, collections.defaultdict(set))
+            for k in ('linked', 'algorithm'): one[k] |= file[k]
+    order = sorted(rest, key=lambda path: (not rest[path]['library'], -len(rest[path]['algorithm']), path))
+    last = sum(bool(rest[path]['library']) for path in order) + most
+    rows = []
+    for path in order[:last]:
+        file, libraries = rest[path], held(rest[path])
+        names = [plain(n) for n, _ in libraries] or (['linked with ' + plain(', '.join(sorted(file['linked'])))] if file['linked'] else [])
+        rows.append((code(path), '<br>'.join(names), '<br>'.join(plain(v) for _, v in libraries), str(len(file['algorithm']) or '')))
+    text = table('Libraries and programs', ('File', 'Library', 'Version', 'Algorithms'), rows, mark=mark)
+    if len(order) > last:
+        n = len(rest[order[last]]['algorithm'])
+        text += f"And {len(order) - last} more file{'s' if len(order) - last > 1 else ''} with {'at most ' + str(n) + ' algorithms each' if n > 1 else 'one algorithm each'}.\n\n"
+    folders = collections.defaultdict(list)
+    for path in keys: folders[path.rsplit('/', 1)[0] + '/' if '/' in path else ''].append(path)
+    rows = []
+    for folder, paths in folders.items():
+        for some in [paths] if len(paths) > 2 and folder else [[path] for path in paths]:
+            counts = [len(set().union(*(keys[path][k] for path in some))) for k in ('certificate', 'related-crypto-material')]
+            # The key of a certificate stands in the list, too.
+            rows.append((counts[0], max(0, counts[1] - counts[0]), code(folder) + f' ({len(some)} files)' if len(some) > 1 else code(some[0])))
+    rows = [(path, str(n or ''), str(m or '')) for n, m, path in sorted(rows, key=lambda r: (-r[0], -r[1], r[2]))]
+    return text + table('Certificates and public keys', ('File', 'Certificates', 'Other public keys'), rows, 40, mark)
+
+
+def page_of_images(p, facts, docs, change=''):
+    """The page of a project that comes as container images."""
+    images, link = facts['images'], f"[{p['name']}]({address(facts['repo'])})"
+    made = datetime.datetime.fromisoformat(docs[images[0]['key']]['metadata']['timestamp'])
+    rows = [(f"`{i['image']}`", day(datetime.date.fromisoformat(i['date'])), f"`sha256:{i['sha256']}`", f"[{i['key']}.cbom.json]({i['key']}.cbom.json)") for i in images]
+    calls = []
+    for i in images:
+        at = f"{i['image'].rsplit(':', 1)[0]}@sha256:{i['sha256']}"
+        calls.append(f"docker pull {at}\ndocker save {at} -o {i['key']}.tar\n" + call(i['key'] + '.tar', facts, i['key'], i['name'], i['version']))
+    several = len(images) > 1
+    return f"""# {p['name']} {facts['version']}
+
+The cryptography in {p['what'] if 'what' in p else 'the ' + ('two', 'three', 'four', 'five', 'six')[len(images) - 2] + ' container images' if 1 < len(images) < 7 else 'the container images' if several else 'the container image'} of {link} {facts['version']}{', ' + p['about'] if 'about' in p else ''}, listed with [qnsqy-cbom]({TOOL}) {facts['tool']} on {day(made)}. {'Each image is' if several else 'It is'} the one for Linux on x86-64 with this digest:
+
+| Image | Made on | Digest | CycloneDX file |
+|---|---|---|---|
+{''.join('| ' + ' | '.join(r) + ' |' + chr(10) for r in rows)}
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them {p['name']} uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.
+
+Make it yourself:
+
+```
+{(chr(10) * 2).join(calls)}
+```
+
+{change}""" + ''.join((f"## {i['image'].rsplit(':', 1)[0].rsplit('/', 1)[1]}\n\n" if several else '') + image_tables(docs[i['key']], '###' if several else '##') for i in images) + 'See [about these files](../../README.md#about-these-files).\n'
+
+
+def call(target, facts, key, name, version):
+    shown = f'"{name}"' if re.fullmatch(r'[\w-]+( [\w-]+)+', name) else shlex.quote(name)
+    return ' '.join(['npx qnsqy-cbom scan', target, *map(shlex.quote, options(facts)), '--target-name', shown, '--target-version', version, '--output', f'{key}.cbom.json'])
+
+
+def page(p, facts, docs, change=''):
+    """The page of one version."""
+    if 'images' in facts: return page_of_images(p, facts, docs, change)
+    key, version, doc = p['key'], facts['version'], docs[p['key']]
+    where, link = Places(p, facts), f"[{p['name']}]({address(facts['repo'])})"
+    made = datetime.datetime.fromisoformat(doc['metadata']['timestamp'])
+    if 'package' in facts:
+        of = f"the package `{facts['package']}` of {link}{', ' + p['about'] if 'about' in p else ''} (SHA-256 `{facts['sha256']}`)"
+        get, target = f"curl -LO {address(facts['repo'])}/releases/download/{facts['tag']}/{facts['package']}", facts['package']
+    else:
+        name = facts['repo'].split('/')[1]
+        of = f"{p.get('what', 'the source')} of {link} " + (f"(`{facts['branch']}`, {day(datetime.date.fromisoformat(facts['date']))})" if 'branch' in facts else version)
+        get = f"git clone --depth 1 {'' if 'branch' in facts else '--branch ' + facts['tag'] + ' '}{address(facts['repo'])}" + (f'\ncd {name}' if 'folder' in facts else '')
+        target = facts.get('folder', name)
+    entries = collections.defaultdict(list)
+    for c in doc['components']:
+        what = label(c)
+        if what: entries[what[0]].append((what, c))
+    algorithms = collections.defaultdict(list)
+    for what, c in entries['algorithm']: algorithms[what[1]].append(c)
+    algorithms = sorted(((plain(n), where.cell(where.real(*cs))) for n, cs in algorithms.items() if where.real(*cs)), key=lambda r: r[0].lower())
+    libraries = sorted(((what, where.real(c)) for what, c in entries['library']), key=lambda r: r[0][1].lower())
+    libraries = [(plain(what[1]), plain(what[2]), where.cell(real)) for what, real in libraries if real]
+    settings = collections.defaultdict(set)
+    for what, c in entries['protocol']:
+        real = where.real(c)
+        if real: settings[where.cell(real), what[1], what[3]].add(what[2])
+    def listed(versions):
+        versions = sorted(v for v in versions if v)
+        return ' ' + ', '.join(versions[:-1]) + (' and ' if versions[:-1] else '') + versions[-1] if versions else ''
+    same = collections.defaultdict(list)
+    for (at, n, by), versions in settings.items(): same[plain(n + listed(versions)), plain(by or 'code')].append(at)
+    protocols = sorted((n, by, at) for (n, by), ats in same.items() for at in (['<br>'.join(sorted(ats)[:3]) + f'<br>and {len(ats) - 3} more'] if len(ats) > 5 else ats))
+    certificates = []
+    names = {c['bom-ref']: c['name'] for c in doc['components']}
+    for c in doc['components']:
+        if not inside(facts) or kind(c) != 'certificate' or not where.real(c): continue
+        of_it = c['cryptoProperties']['certificateProperties']
+        said = {a['type']: names.get(a['ref'], '') for a in of_it.get('relatedCryptographicAssets', []) if a.get('ref')}
+        certificates.append((plain(re.sub(r'.*\bCN=', '', c['name'])), plain(said.get('publicKey', '').removesuffix(' public key')), plain(said.get('algorithm', '')), plain(of_it.get('notValidAfter', '')[:10]), where.cell(where.real(c))))
+    return f"""# {p['name']}{'' if 'branch' in facts else ' ' + version}
+
+The cryptography in {of}, listed with [qnsqy-cbom]({TOOL}) {facts['tool']} on {day(made)}.
+
+**[{key}.cbom.json]({key}.cbom.json)** is the list as a CycloneDX {plain(doc['specVersion'])} file.{'' if inside(facts) else ' The tables below leave out tests.'}
+
+Make it yourself:
+
+```
+{get}
+{call(target, facts, key, p['name'], version)}
+```
+
+{change}""" + table('Algorithms', ('Algorithm', 'Where'), algorithms) \
+        + table('Certificates', ('Name', 'Key', 'Signed with', 'Valid until', 'Where'), sorted(certificates)) \
+        + table('TLS settings' if all(r[0].startswith('TLS') for r in protocols) else 'Settings of TLS and other protocols', ('Protocol', 'Set in', 'Where'), protocols) \
+        + table('Libraries of cryptography', ('Library', 'Version', 'Where'), libraries) \
+        + 'See [about these files](../../README.md#about-these-files).\n'
+
+
+def front(table):
+    """The front page, from what lies in the folders."""
+    have = {p['key']: lists(p['key']) for p in table['projects']}
+    older = any(len(x) > 1 for x in have.values())
+    rows, names = [], collections.Counter(p['name'] for p in table['projects'])
+    for p in sorted(table['projects'], key=lambda p: (p['name'].lower(), 'images' in p)):
+        if not have[p['key']]: continue
+        (folder, facts), *rest = have[p['key']]
+        at = f"{p['key']}/{folder.name}"
+        rows.append(f"| [{p['name']}{', container image' if names[p['name']] > 1 and 'images' in p else ''}]({at}) | {version_shown(facts)} | {'<br>'.join(f'[{key}.cbom.json]({at}/{key}.cbom.json)' for key, _, _ in files(p, facts))} |" + (' ' + '<br>'.join(f"[{version_shown(f)}]({p['key']}/{d.name})" for d, f in rest) + ' |' if older else '') + '\n')
+    return f"""# CBOM examples
+
+Lists of the cryptography inside open-source projects: algorithms, certificates, public keys, TLS settings and libraries, each with its place in the code. Such a list is called a Cryptography Bill of Materials (CBOM).
+
+| Project | Version | CycloneDX file |{' Older lists |' if older else ''}
+|---|---|---|{'---|' if older else ''}
+{''.join(rows)}
+## Make one for your project
+
+```
+npx qnsqy-cbom scan . --output cbom.json
+```
+
+[qnsqy-cbom]({TOOL}) is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows.
+
+## About these files
+
+* Each list was made from the public source or package of the project, with the command on its page.
+* Findings, private keys, keystores, password hashes, signatures and switched-off checks are left out of the files here. You see them when you run the tool yourself.
+* The projects did not make or check these files.
+* You maintain one of these projects, or want yours in the list? [Open an issue]({SITE}quantumsequrity/cbom-examples/issues).
+"""
+
+
+def read(file, most=20 * MEGABYTE):
+    """The text of a file of the library, which is a real file and not too long."""
+    if file.is_symlink() or not file.is_file(): raise Stop('a file is missing, or it is a link')
+    if file.stat().st_size > most: raise Stop(f'a file of more than {most // MEGABYTE} MB')
+    return file.read_text(encoding='utf-8')
+
+
+def read_lists(p, folder, facts, tool):
+    """The lists of one version, looked at: key -> list."""
+    look_facts(p, facts, folder.name)
+    return {key: look(read(folder / f'{key}.cbom.json'), name, version, facts, tool) for key, name, version in files(p, facts)}
+
+
+def write_pages(p, tool, program, root=ROOT):
+    """The pages of one project. A list is compared with the one before it when the same version of the program made both."""
+    have = [(folder, facts, read_lists(p, folder, facts, tool)) for folder, facts in lists(p['key'], root)]
+    for sort in ('tag', 'branch'):
+        line = [x for x in have if sort in x[1]]
+        for now, before in zip(line, line[1:] + [None]):
+            folder, facts, docs = now
+            alike = before and before[1]['tool'] == facts['tool'] and ('images' in facts, 'package' in facts) == ('images' in before[1], 'package' in before[1])
+            change = (image_changes if 'images' in facts else changes)(p, before, now, program) if alike else ''
+            (folder / 'README.md').write_text(page(p, facts, docs, change), encoding='utf-8')
+
+
+# ---------------------------------------------------------------- the commands
+
+def one(p, tool, program, out, ref=None):
+    """One project from start to end. Gives the version."""
+    if ref is None: version, ref = newest(p)
+    elif p['find'] == 'branch': version = f"{p['branch']}-{fit(COMMIT, ref, 'the commit')[:7]}"
+    else:
+        version = version_of(p, ref)
+        if not version: raise Stop('this tag does not fit the table')
+    docs = {}
+    with tempfile.TemporaryDirectory(prefix='cbom-') as t:
+        work = pathlib.Path(t)
+        if 'images' in p:
+            facts = {'version': version, 'repo': p['repo'], 'tag': ref, 'images': []}
+            for i in p['images']:
+                image = fetch_image(i, version, work)
+                docs[i['key']] = scan(i['name'], image['version'], facts, work, i['key'] + '.tar', work, program())
+                facts['images'].append(image)
+                (work / f"{i['key']}.tar").unlink()
+        else:
+            at, target, facts = fetch(p, version, ref, work)
+            docs[p['key']] = scan(p['name'], version, facts, at, target, work, program())
+        for doc in docs.values(): clean(doc)
+        first = next(iter(docs.values()))['metadata']
+        facts |= {'made': first['timestamp'][:10], 'tool': first['tools']['components'][0]['version']}
+        if 'commit' in facts:
+            tests = tests_within(at / target, docs[p['key']])
+            if tests: facts['tests'] = tests
+        # Nothing comes out of this folder before it has passed every check.
+        ready = work / 'ready' / version
+        ready.mkdir(parents=True)
+        for key, doc in docs.items(): (ready / f'{key}.cbom.json').write_text(json.dumps(doc, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        (ready / 'source.json').write_text(json.dumps(facts, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        accept(p, ready, tool, program)
+        put(ready, out / p['key'] / version, docs)
+    return version
+
+
+def accept(p, folder, tool, program, also=None):
+    """Stops the lists of a version when one of them does not belong in the library. Gives their facts."""
+    facts = json.loads(read(folder / 'source.json'))
+    docs = read_lists(p, folder, facts, tool)
+    if facts['tool'] != tool['version'] or facts['repo'] != p['repo']: raise Stop('the facts do not fit the table')
+    if 'tag' in facts and version_of(p, facts['tag']) != facts['version']: raise Stop('the tag does not fit the version')
+    for key in docs:
+        valid(folder / f'{key}.cbom.json', program())
+        if also: second(also, folder / f'{key}.cbom.json')
+    page(p, facts, docs)
+    return facts
+
+
+def put(folder, to, keys):
+    """Copies the lists of a version and their facts, and no other file."""
+    to.mkdir(parents=True, exist_ok=True)
+    for name in [*(f'{key}.cbom.json' for key in keys), 'source.json']: (to / name).write_bytes((folder / name).read_bytes())
+
+
+def valid(file, program):
+    """The program's own check against the official schema."""
+    with tempfile.TemporaryDirectory() as t:
+        r = subprocess.run([str(program), 'validate', str(file)], env=clean_env(t), stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
+    if r.returncode: raise Stop('the list does not fit the schema of CycloneDX')
+
+
+def second(also, file):
+    """The same check by the program of CycloneDX."""
+    command(str(also.resolve()), 'validate', '--input-file', str(file.resolve()), '--input-version', 'v1_7', '--fail-on-errors')
+
+
+def take(table, folder, program, also):
+    """Lists that other machines have made: each one is looked at again before it comes into the library."""
+    done = failed = 0
+    for p in table['projects']:
+        # GitHub gives each job a folder of its own, so that one project cannot bring a list of another.
+        for source in sorted([*(folder / f"list-{p['key']}" / p['key']).glob('*/source.json'), *(folder / p['key']).glob('*/source.json')]):
+            try: facts = accept(p, source.parent, table['tool'], program, also)
+            except Exception as e: failed += 1; say(p['key'], e); continue
+            put(source.parent, ROOT / p['key'] / facts['version'], [key for key, _, _ in files(p, facts)])
+            print(f"{p['key']} {facts['version']}: taken in"); done += 1
+    print(f'{done} taken in, {failed} left out')
+
+
+def say(key, e):
+    """A project that is left out, without a word that comes from it."""
+    print(f'{key}: left out, ' + (str(e) if isinstance(e, Stop) else f'an error of the kind {type(e).__name__}'), flush=True)
+    if TRACE: traceback.print_exception(e)
+
+
+TRACE = False
+
+
+def main():
+    global TRACE
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('command', choices=('newer', 'one', 'take', 'pages', 'check'))
+    a.add_argument('what', nargs='?', help='the key of a project, or a folder with lists')
+    a.add_argument('--ref', help='one: this tag or commit and not the newest')
+    a.add_argument('--out', type=pathlib.Path, default=ROOT, help='one: write into this folder and not into the library')
+    a.add_argument('--tool', type=pathlib.Path, help='the program qnsqy-cbom. Without it the released one is loaded and checked')
+    a.add_argument('--also', type=pathlib.Path, help='take, check: the program cyclonedx-cli, for a second check of each list')
+    a.add_argument('--matrix', type=pathlib.Path, help='newer: add the result to this file, as "due=" with JSON for GitHub')
+    a.add_argument('--trace', action='store_true', help='show where an error comes from. This can show names out of a scanned project')
+    a = a.parse_args()
+    TRACE = a.trace
+    with tempfile.TemporaryDirectory(prefix='cbom-program-') as holder: return run(a, load(), pathlib.Path(holder))
+
+
+def run(a, table, holder):
+    tool, loaded = table['tool'], []
+    def program():
+        if not loaded: loaded.append(a.tool.resolve() if a.tool else released_program(tool, holder))
+        return loaded[0]
+    def write_front(): (ROOT / 'README.md').write_text(front(table), encoding='utf-8')
+    if a.command in ('one', 'take') and not a.what: raise Stop('name the project, or the folder')
+    some = [project(table, a.what)] if a.what and a.command != 'take' else table['projects']
+    if a.command == 'newer':
+        due, failed, today = [], 0, datetime.datetime.now(datetime.timezone.utc).date()
+        def search(p):
+            try: return lacking(p, tool, today)
+            except Exception as e: return e
+        with concurrent.futures.ThreadPoolExecutor(8) as several: answers = list(several.map(search, some))
+        for p, found in zip(some, answers):
+            if isinstance(found, Exception): failed += 1; say(p['key'], found); continue
+            if found: due.append({'key': p['key'], 'ref': found[1]}); print(f"{p['key']}: {found[0]}")
+        print(f'{len(due)} to do, {failed} left out')
+        # GitHub starts at most 256 jobs from one table. The rest comes the next night.
+        if a.matrix:
+            with open(a.matrix, 'a', encoding='utf-8') as f: f.write('due=' + json.dumps(due[:250]) + '\n')
+        return 0
+    if a.command == 'one':
+        p = some[0]
+        try:
+            version = one(p, tool, program, a.out, a.ref)
+            if a.out == ROOT: write_pages(p, tool, program); write_front()
+        except Exception as e: say(p['key'], e); return 1
+        print(f"{p['key']} {version}: the list is made and checked")
+        return 0
+    if a.command == 'take': take(table, pathlib.Path(a.what), program, a.also); return 0
+    count = failed = 0
+    for p in some:
+        try:
+            if a.command == 'pages': write_pages(p, tool, program)
+            for folder, facts in lists(p['key']):
+                count += len(read_lists(p, folder, facts, tool))
+                if a.command == 'pages': continue
+                for key, _, _ in files(p, facts):
+                    valid(folder / f'{key}.cbom.json', program())
+                    if a.also: second(a.also, folder / f'{key}.cbom.json')
+        except Exception as e: failed += 1; say(p['key'], e)
+    if a.command == 'pages': write_front()
+    print(f"{count} lists of {len(some)} projects, {failed} with a fault")
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    try: sys.exit(main())
+    except Stop as e: sys.exit(f'stopped: {e}')

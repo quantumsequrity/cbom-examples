@@ -1,0 +1,43 @@
+# How the lists are made
+
+[`projects.json`](../projects.json) names the projects, and [`library.py`](library.py) makes a list and a page for each of them. It needs Python 3.12 or newer and git. For container images it also needs [skopeo](https://github.com/containers/skopeo).
+
+```
+python3 -I tools/library.py newer          # which projects have a version that the library lacks
+python3 -I tools/library.py one harbor     # one project from start to end
+python3 -I tools/library.py pages          # write all pages and the front page again
+python3 -I tools/library.py check          # check all lists
+python3 -I tools/test_library.py           # test the program with hostile and broken input
+```
+
+`one` finds the newest version, fetches it, scans it with the released [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) (loaded and compared with the SHA-256 in `projects.json`), cleans the list, checks it and writes the page. Nothing of a scanned project is ever run.
+
+## Add a project
+
+Add an entry to `projects.json` and run `one` with its key.
+
+| Field | Meaning |
+|---|---|
+| `key` | the folder and the name of the list: small letters, digits and hyphens |
+| `name` | the name on the page and in the list |
+| `about` | a few words on what the project is, when its name does not say it |
+| `repo` | `owner/repository` on GitHub |
+| `find` | where its newest version is: `release` (GitHub releases without prereleases), `tag` or `branch` |
+| `tag` | the form of a tag, with `{version}` in it |
+| `version` | a pattern for the version, when it is not one to five numbers with dots, or to stay on one line of versions |
+| `branch` | the branch, for `find: branch`. A new list of it is made after 30 days |
+| `folder` | scan only this folder of the source, `what` says in words what it is |
+| `package` | scan this file of the release and not the source, with `{version}` in its name |
+| `images` | scan these container images and not the source. Each has `key`, `name` and `image` (with `{version}`), and `repo` and `tag` when it has versions of its own |
+| `ignore`, `deep` | the options of the same name for the scan |
+| `tests` | a pattern for paths that the page leaves out as tests. `{usual}` in it stands for the usual pattern |
+
+## What is left out
+
+A list in this library holds no findings, private keys, keystores, password hashes, signatures and switched-off checks, and it does not name the places of private keys and passwords. The pages also leave out tests, examples and documentation. Everything else stands in the list as the program wrote it. When something in it is wrong, that is a fault of the program: [tell us](https://github.com/quantumsequrity/qnsqy-cbom/issues), and the next version of the program corrects the list.
+
+Before a list comes in, it is checked against the official schema of CycloneDX, and it is refused when a private key, a password hash, a signature or a finding is left in it.
+
+## Every night
+
+[A workflow](../.github/workflows/nightly.yml) looks for newer versions, scans each project in a job of its own, checks the lists again, with [cyclonedx-cli](https://github.com/CycloneDX/cyclonedx-cli) too, and pushes them to the branch `nightly`. A person looks at that branch before it comes into `main`. A project that fails is left out, the others go on, and the next night tries it again.
