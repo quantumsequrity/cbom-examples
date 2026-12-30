@@ -1,6 +1,6 @@
 # Test vectors for suites above 128 bits
 
-Some specifications define a suite above the 128-bit level and have no test vector for it. These folders have vectors for such suites, and for two suites that nobody has defined yet. At least two programs that share no code computed each set.
+Some specifications define a suite above the 128-bit level and have no test vector for it. These folders have vectors for such suites, and for two suites that no RFC defines yet. At least two programs that share no code computed each set.
 
 | Folder | Suites | Defined in | Vectors | Same values from |
 |---|---|---|---|---|
