@@ -48,7 +48,7 @@ Before a list comes in, it is checked against the official schema of CycloneDX, 
 
 [`site.py`](site.py) makes a website from the lists: a page for each project, for each algorithm and for each library, the index of the search field, and the facts that a search for data reads (schema.org `Dataset`). It writes into the folder `site`, which is not kept in git. The same lists give the same files, byte for byte. The style, the script of the search field, the icon and the words on the projects stand in [`web`](web).
 
-A source can name a post-quantum algorithm at a place that is not in its list. Where we have looked that up, the place stands under `further` in [`web/about.json`](web/about.json), with the commit of the list, and the website leads to it. When such a project has a newer list, or its list has a post-quantum name itself, `test_site.py` stops and names the entry: look at the source again, then change the entry or take it away.
+Some places of post-quantum algorithms we have looked up in the source ourselves. They stand under `further` in [`web/about.json`](web/about.json), with the commit of the list, and the website leads to them. When such a project has a newer list, or its list has a post-quantum name itself, `test_site.py` stops and names the entry: look at the source again, then change the entry or take it away.
 
 To see it on your own device:
 

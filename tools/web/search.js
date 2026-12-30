@@ -92,7 +92,7 @@
     }
     const exact = search(text), found = exact.length ? exact : similar(text), first = found.slice(0, 12);
     said.textContent = found.length && !exact.length ? `No name here is written like that. ${first.length === 1 ? 'This one is' : 'These are'} close to it.` : found.length > first.length ? `${found.length} names fit. These ${first.length} fit best.` : found.length ? `${found.length} ${found.length === 1 ? 'name fits' : 'names fit'}.`
-      : words(text).every(word => empty.has(word)) ? 'Type the name of a project, an algorithm or a library.' : 'No name here fits. It can still be in a project: the lists hold what the tool found.';
+      : words(text).every(word => empty.has(word)) ? 'Type the name of a project, an algorithm or a library.' : 'No name here fits. A project can use more than its list names.';
     list.replaceChildren(...first.map(entry => {
       const row = document.createElement('li'), way = document.createElement('a'), name = document.createElement('b'), note = document.createElement('span');
       way.href = new URL(entry.folder + '/' + (entry.at ? encodeURIComponent(entry.at) + '/' : ''), base).href;

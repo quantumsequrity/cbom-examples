@@ -274,43 +274,43 @@ class Content(Page):
         said = self.words(files, 'index.html')
         self.assertIn('inside 1 open-source project:', said); self.assertIn('All projects 1 ', said); self.assertIn('Right has two rows', said)
 
-    def test_what_is_missing_in_a_list_is_not_told_as_missing_in_the_project(self):
+    def test_a_project_can_use_more_than_its_list_names(self):
         _, files = made((SOURCE, [algorithm('SHA-256')]))
         said = self.words(files, 'projects/right/index.html')
-        for words in ('The list names none. The source can still name one, and ', 'Right can still link with one.', 'something that is missing here can still be in Right.'): self.assertIn(words, said)
-        self.assertIn('A project that is missing here can still name and use it', self.words(files, 'algorithms/sha-256/index.html'))
-        self.assertIn(f'An empty field at the end says that the list names none {S.OUTSIDE}. The source can still name one, and Go ', self.words(files, 'index.html'))
+        for words in ('The list names none. Right can use one all the same: Go (from 1.24 on)', 'Right can still link with one.', 'The list is not the source: Right can use more than the list names.'): self.assertIn(words, said)
+        self.assertIn('A project that does not stand here can use it all the same, for example through a library.', self.words(files, 'algorithms/sha-256/index.html'))
+        self.assertIn(f'An empty field at the end says that the list names none {S.OUTSIDE}. The project can use one all the same: Go ', self.words(files, 'index.html'))
 
     def test_a_project_can_still_use_what_fits_its_language(self):
         p = made((SOURCE, [algorithm('SHA-256')]))[0].projects[0]
         self.assertEqual(p.tls, ['Go', 'OpenSSL'], 'both, when nothing is known about the project')
-        for names, words in {('Go',): ', and Go (from 1.24 on) offers X25519MLKEM768 for TLS when no list of groups is set.', ('OpenSSL',): ', and OpenSSL (from 3.5 on) offers X25519MLKEM768 for TLS when no list of groups is set.',
-                             ('Java',): ', and Java (27, and 25 from 25.0.5 on) offers X25519MLKEM768 for TLS when no list of groups is set.', ('Go', 'OpenSSL'): ', and Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.', (): '.'}.items():
+        for names, words in {('Go',): ': Go (from 1.24 on) offers X25519MLKEM768 for TLS when no list of groups is set.', ('OpenSSL',): ': OpenSSL (from 3.5 on) offers X25519MLKEM768 for TLS when no list of groups is set.',
+                             ('Java',): ': Java (27, and 25 from 25.0.5 on) offers X25519MLKEM768 for TLS when no list of groups is set.', ('Go', 'OpenSSL'): ': Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.', (): '.'}.items():
             p.tls = list(names)
-            self.assertEqual(html.unescape(S.none_named(p)).replace('\xa0', ' '), 'The list names none. The source can still name one' + words)
+            self.assertEqual(html.unescape(S.none_named(p)).replace('\xa0', ' '), 'The list names none. Right can use one all the same' + words)
         # A program keeps what the Go in its go.mod does, and the hybrid came with 1.24.
         for words, tls in ((['Go 1.23'], []), (['Go 1.9', 'OpenSSL'], ['OpenSSL']), (['Go 1.24'], ['Go']), (['Go 1.27', 'OpenSSL'], ['Go', 'OpenSSL']), (['Go', 'Java'], ['Go', 'Java']), ([], [])): self.assertEqual(S.Project(SOURCE, {'right': ['x', *words]}, p.versions).tls, tls, words)
 
-    def test_a_library_with_a_post_quantum_name_is_not_told_as_missing(self):
-        for held, said in ((['ml-kem'], 'The list names no such algorithm, but a library: ml-kem 0.2.3. The source can still name one. '), (['ml-kem', 'liboqs-kyber'], 'The list names no such algorithm, but libraries: liboqs-kyber 0.2.3, ml-kem 0.2.3. The source can still name one. '), (['kyverno'], 'The list names none. The source can still name one, and Go ')):
+    def test_a_library_with_a_post_quantum_name_is_named(self):
+        for held, said in ((['ml-kem'], 'The list names no such algorithm, but a library: ml-kem 0.2.3. Right can use one all the same. '), (['ml-kem', 'liboqs-kyber'], 'The list names no such algorithm, but libraries: liboqs-kyber 0.2.3, ml-kem 0.2.3. Right can use one all the same. '), (['kyverno'], 'The list names none. Right can use one all the same: Go ')):
             page = self.words(made((SOURCE, [algorithm('SHA-256'), *(library(name, '0.2.3', 'Cargo.lock') for name in held)]))[1], 'projects/right/index.html')
             self.assertIn(said, page); self.assertEqual('The list names none.' in page, held == ['kyverno'])
 
     def test_groups_for_tls_stand_with_the_file_that_sets_them(self):
         def said(*entries): return self.words(made((SOURCE, [algorithm('SHA-256'), *entries]))[1], 'projects/right/index.html')
         page = said(algorithm('ECDHE-P-256', 'net/tls.go'), algorithm('x25519', 'net/tls.go'), algorithm('x448', 'vpn.go'))
-        self.assertIn('The list names none. For TLS it shows groups in net/tls.go: ECDHE-P-256, x25519. Elsewhere the source can still name one, and Go ', page)
+        self.assertIn('The list names none. For TLS it shows groups in net/tls.go: ECDHE-P-256, x25519. Elsewhere Right can use one all the same: Go ', page)
         self.assertIn(' in a.go and 1 more file: ECDHE-P-256, ECDHE-P-384. Elsewhere ', said(algorithm('ECDHE-P-256', 'b.go'), algorithm('ECDHE-P-384', 'a.go')))
         # Without its curve ECDHE is no group, x25519 alone can be for something else, and a test sets nothing for the program.
         for other in (algorithm('ECDHE', 'tls.go'), algorithm('x25519', 'vpn.go'), algorithm('ECDHE-P-256', 'tests/tls.go')):
-            self.assertNotIn('shows groups', said(other)); self.assertIn('The list names none. The source can still name one, and Go ', said(other))
+            self.assertNotIn('shows groups', said(other)); self.assertIn('The list names none. Right can use one all the same: Go ', said(other))
 
     def test_what_stands_only_in_tests_is_told_with_its_place(self):
         page = self.words(made((SOURCE, [algorithm('SHA-256'), algorithm('ML-KEM-768', 'x/tests/a.go', 'kem', 'post-quantum'), algorithm('ML-DSA-65', 'docs/a.md', 'signature', 'post-quantum'), library('foo', '1.0', 'x/tests/go.mod')]))[1], 'projects/right/index.html')
-        self.assertIn('The list names some only in tests and documentation: ML-DSA-65, ML-KEM-768. Elsewhere the source can still name one, and Go ', page)
+        self.assertIn('The list names some only in tests and documentation: ML-DSA-65, ML-KEM-768. Elsewhere Right can use one all the same: Go ', page)
         self.assertIn('The list names one only in tests: foo 1.0. It takes them from files such as ', page); self.assertNotIn('names none', page)
         page = self.words(made((SOURCE, [algorithm('SHA-256'), algorithm('ML-KEM-768', 'tests/a.go', 'kem', 'post-quantum'), library('ml-kem', '0.2.3', 'Cargo.lock')]))[1], 'projects/right/index.html')
-        self.assertIn('The list names one only in tests: ML-KEM-768. It also names a library: ml-kem 0.2.3. Elsewhere the source can still name one. ', page)
+        self.assertIn('The list names one only in tests: ML-KEM-768. It also names a library: ml-kem 0.2.3. Elsewhere Right can use one all the same. ', page)
 
     def test_a_value_from_a_variable_is_no_name(self):
         names = ['Unknown ("$ssl_cipher") (the character $ could not be placed))', 'Unknown (${WSREP_CIPHER-} (the character $ could not be placed))', 'Unknown (self.args.ssl_ciphers)', 'Unknown (ssl_cipher)']
@@ -326,8 +326,8 @@ class Content(Page):
 
     def test_a_page_says_what_its_tables_leave_out(self):
         key = {**T.entry('key', 'RSA-2048 public key', 'keys/a.pem'), 'cryptoProperties': {'assetType': 'related-crypto-material', 'relatedCryptoMaterialProperties': {'type': 'public-key'}}}
-        for entries, said in (([algorithm('SHA-256')], 'The tables below name everything in the file.'), ([algorithm('SHA-256'), algorithm('MD5', 'scripts/a.sh'), algorithm('MD5', 'x/tests/a.go')], 'The tables below leave out tests and the folder scripts. The file has all of that, except for private keys, signatures and what else we leave out. '),
-                              ([algorithm('SHA-256'), algorithm('MD5', 'docs/a.md'), key], 'The tables below leave out documentation. The file has all of that, except for private keys, signatures and what else we leave out. It also has 1 public key, which the tables do not show. ')):
+        for entries, said in (([algorithm('SHA-256')], 'The tables below name everything in the file.'), ([algorithm('SHA-256'), algorithm('MD5', 'scripts/a.sh'), algorithm('MD5', 'x/tests/a.go')], 'The tables below leave out tests and the folder scripts. The file has these places, too. '),
+                              ([algorithm('SHA-256'), algorithm('MD5', 'docs/a.md'), key], 'The tables below leave out documentation. The file has these places too, and also 1 public key, which the tables do not show. ')):
             page = Read(made((SOURCE, entries))[1]['projects/right/index.html'].decode())
             self.assertIn(said, page.plain()); self.assertNotIn('`', page.text)
         self.assertEqual(S.inline('`a/b/c.go`, `Unknown (Salsa20/12)` and `x`'), '<code><i>a/b/</i><wbr>c.go</code>, <code>Unknown (Salsa20/12)</code> and <code>x</code>')
@@ -482,8 +482,7 @@ class Whole(Page):
             own = re.search(r'^\*\*\[.*\*\* is the list as a CycloneDX [\d.]+ file\. (.*)$', p.new.page, re.M)
             self.assertEqual(own is None, p.new.image, p.key)
             own = [] if p.new.image or any(S.FROM_A_VARIABLE.fullmatch(c['name']) for _, c in p.new.entries) else [own[1].replace('everything in it.', 'everything in the file.')]
-            # Only that private keys and signatures are not in the file either is told on the site alone.
-            for sentence in own: self.assertIn(html.unescape(re.sub(r'(?<=The file has all of )it(?:, and also|(?=\.))', lambda m: 'that, except for private keys, signatures and what else we leave out' + ('. It also has' if 'also' in m[0] else ''), sentence)[1:].replace('`', '')), page.plain(), p.key)
+            for sentence in own: self.assertIn(html.unescape(sentence[1:].replace('`', '')), page.plain(), p.key)
             for sentence in p.new.reading: self.assertIn(html.unescape(sentence.split(' So do ')[-1].replace('`', '')), page.plain(), p.key)
             self.assertNotIn('`', page.text, p.key); self.assertNotIn('tables below leave out is', page.plain(), p.key)
             for name, (versions, _) in list(p.new.held.items())[:12]:
@@ -492,22 +491,24 @@ class Whole(Page):
             # For a branch the commands of git may be others, because they fetch the commit, and a folder is scanned from outside. The rest is the same.
             if {'branch', 'folder'} & set(p.new.facts): there, here = (x[x.index(' --target-name '):] for x in (there, here))
             self.assertEqual(here, there, p.key)
-            # Where the repository tells where the list of a program ends, the site tells what the list holds and where the rest stands.
-            for there, here in (('that OpenSSL brings from 3.5 on', 'What a version brings stands in the release notes of OpenSSL, such as '), ('a module of a Go program that has no release', 'The go.mod of the program names all of them.')): self.assertEqual(there in p.new.page, here in page.plain(), p.key)
+            # Where the repository tells where the rest of a program stands, the site tells the same.
+            for sentence in ('What else that version offers stands in its release notes: X25519, Ed25519 and TLS 1.3,', 'The program itself names all of its modules: go version -m FILE.'): self.assertEqual(int(sentence in re.sub(r'`|(?<=release notes)\]\([^)]*\)|\[(?=release notes)', '', p.new.page)), page.plain().count(sentence), p.key)
+            for sentence in p.new.silent: self.assertIn(sentence, page.plain(), p.key)
+            if len(p.new.files) > 1: self.assertNotRegex(page.plain(), 'this list (has|names)', p.key)
         front = (REPOSITORY / 'README.md').read_text(encoding='utf-8')
         rows = dict(re.findall(r'^\| \[(.*?)\]\(.*?\) \| .*? \| (.*) \|$', front.split('\n## Lists that name a post-quantum algorithm\n')[1].split('\n## ')[0], re.M))
         self.assertEqual(rows, {p.name: ', '.join(sorted(found, key=L.natural)) for p, found in self.site.quantum.of(True).items()})
 
     def test_every_page_speaks_about_the_lists(self):
-        """A source can name what its list lacks. So no page says that a source names none, or how many of them name something, and none says what the tool lacks."""
-        never = re.compile(r'(?i)none is named|is named there|\bsources? names? (?!an?\b|(?:one|it) at a place that is not in )|\d projects? names? it|source of \d+ projects|(?:it|they) holds? \d|by itself|by themselves|not in this list yet|not see|cannot tell|the tool (?:finds|looks|found alg)|could not be placed')
+        """A list is not the source. So no page says that a source names none, or how many of them name something."""
+        never = re.compile(r'(?i)none is named|is named there|(?<!more )\bsources? names? (?!an?\b)|\d projects? names? it|source of \d+ projects|(?:it|they) holds? \d|by itself|by themselves')
         for at, page in self.pages.items():
             for text in (page.plain(), *page.meta('description')):
                 text = re.sub(r'(?i)\blists? of (?:at least )?[\d,]+(?: of [\d,]+)? (?:sources?|packages and images) names?\b', '', text)
                 self.assertIsNone(never.search(text), (at, never.search(text)))
         for p in self.site.projects:
             said = field(self.pages[p.address + 'index.html'], 'Post-quantum')
-            if not p.new.quantum: self.assertRegex(said, r'\AThe lists? names? (none|no such algorithm, but .*?|(one|some) only (in|without) .*?)\. (.*?\. )?((The|Elsewhere the) (source|package|program|images?) can still (name|hold) one|The source names one at a place that is not in the list: )', p.key)
+            if not p.new.quantum: self.assertRegex(said, r'\AThe lists? names? (none|no such algorithm, but .*?|(one|some) only (in|without) .*?)\. (.*?\. )?((Elsewhere )?' + re.escape(p.name) + r' can use one all the same(: |\.)|In the source we found )', p.key)
         for t in (self.site.quantum, *self.site.algorithms.values(), *self.site.libraries.values()): self.assertRegex(self.pages[t.address + 'index.html'].plain(), r'\? The (list of (at least )?1 of [\d,]+ (sources|packages and images) names|lists of (at least )?[\d,]+ of [\d,]+ (sources|packages and images) name) it\.', t.name)
 
     # Seven sentences of the first build were not true on some of their pages. Each of these tests reads every page.
@@ -697,16 +698,16 @@ class Whole(Page):
         # And every sentence on them leads to them, or names each one with its place.
         to = {x['project']: f"{L.address(by[x['project']].new.facts['repo'])}/blob/{x['commit']}/{x['file']}#L{x['line']}" for x in self.further}
         page, n = self.pages['post-quantum/index.html'], len(to)
-        self.assertEqual(field(page, 'More sources'), f'At least {n} more sources name one at a place that is not in their list: ' + ', '.join(p.name for p in self.site.projects if p.key in to)) if n > 1 else None
+        self.assertEqual(field(page, 'More sources'), f'At least {n} more sources name one: ' + ', '.join(p.name for p in self.site.projects if p.key in to)) if n > 1 else None
         self.assertLessEqual({f'more-{key}' for key in to}, set(page.ids)); self.assertEqual(sorted(x for x in page.all('a', 'href') if x in to.values()), sorted(to.values()))
         for p in by.values():
             mine = self.pages[p.address + 'index.html']
-            self.assertEqual('The source names one at a place that is not in the list: ' in mine.plain(), p.key in to, p.key)
+            self.assertEqual('In the source we found ' in mine.plain(), p.key in to, p.key)
             if p.key in to: self.assertIn(to[p.key], mine.all('a', 'href'))
-        if n: self.assertIn(f'The source can still name one (at least {n} do), and ', self.pages['index.html'].plain()); self.assertIn('post-quantum/#more', self.pages['index.html'].all('a', 'href'))
+        if n: self.assertIn(f' when no list of groups is set. At least {n} more sources name one.', self.pages['index.html'].plain()); self.assertIn('post-quantum/#more', self.pages['index.html'].all('a', 'href'))
         for at, name in (('algorithms/ml-kem/', AFTER), ('algorithms/x25519mlkem768/', re.compile('X25519MLKEM768'))):
             count = len({x['project'] for x in self.further if name.fullmatch(x['name']) or name is AFTER and 'KEM' in x['name']})
-            if count > 1: self.assertIn(f' At least {count} more sources name it at a place that is not in their list.', self.pages[at + 'index.html'].plain())
+            if count > 1: self.assertIn(f' At least {count} more sources name it.', self.pages[at + 'index.html'].plain())
 
     def test_the_example_for_tls_fits_the_language(self):
         """The files on a page tell the language: who has Go or Java as the example has files of it, and who has only OpenSSL is not written in one of the two."""
@@ -725,7 +726,7 @@ class Whole(Page):
             text = file.read_text(encoding='utf-8')
             self.assertNotIn('\u2013', text, file.name); self.assertNotIn('\u2014', text, file.name)
         for at in ('index.html', 'algorithms/index.html', 'libraries/index.html', 'post-quantum/index.html', '404.html'):
-            self.assertNotRegex(self.pages[at].plain().replace('A source can name one that its list does not have.', ''), r'(?i)\b(weak|insecure|broken|vulnerable|outdated|deprecated|unsafe|dangerous|risk\w*|best|leading|star us|does not have|do not have)\b', at)
+            self.assertNotRegex(self.pages[at].plain(), r'(?i)\b(weak|insecure|broken|vulnerable|outdated|deprecated|unsafe|dangerous|risk\w*|best|leading|star us|does not have|do not have)\b', at)
         for at, page in self.pages.items(): self.assertNotRegex(page.plain(), r'(?i)does not (use|have|support) ', at)
 
     def test_a_link_into_the_repository_leads_to_a_file_there(self):
