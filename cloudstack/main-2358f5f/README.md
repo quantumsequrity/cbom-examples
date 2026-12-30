@@ -105,6 +105,8 @@ npx qnsqy-cbom scan cloudstack --target-name "Apache CloudStack" --target-versio
 | sha.js | 2.4.11 | [ui/package-lock.json:20768](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/ui/package-lock.json#L20768) |
 | sshpk | 1.15.2 | [ui/package-lock.json:5185](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/ui/package-lock.json#L5185) |
 | sshpk | 1.17.0 | [ui/package-lock.json:21305](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/ui/package-lock.json#L21305) |
+| Tink for Java | not named there | [plugins/kms/database/pom.xml:54](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/plugins/kms/database/pom.xml#L54)<br>[utils/pom.xml:231](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/utils/pom.xml#L231) |
+| Trilead SSH-2 | not named there | [pom.xml:366](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/pom.xml#L366)<br>[utils/pom.xml:92](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/utils/pom.xml#L92) |
 | tweetnacl | 0.14.5 | [ui/package-lock.json:5239](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/ui/package-lock.json#L5239)<br>[ui/package-lock.json:22488](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/ui/package-lock.json#L22488) |
 
 See [about these files](../../README.md#about-these-files).

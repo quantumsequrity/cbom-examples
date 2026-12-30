@@ -89,6 +89,12 @@ class Failures(unittest.TestCase):
         try: return quiet(L.main)
         finally: sys.argv = old
 
+    def test_the_project_may_stand_before_or_after_the_options(self):
+        for given in (['newer', 'right', '--matrix', 'm'], ['newer', '--matrix', 'm', 'right'], ['--matrix', 'm', 'newer', 'right']):
+            a = L.words(given)
+            self.assertEqual((a.command, a.what, str(a.matrix)), ('newer', 'right', 'm'))
+        self.assertIsNone(L.words(['newer', '--matrix', 'm']).what)
+
     def test_a_broken_connection_is_tried_again_and_a_no_is_not(self):
         asked = []
         def broken(request, timeout): asked.append(request.full_url); raise (ConnectionResetError() if len(asked) < 3 else urllib.error.HTTPError(request.full_url, 404, '', {}, io.BytesIO()))
@@ -141,6 +147,23 @@ class Private(unittest.TestCase):
         self.assertEqual((doc['dependencies'], doc['metadata']['properties']), ([{'ref': 'rsa', 'dependsOn': ['pub']}], [{'name': 'qnsqy-cbom:scan.partlyReadPath', 'value': 'long.txt'}]))
         self.assertNotIn('vulnerabilities', doc); self.assertNotIn('b.pem', json.dumps(doc)); self.assertNotIn('finding', json.dumps(doc))
         L.look(json.dumps(doc), 'Right', '1.0', facts_of(RIGHT, '1.0'), TOOL)
+
+    def test_what_names_an_entry_that_is_left_out(self):
+        public = entry('pub', 'EC-P-224 public key', 'a_test.go', 'related-crypto-material', line=9)
+        public['cryptoProperties']['relatedCryptoMaterialProperties'] = {'algorithmRef': 'curve', 'relatedCryptographicAssets': [{'type': 'algorithm', 'ref': 'curve'}]}
+        certificate = entry('cert', 'CN=x', 'x.pem', 'certificate')
+        certificate['cryptoProperties']['certificateProperties'] = {'subjectPublicKeyRef': 'other', 'subjectName': 'CN=x'}
+        suites = entry('tls', 'TLS', 'n.conf', 'protocol', properties=[{'name': 'x', 'value': 'priv'}, {'name': 'y', 'value': 'z'}])
+        suites['cryptoProperties']['protocolProperties'] = {'cipherSuites': [{'name': 'A', 'algorithms': ['priv', 'curve']}, {'name': 'B', 'algorithms': ['priv']}]}
+        doc = document(RIGHT, '1.0', entry('priv', 'EC-P-224 private key', 'a_test.go', 'related-crypto-material'), entry('curve', 'EC-P-224', 'a_test.go'), entry('alone', 'EC-P-521', 'a_test.go'),
+                       entry('other', 'RSA public key', 'a_test.go', 'related-crypto-material'), public, certificate, suites)
+        L.clean(doc)
+        left = {c['bom-ref']: c for c in doc['components']}
+        self.assertEqual(list(left), ['curve', 'pub', 'cert', 'tls'])
+        self.assertEqual(L.spots(left['curve']), []); self.assertEqual(left['pub']['cryptoProperties']['relatedCryptoMaterialProperties']['algorithmRef'], 'curve')
+        self.assertEqual(left['cert']['cryptoProperties']['certificateProperties'], {'subjectName': 'CN=x'})
+        self.assertEqual(left['tls']['cryptoProperties']['protocolProperties'], {'cipherSuites': [{'name': 'A', 'algorithms': ['curve']}, {'name': 'B'}]})
+        self.assertEqual(left['tls']['properties'], [{'name': 'y', 'value': 'z'}])
 
     def test_a_list_with_something_private_is_stopped(self):
         good, facts = document(RIGHT, '1.0', entry('a', 'SHA-256')), facts_of(RIGHT, '1.0')
@@ -212,6 +235,55 @@ class Pages(unittest.TestCase):
         text = L.image_tables(doc, '##')
         self.assertIn('| `usr/lib/libcrypto.so.3` | OpenSSL | 3.5.10 | 1 |\n| `bin/x` | linked with OpenSSL |  | 1 |\n', text)
         self.assertIn('| `etc/a.pem` | 1 |  |\n', text)
+
+
+class Changes(unittest.TestCase):
+    """What a page says about the version before."""
+    def rows(self, text): return [line for line in text.split('\n') if line.startswith('| ') and not line.startswith('| |')]
+
+    def test_a_package_is_compared_by_its_files_and_not_by_its_name(self):
+        p = {**RIGHT, 'package': 'right-{version}.rpm'}
+        def of(version, offset, size, more):
+            at = f'right-{version}.rpm!/content!/./usr/'
+            return document(p, version, entry('a', 'SHA-256', at + 'bin/a'), entry('b', 'EC-P-384', f'{at}bin/a!/embedded-pem-at-{offset}'), entry('c' + size, 'RSA-' + size, at + 'bin/new.sh', line=int(size)), *more(at))
+        library = lambda version, at: {'type': 'library', 'bom-ref': 'l' + version, 'name': f'libx {version} (rpm)', 'version': version, 'evidence': {'occurrences': [{'location': at + 'lib/x'}]}}
+        asked = lambda name, at: {'type': 'library', 'bom-ref': name, 'name': name, 'evidence': {'occurrences': [{'location': at + 'req.txt', 'line': 3}]}}
+        tls = lambda version, groups, at: entry('t' + version + at, f'TLS {version} settings: nginx, n.conf', at + 'n.conf', 'protocol', properties=[{'name': 'qnsqy-cbom:tls.groups', 'value': groups}])
+        old = of('1.0', 100, '2048', lambda at: [entry('d', 'DES', at + 'bin/a'), entry('m', 'HMAC', at + 'bin/a'), library('1.9', at), tls('1.2', 'X25519', at), tls('1.3', 'X25519', at)])
+        new = of('2.0', 999, '3072', lambda at: [entry('e', 'ML-KEM-768', at + 'bin/a'), entry('m', 'HMAC', at + 'bin/b'), library('1.10', at), asked('y >= 4, < 6 (PyPI, asked for)', at), tls('1.3', 'X25519MLKEM768 | X25519', at)])
+        facts = lambda version: {**{k: v for k, v in facts_of(p, version).items() if k != 'commit'}, 'package': f'right-{version}.rpm', 'sha256': 'a' * 64}
+        with changed(compared=lambda *args: {c['bom-ref'] for c in old['components'] + new['components']}):
+            text = L.changes(p, (pathlib.Path('1.0'), facts('1.0'), {'right': old}), (pathlib.Path('2.0'), facts('2.0'), {'right': new}), None)
+        self.assertEqual(self.rows(text), [
+            '| RSA-2048, now RSA-3072 | `usr/bin/new.sh`, line 2048 | `usr/bin/new.sh`, line 3072 |',
+            '| ML-KEM-768 | not in the list | `usr/bin/a`, line 1 |',
+            '| DES | `usr/bin/a`, line 1 | not in the list |',
+            '| libx | 1.9 | 1.10 |',
+            '| y | not in the list | &#62;= 4, &#60; 6 (asked for) |',
+            '| TLS 1.2, nginx | `usr/n.conf`, line 1 | not in the list |',
+            '| TLS, groups in `usr/n.conf`, line 1 | X25519 | X25519MLKEM768, X25519 |'])
+        self.assertIn('\n1 entry is in both versions, but not in the same files. ', text)
+        self.assertNotIn('SHA-256', text); self.assertNotIn('EC-P-384', text)
+
+    def test_what_stood_in_tests_before_is_not_called_new_to_the_list(self):
+        old, new = document(RIGHT, '1.0', entry('a', 'DES', 'tests/a.go')), document(RIGHT, '2.0', entry('a', 'DES', 'a.go'))
+        with changed(compared=lambda *args: {'a'}):
+            text = L.changes(RIGHT, *((pathlib.Path(v), facts_of(RIGHT, v), {'right': d}) for v, d in (('1.0', old), ('2.0', new))), None)
+        self.assertEqual(len(self.rows(text)), 1); self.assertTrue(self.rows(text)[0].startswith('| DES | only in tests | [a.go:1]('))
+
+    def test_nothing_new_is_said_in_one_sentence(self):
+        doc = document(RIGHT, '1.0', entry('a', 'DES'))
+        with changed(compared=lambda *args: {'a'}):
+            text = L.changes(RIGHT, *((pathlib.Path(v), facts_of(RIGHT, v), {'right': doc}) for v in ('1.0', '2.0')), None)
+        self.assertEqual(self.rows(text), []); self.assertIn('No algorithm, library or setting is new, gone or of another version. Tests are left out here.', text)
+
+    def test_an_image_has_one_row_for_each_new_version_of_a_library(self):
+        layer = lambda sign: 'right.tar!/' + sign * 64 + '.tar!/'
+        library = lambda version, at: {'type': 'library', 'bom-ref': at + version, 'name': f'libx {version}', 'version': version, 'evidence': {'occurrences': [{'location': at, 'additionalContext': 'is built in'}]}}
+        old = document(RIGHT, '1.0', *(library('1.9', layer('a') + at) for at in ('bin/a', 'bin/b', 'site-packages/libx-1.9.info/M')), library('7.1', layer('a') + 'same'))
+        new = document(RIGHT, '2.0', *(library('1.10', layer('b') + at) for at in ('bin/a', 'bin/b', 'site-packages/libx-1.10.info/M')), library('7.1', layer('b') + 'same'), library('3.0', layer('b') + 'more'))
+        text = L.image_changes(RIGHT, *((None, {'version': v}, {'right': d}) for v, d in (('1.0', old), ('2.0', new))), None)
+        self.assertEqual(self.rows(text), ['| Library | File | Before | Now |', '| libx | `bin/a`<br>`bin/b`<br>`site-packages/libx-1.10.info/M` | 1.9 | 1.10 |', '| libx | `more` | not there | 3.0 |'])
 
 
 if __name__ == '__main__': unittest.main()

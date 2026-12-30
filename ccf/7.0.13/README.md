@@ -82,7 +82,9 @@ npx qnsqy-cbom scan ccf_devel_7.0.13_x86_64.rpm --deep --target-name CCF --targe
 
 | Library | Version | Where |
 |---|---|---|
+| jwcrypto | &#62;= 1.5.6, &#60; 2 (asked for) | `opt/ccf/bin/requirements.txt`, line 17 |
 | libcrypto.so.3 | 3 | `opt/ccf/bin/js_generic`<br>`opt/ccf/bin/submit`<br>`opt/ccf/bin/verify_attestation`<br>and 1 more |
 | libssl.so.3 | 3 | `opt/ccf/bin/js_generic`<br>`opt/ccf/bin/submit`<br>`opt/ccf/bin/verify_attestation`<br>and 1 more |
+| PyJWT | &#62;= 2.10.0, &#60; 3 (asked for) | `opt/ccf/bin/requirements.txt`, line 5 |
 
 See [about these files](../../README.md#about-these-files).

@@ -13,7 +13,7 @@ The projects stand in projects.json, and tools/README.md explains its fields. Ne
 Nothing of a scanned project is ever run. Its tags, its file names and the names in its certificates can hold anything,
 so each of them is looked at before it gets into a command, a path or a page, and none of them is ever printed."""
 import argparse, collections, concurrent.futures, datetime, hashlib, json, os, pathlib, re, shlex, subprocess, sys, tarfile, tempfile, time, traceback, unicodedata
-import urllib.parse, urllib.request
+import urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://github.com/'
@@ -118,6 +118,7 @@ def ask(url, **headers):
     for wait in (3, 15, None):
         try: return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'cbom-examples', **headers}), timeout=30)
         except OSError as e:
+            if isinstance(e, urllib.error.HTTPError): e.close()
             if wait is None or getattr(e, 'code', 500) < 500: raise Stop(f'the server did not give what was asked for ({getattr(e, "code", type(e).__name__)})')
         time.sleep(wait)
 
@@ -317,20 +318,26 @@ def clean(doc):
     # Another entry does not tell the place of a private key or a password, and neither do the notes on files that were not read whole.
     hidden = {(o['location'], o.get('line')) for c in out if re.search('private|secret|password', c['name'], re.I) for o in spots(c)}
     files = {o['location'] for c in out if re.search('private|secret|password|keystore', c['name'], re.I) for o in spots(c)}
-    kept = []
+    kept, bare = [], {}
     for c in doc['components']:
         if c['bom-ref'] in gone: continue
         if spots(c) and hidden:
             rest = [o for o in spots(c) if (o['location'], o.get('line')) not in hidden]
-            if not rest: gone.add(c['bom-ref']); continue
+            if not rest: bare[c['bom-ref']] = c; continue
             c['evidence']['occurrences'] = rest
         kept.append(c)
-    doc['components'] = kept
+    # An algorithm that has lost all its places stays when another entry names it, as a public key does.
+    for ref in {x for c in kept for x in walk(c) if isinstance(x, str) and x in bare}:
+        if kind(bare[ref]) == 'algorithm': del bare.pop(ref)['evidence']['occurrences']
+    gone |= set(bare)
+    doc['components'] = [c for c in doc['components'] if c['bom-ref'] not in gone]
     # What other entries say of those that are left out.
+    def names(e): return e in gone if isinstance(e, str) else isinstance(e, dict) and (e.get('ref') in gone or isinstance(e.get('value'), str) and e['value'] in gone)
     for x in objects(doc['components']):
         for k, v in list(x.items()):
-            if isinstance(v, list) and any(isinstance(e, dict) and e.get('ref') in gone for e in v):
-                x[k] = [e for e in v if not (isinstance(e, dict) and e.get('ref') in gone)]
+            if isinstance(v, str) and v in gone: del x[k]
+            elif isinstance(v, list) and any(map(names, v)):
+                x[k] = [e for e in v if not names(e)]
                 if not x[k]: del x[k]
     if 'dependencies' in doc:
         doc['dependencies'] = [e for e in doc['dependencies'] if e['ref'] not in gone]
@@ -466,6 +473,10 @@ def inside(facts): return 'package' in facts
 WRAPPING = re.compile(r'^[^!/]+(?:!/(?:content|data\.tar(?:\.\w+)?|[0-9a-f]{64}(?:/layer)?(?:\.tar)?|blobs/sha256/[0-9a-f]{64}))*!/(?:\./)?')
 
 
+# Where a block stands inside a program. The number is another one after every build.
+OFFSET = re.compile(r'!/embedded-(?:pem|der|hex)(?:-at)?-\d+(?=!/|$)')
+
+
 class Places:
     """Where the entries of one list stand, as a page shows it."""
     def __init__(self, p, facts):
@@ -479,6 +490,10 @@ class Places:
             if self.tests.search(path) or line and any(first <= line <= last for first, last in self.within.get(path, ())): continue
             seen.setdefault((path, line), o)
         return list(seen.values())
+
+    def file(self, o):
+        """The file of a place, by a name that is the same in the next version. The name of a package has the version in it."""
+        return OFFSET.sub('', WRAPPING.sub('', o['location'], count=1) if inside(self.facts) else o['location'])
 
     def show(self, o):
         path, line = o['location'], int(o['line']) if o.get('line') else None
@@ -502,10 +517,14 @@ def table(title, head, rows, most=300, mark='##'):
     return f"{mark} {title}\n\n| {' | '.join(head)} |\n|{'---|' * len(head)}\n" + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:most]) + more + '\n'
 
 
+ASKED = re.compile(r'(.+?)(?: ([<>=~^!*\d].*?|v\d.*?))? \([^()]*, (asked for|version not settled)\)')
+
+
 def label(c):
     """How the tables name an entry: (kind, name, what tells two of the same name apart). None when they do not show it."""
     name, version = c['name'], c.get('version') or ''
-    if kind(c) == 'library' and version: return 'library', re.sub(r' \(.*\)$', '', name).removesuffix(' ' + version).strip(), version
+    if kind(c) == 'library' and version: return 'library', re.sub(r' \(.*\)$', '', name).removesuffix(' ' + version).strip(), version, ''
+    if kind(c) == 'library' and (m := ASKED.fullmatch(name)): return 'library', m[1], f'{m[2]} ({m[3]})' if m[2] else 'not named there', 'asked for'
     if kind(c) == 'algorithm' and not name.startswith('Unknown'): return 'algorithm', name, ''
     if kind(c) == 'protocol':
         m = re.match(r'^(\S+)(?: ([\d.]+))? settings: (.+?)(?:, [^,]+)?$', name)
@@ -513,58 +532,103 @@ def label(c):
     return None
 
 
+def libraries_of(places, doc):
+    """The libraries of a list outside of tests, with their places. One that is only asked for counts when no file settles its version."""
+    found = [(what, real) for c in doc['components'] if (what := label(c)) and what[0] == 'library' and (real := places.real(c))]
+    settled = {what[1] for what, _ in found if not what[3]}
+    return [(what, real) for what, real in found if not what[3] or what[1] not in settled]
+
+
 def image_changes(p, before, now, program):
     """Which libraries in the images are new, gone or of another version."""
-    def view(docs): return {(key, path, name): versions for key, doc in docs.items() for path, file in contents(doc).items() for name, versions in by_name(held(file)).items()}
-    def by_name(libraries): return {name: ', '.join(v for n, v in libraries if n == name) or 'without a version' for name, _ in libraries}
+    def view(docs):
+        """Library, and the file it is in -> its versions, and the file by its full name. A version in the name of the file is no other file."""
+        found = collections.defaultdict(lambda: (set(), set()))
+        for key, doc in docs.items():
+            for path, file in contents(doc).items():
+                for name, version in held(file):
+                    versions, paths = found[key, re.sub(r'\d+(\.\d+)+', '#', path), name]
+                    versions.add(version or 'without a version'); paths.add(path)
+        return found
     was, is_ = view(before[2]), view(now[2])
-    rows = [(plain(at[2]), code(at[1]), plain(was.get(at, 'not there')), plain(is_.get(at, 'not there'))) for at in sorted(was | is_) if was.get(at) != is_.get(at)]
+    same = collections.defaultdict(list)
+    for at in sorted(set(was) | set(is_)):
+        left, right = (', '.join(sorted(x[at][0], key=lambda v: (number(v), v))) if at in x else 'not there' for x in (was, is_))
+        if left != right: same[plain(at[2]), plain(left), plain(right)] += sorted((is_ if at in is_ else was)[at][1])
+    rows = [(name, '<br>'.join(map(code, paths[:3])) + (f'<br>and {len(paths) - 3} more' if len(paths) > 3 else ''), left, right) for (name, left, right), paths in sorted(same.items(), key=lambda r: (r[0][0].lower(), r[0]))]
     title = f"What changed since {version_shown(before[1])}"
     return table(title, ('Library', 'File', 'Before', 'Now'), rows, 60) or f'## {title}\n\nNo library in the images is new, gone or of another version.\n\n'
 
 
-def changes(p, before, now, program):
-    """What is different from the list before, found by the program itself. Lines that only moved, and tests, are left out."""
-    (old_folder, old_facts, old), (new_folder, new_facts, new) = before, now
-    old, new = old[p['key']], new[p['key']]
-    with tempfile.TemporaryDirectory() as t:
-        out = pathlib.Path(t) / 'diff.json'
-        r = subprocess.run([str(program()), 'diff', str(old_folder / f"{p['key']}.cbom.json"), str(new_folder / f"{p['key']}.cbom.json"), '--format', 'json', '--output', str(out)], env=clean_env(t), stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
-        if r.returncode: raise Stop(f'the comparison ended with {r.returncode}')
-        said = json.loads(out.read_text(encoding='utf-8'))['assets']
-    touched = {a['ref'] for a in said['new'] + said['gone']} | {a['asset']['ref'] for a in said['changed']}
-    def view(facts, doc):
-        """Name of an entry -> its places outside of tests; for a library also its versions."""
-        places, seen, names = Places(p, facts), collections.defaultdict(list), set()
+# What a server or a client is told to use, with the word for it on a page.
+SETTINGS = {'tls.groups': 'groups', 'tls.cipherList': 'cipher suites', 'tls.cipherSuites13': 'cipher suites of TLS 1.3', 'tls.maxVersion': 'highest version',
+            'ssh.KexAlgorithms': 'key exchange', 'ssh.Ciphers': 'ciphers', 'ssh.MACs': 'MACs', 'ssh.HostKeyAlgorithms': 'host keys'}
+
+
+class View:
+    """What a page shows of one list, by name, for the comparison of two versions."""
+    def __init__(self, p, facts, doc, touched):
+        self.places = Places(p, facts)
+        self.names, self.found, self.versions, self.settings = set(), collections.defaultdict(list), collections.defaultdict(set), collections.defaultdict(dict)
+        for what, _ in libraries_of(self.places, doc): self.versions[what[:2]].add(what[2])
         for c in doc['components']:
             what = label(c)
             if not what: continue
             name = what[:2] if what[0] == 'library' else what
-            if c['bom-ref'] in touched: names.add(name)
-            real = places.real(c)
-            if real: seen[name].append((what[2] if what[0] == 'library' else '', real))
-        return places, seen, names
-    (old_places, was, a), (new_places, is_, b) = view(old_facts, old), view(new_facts, new)
+            real = self.places.real(c)
+            self.names.add(name)
+            self.found[name] += real
+            if real and what[0] == 'protocol':
+                for q in c.get('properties', []):
+                    word = SETTINGS.get(q['name'].removeprefix('qnsqy-cbom:'))
+                    if word: self.settings[what[1], word, self.places.file(real[0])].setdefault(', '.join(re.split(r'\s*[|:,]\s*', q['value'])), real[0])
+        self.touched = {name for c in doc['components'] if c['bom-ref'] in touched and (name := label(c))}
+
+    def files(self, name): return {self.places.file(o) for o in self.found.get(name, [])}
+
+    def cell(self, name): return self.places.cell(self.found[name]) if self.found.get(name) else 'only in tests' if name in self.names else 'not in the list'
+
+
+def compared(p, before, now, program):
+    """The entries of two lists that differ, found by the program itself."""
+    with tempfile.TemporaryDirectory() as t:
+        out = pathlib.Path(t) / 'diff.json'
+        r = subprocess.run([str(program()), 'diff', *(str(folder / f"{p['key']}.cbom.json") for folder, _, _ in (before, now)), '--format', 'json', '--output', str(out)], env=clean_env(t), stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
+        if r.returncode: raise Stop(f'the comparison ended with {r.returncode}')
+        said = json.loads(out.read_text(encoding='utf-8'))['assets']
+    return {a['ref'] for a in said['new'] + said['gone']} | {a['asset']['ref'] for a in said['changed']}
+
+
+def changes(p, before, now, program):
+    """What is different from the list before: algorithms that are new or gone, other versions of libraries, other settings.
+    Tests, and entries that only stand in other places, are left out."""
+    touched = compared(p, before, now, program)
+    old, new = (View(p, facts, docs[p['key']], touched) for _, facts, docs in (before, now))
+    names = sorted(old.touched | new.touched, key=lambda n: (n[1].lower(), n))
+    def those(sort, there, not_there): return [n for n in names if n[0] == sort and there.found.get(n) and not not_there.found.get(n)]
+    def shown(n): return plain(n[1]) + (f' {plain(n[2])}'.rstrip() + f', {plain(n[3] or "code")}' if n[0] == 'protocol' else '')
+    fresh, gone = those('algorithm', new, old), those('algorithm', old, new)
     rows = []
-    for name in sorted(a | b, key=lambda n: (n[0], n[1].lower(), n)):
-        x, y = was.get(name, []), is_.get(name, [])
-        if name[0] == 'library':
-            left, right = (sorted({v for v, _ in z}, key=lambda v: (number(v), v)) for z in (x, y))
-            if left != right: rows.append((plain(name[1]), ', '.join(map(plain, left)) or 'not in the list', ', '.join(map(plain, right)) or 'not in the list'))
-            continue
-        shown = plain(name[1]) + (f' {plain(name[2])}, {plain(name[3] or "code")}' if name[0] == 'protocol' else '')
-        left, right = ([o for _, real in z for o in real] for z in (x, y))
-        files = [{o['location'] for o in z} for z in (left, right)]
-        if files[0] == files[1]: continue
-        lost, found = [o for o in left if o['location'] not in files[1]], [o for o in right if o['location'] not in files[0]]
-        also = 'also in ' if left and right else ''
-        rows.append((shown, also + old_places.cell(lost) if lost else '' if left else 'not in the list', also + new_places.cell(found) if found else '' if right else 'not in the list'))
-    called = version_shown(old_facts)
-    text = f'## What changed since {called}\n\n'
-    if rows:
-        text += '| | Before | Now |\n|---|---|---|\n' + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:40]) + (f'| and {len(rows) - 40} more | | |\n' if len(rows) > 40 else '') + '\nTests and lines that only moved are left out here.'
-    else: text += 'Nothing that the tables below show, apart from lines that moved.'
-    return text + f" The whole comparison:\n\n```\nnpx qnsqy-cbom diff ../{old_folder.name}/{p['key']}.cbom.json {p['key']}.cbom.json\n```\n\n"
+    # One size in the place of another, such as RSA-3072 for RSA-2048, is the change that says most.
+    for a in list(fresh):
+        same = [b for b in gone if re.sub(r'\d+', '#', a[1]) == re.sub(r'\d+', '#', b[1]) and new.files(a) & old.files(b)]
+        if len(same) != 1: continue
+        fresh.remove(a); gone.remove(same[0])
+        rows.append((f'{plain(same[0][1])}, now {plain(a[1])}', old.cell(same[0]), new.cell(a)))
+    rows += [(shown(n), old.cell(n), new.cell(n)) for n in fresh + gone]
+    for name in sorted({n[:2] for n in names if n[0] == 'library'}, key=lambda n: n[1].lower()):
+        left, right = (sorted(x.versions.get(name, ()), key=lambda v: (number(v), v)) for x in (old, new))
+        if left != right: rows.append((plain(name[1]), *(', '.join(map(plain, versions)) or x.cell(name) for x, versions in ((old, left), (new, right)))))
+    rows += [(shown(n), old.cell(n), new.cell(n)) for n in those('protocol', new, old) + those('protocol', old, new)]
+    for at in sorted(set(old.settings) & set(new.settings)):
+        left, right = old.settings[at], new.settings[at]
+        if set(left) != set(right): rows.append((f"{plain(at[0])}, {at[1]} in {new.places.show(next(iter(right.values())))}", *('<br>'.join(map(plain, sorted(x))) for x in (left, right))))
+    moved = sum(1 for n in names if n[0] != 'library' and old.found.get(n) and new.found.get(n) and old.files(n) != new.files(n))
+    text = f'## What changed since {version_shown(before[1])}\n\n'
+    if rows: text += '| | Before | Now |\n|---|---|---|\n' + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:40]) + (f'| and {len(rows) - 40} more | | |\n' if len(rows) > 40 else '') + '\n'
+    else: text += 'No algorithm, library or setting is new, gone or of another version. '
+    if moved: text += f"{moved} {'entry is' if moved == 1 else 'entries are'} in both versions, but not in the same files. "
+    return text + f"Tests are left out here. The whole comparison:\n\n```\nnpx qnsqy-cbom diff ../{before[0].name}/{p['key']}.cbom.json {p['key']}.cbom.json\n```\n\n"
 
 
 def version_shown(facts):
@@ -693,8 +757,7 @@ def page(p, facts, docs, change=''):
     algorithms = collections.defaultdict(list)
     for what, c in entries['algorithm']: algorithms[what[1]].append(c)
     algorithms = sorted(((plain(n), where.cell(where.real(*cs))) for n, cs in algorithms.items() if where.real(*cs)), key=lambda r: r[0].lower())
-    libraries = sorted(((what, where.real(c)) for what, c in entries['library']), key=lambda r: r[0][1].lower())
-    libraries = [(plain(what[1]), plain(what[2]), where.cell(real)) for what, real in libraries if real]
+    libraries = [(plain(what[1]), plain(what[2]), where.cell(real)) for what, real in sorted(libraries_of(where, doc), key=lambda r: r[0][1].lower())]
     settings = collections.defaultdict(set)
     for what, c in entries['protocol']:
         real = where.real(c)
@@ -882,8 +945,8 @@ def say(key, e):
 TRACE = False
 
 
-def main():
-    global TRACE
+def words(given=None):
+    """The words of the command line. The project may stand before or after the options, in each version of Python."""
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('command', choices=('newer', 'one', 'take', 'pages', 'check'))
     a.add_argument('what', nargs='?', help='the key of a project, or a folder with lists')
@@ -893,7 +956,12 @@ def main():
     a.add_argument('--also', type=pathlib.Path, help='take, check: the program cyclonedx-cli, for a second check of each list')
     a.add_argument('--matrix', type=pathlib.Path, help='newer: add the result to this file, as "due=" with JSON for GitHub')
     a.add_argument('--trace', action='store_true', help='show where an error comes from. This can show names out of a scanned project')
-    a = a.parse_args()
+    return a.parse_intermixed_args(given)
+
+
+def main():
+    global TRACE
+    a = words()
     TRACE = a.trace
     with tempfile.TemporaryDirectory(prefix='cbom-program-') as holder: return run(a, load(), pathlib.Path(holder))
 
