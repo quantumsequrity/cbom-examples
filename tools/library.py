@@ -1055,7 +1055,7 @@ To test how a program matches names of algorithms: [all names in these lists](na
 
 How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
 
-""" + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each project, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. {MISSING}') + f"""## All projects
+""" + table('Lists that name a post-quantum algorithm', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. {MISSING}') + f"""## All projects
 
 | Project | Version | CycloneDX file |{' Older lists |' if older else ''}
 |---|---|---|{'---|' if older else ''}
@@ -1133,7 +1133,7 @@ def gathered(data):
 
 
 # Without this sentence a reader could take a table of names in the source for a list of who is protected.
-MISSING = 'A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.'
+MISSING = 'A source can name one that its list does not have. And a project that is missing here can still use one: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.'
 
 
 def index(got):

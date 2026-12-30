@@ -16,9 +16,9 @@ To test how a program matches names of algorithms: [all names in these lists](na
 
 How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
 
-## Post-quantum algorithms in the source
+## Lists that name a post-quantum algorithm
 
-From the newest list of each project, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.
+From the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. A source can name one that its list does not have. And a project that is missing here can still use one: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.
 
 | Project | Version | Algorithms |
 |---|---|---|

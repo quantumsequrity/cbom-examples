@@ -700,16 +700,18 @@ class Index(unittest.TestCase):
         after = [self.algorithm('ML-KEM-768', quantum='post-quantum'), self.algorithm('ML-KEM-1024', quantum='post-quantum'), self.algorithm('X25519MLKEM768', quantum='hybrid'), self.algorithm('AES-256-GCM')]
         test, layer = self.algorithm('ML-DSA-44', 'tests/a.go', quantum='post-quantum'), self.algorithm('ML-DSA-65', 'right-image.tar!/' + 'a' * 64 + '.tar!/bin/x', quantum='post-quantum', said='is built in')
         text = self.made((WRONG, '1.0', [test, self.algorithm('SHA-256')]), (RIGHT, '2.0', [*after, test]), (RIGHT, '1.0', [self.algorithm('ML-DSA-87', quantum='post-quantum')]), (self.IMAGE, '1.0', [layer]), ({**RIGHT, 'key': 'first', 'name': 'A first'}, '3.0', after[:1]), front=True)
-        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '(docs/HARBOR.md)', '(names/README.md)', '(ssh/README.md)', '\n## Post-quantum algorithms in the source\n', L.MISSING, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
+        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '(docs/HARBOR.md)', '(names/README.md)', '(ssh/README.md)', '\n## Lists that name a post-quantum algorithm\n', L.MISSING, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
         self.assertEqual([text.count(part) for part in parts], [1] * len(parts))
         self.assertEqual(sorted(parts, key=text.index), parts)
-        self.assertIn('\n\nFrom the newest list of each project, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. ' + L.MISSING, text)
+        self.assertIn('\n\nFrom the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. ' + L.MISSING, text)
+        # A list is not the source: the page must not say that a source names none, and not promise what the settings of a project can change.
+        self.assertTrue(L.MISSING.startswith('A source can name one that its list does not have. ')); self.assertTrue(L.MISSING.endswith(' when no list of groups is set.')); self.assertNotIn('in the source\n', text)
         # The newest list of each source, without tests, and with a link to its page.
-        self.assertEqual(self.rows(text, 'Post-quantum algorithms in the source'), ['| [A first](lists/first/3.0) | 3.0 | ML-KEM-768 |', '| [Right](lists/right/2.0) | 2.0 | ML-KEM-768, ML-KEM-1024, X25519MLKEM768 |'])
+        self.assertEqual(self.rows(text, 'Lists that name a post-quantum algorithm'), ['| [A first](lists/first/3.0) | 3.0 | ML-KEM-768 |', '| [Right](lists/right/2.0) | 2.0 | ML-KEM-768, ML-KEM-1024, X25519MLKEM768 |'])
         self.assertEqual(self.rows(text, 'All projects')[1:3], ['| [Right](lists/right/2.0) | 2.0 | [right.cbom.json](lists/right/2.0/right.cbom.json) | [1.0](lists/right/1.0) |', '| [Right, container image](lists/right-image/1.0) | 1.0 | [right-image.cbom.json](lists/right-image/1.0/right-image.cbom.json) |  |'])
         self.assertNotIn('Post-quantum', self.made((WRONG, '1.0', [test]), front=True))
         for name in HOSTILE:
-            row, = self.rows(self.made((RIGHT, '1.0', [self.algorithm(name, quantum='hybrid')]), front=True), 'Post-quantum algorithms in the source')
+            row, = self.rows(self.made((RIGHT, '1.0', [self.algorithm(name, quantum='hybrid')]), front=True), 'Lists that name a post-quantum algorithm')
             self.assertEqual(len(re.findall(r'(?<!\\)\|', row)), 4, name); self.assertNotRegex(row.replace('[Right](lists/right/1.0)', ''), r'[\[\]<>`\\$*~]|://|www\.|\u202e', name)
 
     def test_every_link_leads_somewhere(self):

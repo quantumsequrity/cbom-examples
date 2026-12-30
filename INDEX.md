@@ -6,7 +6,7 @@ What a project names in its source and what only sits in a library inside a pack
 
 ## Post-quantum algorithms
 
-A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.
+A source can name one that its list does not have. And a project that is missing here can still use one: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.
 
 | Algorithm | In the source of |
 |---|---|
