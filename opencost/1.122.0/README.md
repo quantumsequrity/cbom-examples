@@ -8,7 +8,7 @@ The cryptography in the three container images of [OpenCost](https://github.com/
 | `ghcr.io/opencost/opencost-ui:1.122.0` | 17 December 2026 | `sha256:23d062a258be443980b4e8d428c0abce828767d0d8990e1625dbfe97f760d24a` | [opencost-ui.cbom.json](opencost-ui.cbom.json) |
 | `ghcr.io/opencost/opencost-parquet-exporter:v0.2.3` | 8 December 2026 | `sha256:f10e6397fd3bb162cff4bde3abe5db71d9596467c435408ef4c3ccf1b008b469` | [opencost-parquet-exporter.cbom.json](opencost-parquet-exporter.cbom.json) |
 
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them OpenCost uses. A file that a later layer of the image replaces stands only in the CycloneDX file.
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them OpenCost uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.
 
 Make it yourself:
 

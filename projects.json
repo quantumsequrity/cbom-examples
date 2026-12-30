@@ -1,0 +1,190 @@
+{
+  "tool": {
+    "version": "1.2.0",
+    "archive": "307f3950d947d11b5547bb4abc7be6e6a8366344c933adf94c7daf3fb3ee8410",
+    "program": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+  },
+  "projects": [
+    {
+      "key": "argo-cd",
+      "name": "Argo CD",
+      "repo": "argoproj/argo-cd",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "artifact-keeper",
+      "name": "Artifact Keeper",
+      "repo": "artifact-keeper/artifact-keeper",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "ccf",
+      "name": "CCF",
+      "about": "the Confidential Consortium Framework",
+      "repo": "microsoft/CCF",
+      "find": "release",
+      "tag": "ccf-{version}",
+      "package": "ccf_devel_{version}_x86_64.rpm",
+      "deep": true
+    },
+    {
+      "key": "cloudstack",
+      "name": "Apache CloudStack",
+      "repo": "apache/cloudstack",
+      "find": "release",
+      "tag": "{version}",
+      "tests": "(^|/)(test|tests|testdata)/|^(\\.github|tools|developer)/|/simulator/|/debug/"
+    },
+    {
+      "key": "etcd",
+      "name": "etcd",
+      "repo": "etcd-io/etcd",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "gitea",
+      "name": "Gitea",
+      "repo": "go-gitea/gitea",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "harbor",
+      "name": "Harbor",
+      "repo": "goharbor/harbor",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "hestiacp",
+      "name": "HestiaCP",
+      "repo": "hestiacp/hestiacp",
+      "find": "release",
+      "tag": "{version}"
+    },
+    {
+      "key": "ipfs-cluster",
+      "name": "IPFS Cluster",
+      "repo": "ipfs-cluster/ipfs-cluster",
+      "find": "release",
+      "tag": "v{version}",
+      "images": [
+        {
+          "key": "ipfs-cluster",
+          "name": "IPFS Cluster",
+          "image": "docker.io/ipfs/ipfs-cluster:v{version}"
+        }
+      ]
+    },
+    {
+      "key": "mail-archiver",
+      "name": "Mail-Archiver",
+      "repo": "s1t5/mail-archiver",
+      "find": "release",
+      "tag": "{version}",
+      "images": [
+        {
+          "key": "mail-archiver",
+          "name": "Mail-Archiver",
+          "image": "docker.io/s1t5/mailarchiver:{version}"
+        }
+      ]
+    },
+    {
+      "key": "opencost",
+      "name": "OpenCost",
+      "repo": "opencost/opencost",
+      "find": "release",
+      "tag": "v{version}",
+      "images": [
+        {
+          "key": "opencost",
+          "name": "OpenCost",
+          "image": "ghcr.io/opencost/opencost:{version}"
+        },
+        {
+          "key": "opencost-ui",
+          "name": "OpenCost UI",
+          "image": "ghcr.io/opencost/opencost-ui:{version}"
+        },
+        {
+          "key": "opencost-parquet-exporter",
+          "name": "OpenCost Parquet Exporter",
+          "image": "ghcr.io/opencost/opencost-parquet-exporter:v{version}",
+          "repo": "opencost/opencost-parquet-exporter",
+          "tag": "v{version}"
+        }
+      ]
+    },
+    {
+      "key": "openlit",
+      "name": "OpenLIT",
+      "repo": "openlit/openlit",
+      "find": "release",
+      "tag": "openlit-{version}",
+      "images": [
+        {
+          "key": "openlit",
+          "name": "OpenLIT",
+          "image": "ghcr.io/openlit/openlit:{version}"
+        }
+      ]
+    },
+    {
+      "key": "rabbitmq",
+      "name": "RabbitMQ",
+      "repo": "rabbitmq/rabbitmq-server",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "test",
+        "selenium",
+        "demo",
+        "rabbitmq_ct_helpers"
+      ],
+      "tests": "{usual}|^deps/rabbitmq_prometheus/docker/"
+    },
+    {
+      "key": "rabbitmq-image",
+      "name": "RabbitMQ",
+      "what": "the official container image on Docker Hub",
+      "repo": "rabbitmq/rabbitmq-server",
+      "find": "release",
+      "tag": "v{version}",
+      "images": [
+        {
+          "key": "rabbitmq-image",
+          "name": "RabbitMQ",
+          "image": "docker.io/library/rabbitmq:{version}"
+        }
+      ]
+    },
+    {
+      "key": "thunderid",
+      "name": "ThunderID",
+      "repo": "thunder-id/thunderid",
+      "find": "release",
+      "tag": "v{version}",
+      "folder": "backend",
+      "what": "the backend"
+    },
+    {
+      "key": "tinypilot",
+      "name": "TinyPilot",
+      "repo": "tiny-pilot/tinypilot",
+      "find": "release",
+      "tag": "{version}"
+    },
+    {
+      "key": "vaultwarden",
+      "name": "Vaultwarden",
+      "repo": "dani-garcia/vaultwarden",
+      "find": "release",
+      "tag": "{version}",
+      "tests": "{usual}|^playwright/"
+    }
+  ]
+}

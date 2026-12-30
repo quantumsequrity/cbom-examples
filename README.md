@@ -5,11 +5,16 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 | Project | Version | CycloneDX file |
 |---|---|---|
 | [Apache CloudStack](cloudstack/main-2358f5f) | main, 29 December 2026 | [cloudstack.cbom.json](cloudstack/main-2358f5f/cloudstack.cbom.json) |
+| [Argo CD](argo-cd/3.6.7) | 3.6.7 | [argo-cd.cbom.json](argo-cd/3.6.7/argo-cd.cbom.json) |
 | [Artifact Keeper](artifact-keeper/1.13.5) | 1.13.5 | [artifact-keeper.cbom.json](artifact-keeper/1.13.5/artifact-keeper.cbom.json) |
 | [CCF](ccf/7.0.13) | 7.0.13 | [ccf.cbom.json](ccf/7.0.13/ccf.cbom.json) |
+| [etcd](etcd/3.7.5) | 3.7.5 | [etcd.cbom.json](etcd/3.7.5/etcd.cbom.json) |
+| [Gitea](gitea/29.0.0) | 29.0.0 | [gitea.cbom.json](gitea/29.0.0/gitea.cbom.json) |
 | [Harbor](harbor/2.16.0) | 2.16.0 | [harbor.cbom.json](harbor/2.16.0/harbor.cbom.json) |
 | [OpenCost](opencost/1.122.0) | 1.122.0 | [opencost.cbom.json](opencost/1.122.0/opencost.cbom.json)<br>[opencost-ui.cbom.json](opencost/1.122.0/opencost-ui.cbom.json)<br>[opencost-parquet-exporter.cbom.json](opencost/1.122.0/opencost-parquet-exporter.cbom.json) |
+| [RabbitMQ](rabbitmq/4.4.2) | 4.4.2 | [rabbitmq.cbom.json](rabbitmq/4.4.2/rabbitmq.cbom.json) |
 | [ThunderID](thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](thunderid/main-18e4f2d/thunderid.cbom.json) |
+| [Vaultwarden](vaultwarden/1.38.0) | 1.38.0 | [vaultwarden.cbom.json](vaultwarden/1.38.0/vaultwarden.cbom.json) |
 
 ## Make one for your project
 
