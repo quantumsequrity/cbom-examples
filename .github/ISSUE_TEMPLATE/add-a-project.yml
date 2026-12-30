@@ -1,0 +1,16 @@
+name: Add a project
+description: You want to see the cryptography of an open-source project here
+title: "Add: "
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Its address on GitHub
+      placeholder: https://github.com/OWNER/PROJECT
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything we should know
+      description: For example the folder that holds the real program, or a container image that should be listed too. You can leave this empty.
