@@ -46,6 +46,8 @@ npx qnsqy-cbom scan opencost-parquet-exporter.tar --target-name "OpenCost Parque
 | `usr/lib/engines-3/padlock.so` | linked with OpenSSL |  | 1 |
 | `usr/lib/libapk.so.3.0.0` | linked with OpenSSL |  | 1 |
 
+Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
+
 ### Certificates and public keys
 
 | File | Certificates | Other public keys |
@@ -87,6 +89,8 @@ npx qnsqy-cbom scan opencost-parquet-exporter.tar --target-name "OpenCost Parque
 | `usr/lib/libapk.so.3.0.0` | linked with OpenSSL |  | 1 |
 | `usr/lib/libbsd.so.0.12.2` | linked with libmd |  | 1 |
 | `usr/lib/liblzma.so.5.8.5` |  |  | 1 |
+
+Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
 
 ### Certificates and public keys
 
@@ -152,6 +156,8 @@ npx qnsqy-cbom scan opencost-parquet-exporter.tar --target-name "OpenCost Parque
 | `etc/ssl/openssl.cnf` |  |  | 5 |
 
 And 107 more files with at most 5 algorithms each.
+
+Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
 
 ### Certificates and public keys
 

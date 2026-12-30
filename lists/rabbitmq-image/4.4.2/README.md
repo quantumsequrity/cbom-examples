@@ -59,6 +59,8 @@ npx qnsqy-cbom scan rabbitmq-image.tar --target-name RabbitMQ --target-version 4
 
 And 34 more files with one algorithm each.
 
+Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
+
 ## Certificates and public keys
 
 | File | Certificates | Other public keys |

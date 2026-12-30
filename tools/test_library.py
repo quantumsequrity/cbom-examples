@@ -381,6 +381,23 @@ class Pages(unittest.TestCase):
         self.assertIn('| `etc/a.pem` | 1 |  |\n', text)
 
 
+    def test_a_compiled_openssl_brings_more_than_the_list_says(self):
+        def library(name, version, where, said): return {'type': 'library', 'bom-ref': name + where, 'name': name, 'version': version, 'evidence': {'occurrences': [{'location': where, 'additionalContext': said}]}}
+        image = {**facts_of(RIGHT, '1.0'), 'images': [{'key': 'right', 'name': 'Right', 'version': '1.0', 'image': 'example.com/right/right:1.0', 'sha256': 'a' * 64, 'date': '2026-12-29'}]}
+        package = {**{k: v for k, v in facts_of(RIGHT, '1.0').items() if k != 'commit'}, 'package': 'right.rpm', 'sha256': 'a' * 64}
+        def told(facts, *libraries): return L.page(RIGHT, facts, {'right': document(RIGHT, '1.0', *(library(*x) for x in libraries))}).count('Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on')
+        crypto, built, installed = 'usr/lib/libcrypto.so.3', 'is built in, by the text "OpenSSL" (ELF, x86-64, 64 bits)', 'package file: installed in this version'
+        old = [('OpenSSL 3.0.22', '3.0.22', crypto, built), ('OpenSSL 3.0.22-1~deb12u2 (dpkg package)', '3.0.22-1~deb12u2', 'var/lib/dpkg/status', installed), ('libcrypto.so.3 (OpenSSL)', '3', crypto, 'is this library')]
+        for facts in image, package:
+            self.assertEqual(told(facts, *old), 0)
+            for name in 'OpenSSL 1.1.1w', 'OpenSSL 3.4.9', 'Ruby OpenSSL 4.0.2 (RubyGems package openssl)', 'OpenSSL 3', 'OpenSSL ' + '9' * 5000 + '.5':
+                self.assertEqual(told(facts, (name, name.split(' ')[-1], crypto, built)), 0, name[:60])
+            for name in 'OpenSSL 3.5.10', 'OpenSSL 3.10.1', 'OpenSSL 4.0.3', 'OpenSSL 3.5.10-r0 (apk package)', 'OpenSSL 1:3.5.4-1.fc44 (rpm package)':
+                self.assertEqual(told(facts, *old, (name, name.split(' ')[1], crypto, built)), 1, name)
+        # One that a later layer replaces is not in the image any more.
+        self.assertEqual(told(image, ('OpenSSL 3.5.9', '3.5.9', crypto, built + ', replaced by layer 9 of image 1')), 0)
+
+
 class Changes(unittest.TestCase):
     """What a page says about the version before."""
     def rows(self, text): return [line for line in text.split('\n') if line.startswith('| ') and not line.startswith('| |')]

@@ -306,7 +306,7 @@ Where no file of a project settles the version, the range that it asks for stand
 
 ## In packages and images
 
-These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them.
+These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them. Of a compiled OpenSSL the tool does not see ML-KEM, ML-DSA, SLH-DSA, X25519 and Ed25519 yet, so an image can have them although they are missing here.
 
 | Project | Libraries | Algorithms |
 |---|---|---|

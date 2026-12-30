@@ -602,10 +602,10 @@ class Places:
         return '<br>'.join(map(self.show, places[:most])) + (f'<br>and {len(places) - most} more' if len(places) > most else '')
 
 
-def table(title, head, rows, most=300, mark='##'):
+def table(title, head, rows, most=300, mark='##', word=''):
     if not rows: return ''
     more = f'\nAnd {len(rows) - most} more in the file.\n' if len(rows) > most else ''
-    return f"{mark} {title}\n\n| {' | '.join(head)} |\n|{'---|' * len(head)}\n" + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:most]) + more + '\n'
+    return f"{mark} {title}\n\n" + (word + '\n\n' if word else '') + f"| {' | '.join(head)} |\n|{'---|' * len(head)}\n" + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:most]) + more + '\n'
 
 
 ASKED = re.compile(r'(.+?)(?: ([<>=~^!*\d].*?|v\d.*?))? \([^()]*, (asked for|version not settled)\)')
@@ -778,6 +778,16 @@ def contents(doc):
     return found
 
 
+# Without this sentence a reader takes a compiled OpenSSL without ML-KEM in the list for a no.
+UNSEEN = 'Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.\n\n'
+
+
+def brings_more(c):
+    """Whether this is a compiled OpenSSL of 3.5 or newer, a file or a package of the system. The library of a language, such as "Ruby OpenSSL 4.0.2", is something else."""
+    m = kind(c) == 'library' and re.fullmatch(r'OpenSSL (?:\d+:)?(\d{1,4})\.(\d{1,4})(?!\d)\S*(?: \(\w+ package\))?', c['name'])
+    return bool(m) and (int(m[1]), int(m[2])) >= (3, 5)
+
+
 def held(file):
     """The libraries in a file, each once: a "3" beside a "3.5.10" says nothing more."""
     return sorted((n, v) for n, v in file['library'] if not any(n == m and w != v and (not v or w.startswith(v + '.')) for m, w in file['library']))
@@ -806,6 +816,7 @@ def image_tables(doc, mark, most=25):
     if len(order) > last:
         n = len(rest[order[last]]['algorithm'])
         text += f"And {len(order) - last} more file{'s' if len(order) - last > 1 else ''} with {'at most ' + str(n) + ' algorithms each' if n > 1 else 'one algorithm each'}.\n\n"
+    if any(brings_more(c) and [o for o in spots(c) if not LATER.search(o.get('additionalContext') or '')] for c in doc['components']): text += UNSEEN
     folders = collections.defaultdict(list)
     for path in keys: folders[path.rsplit('/', 1)[0] + '/' if '/' in path else ''].append(path)
     rows = []
@@ -910,6 +921,7 @@ Make it yourself:
         + table('Certificates', ('Name', 'Key', 'Signed with', 'Valid until', 'Where'), sorted(certificates)) \
         + table('TLS settings' if all(r[0].startswith('TLS') for r in protocols) else 'Settings of TLS and other protocols', ('Protocol', 'Set in', 'Where'), protocols) \
         + table('Libraries of cryptography', ('Library', 'Version', 'Where'), libraries) \
+        + (UNSEEN if any(brings_more(c) and where.real(c) for c in doc['components']) else '') \
         + 'See [about these files](../../../README.md#about-these-files).\n'
 
 
@@ -943,7 +955,7 @@ npx qnsqy-cbom scan . --output cbom.json
 
 Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](docs/GITLAB.md).
 
-""" + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000).replace('\n\n', f"\n\nFrom the newest list of each project, without tests. The page of a project says where each one stands. {MISSING}\n\n", 1) + f"""## All projects
+""" + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each project, without tests. The page of a project says where each one stands. {MISSING}') + f"""## All projects
 
 | Project | Version | CycloneDX file |{' Older lists |' if older else ''}
 |---|---|---|{'---|' if older else ''}
@@ -1042,7 +1054,7 @@ def index(got):
     single = [(link(key), folded(of_project(few, key), 20, '; ')) for key in by_name({key for at in few.values() for key in at})]
     whole = [(link(key), folded(of_project(found[False, 'library'], key), sign='; '), folded([plain(row) for sort in ('quantum', 'other') for row in sorted(found[False, sort], key=natural) if key in found[False, sort][row]]))
              for key in by_name({key for (source, _), rows in list(found.items()) if not source for at in rows.values() for key in at})]
-    def part(title, word, head, rows): return table(title, head, rows, 1000).replace('\n\n', f'\n\n{word}\n\n' if word else '\n\n', 1)
+    def part(title, word, head, rows): return table(title, head, rows, 1000, word=word)
     return f"""# Find an algorithm or a library
 
 Made from the newest list of each project in [the library](README.md), without tests. A name leads to the page of the project, which says where the algorithm or the library stands. In brackets is the rest of its name, such as the mode, or the version of a library: AES-256 (GCM) is AES-256-GCM.
@@ -1053,7 +1065,7 @@ What a project names in its source and what only sits in a library inside a pack
         + part('Other algorithms', '', ('Algorithm', 'In the source of'), by_row(found[True, 'other'], rests)) \
         + part('Libraries', 'Where no file of a project settles the version, the range that it asks for stands there, such as &gt;= 2.1.', ('Library', 'In the source of'), by_row(many, versions)) \
         + part('Libraries in one or two projects', '', ('Project', 'Libraries'), single) \
-        + part('In packages and images', 'These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them.', ('Project', 'Libraries', 'Algorithms'), whole) \
+        + part('In packages and images', 'These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them. Of a compiled OpenSSL the tool does not see ML-KEM, ML-DSA, SLH-DSA, X25519 and Ed25519 yet, so an image can have them although they are missing here.', ('Project', 'Libraries', 'Algorithms'), whole) \
         + ''.join(f'[{key}]: {at}\n' for key, at in folders.items())
 
 
