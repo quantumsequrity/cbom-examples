@@ -5,6 +5,7 @@ Some specifications define a suite above the 128-bit level and have no test vect
 | Folder | Suites | Defined in | Vectors | Same values from |
 |---|---|---|---|---|
 | [hpke-p384](hpke-p384) | HPKE with DHKEM(P-384, HKDF-SHA384) | [RFC 9180](https://www.rfc-editor.org/rfc/rfc9180), [draft-ietf-hpke-hpke](https://datatracker.ietf.org/doc/draft-ietf-hpke-hpke/) | 24 | OpenSSL and the working group's reference code. Go, CIRCL and BoringSSL for the modes and algorithms that they have. [Run](https://github.com/quantumsequrity/qnsqy-cbom-tests/actions/runs/52820314452) |
+| [key-blinding-ed448](key-blinding-ed448) | Key blinding with Ed448 and Ed448ph | [draft-irtf-cfrg-signature-key-blinding](https://datatracker.ietf.org/doc/draft-irtf-cfrg-signature-key-blinding/) | 8 | Two programs. OpenSSL accepts the signatures under the blinded key. [Run](https://github.com/quantumsequrity/qnsqy-cbom-tests/actions/runs/52823785393) |
 | [spake2](spake2) | SPAKE2 with P-384, P-521 and edwards448, and with edwards25519 | [RFC 9382](https://www.rfc-editor.org/rfc/rfc9382) | 20 | Two programs, and OpenSSL for P-384 and P-521. [Run](https://github.com/quantumsequrity/qnsqy-cbom-tests/actions/runs/52823244339) |
 | [vrf-p384](vrf-p384) | ECVRF with P-384 and SHA-384, TAI and SSWU | A proposal, by the rules of [RFC 9381](https://www.rfc-editor.org/rfc/rfc9381) | 6 | Two programs. [Run](https://github.com/quantumsequrity/qnsqy-cbom-tests/actions/runs/52822245805) |
 
