@@ -1,0 +1,18 @@
+name: A list is wrong, or you maintain the project
+description: Something is missing or wrong, or you want the page of your project changed or taken away
+title: "Change: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: The page
+      placeholder: https://github.com/quantumsequrity/cbom-examples/tree/main/lists/PROJECT/VERSION
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+      description: For a wrong or missing entry, the file and the line help us most. If you maintain the project and want its page taken away, one sentence is enough.
+    validations:
+      required: true
