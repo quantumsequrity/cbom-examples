@@ -94,6 +94,14 @@
       }
     },
     {
+      "key": "bruno",
+      "name": "Bruno",
+      "about": "API client",
+      "repo": "usebruno/bruno",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
       "key": "caddy",
       "name": "Caddy",
       "repo": "caddyserver/caddy",
@@ -296,6 +304,17 @@
       "tag": "v{version}"
     },
     {
+      "key": "floccus",
+      "name": "floccus",
+      "about": "bookmark sync",
+      "repo": "floccusaddon/floccus",
+      "find": "release",
+      "tag": "v{version}",
+      "without": {
+        "the lock file of npm (`package-lock.json`)": "^package-lock\\.json$"
+      }
+    },
+    {
       "key": "flux",
       "name": "Flux",
       "repo": "fluxcd/flux2",
@@ -448,6 +467,22 @@
       "without": {
         "tests": "/testFixtures/"
       }
+    },
+    {
+      "key": "kagent",
+      "name": "kagent",
+      "about": "AI agents for Kubernetes",
+      "repo": "kagent-dev/kagent",
+      "find": "release",
+      "tag": "v{version}",
+      "without": {
+        "tests": "/jwttest/|^python/Makefile$",
+        "the package manager Yarn": "/\\.yarn/"
+      },
+      "ignore": [
+        "scripts/get-kagent",
+        "scripts/get-kagent_test.sh"
+      ]
     },
     {
       "key": "keycloak",
@@ -1082,6 +1117,17 @@
       "tag": "{version}",
       "without": {
         "the keys of the makers (`KEYS`)": "^KEYS$"
+      }
+    },
+    {
+      "key": "torrust-tracker",
+      "name": "Torrust Tracker",
+      "about": "BitTorrent tracker",
+      "repo": "torrust/torrust-tracker",
+      "find": "branch",
+      "branch": "develop",
+      "without": {
+        "`contrib/dev-tools`": "^contrib/dev-tools/"
       }
     },
     {

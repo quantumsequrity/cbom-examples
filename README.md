@@ -27,8 +27,10 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Authelia](lists/authelia/4.39.28) | 4.39.28 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
 | [authentik](lists/authentik/2026.11.1) | 2026.11.1 | ML-DSA-44, ML-DSA-65, ML-DSA-87, ML-KEM-768, X25519MLKEM768 |
 | [Boulder](lists/boulder/0.20261214.0) | 0.20261214.0 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
+| [Bruno](lists/bruno/4.4.0) | 4.4.0 | ML-KEM-768, X25519MLKEM768 |
 | [Databend](lists/databend/main-04c93ad) | main, 29 December 2026 | ML-KEM-768, ML-KEM-1024, SecP256r1MLKEM768, X25519MLKEM768 |
 | [Istio](lists/istio/1.32.2) | 1.32.2 | ML-KEM-768, X25519MLKEM768 |
+| [kagent](lists/kagent/1.1.1) | 1.1.1 | ML-KEM-768, X25519MLKEM768 |
 | [Kubernetes](lists/kubernetes/1.38.0) | 1.38.0 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
 | [Lego](lists/lego/5.10.3) | 5.10.3 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
 | [NetBird](lists/netbird/0.86.1) | 0.86.1 | ML-KEM-1024 |
@@ -57,6 +59,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Authelia](lists/authelia/4.39.28) | 4.39.28 | [authelia.cbom.json](lists/authelia/4.39.28/authelia.cbom.json) |  |
 | [authentik](lists/authentik/2026.11.1) | 2026.11.1 | [authentik.cbom.json](lists/authentik/2026.11.1/authentik.cbom.json) |  |
 | [Boulder](lists/boulder/0.20261214.0) | 0.20261214.0 | [boulder.cbom.json](lists/boulder/0.20261214.0/boulder.cbom.json) |  |
+| [Bruno](lists/bruno/4.4.0) | 4.4.0 | [bruno.cbom.json](lists/bruno/4.4.0/bruno.cbom.json) |  |
 | [Caddy](lists/caddy/2.11.9) | 2.11.9 | [caddy.cbom.json](lists/caddy/2.11.9/caddy.cbom.json) |  |
 | [CCF](lists/ccf/7.0.34) | 7.0.34 | [ccf.cbom.json](lists/ccf/7.0.34/ccf.cbom.json) | [7.0.13](lists/ccf/7.0.13) |
 | [Certbot](lists/certbot/5.12.1) | 5.12.1 | [certbot.cbom.json](lists/certbot/5.12.1/certbot.cbom.json) |  |
@@ -77,6 +80,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Eclipse Mosquitto](lists/mosquitto/2.1.4) | 2.1.4 | [mosquitto.cbom.json](lists/mosquitto/2.1.4/mosquitto.cbom.json) |  |
 | [Envoy](lists/envoy/1.40.2) | 1.40.2 | [envoy.cbom.json](lists/envoy/1.40.2/envoy.cbom.json) |  |
 | [etcd](lists/etcd/3.7.5) | 3.7.5 | [etcd.cbom.json](lists/etcd/3.7.5/etcd.cbom.json) |  |
+| [floccus](lists/floccus/5.15.0) | 5.15.0 | [floccus.cbom.json](lists/floccus/5.15.0/floccus.cbom.json) |  |
 | [Flux](lists/flux/2.10.2) | 2.10.2 | [flux.cbom.json](lists/flux/2.10.2/flux.cbom.json) |  |
 | [Gitea](lists/gitea/29.0.0) | 29.0.0 | [gitea.cbom.json](lists/gitea/29.0.0/gitea.cbom.json) |  |
 | [Grafana](lists/grafana/13.4.1) | 13.4.1 | [grafana.cbom.json](lists/grafana/13.4.1/grafana.cbom.json) |  |
@@ -93,6 +97,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Jenkins](lists/jenkins/2.580.3) | 2.580.3 | [jenkins.cbom.json](lists/jenkins/2.580.3/jenkins.cbom.json) |  |
 | [Jitsi Meet](lists/jitsi-meet/11653) | 11653 | [jitsi-meet.cbom.json](lists/jitsi-meet/11653/jitsi-meet.cbom.json) |  |
 | [K3s](lists/k3s/1.37.4+k3s1) | 1.37.4+k3s1 | [k3s.cbom.json](lists/k3s/1.37.4+k3s1/k3s.cbom.json) |  |
+| [kagent](lists/kagent/1.1.1) | 1.1.1 | [kagent.cbom.json](lists/kagent/1.1.1/kagent.cbom.json) |  |
 | [Keycloak](lists/keycloak/26.8.4) | 26.8.4 | [keycloak.cbom.json](lists/keycloak/26.8.4/keycloak.cbom.json) |  |
 | [Kong Gateway](lists/kong/3.9.5) | 3.9.5 | [kong.cbom.json](lists/kong/3.9.5/kong.cbom.json) |  |
 | [KubeEdge](lists/kubeedge/1.23.1) | 1.23.1 | [kubeedge.cbom.json](lists/kubeedge/1.23.1/kubeedge.cbom.json) |  |
@@ -150,6 +155,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | [ThunderID](lists/thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](lists/thunderid/main-18e4f2d/thunderid.cbom.json) | [1.1.2](lists/thunderid/1.1.2) |
 | [TiKV](lists/tikv/8.5.8) | 8.5.8 | [tikv.cbom.json](lists/tikv/8.5.8/tikv.cbom.json) |  |
 | [TinyPilot](lists/tinypilot/2.5.0) | 2.5.0 | [tinypilot.cbom.json](lists/tinypilot/2.5.0/tinypilot.cbom.json) |  |
+| [Torrust Tracker](lists/torrust-tracker/develop-7b94e01) | develop, 30 December 2026 | [torrust-tracker.cbom.json](lists/torrust-tracker/develop-7b94e01/torrust-tracker.cbom.json) |  |
 | [Traefik](lists/traefik/3.8.3) | 3.8.3 | [traefik.cbom.json](lists/traefik/3.8.3/traefik.cbom.json) |  |
 | [Valkey](lists/valkey/9.2.2) | 9.2.2 | [valkey.cbom.json](lists/valkey/9.2.2/valkey.cbom.json) |  |
 | [Vaultwarden](lists/vaultwarden/1.38.0) | 1.38.0 | [vaultwarden.cbom.json](lists/vaultwarden/1.38.0/vaultwarden.cbom.json) |  |
