@@ -6,7 +6,7 @@ The cryptography in the official container image of [RabbitMQ](https://github.co
 |---|---|---|---|
 | `docker.io/library/rabbitmq:4.4.2` | 28 December 2026 | `sha256:226989c6d516fcaaa67c575bf60e463712ea1d4586515466fc7e39029e419a5a` | [rabbitmq-image.cbom.json](rabbitmq-image.cbom.json) |
 
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them RabbitMQ uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)` and `Unknown (CTR, block cipher not known)`, which the number leaves out.
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them RabbitMQ uses. Where no library is named, the file is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)` and `Unknown (CTR, block cipher not known)`, which the number leaves out.
 
 Make it yourself:
 
@@ -59,9 +59,9 @@ npx qnsqy-cbom scan rabbitmq-image.tar --target-name RabbitMQ --target-version 4
 
 And 34 more files with one algorithm each.
 
-Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.
+Of a compiled OpenSSL, this list has the version and many of its algorithms. What else that version offers stands in its [release notes](https://github.com/openssl/openssl/blob/master/NEWS.md): X25519, Ed25519 and TLS 1.3, for example, and from 3.5 on also ML-KEM, ML-DSA and SLH-DSA.
 
-Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.
+Of the modules in a Go program, this list names only libraries of cryptography, with a release of their own and one main version of each. The program itself names all of its modules: `go version -m FILE`.
 
 ## Certificates and public keys
 

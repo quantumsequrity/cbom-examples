@@ -2,7 +2,7 @@
 
 The cryptography in the source of [dcm4chee-arc-light](https://github.com/dcm4che/dcm4chee-arc-light) 5.35.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[dcm4chee-arc.cbom.json](dcm4chee-arc.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and documentation. The file has all of it, and also 2 certificates and 2 public keys, which the tables do not show.
+**[dcm4chee-arc.cbom.json](dcm4chee-arc.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and documentation. The file has these places too, and also 2 certificates and 2 public keys, which the tables do not show.
 
 Make it yourself:
 
@@ -27,7 +27,7 @@ npx qnsqy-cbom scan dcm4chee-arc-light --target-name dcm4chee-arc-light --target
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

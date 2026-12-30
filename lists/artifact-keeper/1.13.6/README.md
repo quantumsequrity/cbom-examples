@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) 1.13.6, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[artifact-keeper.cbom.json](artifact-keeper.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks, examples, documentation and the folders `scripts` and `.github`. The file has all of it, and also 5 certificates, 11 public keys and `Unknown (a JOSE algorithm that is not registered)`, which the tables do not show.
+**[artifact-keeper.cbom.json](artifact-keeper.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks, examples, documentation and the folders `scripts` and `.github`. The file has these places too, and also 5 certificates, 11 public keys and `Unknown (a JOSE algorithm that is not registered)`, which the tables do not show.
 
 Make it yourself:
 
@@ -19,7 +19,7 @@ npx qnsqy-cbom scan artifact-keeper --target-name "Artifact Keeper" --target-ver
 | ECDHE-P-384 | in the list only in documentation | [backend/src/tls_provider.rs:145](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/tls_provider.rs#L145) |
 | TLS, Rust program | in the list only in tests | [backend/src/tls_provider.rs:145](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/tls_provider.rs#L145) |
 
-This compares the two lists. What the source only says in another way than before can look new or gone here. 1 entry is in both versions, but not in the same files. What the tables below leave out is left out here, too. The whole comparison:
+This compares what the two lists name, so code that is only written in another way can count as a change, too. 1 entry is in both versions, but not in the same files. What the tables below leave out is left out here, too. The whole comparison:
 
 ```
 npx qnsqy-cbom diff ../1.13.5/artifact-keeper.cbom.json artifact-keeper.cbom.json
@@ -65,7 +65,7 @@ npx qnsqy-cbom diff ../1.13.5/artifact-keeper.cbom.json artifact-keeper.cbom.jso
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Jenkins](https://github.com/jenkinsci/jenkins) 2.580.3, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[jenkins.cbom.json](jenkins.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it, and also 2 certificates and 3 public keys, which the tables do not show.
+**[jenkins.cbom.json](jenkins.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places too, and also 2 certificates and 3 public keys, which the tables do not show.
 
 Make it yourself:
 
@@ -35,7 +35,7 @@ npx qnsqy-cbom scan jenkins --target-name Jenkins --target-version 2.580.3 --out
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

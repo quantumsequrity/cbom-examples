@@ -48,7 +48,7 @@ It opens every named line at its source and counts the numbers above again.
 
 * A list can be changed by a setting. The column `setting` has its name where there is one.
 * A project can have several parts. Each row says which part it is about: a server, a client, or the connection between two parts.
-* We searched the source of each project, not of its libraries. A list that a project puts together at run time from other names can be missing, and so can a curve that is only the default of a library.
+* We searched the source of each project. A curve that is only the default of a library stands in the source of that library, and a list that a project puts together from other names stands complete only in the running program.
 * `fixed` in keys.csv means that we found no setting. The table has at most three uses for each project.
 * The set has servers, databases, proxies and tools. There are no wallets, messengers or browsers in it.
 

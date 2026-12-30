@@ -2,7 +2,7 @@
 
 The cryptography in the source of [ClickHouse](https://github.com/ClickHouse/ClickHouse) 26.12.11.7-stable, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[clickhouse.cbom.json](clickhouse.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folders `ci` and `utils`. The file has all of it, and also `Unknown (KECCAK-256)`, which the tables do not show.
+**[clickhouse.cbom.json](clickhouse.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folders `ci` and `utils`. The file has these places too, and also `Unknown (KECCAK-256)`, which the tables do not show.
 
 Make it yourself:
 
@@ -45,7 +45,7 @@ npx qnsqy-cbom scan ClickHouse --target-name ClickHouse --target-version 26.12.1
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

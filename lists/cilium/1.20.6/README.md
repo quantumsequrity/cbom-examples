@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Cilium](https://github.com/cilium/cilium) 1.20.6, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[cilium.cbom.json](cilium.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, documentation and the folders `scripts` and `.github`. The file has all of it. The scan did not read `vendor`.
+**[cilium.cbom.json](cilium.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, documentation and the folders `scripts` and `.github`. The file has these places, too. The scan did not read `vendor`.
 
 Make it yourself:
 

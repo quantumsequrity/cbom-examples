@@ -2,7 +2,7 @@
 
 The cryptography in the source of [authentik](https://github.com/goauthentik/authentik) 2026.11.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[authentik.cbom.json](authentik.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, the website, the description of the API and the folder `scripts`. The file has all of it, and also 5 certificates and 5 public keys, which the tables do not show.
+**[authentik.cbom.json](authentik.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, the website, the description of the API and the folder `scripts`. The file has these places too, and also 5 certificates and 5 public keys, which the tables do not show.
 
 Make it yourself:
 
@@ -52,7 +52,7 @@ npx qnsqy-cbom scan authentik --target-name authentik --target-version 2026.11.1
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|

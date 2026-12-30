@@ -2,7 +2,7 @@
 
 The cryptography in the source of [LocalAI](https://github.com/mudler/LocalAI) 5.3.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[localai.cbom.json](localai.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks, examples and the folders `scripts` and `.github`. The file has all of it.
+**[localai.cbom.json](localai.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks, examples and the folders `scripts` and `.github`. The file has these places, too.
 
 Make it yourself:
 

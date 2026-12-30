@@ -28,7 +28,7 @@ Add an entry to `projects.json` and run `one` with its key.
 | `branch` | the branch, for `find: branch`. A new list of it is made after 30 days |
 | `folder` | scan only this folder of the source, `what` says in words what it is |
 | `package` | scan this file of the release and not the source, with `{version}` in its name. `what` says what it is, when it is no package |
-| `unpack` | `true`: unpack the package first (a tar archive). The program reads at most 1 GB of an archive |
+| `unpack` | `true`: unpack the package first. For a tar archive with more than 1 GB in it |
 | `images` | scan these container images and not the source. Each has `key`, `name` and `image` (with `{version}`), and `repo` and `tag` when it has versions of its own |
 | `ignore`, `deep` | the options of the same name for the scan |
 | `without` | what the page leaves out besides the usual places: words for the page, or a folder between two backticks, each with a pattern for the paths. Under a usual word, such as `tests`, a pattern is added to the usual one |
@@ -36,7 +36,7 @@ Add an entry to `projects.json` and run `one` with its key.
 
 ## What is left out
 
-A list in this library holds no findings, private keys, keystores, password hashes, signatures, switched-off checks and mail addresses, and it does not name the places of private keys and passwords. Where a certificate names a mail address, or the first or last name of a person in a field of its own, the list says "(left out)" there. Everything else stands in the list as the program wrote it. When something in it is wrong, that is a fault of the program: [tell us](https://github.com/quantumsequrity/qnsqy-cbom/issues), and the next version of the program corrects the list.
+A list in this library holds no findings, private keys, keystores, password hashes, signatures, switched-off checks and mail addresses, and it does not name the places of private keys and passwords. Where a certificate names a mail address, or the first or last name of a person in a field of its own, the list says "(left out)" there. Everything else stands in the list as the program wrote it. Something in it is wrong? [Tell us](https://github.com/quantumsequrity/qnsqy-cbom/issues), and the next version of the program corrects the list.
 
 The tables on a page show the code of a project. They leave out tests, benchmarks, examples, documentation and the folders `scripts` and `.github`, wherever such places stand, and one sentence on each page says what is left out there and what only the file has. `ASIDE` in `library.py` holds the patterns. They look at the names of folders and at clear beginnings and endings of a file, because any other word in the name of a file says nothing: `ssl_sample.c` and `proof.go` are code.
 

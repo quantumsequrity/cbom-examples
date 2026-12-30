@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Traefik](https://github.com/traefik/traefik) 3.8.3, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[traefik.cbom.json](traefik.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and documentation. The file has all of it, and also 2 public keys and `Unknown (TLS_FALLBACK_SCSV (a signalling value of the registry of TLS cipher suites, not a cipher suite))`, which the tables do not show.
+**[traefik.cbom.json](traefik.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and documentation. The file has these places too, and also 2 public keys and `Unknown (TLS_FALLBACK_SCSV (a signalling value of the registry of TLS cipher suites, not a cipher suite))`, which the tables do not show.
 
 Make it yourself:
 

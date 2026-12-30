@@ -6,7 +6,7 @@ What a project names in its source and what only sits in a library inside a pack
 
 ## Post-quantum algorithms
 
-A source can name one that its list does not have. And a project that is missing here can still use one: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.
+A project that is not in this table can use one all the same: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS when no list of groups is set.
 
 | Algorithm | In the source of |
 |---|---|
@@ -314,7 +314,7 @@ Where no file of a project settles the version, the range that it asks for stand
 
 ## In packages and images
 
-These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them. Of a compiled OpenSSL the tool does not see ML-KEM, ML-DSA, SLH-DSA, X25519 and Ed25519 yet, so an image can have them although they are missing here.
+These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them. Of a compiled OpenSSL, these pages have the version and many of its algorithms. What else that version offers stands in its [release notes](https://github.com/openssl/openssl/blob/master/NEWS.md): X25519, Ed25519 and TLS 1.3, for example, and from 3.5 on also ML-KEM, ML-DSA and SLH-DSA.
 
 | Project | Libraries | Algorithms |
 |---|---|---|

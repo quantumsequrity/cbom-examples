@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Bruno](https://github.com/usebruno/bruno) 4.4.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[bruno.cbom.json](bruno.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it, and also `Unknown (PEM block PUBLIC KEY not read)`, which the tables do not show.
+**[bruno.cbom.json](bruno.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places too, and also `Unknown (PEM block PUBLIC KEY not read)`, which the tables do not show.
 
 Make it yourself:
 
@@ -38,7 +38,7 @@ npx qnsqy-cbom scan bruno --target-name Bruno --target-version 4.4.0 --output br
 
 ## Chosen at run time
 
-The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+The list has the place of each of these calls. Most often the algorithm comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
 
 | Call | Where |
 |---|---|
