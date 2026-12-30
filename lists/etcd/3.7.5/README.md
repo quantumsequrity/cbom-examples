@@ -25,6 +25,15 @@ npx qnsqy-cbom scan etcd --target-name etcd --target-version 3.7.5 --output etcd
 | SHA-1 | [server/etcdserver/api/membership/cluster.go:237](https://github.com/etcd-io/etcd/blob/fa584c3d18508839a18415675572391aeacd0646/server/etcdserver/api/membership/cluster.go#L237)<br>[server/etcdserver/api/membership/member.go:74](https://github.com/etcd-io/etcd/blob/fa584c3d18508839a18415675572391aeacd0646/server/etcdserver/api/membership/member.go#L74) |
 | SHA-256 | [etcdutl/snapshot/v3_snapshot.go:492](https://github.com/etcd-io/etcd/blob/fa584c3d18508839a18415675572391aeacd0646/etcdutl/snapshot/v3_snapshot.go#L492)<br>[server/auth/store.go:1235](https://github.com/etcd-io/etcd/blob/fa584c3d18508839a18415675572391aeacd0646/server/auth/store.go#L1235)<br>[server/etcdserver/api/v3rpc/maintenance.go:156](https://github.com/etcd-io/etcd/blob/fa584c3d18508839a18415675572391aeacd0646/server/etcdserver/api/v3rpc/maintenance.go#L156) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.NewWithClaims` | [server/auth/jwt.go:100](https://github.com/etcd-io/etcd/blob/fa584c3d18508839a18415675572391aeacd0646/server/auth/jwt.go#L100) |
+| `jwt.GetSigningMethod` | [server/auth/options.go:88](https://github.com/etcd-io/etcd/blob/fa584c3d18508839a18415675572391aeacd0646/server/auth/options.go#L88) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

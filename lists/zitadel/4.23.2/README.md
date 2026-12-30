@@ -37,6 +37,15 @@ npx qnsqy-cbom scan zitadel --target-name ZITADEL --target-version 4.23.2 --outp
 | RSA-PKCS1-1.5-SHA-512 | [internal/api/oidc/key.go:27](https://github.com/zitadel/zitadel/blob/b1aad4be89f27701400946460578f998db486d6e/internal/api/oidc/key.go#L27)<br>[internal/crypto/web_key.go:120](https://github.com/zitadel/zitadel/blob/b1aad4be89f27701400946460578f998db486d6e/internal/crypto/web_key.go#L120) |
 | SHA-256 | [internal/command/action_v2_target_key.go:176](https://github.com/zitadel/zitadel/blob/b1aad4be89f27701400946460578f998db486d6e/internal/command/action_v2_target_key.go#L176) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jose.SignatureAlgorithm` | [internal/api/oidc/sign/signer.go:44](https://github.com/zitadel/zitadel/blob/b1aad4be89f27701400946460578f998db486d6e/internal/api/oidc/sign/signer.go#L44) |
+| `jwtVerify` | [packages/zitadel-client/src/node.ts:94](https://github.com/zitadel/zitadel/blob/b1aad4be89f27701400946460578f998db486d6e/packages/zitadel-client/src/node.ts#L94) |
+
 ## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |

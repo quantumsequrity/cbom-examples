@@ -31,6 +31,29 @@ npx qnsqy-cbom scan server --ignore resources/config/ca-bundle.crt --target-name
 | SHA-256 | [apps/dav/lib/CalDAV/Reminder/NotificationProvider/PushProvider.php:68](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/dav/lib/CalDAV/Reminder/NotificationProvider/PushProvider.php#L68)<br>[apps/encryption/lib/Crypto/Crypt.php:308](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/encryption/lib/Crypto/Crypt.php#L308)<br>[apps/provisioning_api/lib/Controller/VerificationController.php:86](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/provisioning_api/lib/Controller/VerificationController.php#L86)<br>and 19 more |
 | SHA-512 | [apps/encryption/lib/Crypto/Crypt.php:462](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/encryption/lib/Crypto/Crypt.php#L462)<br>[apps/oauth2/lib/Db/AccessTokenMapper.php:33](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/oauth2/lib/Db/AccessTokenMapper.php#L33)<br>[apps/oauth2/lib/Db/AccessTokenMapper.php:80](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/oauth2/lib/Db/AccessTokenMapper.php#L80)<br>and 19 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `JWT.encode` | [apps/cloud_federation_api/lib/Controller/TokenController.php:233](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/cloud_federation_api/lib/Controller/TokenController.php#L233) |
+| `hash_init` | [apps/dav/lib/BulkUpload/MultipartRequestParser.php:245](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/dav/lib/BulkUpload/MultipartRequestParser.php#L245) |
+| `openssl_encrypt` | [apps/encryption/lib/Crypto/Crypt.php:197](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/encryption/lib/Crypto/Crypt.php#L197) |
+| `openssl_decrypt` | [apps/encryption/lib/Crypto/Crypt.php:534](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/encryption/lib/Crypto/Crypt.php#L534) |
+| `crypt` | [apps/encryption/lib/Settings/Admin.php:48](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/apps/encryption/lib/Settings/Admin.php#L48) |
+| `hash_init` | [lib/private/Files/Storage/Common.php:265](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Files/Storage/Common.php#L265) |
+| `hash_file` | [lib/private/Files/Storage/Local.php:492](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Files/Storage/Local.php#L492) |
+| `hash_init` | [lib/private/Files/Storage/Wrapper/Encryption.php:784](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Files/Storage/Wrapper/Encryption.php#L784) |
+| `hash_init` | [lib/private/Files/Stream/HashWrapper.php:19](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Files/Stream/HashWrapper.php#L19) |
+| `openssl_verify` | [lib/private/Security/Signature/Model/IncomingSignedRequest.php:254](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Security/Signature/Model/IncomingSignedRequest.php#L254) |
+| `openssl_sign` | [lib/private/Security/Signature/Model/OutgoingSignedRequest.php:187](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Security/Signature/Model/OutgoingSignedRequest.php#L187) |
+| `openssl_sign` | [lib/private/Security/Signature/Model/OutgoingSignedRequest.php:221](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Security/Signature/Model/OutgoingSignedRequest.php#L221) |
+| `hash` | [lib/private/Security/Signature/Model/SignedRequest.php:82](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Security/Signature/Model/SignedRequest.php#L82) |
+| `openssl_verify` | [lib/private/Security/Signature/Rfc9421/Algorithm.php:109](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Security/Signature/Rfc9421/Algorithm.php#L109) |
+| `hash` | [lib/private/Security/Signature/Rfc9421/ContentDigest.php:21](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Security/Signature/Rfc9421/ContentDigest.php#L21) |
+| `hash` | [lib/private/Security/Signature/Rfc9421/ContentDigest.php:37](https://github.com/nextcloud/server/blob/35fbfa08a0a68ab6eb940aaec12356160acebf82/lib/private/Security/Signature/Rfc9421/ContentDigest.php#L37) |
+
 ## Libraries of cryptography
 
 | Library | Version | Where |

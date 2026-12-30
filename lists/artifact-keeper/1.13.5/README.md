@@ -47,6 +47,14 @@ npx qnsqy-cbom scan artifact-keeper --target-name "Artifact Keeper" --target-ver
 | x25519 | [backend/src/tls_provider.rs:119](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/backend/src/tls_provider.rs#L119) |
 | X25519MLKEM768 | [backend/src/tls_provider.rs:119](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/backend/src/tls_provider.rs#L119) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `Validation.new` | [backend/src/api/handlers/sso.rs:2969](https://github.com/artifact-keeper/artifact-keeper/blob/0be76bd00f10b4cbc0406cc382bcb96344da44b8/backend/src/api/handlers/sso.rs#L2969) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

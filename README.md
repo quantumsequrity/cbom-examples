@@ -10,7 +10,7 @@ Make a list of your own project with [qnsqy-cbom](https://github.com/quantumsequ
 npx qnsqy-cbom scan . --output cbom.json
 ```
 
-Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](docs/GITLAB.md).
+Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](docs/GITLAB.md). In Harbor: [keep the list beside the image](docs/HARBOR.md).
 
 ## Post-quantum algorithms in the source
 
@@ -61,6 +61,7 @@ From the newest list of each project, without tests. The page of a project says 
 | [containerd](lists/containerd/2.4.4) | 2.4.4 | [containerd.cbom.json](lists/containerd/2.4.4/containerd.cbom.json) |  |
 | [CoreDNS](lists/coredns/1.15.0) | 1.15.0 | [coredns.cbom.json](lists/coredns/1.15.0/coredns.cbom.json) |  |
 | [Cosign](lists/cosign/3.1.7) | 3.1.7 | [cosign.cbom.json](lists/cosign/3.1.7/cosign.cbom.json) |  |
+| [Cosign, released program](lists/cosign-program/3.1.7) | 3.1.7 | [cosign-program.cbom.json](lists/cosign-program/3.1.7/cosign-program.cbom.json) |  |
 | [coturn](lists/coturn/4.19.2) | 4.19.2 | [coturn.cbom.json](lists/coturn/4.19.2/coturn.cbom.json) |  |
 | [Databend](lists/databend/main-04c93ad) | main, 29 December 2026 | [databend.cbom.json](lists/databend/main-04c93ad/databend.cbom.json) | [1.2.969](lists/databend/1.2.969) |
 | [Databend, package of the release](lists/databend-programs/1.2.969) | 1.2.969 | [databend-programs.cbom.json](lists/databend-programs/1.2.969/databend-programs.cbom.json) |  |
@@ -154,6 +155,6 @@ From the newest list of each project, without tests. The page of a project says 
 ## About these files
 
 * Each list was made from the public source or package of the project, with the command on its page.
-* Findings, private keys, keystores, password hashes, signatures, switched-off checks and mail addresses are left out of the files here. You see them when you run the tool yourself.
+* Findings, private keys, keystores, password hashes, signatures, switched-off checks, mail addresses and what a certificate marks as the name of a person are left out of the files here. You see them when you run the tool yourself.
 * The projects did not make or check these files.
 * You maintain one of these projects, or want yours in the list? [Open an issue](https://github.com/quantumsequrity/cbom-examples/issues).

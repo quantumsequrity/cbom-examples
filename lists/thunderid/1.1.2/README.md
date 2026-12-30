@@ -39,6 +39,15 @@ npx qnsqy-cbom scan backend --target-name ThunderID --target-version 1.1.2 --out
 | SHA-384 | [backend/internal/system/cryptolib/hash.go:336](https://github.com/thunder-id/thunderid/blob/fd420951cba4aa7debe7ca26bd27bc30d12d5cbe/backend/internal/system/cryptolib/hash.go#L336)<br>[backend/internal/system/cryptolib/hash.go:352](https://github.com/thunder-id/thunderid/blob/fd420951cba4aa7debe7ca26bd27bc30d12d5cbe/backend/internal/system/cryptolib/hash.go#L352)<br>[backend/internal/system/cryptolib/sign.go:112](https://github.com/thunder-id/thunderid/blob/fd420951cba4aa7debe7ca26bd27bc30d12d5cbe/backend/internal/system/cryptolib/sign.go#L112)<br>and 1 more |
 | SHA-512 | [backend/internal/system/cryptolib/hash.go:339](https://github.com/thunder-id/thunderid/blob/fd420951cba4aa7debe7ca26bd27bc30d12d5cbe/backend/internal/system/cryptolib/hash.go#L339)<br>[backend/internal/system/cryptolib/hash.go:354](https://github.com/thunder-id/thunderid/blob/fd420951cba4aa7debe7ca26bd27bc30d12d5cbe/backend/internal/system/cryptolib/hash.go#L354)<br>[backend/internal/system/cryptolib/sign.go:109](https://github.com/thunder-id/thunderid/blob/fd420951cba4aa7debe7ca26bd27bc30d12d5cbe/backend/internal/system/cryptolib/sign.go#L109)<br>and 1 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `schemes.ByName` | [backend/internal/system/cryptolib/pqc.go:92](https://github.com/thunder-id/thunderid/blob/fd420951cba4aa7debe7ca26bd27bc30d12d5cbe/backend/internal/system/cryptolib/pqc.go#L92) |
+| `schemes.ByName` | [backend/internal/system/cryptolib/pqc.go:163](https://github.com/thunder-id/thunderid/blob/fd420951cba4aa7debe7ca26bd27bc30d12d5cbe/backend/internal/system/cryptolib/pqc.go#L163) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

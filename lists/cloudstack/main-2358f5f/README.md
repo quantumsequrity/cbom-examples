@@ -54,6 +54,23 @@ npx qnsqy-cbom scan cloudstack --target-name "Apache CloudStack" --target-versio
 | SHA-512 | [client/bindir/cloud-setup-management.in:47](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/client/bindir/cloud-setup-management.in#L47)<br>[scripts/util/build-acs-image.sh:672](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/scripts/util/build-acs-image.sh#L672)<br>[server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManagerImpl.java:2275](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManagerImpl.java#L2275)<br>and 6 more |
 | SHA1PRNG | [engine/schema/src/main/java/com/cloud/vm/VMInstanceVO.java:224](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/engine/schema/src/main/java/com/cloud/vm/VMInstanceVO.java#L224)<br>[framework/security/src/main/java/org/apache/cloudstack/framework/security/keys/KeysManagerImpl.java:94](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/framework/security/src/main/java/org/apache/cloudstack/framework/security/keys/KeysManagerImpl.java#L94)<br>[plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/api/command/LdapCreateAccountCmd.java:160](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/api/command/LdapCreateAccountCmd.java#L160)<br>and 4 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `Cipher.getInstance` | [plugins/kms/pkcs11/src/main/java/org/apache/cloudstack/kms/provider/pkcs11/PKCS11HSMProvider.java:1065](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/plugins/kms/pkcs11/src/main/java/org/apache/cloudstack/kms/provider/pkcs11/PKCS11HSMProvider.java#L1065) |
+| `Cipher.getInstance` | [plugins/kms/pkcs11/src/main/java/org/apache/cloudstack/kms/provider/pkcs11/PKCS11HSMProvider.java:1237](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/plugins/kms/pkcs11/src/main/java/org/apache/cloudstack/kms/provider/pkcs11/PKCS11HSMProvider.java#L1237) |
+| `Signature.getInstance` | [plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAMLUtils.java:284](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAMLUtils.java#L284) |
+| `KeyFactory.getInstance` | [server/src/main/java/org/apache/cloudstack/network/ssl/CertServiceImpl.java:473](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/server/src/main/java/org/apache/cloudstack/network/ssl/CertServiceImpl.java#L473) |
+| `KeyFactory.getInstance` | [utils/src/main/java/com/cloud/utils/security/CertificateHelper.java:142](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/utils/src/main/java/com/cloud/utils/security/CertificateHelper.java#L142) |
+| `new JcaContentSignerBuilder` | [utils/src/main/java/org/apache/cloudstack/utils/security/CertUtils.java:184](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/utils/src/main/java/org/apache/cloudstack/utils/security/CertUtils.java#L184) |
+| `new JcaContentSignerBuilder` | [utils/src/main/java/org/apache/cloudstack/utils/security/CertUtils.java:251](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/utils/src/main/java/org/apache/cloudstack/utils/security/CertUtils.java#L251) |
+| `MessageDigest.getInstance` | [utils/src/main/java/org/apache/cloudstack/utils/security/DigestHelper.java:39](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/utils/src/main/java/org/apache/cloudstack/utils/security/DigestHelper.java#L39) |
+| `MessageDigest.getInstance` | [utils/src/main/java/org/apache/cloudstack/utils/security/DigestHelper.java:61](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/utils/src/main/java/org/apache/cloudstack/utils/security/DigestHelper.java#L61) |
+| `MessageDigest.getInstance` | [utils/src/main/java/org/apache/cloudstack/utils/security/DigestHelper.java:93](https://github.com/apache/cloudstack/blob/2358f5ff7aca13e06aeb68eba1ecb69efede8b5a/utils/src/main/java/org/apache/cloudstack/utils/security/DigestHelper.java#L93) |
+
 ## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |

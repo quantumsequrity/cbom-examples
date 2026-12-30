@@ -31,6 +31,15 @@ npx qnsqy-cbom scan jitsi-meet --target-name "Jitsi Meet" --target-version 11653
 | SHA-256 | [react/features/authentication/functions.web.ts:122](https://github.com/jitsi/jitsi-meet/blob/cdc7bb725d642d5a820887cc5e9b211577ceffe7/react/features/authentication/functions.web.ts#L122)<br>`android/gradle/wrapper/gradle-wrapper.jar!/org/gradle/wrapper/Install.class`<br>`twa/gradle/wrapper/gradle-wrapper.jar!/org/gradle/wrapper/Install.class` |
 | SHA-512/256 | [react/features/base/conference/functions.ts:444](https://github.com/jitsi/jitsi-meet/blob/cdc7bb725d642d5a820887cc5e9b211577ceffe7/react/features/base/conference/functions.ts#L444) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `openssl.digest.new` | [resources/prosody-plugins/luajwtjitsi.lib.lua:67](https://github.com/jitsi/jitsi-meet/blob/cdc7bb725d642d5a820887cc5e9b211577ceffe7/resources/prosody-plugins/luajwtjitsi.lib.lua#L67) |
+| `openssl.digest.new` | [resources/prosody-plugins/luajwtjitsi.lib.lua:84](https://github.com/jitsi/jitsi-meet/blob/cdc7bb725d642d5a820887cc5e9b211577ceffe7/resources/prosody-plugins/luajwtjitsi.lib.lua#L84) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

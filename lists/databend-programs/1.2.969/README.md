@@ -2,7 +2,7 @@
 
 The cryptography in the package `databend-v1.2.969-nightly-x86_64-unknown-linux-gnu.tar.gz` of [Databend](https://github.com/databendlabs/databend), data warehouse (SHA-256 `19a673680ba389e654fa5bc55e47e11de87fa5414a2f0ad6644670985be27293`), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[databend-programs.cbom.json](databend-programs.cbom.json)** is the list as a CycloneDX 1.7 file.
+**[databend-programs.cbom.json](databend-programs.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything that was found inside, libraries included. Databend may use only a part of it.
 
 Programs in it that name none of their cryptographic functions: 5. The tool finds in them only algorithms with fixed numbers of their own, such as SHA-256, so they can hold more than the list says.
 

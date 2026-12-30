@@ -34,6 +34,17 @@ npx qnsqy-cbom scan envoy --ignore mobile/library/common/config/certificates.inc
 | SHA-384 | [compat/openssl/source/SSL_get_signature_algorithm_digest.cc:14](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/compat/openssl/source/SSL_get_signature_algorithm_digest.cc#L14)<br>[compat/openssl/source/SSL_get_signature_algorithm_digest.cc:22](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/compat/openssl/source/SSL_get_signature_algorithm_digest.cc#L22)<br>[compat/openssl/source/SSL_get_signature_algorithm_digest.cc:28](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/compat/openssl/source/SSL_get_signature_algorithm_digest.cc#L28)<br>and 4 more |
 | SHA-512 | [compat/openssl/source/SSL_get_signature_algorithm_digest.cc:16](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/compat/openssl/source/SSL_get_signature_algorithm_digest.cc#L16)<br>[compat/openssl/source/SSL_get_signature_algorithm_digest.cc:24](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/compat/openssl/source/SSL_get_signature_algorithm_digest.cc#L24)<br>[compat/openssl/source/SSL_get_signature_algorithm_digest.cc:30](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/compat/openssl/source/SSL_get_signature_algorithm_digest.cc#L30)<br>and 4 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `EVP_DigestVerifyInit` | [source/common/crypto/utility_impl.cc:63](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/source/common/crypto/utility_impl.cc#L63) |
+| `EVP_DigestSignInit` | [source/common/crypto/utility_impl.cc:94](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/source/common/crypto/utility_impl.cc#L94) |
+| `EVP_DigestVerifyInit` | [source/common/jwt/verify.cc:41](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/source/common/jwt/verify.cc#L41) |
+| `EVP_DigestVerifyInit` | [source/common/jwt/verify.cc:72](https://github.com/envoyproxy/envoy/blob/b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/source/common/jwt/verify.cc#L72) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

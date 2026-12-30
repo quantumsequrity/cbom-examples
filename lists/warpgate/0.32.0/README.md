@@ -38,6 +38,14 @@ npx qnsqy-cbom scan warpgate --ignore 'vendor/**' --target-name Warpgate --targe
 | x25519 | [warpgate-tls/src/rustls_helpers.rs:28](https://github.com/warp-tech/warpgate/blob/6e9188430b8f71f48b7e0d5183a8c7f594236a91/warpgate-tls/src/rustls_helpers.rs#L28) |
 | X25519MLKEM768 | [warpgate-tls/src/rustls_helpers.rs:28](https://github.com/warp-tech/warpgate/blob/6e9188430b8f71f48b7e0d5183a8c7f594236a91/warpgate-tls/src/rustls_helpers.rs#L28) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `Validation.new` | [warpgate-sso/src/logout_token.rs:115](https://github.com/warp-tech/warpgate/blob/6e9188430b8f71f48b7e0d5183a8c7f594236a91/warpgate-sso/src/logout_token.rs#L115) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

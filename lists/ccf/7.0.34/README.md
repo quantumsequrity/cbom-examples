@@ -2,7 +2,7 @@
 
 The cryptography in the package `ccf_devel_7.0.34_x86_64.rpm` of [CCF](https://github.com/microsoft/CCF), the Confidential Consortium Framework (SHA-256 `e7acf7d07fef462aedf6f615c7a9e04316523b42676ceccc66e1991b772c6553`), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[ccf.cbom.json](ccf.cbom.json)** is the list as a CycloneDX 1.7 file.
+**[ccf.cbom.json](ccf.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything that was found inside, libraries included. CCF may use only a part of it.
 
 Make it yourself:
 

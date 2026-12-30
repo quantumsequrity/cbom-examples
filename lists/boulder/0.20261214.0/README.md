@@ -35,6 +35,14 @@ npx qnsqy-cbom scan boulder --ignore '**/vendor/**' --target-name Boulder --targ
 | SHA-1 | [issuance/issuer.go:58](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/issuance/issuer.go#L58) |
 | SHA-256 | [bs3/bs3test/bs3test.go:73](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/bs3/bs3test/bs3test.go#L73)<br>[ca/crl.go:158](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/ca/crl.go#L158)<br>[core/util.go:110](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/core/util.go#L110)<br>and 20 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jose.SignatureAlgorithm` | [wfe2/verify.go:87](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/wfe2/verify.go#L87) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

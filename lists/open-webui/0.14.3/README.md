@@ -40,6 +40,14 @@ npx qnsqy-cbom scan open-webui --target-name "Open WebUI" --target-version 0.14.
 | SHA-512 | [src/lib/encryption/vendor/encryption_bg.wasm](https://github.com/open-webui/open-webui/blob/dd63cdd5ee1124ca10ac73bdea8fae7744dc5be5/src/lib/encryption/vendor/encryption_bg.wasm) |
 | SHA3 | [src/lib/encryption/vendor/encryption_bg.wasm](https://github.com/open-webui/open-webui/blob/dd63cdd5ee1124ca10ac73bdea8fae7744dc5be5/src/lib/encryption/vendor/encryption_bg.wasm) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.encode` | [backend/open_webui/utils/sessions.py:65](https://github.com/open-webui/open-webui/blob/dd63cdd5ee1124ca10ac73bdea8fae7744dc5be5/backend/open_webui/utils/sessions.py#L65) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

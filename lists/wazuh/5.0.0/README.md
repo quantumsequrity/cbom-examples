@@ -39,6 +39,15 @@ npx qnsqy-cbom scan wazuh --ignore 'packages/**/cacert.pem' --target-name Wazuh 
 | SHA-256 | [api/tools/env/certs-generator/generate_certs.sh:34](https://github.com/wazuh/wazuh/blob/d474bba8f861e9f290fb032625ef4ad96898525a/api/tools/env/certs-generator/generate_certs.sh#L34)<br>[api/tools/env/certs-generator/generate_certs.sh:37](https://github.com/wazuh/wazuh/blob/d474bba8f861e9f290fb032625ef4ad96898525a/api/tools/env/certs-generator/generate_certs.sh#L37)<br>[framework/cpython/compile.sh:77](https://github.com/wazuh/wazuh/blob/d474bba8f861e9f290fb032625ef4ad96898525a/framework/cpython/compile.sh#L77)<br>and 50 more |
 | SHA-512 | [packages/build.sh:61](https://github.com/wazuh/wazuh/blob/d474bba8f861e9f290fb032625ef4ad96898525a/packages/build.sh#L61)<br>[packages/debs/utils/helper_function.sh:78](https://github.com/wazuh/wazuh/blob/d474bba8f861e9f290fb032625ef4ad96898525a/packages/debs/utils/helper_function.sh#L78)<br>[packages/debs/utils/helper_function.sh:79](https://github.com/wazuh/wazuh/blob/d474bba8f861e9f290fb032625ef4ad96898525a/packages/debs/utils/helper_function.sh#L79)<br>and 7 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.decode` | [api/api/middlewares.py:376](https://github.com/wazuh/wazuh/blob/d474bba8f861e9f290fb032625ef4ad96898525a/api/api/middlewares.py#L376) |
+| `hashlib.new` | [framework/wazuh/core/utils.py:728](https://github.com/wazuh/wazuh/blob/d474bba8f861e9f290fb032625ef4ad96898525a/framework/wazuh/core/utils.py#L728) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

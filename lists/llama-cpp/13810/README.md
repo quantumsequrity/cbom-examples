@@ -21,6 +21,14 @@ npx qnsqy-cbom scan llama.cpp --target-name llama.cpp --target-version 13810 --o
 | SHA-256 | [conversion/base.py:2247](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/conversion/base.py#L2247)<br>[convert_hf_to_gguf_update.py:341](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/convert_hf_to_gguf_update.py#L341)<br>[vendor/cpp-httplib/httplib.cpp:6685](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6685)<br>and 4 more |
 | SHA-512 | [vendor/cpp-httplib/httplib.cpp:6689](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6689)<br>[vendor/cpp-httplib/httplib.cpp:6755](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6755)<br>[vendor/cpp-httplib/httplib.cpp:6757](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6757)<br>and 2 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `subtle.digest` | [ui/lib/huggingface/src/client.ts:46](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/ui/lib/huggingface/src/client.ts#L46) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

@@ -21,6 +21,14 @@ npx qnsqy-cbom scan immich --target-name Immich --target-version 4.0.1 --output 
 | SHA-1 | [mobile/android/app/src/main/kotlin/app/alextran/immich/sync/MessagesImplBase.kt:449](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/mobile/android/app/src/main/kotlin/app/alextran/immich/sync/MessagesImplBase.kt#L449)<br>[mobile/ios/Runner/Sync/MessagesImpl.swift:406](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/mobile/ios/Runner/Sync/MessagesImpl.swift#L406)<br>[packages/cli/src/utils.ts:211](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/packages/cli/src/utils.ts#L211)<br>and 7 more |
 | SHA-256 | [install.sh:28](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/install.sh#L28)<br>[mobile/lib/data/store/passkey.dart:70](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/mobile/lib/data/store/passkey.dart#L70)<br>[mobile/lib/widgets/forms/login/login_form.dart:357](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/mobile/lib/widgets/forms/login/login_form.dart#L357)<br>and 3 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwtVerify` | [server/src/repositories/oauth.repository.ts:168](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/server/src/repositories/oauth.repository.ts#L168) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

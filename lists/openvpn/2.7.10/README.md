@@ -28,6 +28,35 @@ npx qnsqy-cbom scan openvpn --target-name OpenVPN --target-version 2.7.10 --outp
 | SHA-384 | [src/openvpn/cryptoapi.c:103](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/cryptoapi.c#L103)<br>[src/openvpn/ssl_mbedtls.c:62](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/ssl_mbedtls.c#L62)<br>[src/openvpn/ssl_mbedtls.c:71](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/ssl_mbedtls.c#L71) |
 | SHA-512 | [src/openvpn/cryptoapi.c:107](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/cryptoapi.c#L107)<br>[src/openvpn/ssl_mbedtls.c:62](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/ssl_mbedtls.c#L62)<br>[src/openvpn/ssl_mbedtls.c:71](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/ssl_mbedtls.c#L71) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `mbedtls_cipher_info_from_string` | [src/openvpn/crypto_mbedtls_legacy.c:412](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_mbedtls_legacy.c#L412) |
+| `mbedtls_md_info_from_string` | [src/openvpn/crypto_mbedtls_legacy.c:788](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_mbedtls_legacy.c#L788) |
+| `mbedtls_md_info_from_string` | [src/openvpn/crypto_mbedtls_legacy.c:806](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_mbedtls_legacy.c#L806) |
+| `EVP_get_cipherbyname` | [src/openvpn/crypto_openssl.c:389](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_openssl.c#L389) |
+| `EVP_get_cipherbynid` | [src/openvpn/crypto_openssl.c:392](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_openssl.c#L392) |
+| `EVP_get_digestbyname` | [src/openvpn/crypto_openssl.c:456](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_openssl.c#L456) |
+| `EVP_get_digestbynid` | [src/openvpn/crypto_openssl.c:459](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_openssl.c#L459) |
+| `EVP_CIPHER_fetch` | [src/openvpn/crypto_openssl.c:615](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_openssl.c#L615) |
+| `EVP_CIPHER_fetch` | [src/openvpn/crypto_openssl.c:736](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_openssl.c#L736) |
+| `EVP_MD_fetch` | [src/openvpn/crypto_openssl.c:1024](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_openssl.c#L1024) |
+| `EVP_MD_fetch` | [src/openvpn/crypto_openssl.c:1044](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/crypto_openssl.c#L1044) |
+| `EVP_get_cipherbyname` | [src/openvpn/openssl_compat.h:131](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/openssl_compat.h#L131) |
+| `EVP_get_digestbyname` | [src/openvpn/openssl_compat.h:139](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/openssl_compat.h#L139) |
+| `EVP_get_digestbyname` | [src/openvpn/pkcs11_openssl.c:91](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/pkcs11_openssl.c#L91) |
+| `mbedtls_md_info_from_type` | [src/openvpn/ssl_mbedtls.c:683](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/ssl_mbedtls.c#L683) |
+| `EVP_MD_fetch` | [src/openvpn/xkey_helper.c:66](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/xkey_helper.c#L66) |
+| `EVP_PKEY_CTX_new_from_name` | [src/openvpn/xkey_helper.c:134](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/xkey_helper.c#L134) |
+| `EVP_get_digestbyname` | [src/openvpn/xkey_helper.c:347](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/xkey_helper.c#L347) |
+| `EVP_get_digestbyname` | [src/openvpn/xkey_helper.c:355](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/xkey_helper.c#L355) |
+| `EVP_PKEY_CTX_new_from_name` | [src/openvpn/xkey_provider.c:274](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/xkey_provider.c#L274) |
+| `EVP_get_digestbyname` | [src/openvpn/xkey_provider.c:729](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/xkey_provider.c#L729) |
+| `EVP_MD_fetch` | [src/openvpn/xkey_provider.c:1056](https://github.com/OpenVPN/openvpn/blob/fa51f369c51806271a75be813169e368dc13885d/src/openvpn/xkey_provider.c#L1056) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

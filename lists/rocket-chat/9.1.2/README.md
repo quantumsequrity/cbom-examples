@@ -32,6 +32,29 @@ npx qnsqy-cbom scan Rocket.Chat --target-name Rocket.Chat --target-version 9.1.2
 | SHA-1 | [apps/meteor/server/configuration/configureBoilerplate.ts:15](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/server/configuration/configureBoilerplate.ts#L15)<br>[apps/meteor/server/lib/media/assets/assets.ts:332](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/server/lib/media/assets/assets.ts#L332)<br>[apps/meteor/server/lib/ui-master/inject.ts:104](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/server/lib/ui-master/inject.ts#L104)<br>and 2 more |
 | SHA-256 | [apps/meteor/client/lib/e2ee/helper.ts:44](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/helper.ts#L44)<br>[apps/meteor/client/lib/e2ee/helper.ts:51](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/helper.ts#L51)<br>[apps/meteor/ee/server/api/mcp/catalog.ts:317](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/ee/server/api/mcp/catalog.ts#L317)<br>and 19 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `subtle.encrypt` | [apps/meteor/client/lib/e2ee/crypto/shared.ts:37](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/crypto/shared.ts#L37) |
+| `subtle.decrypt` | [apps/meteor/client/lib/e2ee/crypto/shared.ts:42](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/crypto/shared.ts#L42) |
+| `subtle.deriveBits` | [apps/meteor/client/lib/e2ee/crypto/shared.ts:43](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/crypto/shared.ts#L43) |
+| `subtle.generateKey` | [apps/meteor/client/lib/e2ee/crypto/shared.ts:75](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/crypto/shared.ts#L75) |
+| `subtle.generateKey` | [apps/meteor/client/lib/e2ee/crypto/shared.ts:109](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/crypto/shared.ts#L109) |
+| `subtle.importKey` | [apps/meteor/client/lib/e2ee/crypto/shared.ts:182](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/crypto/shared.ts#L182) |
+| `subtle.importKey` | [apps/meteor/client/lib/e2ee/crypto/shared.ts:196](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/client/lib/e2ee/crypto/shared.ts#L196) |
+| `createSign` | [apps/meteor/ee/server/lib/saml/lib/ServiceProvider.ts:48](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/ee/server/lib/saml/lib/ServiceProvider.ts#L48) |
+| `createVerify` | [apps/meteor/ee/server/lib/saml/lib/signature/validateRedirectSignature.ts:33](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/apps/meteor/ee/server/lib/saml/lib/signature/validateRedirectSignature.ts#L33) |
+| `jwtVerify` | [packages/apps/src/server/managers/AppSignatureManager.ts:26](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/packages/apps/src/server/managers/AppSignatureManager.ts#L26) |
+| `createHash` | [packages/apps/src/server/managers/AppSignatureManager.ts:61](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/packages/apps/src/server/managers/AppSignatureManager.ts#L61) |
+| `importPKCS8` | [packages/jwt/src/index.ts:5](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/packages/jwt/src/index.ts#L5) |
+| `setProtectedHeader` | [packages/jwt/src/index.ts:7](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/packages/jwt/src/index.ts#L7) |
+| `importSPKI` | [packages/jwt/src/index.ts:13](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/packages/jwt/src/index.ts#L13) |
+| `jwtVerify` | [packages/jwt/src/index.ts:15](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/packages/jwt/src/index.ts#L15) |
+| `createHash` | [packages/ntlm/src/channelBinding.ts:102](https://github.com/RocketChat/Rocket.Chat/blob/a83537a09d997d4080ff6f31fed572633017d155/packages/ntlm/src/channelBinding.ts#L102) |
+
 ## Libraries of cryptography
 
 | Library | Version | Where |

@@ -41,6 +41,18 @@ npx qnsqy-cbom scan grafana --target-name Grafana --target-version 13.4.1 --outp
 | SHA-256 | [apps/plugins/pkg/app/install/storefingerprint.go:18](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/apps/plugins/pkg/app/install/storefingerprint.go#L18)<br>[hack/make-aggregator-pki.sh:21](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/hack/make-aggregator-pki.sh#L21)<br>[hack/make-aggregator-pki.sh:30](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/hack/make-aggregator-pki.sh#L30)<br>and 48 more |
 | SHA-512 | [pkg/router/discovery_handler.go:185](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/router/discovery_handler.go#L185) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `cipher.NewGCM` | [pkg/services/encryption/provider/decipher_aes.go:41](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/services/encryption/provider/decipher_aes.go#L41) |
+| `cipher.NewCFBDecrypter` | [pkg/services/encryption/provider/decipher_aes.go:63](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/services/encryption/provider/decipher_aes.go#L63) |
+| `cipher.NewGCM` | [pkg/util/encryption.go:83](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/util/encryption.go#L83) |
+| `cipher.NewCFBDecrypter` | [pkg/util/encryption.go:105](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/util/encryption.go#L105) |
+| `subtle.digest` | [public/app/features/plugins/sandbox/codeLoader.ts:102](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/public/app/features/plugins/sandbox/codeLoader.ts#L102) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

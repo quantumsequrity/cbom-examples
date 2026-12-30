@@ -29,6 +29,15 @@ npx qnsqy-cbom scan core --ignore tests --target-name "Home Assistant Core" --ta
 | SHA-256 | [homeassistant/components/androidtv/media_player.py:176](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/androidtv/media_player.py#L176)<br>[homeassistant/components/auth/&#95;&#95;init&#95;&#95;.py:273](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/auth/__init__.py#L273)<br>[homeassistant/components/command_line/utils.py:123](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/command_line/utils.py#L123)<br>and 16 more |
 | SHA-512 | [homeassistant/helpers/template/extensions/crypto.py:62](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/helpers/template/extensions/crypto.py#L62) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.decode` | [homeassistant/components/august/config_flow.py:49](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/august/config_flow.py#L49) |
+| `jwt.decode` | [homeassistant/components/yale/config_flow.py:37](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/yale/config_flow.py#L37) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

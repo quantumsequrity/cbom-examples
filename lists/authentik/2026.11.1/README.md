@@ -50,6 +50,30 @@ npx qnsqy-cbom scan authentik --target-name authentik --target-version 2026.11.1
 | x25519 | [internal/utils/tls.go:15](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/internal/utils/tls.go#L15) |
 | X25519MLKEM768 | [internal/utils/tls.go:14](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/internal/utils/tls.go#L14) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.encode` | [authentik/endpoints/connectors/agent/auth.py:84](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/endpoints/connectors/agent/auth.py#L84) |
+| `jwt.decode` | [authentik/endpoints/connectors/agent/auth.py:140](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/endpoints/connectors/agent/auth.py#L140) |
+| `jwt.decode` | [authentik/endpoints/connectors/agent/stage.py:48](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/endpoints/connectors/agent/stage.py#L48) |
+| `jwt.encode` | [authentik/endpoints/connectors/agent/stage.py:125](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/endpoints/connectors/agent/stage.py#L125) |
+| `jwt.decode` | [authentik/enterprise/endpoints/connectors/agent/views/apple_token.py:150](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/enterprise/endpoints/connectors/agent/views/apple_token.py#L150) |
+| `jwt.encode` | [authentik/enterprise/endpoints/connectors/agent/views/apple_token.py:216](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/enterprise/endpoints/connectors/agent/views/apple_token.py#L216) |
+| `jwt.encode` | [authentik/enterprise/providers/ssf/models.py:217](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/enterprise/providers/ssf/models.py#L217) |
+| `jwt.decode` | [authentik/providers/oauth2/dpop.py:182](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/providers/oauth2/dpop.py#L182) |
+| `jwt.encode` | [authentik/providers/oauth2/models.py:556](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/providers/oauth2/models.py#L556) |
+| `add_recipient` | [authentik/providers/oauth2/models.py:575](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/providers/oauth2/models.py#L575) |
+| `jwt.decode` | [authentik/providers/oauth2/token/base_fed.py:99](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/providers/oauth2/token/base_fed.py#L99) |
+| `jwt.decode` | [authentik/providers/oauth2/token/base_fed.py:133](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/providers/oauth2/token/base_fed.py#L133) |
+| `jwt.decode` | [authentik/providers/oauth2/views/end_session.py:84](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/providers/oauth2/views/end_session.py#L84) |
+| `jwt.decode` | [authentik/sources/oauth/types/oidc.py:63](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/authentik/sources/oauth/types/oidc.py#L63) |
+| `Validation.new` | [src/outpost/proxy/token.rs:25](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/src/outpost/proxy/token.rs#L25) |
+| `signature::UnparsedPublicKey::new` | [src/outpost/proxy/token.rs:169](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/src/outpost/proxy/token.rs#L169) |
+| `Validation.new` | [src/server/static.rs:68](https://github.com/goauthentik/authentik/blob/c306447fdeff77b34c2600f70bc0c47d5edec516/src/server/static.rs#L68) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

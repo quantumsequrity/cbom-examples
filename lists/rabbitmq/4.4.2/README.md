@@ -23,6 +23,15 @@ npx qnsqy-cbom scan rabbitmq-server --ignore test --ignore selenium --ignore dem
 | SHA-256 | [deps/rabbit_common/src/rabbit_password_hashing_sha256.erl:15](https://github.com/rabbitmq/rabbitmq-server/blob/9ece0b3d054e805f36f769de1b0412b94cdc7244/deps/rabbit_common/src/rabbit_password_hashing_sha256.erl#L15)<br>[deps/rabbitmq_aws/src/rabbitmq_aws_sign.erl:246](https://github.com/rabbitmq/rabbitmq-server/blob/9ece0b3d054e805f36f769de1b0412b94cdc7244/deps/rabbitmq_aws/src/rabbitmq_aws_sign.erl#L246)<br>[deps/rabbitmq_management/priv/www/js/oidc-oauth/oidc-client-ts.3.0.1.min.js:1](https://github.com/rabbitmq/rabbitmq-server/blob/9ece0b3d054e805f36f769de1b0412b94cdc7244/deps/rabbitmq_management/priv/www/js/oidc-oauth/oidc-client-ts.3.0.1.min.js#L1)<br>and 2 more |
 | SHA-512 | [deps/rabbit_common/src/rabbit_password_hashing_sha512.erl:15](https://github.com/rabbitmq/rabbitmq-server/blob/9ece0b3d054e805f36f769de1b0412b94cdc7244/deps/rabbit_common/src/rabbit_password_hashing_sha512.erl#L15) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `crypto:hash` | [deps/rabbit/src/rabbit_definitions_hashing.erl:90](https://github.com/rabbitmq/rabbitmq-server/blob/9ece0b3d054e805f36f769de1b0412b94cdc7244/deps/rabbit/src/rabbit_definitions_hashing.erl#L90) |
+| `crypto:hash` | [deps/rabbit/src/rabbit_definitions_hashing.erl:96](https://github.com/rabbitmq/rabbitmq-server/blob/9ece0b3d054e805f36f769de1b0412b94cdc7244/deps/rabbit/src/rabbit_definitions_hashing.erl#L96) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

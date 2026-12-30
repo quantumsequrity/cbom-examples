@@ -38,6 +38,21 @@ npx qnsqy-cbom scan haproxy --target-name HAProxy --target-version 3.5.0 --outpu
 | SHA-384 | [include/haproxy/quic_tls.h:258](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/include/haproxy/quic_tls.h#L258)<br>[src/jwe.c:481](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/jwe.c#L481)<br>[src/jws.c:370](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/jws.c#L370)<br>and 5 more |
 | SHA-512 | [src/jwe.c:482](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/jwe.c#L482)<br>[src/jws.c:375](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/jws.c#L375)<br>[src/jws.c:478](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/jws.c#L478)<br>and 4 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `crypt_r` | [src/auth.c:284](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/auth.c#L284) |
+| `crypt` | [src/auth.c:287](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/auth.c#L287) |
+| `crypt` | [src/cfgparse.c:1011](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/cfgparse.c#L1011) |
+| `EC_GROUP_new_by_curve_name` | [src/jwe.c:1563](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/jwe.c#L1563) |
+| `EVP_DigestSignInit` | [src/jws.c:392](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/jws.c#L392) |
+| `EVP_DigestVerifyInit` | [src/jwt.c:653](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/jwt.c#L653) |
+| `EVP_get_digestbynid` | [src/ssl_gencert.c:234](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/ssl_gencert.c#L234) |
+| `X509_sign` | [src/ssl_gencert.c:241](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/ssl_gencert.c#L241) |
+
 ## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |

@@ -32,6 +32,17 @@ npx qnsqy-cbom scan ansible --target-name Ansible --target-version 2.22.1 --outp
 | SHA-384 | [lib/ansible/module_utils/powershell/Ansible.ModuleUtils.Legacy.psm1:347](https://github.com/ansible/ansible/blob/80598205eb5e2d462c0e84e64fb65c3241b8efa1/lib/ansible/module_utils/powershell/Ansible.ModuleUtils.Legacy.psm1#L347) |
 | SHA-512 | [lib/ansible/module_utils/powershell/Ansible.ModuleUtils.Legacy.psm1:348](https://github.com/ansible/ansible/blob/80598205eb5e2d462c0e84e64fb65c3241b8efa1/lib/ansible/module_utils/powershell/Ansible.ModuleUtils.Legacy.psm1#L348) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `getattr(hashlib)` | [lib/ansible/module_utils/basic.py:105](https://github.com/ansible/ansible/blob/80598205eb5e2d462c0e84e64fb65c3241b8efa1/lib/ansible/module_utils/basic.py#L105) |
+| `Get-FileHash` | [lib/ansible/module_utils/powershell/Ansible.ModuleUtils.Legacy.psm1:353](https://github.com/ansible/ansible/blob/80598205eb5e2d462c0e84e64fb65c3241b8efa1/lib/ansible/module_utils/powershell/Ansible.ModuleUtils.Legacy.psm1#L353) |
+| `hashes.Hash` | [lib/ansible/module_utils/urls.py:642](https://github.com/ansible/ansible/blob/80598205eb5e2d462c0e84e64fb65c3241b8efa1/lib/ansible/module_utils/urls.py#L642) |
+| `hashlib.new` | [lib/ansible/plugins/filter/core.py:355](https://github.com/ansible/ansible/blob/80598205eb5e2d462c0e84e64fb65c3241b8efa1/lib/ansible/plugins/filter/core.py#L355) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

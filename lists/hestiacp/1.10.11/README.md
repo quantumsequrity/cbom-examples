@@ -36,6 +36,26 @@ npx qnsqy-cbom scan hestiacp --target-name HestiaCP --target-version 1.10.11 --o
 | SHA-256 | [bin/v-add-letsencrypt-domain:64](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-add-letsencrypt-domain#L64)<br>[bin/v-add-letsencrypt-domain:325](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-add-letsencrypt-domain#L325)<br>[bin/v-add-letsencrypt-user:46](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-add-letsencrypt-user#L46)<br>and 5 more |
 | SHA-384 | [bin/v-add-user-composer:138](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-add-user-composer#L138) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `crypt` | [bin/v-generate-password-hash:30](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-generate-password-hash#L30) |
+| `crypt` | [bin/v-generate-password-hash:33](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-generate-password-hash#L33) |
+| `crypt` | [bin/v-generate-password-hash:35](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-generate-password-hash#L35) |
+| `crypt` | [bin/v-generate-password-hash:39](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-generate-password-hash#L39) |
+| `crypt` | [bin/v-generate-password-hash:41](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/bin/v-generate-password-hash#L41) |
+| `crypt` | [web/api/index.php:135](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/web/api/index.php#L135) |
+| `crypt` | [web/api/index.php:139](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/web/api/index.php#L139) |
+| `crypt` | [web/api/index.php:141](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/web/api/index.php#L141) |
+| `crypt` | [web/api/index.php:167](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/web/api/index.php#L167) |
+| `crypt` | [web/login/index.php:153](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/web/login/index.php#L153) |
+| `crypt` | [web/login/index.php:157](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/web/login/index.php#L157) |
+| `crypt` | [web/login/index.php:159](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/web/login/index.php#L159) |
+| `crypt` | [web/login/index.php:184](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/web/login/index.php#L184) |
+
 ## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |

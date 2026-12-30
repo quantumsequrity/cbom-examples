@@ -25,6 +25,14 @@ npx qnsqy-cbom scan dcm4chee-arc-light --target-name dcm4chee-arc-light --target
 | RSA-PKCS1-1.5-SHA-256-2048 | `dcm4chee-arc-assembly/src/main/resources/ldap/5.6.0/update-dev-5.6.0.ldif!/embedded-der-1` |
 | RSA-PKCS1-1.5-SHA-512-1024 | `dcm4chee-arc-assembly/src/main/resources/ldap/5.10.1/update-dev-5.10.1.ldif!/embedded-der-1` |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `MessageDigest.getInstance` | [dcm4chee-arc-conf/src/main/java/org/dcm4chee/arc/conf/StorageDescriptor.java:284](https://github.com/dcm4che/dcm4chee-arc-light/blob/7fd8992f0190dc26112848351f24aa4dcb79612f/dcm4chee-arc-conf/src/main/java/org/dcm4chee/arc/conf/StorageDescriptor.java#L284) |
+
 ## Libraries of cryptography
 
 | Library | Version | Where |

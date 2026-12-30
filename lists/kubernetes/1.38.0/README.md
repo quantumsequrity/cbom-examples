@@ -47,6 +47,20 @@ npx qnsqy-cbom scan kubernetes --ignore vendor --target-name Kubernetes --target
 | SHA-512 | [cluster/gce/gci/configure.sh:146](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/gci/configure.sh#L146)<br>[cluster/gce/gci/mounter/stage-upload.sh:67](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/gci/mounter/stage-upload.sh#L67)<br>[cluster/gce/util.sh:1694](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/util.sh#L1694)<br>and 3 more |
 | SHA-512/256 | [pkg/kubelet/certificate/bootstrap/bootstrap.go:369](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/pkg/kubelet/certificate/bootstrap/bootstrap.go#L369) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `Get-FileHash` | [cluster/gce/windows/common.psm1:135](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/windows/common.psm1#L135) |
+| `openssl genpkey` | [hack/local-up-cluster.sh:591](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/hack/local-up-cluster.sh#L591) |
+| `jose.SignatureAlgorithm` | [pkg/serviceaccount/jwt.go:259](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/pkg/serviceaccount/jwt.go#L259) |
+| `jose.SignatureAlgorithm` | [pkg/serviceaccount/openidmetadata.go:351](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/pkg/serviceaccount/openidmetadata.go#L351) |
+| `cipher.NewGCM` | [staging/src/k8s.io/apiserver/pkg/storage/value/encrypt/aes/aes.go:171](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/staging/src/k8s.io/apiserver/pkg/storage/value/encrypt/aes/aes.go#L171) |
+| `cipher.NewCBCDecrypter` | [staging/src/k8s.io/apiserver/pkg/storage/value/encrypt/aes/aes.go:238](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/staging/src/k8s.io/apiserver/pkg/storage/value/encrypt/aes/aes.go#L238) |
+| `cipher.NewCBCEncrypter` | [staging/src/k8s.io/apiserver/pkg/storage/value/encrypt/aes/aes.go:270](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/staging/src/k8s.io/apiserver/pkg/storage/value/encrypt/aes/aes.go#L270) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

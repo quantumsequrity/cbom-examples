@@ -33,6 +33,20 @@ npx qnsqy-cbom scan pulsar --target-name "Apache Pulsar" --target-version 5.0.2 
 | SHA-256 | [pulsar-broker-common/src/main/java/org/apache/pulsar/common/configuration/anonymizer/DefaultRoleAnonymizerType.java:43](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker-common/src/main/java/org/apache/pulsar/common/configuration/anonymizer/DefaultRoleAnonymizerType.java#L43)<br>[pulsar-broker/src/main/java/org/apache/pulsar/broker/service/schema/ProtobufNativeSchemaAdvancedCompatibilityCheck.java:216](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker/src/main/java/org/apache/pulsar/broker/service/schema/ProtobufNativeSchemaAdvancedCompatibilityCheck.java#L216)<br>[pulsar-broker/src/main/java/org/apache/pulsar/broker/service/schema/SchemaRegistryServiceImpl.java:65](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker/src/main/java/org/apache/pulsar/broker/service/schema/SchemaRegistryServiceImpl.java#L65)<br>and 5 more |
 | SHA-512 | [pulsar-broker-auth-sasl/src/main/java/org/apache/pulsar/broker/authentication/SaslRoleTokenSigner.java:94](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker-auth-sasl/src/main/java/org/apache/pulsar/broker/authentication/SaslRoleTokenSigner.java#L94) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `Crypt.crypt` | [pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/AuthenticationProviderBasic.java:150](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/AuthenticationProviderBasic.java#L150) |
+| `SignatureAlgorithm.forName` | [pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/AuthenticationProviderToken.java:334](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/AuthenticationProviderToken.java#L334) |
+| `KeyFactory.getInstance` | [pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/utils/AuthTokenUtils.java:85](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/utils/AuthTokenUtils.java#L85) |
+| `KeyFactory.getInstance` | [pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/utils/AuthTokenUtils.java:96](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/utils/AuthTokenUtils.java#L96) |
+| `signWith` | [pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/utils/AuthTokenUtils.java:122](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-broker-common/src/main/java/org/apache/pulsar/broker/authentication/utils/AuthTokenUtils.java#L122) |
+| `KeyFactory.getInstance` | [pulsar-common/src/main/java/org/apache/pulsar/common/util/tls/PemReader.java:224](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-common/src/main/java/org/apache/pulsar/common/util/tls/PemReader.java#L224) |
+| `KeyFactory.getInstance` | [pulsar-common/src/main/java/org/apache/pulsar/common/util/tls/PemReader.java:225](https://github.com/apache/pulsar/blob/09f95c3fdff81942a9ca64ccd69fe65cc98397fa/pulsar-common/src/main/java/org/apache/pulsar/common/util/tls/PemReader.java#L225) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

@@ -53,6 +53,17 @@ npx qnsqy-cbom scan gitea --target-name Gitea --target-version 29.0.0 --output g
 | SHA-384 | [modules/packages/rpm/sign.go:24](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/modules/packages/rpm/sign.go#L24) |
 | SHA-512 | [modules/packages/multi_hasher.go:46](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/modules/packages/multi_hasher.go#L46)<br>[modules/packages/npm/creator.go:389](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/modules/packages/npm/creator.go#L389)<br>[modules/packages/rpm/sign.go:24](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/modules/packages/rpm/sign.go#L24)<br>and 1 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `ssh-keygen` | [docker/root/etc/s6/openssh/setup:13](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/docker/root/etc/s6/openssh/setup#L13) |
+| `jwt.NewWithClaims` | [services/actions/oidc.go:149](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/services/actions/oidc.go#L149) |
+| `jwt.NewWithClaims` | [services/oauth2_provider/token.go:61](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/services/oauth2_provider/token.go#L61) |
+| `jwt.NewWithClaims` | [services/oauth2_provider/token.go:91](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/services/oauth2_provider/token.go#L91) |
+
 ## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |

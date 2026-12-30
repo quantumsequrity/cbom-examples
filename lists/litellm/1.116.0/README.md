@@ -54,6 +54,22 @@ npx qnsqy-cbom scan litellm --ignore litellm/rust/crates/python-bridge/src/http.
 | SHA-256 | [litellm/a2a_protocol/providers/bedrock_agentcore/transformation.py:115](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/a2a_protocol/providers/bedrock_agentcore/transformation.py#L115)<br>[litellm/a2a_protocol/providers/watsonx_orchestrate/handler.py:107](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/a2a_protocol/providers/watsonx_orchestrate/handler.py#L107)<br>[litellm/a2a_protocol/utils.py:195](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/a2a_protocol/utils.py#L195)<br>and 241 more |
 | x25519 | [litellm/deploy/terraform/litellm/aws/alb.tf:139](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/deploy/terraform/litellm/aws/alb.tf#L139) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.decode` | [litellm/proxy/control_plane/auth/jwt.py:142](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/proxy/control_plane/auth/jwt.py#L142) |
+| `jwt.decode` | [litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py:508](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py#L508) |
+| `jwt.encode` | [litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py:882](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py#L882) |
+| `jwt.encode` | [litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py:902](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py#L902) |
+| `jwt.decode` | [litellm/proxy/mcp_server/oauth_identity_binding.py:167](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/proxy/mcp_server/oauth_identity_binding.py#L167) |
+| `jwt.decode` | [litellm/proxy/mcp_server/outbound_credentials/session_token.py:574](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/proxy/mcp_server/outbound_credentials/session_token.py#L574) |
+| `jwt.encode` | [litellm/proxy/mcp_server/outbound_credentials/token_endpoint.py:302](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/proxy/mcp_server/outbound_credentials/token_endpoint.py#L302) |
+| `Validation.new` | [litellm/rust/crates/gateway-auth-core/src/authn/jwt/verify.rs:776](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/rust/crates/gateway-auth-core/src/authn/jwt/verify.rs#L776) |
+| `cipher::UnboundCipherKey::new` | [litellm/rust/crates/redis-client/src/fips.rs:78](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/rust/crates/redis-client/src/fips.rs#L78) |
+
 ## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |

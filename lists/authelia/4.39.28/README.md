@@ -33,6 +33,15 @@ npx qnsqy-cbom scan authelia --target-name Authelia --target-version 4.39.28 --o
 | SHA-512 | [internal/templates/funcs.go:62](https://github.com/authelia/authelia/blob/8da42b2348b0351c6284a2940a9c5eec3d4cd3fd/internal/templates/funcs.go#L62) |
 | SHA-512/256 | [internal/oidc/config.go:779](https://github.com/authelia/authelia/blob/8da42b2348b0351c6284a2940a9c5eec3d4cd3fd/internal/oidc/config.go#L779) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.WithValidMethods` | [internal/handlers/handler_reset_password.go:57](https://github.com/authelia/authelia/blob/8da42b2348b0351c6284a2940a9c5eec3d4cd3fd/internal/handlers/handler_reset_password.go#L57) |
+| `jwt.WithValidMethods` | [internal/middlewares/identity_verification.go:194](https://github.com/authelia/authelia/blob/8da42b2348b0351c6284a2940a9c5eec3d4cd3fd/internal/middlewares/identity_verification.go#L194) |
+
 ## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |

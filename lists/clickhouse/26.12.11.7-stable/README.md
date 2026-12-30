@@ -43,6 +43,18 @@ npx qnsqy-cbom scan ClickHouse --target-name ClickHouse --target-version 26.12.1
 | SHA-512 | [docker/keeper/Dockerfile:87](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/docker/keeper/Dockerfile#L87)<br>[docker/server/Dockerfile.alpine:80](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/docker/server/Dockerfile.alpine#L80)<br>[packages/build:226](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/packages/build#L226)<br>and 3 more |
 | SHA-512/256 | [src/Functions/FunctionsStringHashFixedString.cpp:144](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/src/Functions/FunctionsStringHashFixedString.cpp#L144) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `EVP_CIPHER_fetch` | [src/Compression/CompressionCodecEncrypted.cpp:136](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/src/Compression/CompressionCodecEncrypted.cpp#L136) |
+| `EVP_CIPHER_fetch` | [src/Compression/CompressionCodecEncrypted.cpp:193](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/src/Compression/CompressionCodecEncrypted.cpp#L193) |
+| `EVP_CIPHER_fetch` | [src/Functions/FunctionsAES.cpp:47](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/src/Functions/FunctionsAES.cpp#L47) |
+| `EVP_MD_fetch` | [src/Functions/HMAC.cpp:41](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/src/Functions/HMAC.cpp#L41) |
+| `EVP_MD_fetch` | [src/Functions/HMAC.cpp:91](https://github.com/ClickHouse/ClickHouse/blob/5cb8530eb8d37ce98ff233d4bb2625aa11b8279d/src/Functions/HMAC.cpp#L91) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

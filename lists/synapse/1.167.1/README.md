@@ -32,6 +32,17 @@ npx qnsqy-cbom scan synapse --target-name Synapse --target-version 1.167.1 --out
 | SHA-1 | [synapse/state/v1.py:367](https://github.com/element-hq/synapse/blob/9a0ba17428e6213c923c8e7c1bb5ccb236f19878/synapse/state/v1.py#L367) |
 | SHA-256 | [rust/src/events/utils.rs:87](https://github.com/element-hq/synapse/blob/9a0ba17428e6213c923c8e7c1bb5ccb236f19878/rust/src/events/utils.rs#L87)<br>[rust/src/rendezvous/session.rs:35](https://github.com/element-hq/synapse/blob/9a0ba17428e6213c923c8e7c1bb5ccb236f19878/rust/src/rendezvous/session.rs#L35)<br>[rust/src/rendezvous/session.rs:52](https://github.com/element-hq/synapse/blob/9a0ba17428e6213c923c8e7c1bb5ccb236f19878/rust/src/rendezvous/session.rs#L52)<br>and 10 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `authlib.jose.JsonWebToken` | [synapse/handlers/jwt.py:65](https://github.com/element-hq/synapse/blob/9a0ba17428e6213c923c8e7c1bb5ccb236f19878/synapse/handlers/jwt.py#L65) |
+| `authlib.jose.JsonWebToken` | [synapse/handlers/oidc.py:943](https://github.com/element-hq/synapse/blob/9a0ba17428e6213c923c8e7c1bb5ccb236f19878/synapse/handlers/oidc.py#L943) |
+| `authlib.jose.JsonWebToken` | [synapse/handlers/oidc.py:978](https://github.com/element-hq/synapse/blob/9a0ba17428e6213c923c8e7c1bb5ccb236f19878/synapse/handlers/oidc.py#L978) |
+| `authlib.jose.JsonWebToken` | [synapse/handlers/oidc.py:1634](https://github.com/element-hq/synapse/blob/9a0ba17428e6213c923c8e7c1bb5ccb236f19878/synapse/handlers/oidc.py#L1634) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

@@ -24,6 +24,17 @@ npx qnsqy-cbom scan OpenSearch --target-name OpenSearch --target-version 3.10.1 
 | SHA-1 | [buildSrc/src/main/java/org/opensearch/gradle/precommit/DependencyLicensesTask.java:404](https://github.com/opensearch-project/OpenSearch/blob/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/buildSrc/src/main/java/org/opensearch/gradle/precommit/DependencyLicensesTask.java#L404)<br>[sandbox/plugins/analytics-backend-datafusion/rust/src/udf/sha1.rs:113](https://github.com/opensearch-project/OpenSearch/blob/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/sandbox/plugins/analytics-backend-datafusion/rust/src/udf/sha1.rs#L113) |
 | SHA-256 | [sandbox/libs/dataformat-native/build.gradle:82](https://github.com/opensearch-project/OpenSearch/blob/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/sandbox/libs/dataformat-native/build.gradle#L82)<br>`gradle/wrapper/gradle-wrapper.jar!/org/gradle/wrapper/Install.class` |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `MessageDigest.getInstance` | [distribution/tools/plugin-cli/src/main/java/org/opensearch/tools/cli/plugin/InstallPluginCommand.java:582](https://github.com/opensearch-project/OpenSearch/blob/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/distribution/tools/plugin-cli/src/main/java/org/opensearch/tools/cli/plugin/InstallPluginCommand.java#L582) |
+| `MessageDigest.getInstance` | [libs/ssl-config/src/main/java/org/opensearch/common/ssl/SslUtil.java:55](https://github.com/opensearch-project/OpenSearch/blob/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/libs/ssl-config/src/main/java/org/opensearch/common/ssl/SslUtil.java#L55) |
+| `MessageDigest.getInstance` | [server/src/main/java/org/opensearch/common/hash/MessageDigests.java:51](https://github.com/opensearch-project/OpenSearch/blob/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/server/src/main/java/org/opensearch/common/hash/MessageDigests.java#L51) |
+| `Cipher.getInstance` | [server/src/main/java/org/opensearch/common/settings/KeyStoreWrapper.java:354](https://github.com/opensearch-project/OpenSearch/blob/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/server/src/main/java/org/opensearch/common/settings/KeyStoreWrapper.java#L354) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

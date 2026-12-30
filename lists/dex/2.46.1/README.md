@@ -40,6 +40,17 @@ npx qnsqy-cbom scan dex --target-name Dex --target-version 2.46.1 --output dex.c
 | SHA-384 | [server/signer/vault.go:388](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/vault.go#L388)<br>[server/tokens/claims.go:19](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/tokens/claims.go#L19)<br>[server/tokens/claims.go:22](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/tokens/claims.go#L22) |
 | SHA-512 | [server/signer/vault.go:392](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/vault.go#L392)<br>[server/tokens/claims.go:20](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/tokens/claims.go#L20)<br>[server/tokens/claims.go:23](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/tokens/claims.go#L23) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jose.SignatureAlgorithm` | [server/signer/utils.go:21](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/utils.go#L21) |
+| `jose.SignatureAlgorithm` | [server/signer/vault.go:362](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/vault.go#L362) |
+| `jose.SignatureAlgorithm` | [storage/conformance/conformance.go:98](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/storage/conformance/conformance.go#L98) |
+| `jose.SignatureAlgorithm` | [storage/conformance/conformance.go:112](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/storage/conformance/conformance.go#L112) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

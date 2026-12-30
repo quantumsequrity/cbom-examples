@@ -34,6 +34,16 @@ npx qnsqy-cbom scan harbor --target-name Harbor --target-version 2.16.0 --output
 | SHA-256 | [make/photon/valkey/Dockerfile.base:26](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/make/photon/valkey/Dockerfile.base#L26)<br>[src/common/utils/encrypt.go:65](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/utils/encrypt.go#L65)<br>[src/common/utils/encrypt.go:66](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/utils/encrypt.go#L66)<br>and 4 more |
 | x25519 | [src/common/http/tls.go:69](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/http/tls.go#L69) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.GetSigningMethod` | [src/pkg/token/options.go:84](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/pkg/token/options.go#L84) |
+| `jwt.NewWithClaims` | [src/pkg/token/token.go:42](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/pkg/token/token.go#L42) |
+| `jwt.WithValidMethods` | [src/pkg/token/token.go:68](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/pkg/token/token.go#L68) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

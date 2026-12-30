@@ -28,6 +28,14 @@ npx qnsqy-cbom scan tikv --target-name TiKV --target-version 8.5.8 --output tikv
 | SHA-512 | [components/tidb_query_expr/src/impl_encryption.rs:58](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/tidb_query_expr/src/impl_encryption.rs#L58) |
 | SM4-CTR | [components/encryption/src/io.rs:486](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/encryption/src/io.rs#L486) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `hash::hash` | [components/tidb_query_expr/src/impl_encryption.rs:165](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/tidb_query_expr/src/impl_encryption.rs#L165) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

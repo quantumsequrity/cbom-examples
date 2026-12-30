@@ -24,6 +24,24 @@ npx qnsqy-cbom scan tomcat --target-name "Apache Tomcat" --target-version 11.0.3
 | SHA-256 | [java/org/apache/catalina/webresources/AbstractResource.java:148](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/catalina/webresources/AbstractResource.java#L148)<br>[java/org/apache/tomcat/util/net/AbstractEndpoint.java:685](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/util/net/AbstractEndpoint.java#L685) |
 | SHA1PRNG | [java/org/apache/tomcat/websocket/Util.java:142](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/websocket/Util.java#L142) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `SecretKeyFactory.getInstance` | [java/org/apache/catalina/realm/SecretKeyCredentialHandler.java:73](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/catalina/realm/SecretKeyCredentialHandler.java#L73) |
+| `Cipher.getInstance` | [java/org/apache/catalina/tribes/group/interceptors/EncryptInterceptor.java:621](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/catalina/tribes/group/interceptors/EncryptInterceptor.java#L621) |
+| `Cipher.getInstance` | [java/org/apache/catalina/tribes/group/interceptors/EncryptInterceptor.java:623](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/catalina/tribes/group/interceptors/EncryptInterceptor.java#L623) |
+| `Cipher.getInstance` | [java/org/apache/tomcat/util/net/jsse/PEMFile.java:471](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/util/net/jsse/PEMFile.java#L471) |
+| `Cipher.getInstance` | [java/org/apache/tomcat/util/net/jsse/PEMFile.java:591](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/util/net/jsse/PEMFile.java#L591) |
+| `KeyFactory.getInstance` | [java/org/apache/tomcat/util/net/jsse/PEMFile.java:630](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/util/net/jsse/PEMFile.java#L630) |
+| `KeyFactory.getInstance` | [java/org/apache/tomcat/util/net/jsse/PEMFile.java:638](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/util/net/jsse/PEMFile.java#L638) |
+| `SecretKeyFactory.getInstance` | [java/org/apache/tomcat/util/net/jsse/PEMFile.java:679](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/util/net/jsse/PEMFile.java#L679) |
+| `MessageDigest.getInstance` | [java/org/apache/tomcat/util/security/ConcurrentMessageDigest.java:141](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/util/security/ConcurrentMessageDigest.java#L141) |
+| `MessageDigest.getInstance` | [java/org/apache/tomcat/util/security/ConcurrentMessageDigest.java:179](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/util/security/ConcurrentMessageDigest.java#L179) |
+| `MessageDigest.getInstance` | [java/org/apache/tomcat/websocket/DigestAuthenticator.java:188](https://github.com/apache/tomcat/blob/c12a83c2ca7509fb747646d1f8ee43753d5bb10a/java/org/apache/tomcat/websocket/DigestAuthenticator.java#L188) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

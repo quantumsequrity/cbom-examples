@@ -48,6 +48,16 @@ npx qnsqy-cbom scan postgres --ignore test --ignore sql --ignore expected --targ
 | SHA-384 | [src/common/cryptohash_openssl.c:200](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/common/cryptohash_openssl.c#L200) |
 | SHA-512 | [src/common/cryptohash_openssl.c:203](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/common/cryptohash_openssl.c#L203) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `EVP_get_digestbyname` | [contrib/pgcrypto/openssl.c:168](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/contrib/pgcrypto/openssl.c#L168) |
+| `EVP_get_digestbynid` | [src/backend/libpq/be-secure-openssl.c:2371](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/backend/libpq/be-secure-openssl.c#L2371) |
+| `EVP_get_digestbynid` | [src/interfaces/libpq/fe-secure-openssl.c:416](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/interfaces/libpq/fe-secure-openssl.c#L416) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

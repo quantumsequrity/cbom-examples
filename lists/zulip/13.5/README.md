@@ -37,6 +37,14 @@ npx qnsqy-cbom scan zulip --target-name Zulip --target-version 13.5 --output zul
 | SHA-512 | [zerver/migrations/0617_remove_prefix_from_archived_streams.py:17](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/zerver/migrations/0617_remove_prefix_from_archived_streams.py#L17) |
 | x25519 | [zilencer/management/commands/manage_push_registration_encryption_keys.py:56](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/zilencer/management/commands/manage_push_registration_encryption_keys.py#L56)<br>[zilencer/views.py:610](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/zilencer/views.py#L610)<br>[zilencer/views.py:611](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/zilencer/views.py#L611) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jwt.decode` | [zerver/views/auth.py:646](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/zerver/views/auth.py#L646) |
+
 ## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |

@@ -33,6 +33,22 @@ npx qnsqy-cbom scan jenkins --target-name Jenkins --target-version 2.580.3 --out
 | SHA-512 | [core/src/main/java/hudson/model/UpdateCenter.java:1326](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/model/UpdateCenter.java#L1326)<br>[core/src/main/java/hudson/model/UpdateCenter.java:1905](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/model/UpdateCenter.java#L1905)<br>[core/src/main/java/jenkins/util/JSONSignatureValidator.java:99](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/jenkins/util/JSONSignatureValidator.java#L99) |
 | SHA1PRNG | [core/src/main/java/jenkins/security/ConfidentialStore.java:117](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/jenkins/security/ConfidentialStore.java#L117) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `Cipher.getInstance` | [core/src/main/java/hudson/cli/Connection.java:200](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/cli/Connection.java#L200) |
+| `Cipher.getInstance` | [core/src/main/java/hudson/cli/Connection.java:204](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/cli/Connection.java#L204) |
+| `Signature.getInstance` | [core/src/main/java/hudson/cli/Connection.java:249](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/cli/Connection.java#L249) |
+| `KeyFactory.getInstance` | [core/src/main/java/hudson/cli/Connection.java:262](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/cli/Connection.java#L262) |
+| `Signature.getInstance` | [core/src/main/java/hudson/cli/Connection.java:265](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/cli/Connection.java#L265) |
+| `KeyGenerator.getInstance` | [core/src/main/java/hudson/model/UsageStatistics.java:256](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/model/UsageStatistics.java#L256) |
+| `Cipher.getInstance` | [core/src/main/java/hudson/util/Secret.java:238](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/util/Secret.java#L238) |
+| `Cipher.getInstance` | [core/src/main/java/hudson/util/Secret.java:239](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/hudson/util/Secret.java#L239) |
+| `Signature.getInstance` | [core/src/main/java/jenkins/security/RSADigitalSignatureConfidentialKey.java:53](https://github.com/jenkinsci/jenkins/blob/134a68096eb24391de1d12108606f268c7a95645/core/src/main/java/jenkins/security/RSADigitalSignatureConfidentialKey.java#L53) |
+
 ## Libraries of cryptography
 
 | Library | Version | Where |

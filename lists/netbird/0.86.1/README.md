@@ -42,6 +42,17 @@ npx qnsqy-cbom scan netbird --target-name NetBird --target-version 0.86.1 --outp
 | SHA-256 | [client/firewall/manager/set.go:46](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/client/firewall/manager/set.go#L46)<br>[client/firewall/manager/set.go:64](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/client/firewall/manager/set.go#L64)<br>[client/internal/acl/id/id.go:30](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/client/internal/acl/id/id.go#L30)<br>and 45 more |
 | x25519 | [client/internal/pqkem/kem.go:71](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/client/internal/pqkem/kem.go#L71)<br>[client/internal/pqkem/kem.go:104](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/client/internal/pqkem/kem.go#L104)<br>[client/internal/pqkem/kem.go:130](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/client/internal/pqkem/kem.go#L130)<br>and 2 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `cipher.NewGCM` | [util/crypt/crypt.go:44](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/util/crypt/crypt.go#L44) |
+| `cipher.NewGCM` | [util/crypt/crypt.go:70](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/util/crypt/crypt.go#L70) |
+| `cipher.NewCBCEncrypter` | [util/crypt/legacy.go:20](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/util/crypt/legacy.go#L20) |
+| `cipher.NewCBCDecrypter` | [util/crypt/legacy.go:33](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/util/crypt/legacy.go#L33) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

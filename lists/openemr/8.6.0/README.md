@@ -41,6 +41,21 @@ npx qnsqy-cbom scan openemr --target-name OpenEMR --target-version 8.6.0 --outpu
 | SHA-256 | [contrib/util/openemr-docker-backup.sh:324](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/contrib/util/openemr-docker-backup.sh#L324)<br>[docker/flex/Dockerfile:287](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/docker/flex/Dockerfile#L287)<br>[interface/modules/custom_modules/oe-module-comlink-telehealth/src/Util/TelehealthAuthUtils.php:9](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/interface/modules/custom_modules/oe-module-comlink-telehealth/src/Util/TelehealthAuthUtils.php#L9)<br>and 18 more |
 | SHA3-512 | [controllers/C_Document.class.php:1186](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/controllers/C_Document.class.php#L1186)<br>[interface/reports/audit_log_tamper_report.php:249](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/interface/reports/audit_log_tamper_report.php#L249)<br>[interface/reports/audit_log_tamper_report.php:256](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/interface/reports/audit_log_tamper_report.php#L256)<br>and 6 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `crypt` | [src/Common/Auth/AuthHash.php:143](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/src/Common/Auth/AuthHash.php#L143) |
+| `password_hash` | [src/Common/Auth/AuthHash.php:148](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/src/Common/Auth/AuthHash.php#L148) |
+| `password_hash` | [src/Common/Auth/AuthHash.php:150](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/src/Common/Auth/AuthHash.php#L150) |
+| `crypt` | [src/Common/Auth/AuthHash.php:201](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/src/Common/Auth/AuthHash.php#L201) |
+| `crypt` | [src/Common/Auth/AuthHash.php:221](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/src/Common/Auth/AuthHash.php#L221) |
+| `openssl_encrypt` | [src/Common/Crypto/CryptoGen.php:591](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/src/Common/Crypto/CryptoGen.php#L591) |
+| `openssl_decrypt` | [src/Common/Crypto/CryptoGen.php:611](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/src/Common/Crypto/CryptoGen.php#L611) |
+| `hash` | [src/Common/Crypto/CryptoGen.php:656](https://github.com/openemr/openemr/blob/0900a6230f1186322dd5c68cb807a58e9eca5aea/src/Common/Crypto/CryptoGen.php#L656) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

@@ -164,6 +164,15 @@
       "tests": "{usual}|^specs/"
     },
     {
+      "key": "cosign-program",
+      "name": "Cosign",
+      "what": "the released program",
+      "repo": "sigstore/cosign",
+      "find": "release",
+      "tag": "v{version}",
+      "package": "cosign-linux-amd64"
+    },
+    {
       "key": "coturn",
       "name": "coturn",
       "repo": "coturn/coturn",
@@ -184,7 +193,8 @@
       "repo": "databendlabs/databend",
       "find": "release",
       "tag": "v{version}-nightly",
-      "package": "databend-v{version}-nightly-x86_64-unknown-linux-gnu.tar.gz"
+      "package": "databend-v{version}-nightly-x86_64-unknown-linux-gnu.tar.gz",
+      "unpack": true
     },
     {
       "key": "dcm4chee-arc",

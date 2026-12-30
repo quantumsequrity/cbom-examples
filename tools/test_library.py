@@ -167,6 +167,16 @@ class Packages(unittest.TestCase):
         self.assertIn('/releases/download/v1.0/a-1.0.tar.gz\nmkdir right\ntar -xf a-1.0.tar.gz -C right\nnpx qnsqy-cbom scan right --target-name Right ', text)
         self.assertIn('\n| SHA-256 | `bin/a` |\n', text)
 
+    def test_a_go_program_has_modules_that_the_list_does_not_name(self):
+        def go(where): return {'type': 'library', 'bom-ref': 'go', 'name': 'Go standard library 1.27.3', 'version': '1.27.3', 'evidence': {'occurrences': [{'location': where}]}}
+        program = {**{k: v for k, v in facts_of(RIGHT, '1.0').items() if k != 'commit'}, 'package': 'right-linux', 'sha256': 'a' * 64}; row = {**RIGHT, 'what': 'the released program'}
+        def told(facts, *entries): text = L.page(row, facts, {'right': document(RIGHT, '1.0', *entries)}); return text, 'Not in this list yet: a module of a Go program that has no release of its own' in text
+        text, said = told(program, go('right-linux')); self.assertTrue(said)
+        self.assertIn('\nThe cryptography in the released program `right-linux` of [Right](https://github.com/some/right) (SHA-256 `', text)
+        self.assertIn(' libraries included. Right may use only a part of it.\n', text)
+        self.assertFalse(told(program, entry('a', 'SHA-256', 'right-linux', line=None))[1])
+        text, said = told(facts_of(RIGHT, '1.0'), go('go.mod')); self.assertFalse(said); self.assertIn(' file. The tables below leave out tests.\n', text)
+
     def test_programs_that_name_no_function_are_told(self):
         facts = {**{k: v for k, v in facts_of(RIGHT, '1.0').items() if k != 'commit'}, 'package': 'a.rpm', 'sha256': 'a' * 64}
         doc = document(RIGHT, '1.0', entry('a', 'SHA-256', 'a.rpm!/a')); self.assertNotIn('name none', L.page(RIGHT, facts, {'right': doc}))
@@ -339,6 +349,23 @@ class Pages(unittest.TestCase):
         text = self.shown(facts, *(entry(str(n), f'SHA-{n}', where, line=n) for n, where in ((1, 'a_test.go'), (2, 'tests/a.go'), (3, 'docs/a.md'), (5, 'a.rs'), (15, 'a.rs'), (25, 'a.rs'), (30, 'a.rs'), (41, 'a.rs'), (50, 'a.spec.ts!/embedded-der-1'), (51, 'a.ts!/embedded-der-1'))))
         self.assertEqual(re.findall(r'^\| (SHA-\d+) ', text, re.M), ['SHA-25', 'SHA-41', 'SHA-5', 'SHA-51'])
 
+    def test_a_call_whose_algorithm_is_chosen_at_run_time_is_shown(self):
+        def call(where, line, symbol): return {'location': where, 'line': line, **({'symbol': symbol} if symbol else {})}
+        def of(*calls, name='Unknown (chosen at run time)'): c = entry(name, name); c['evidence']['occurrences'] = list(calls); return c
+        facts = facts_of(RIGHT, '1.0', tests={'b.rs': [[5, 9]]})
+        text = self.shown(facts, of(call('c.go', 3, 'cipher.NewCBCDecrypter'), name='Unknown (CBC, block cipher not known)'), of(call('b.java', 10, 'Mac.getInstance'), call('b.java', 9, 'MessageDigest.getInstance'), call('a10.go', 1, 'cipher.NewGCM'), call('a9.go', 1, 'cipher.NewGCM'),
+                          call('src/test/java/x.java', 3, 'Cipher.getInstance'), call('b.rs', 7, 'new'), call('c.go', 4, None)))
+        at = 'https://github.com/some/right/blob/' + 'a' * 40
+        rows = [f'| `{symbol}` | [{where}:{line}]({at}/{where}#L{line}) |' for where, line, symbol in (('a9.go', 1, 'cipher.NewGCM'), ('a10.go', 1, 'cipher.NewGCM'), ('b.java', 9, 'MessageDigest.getInstance'), ('b.java', 10, 'Mac.getInstance'))]
+        self.assertIn('\n## Chosen at run time\n\nThe tool cannot tell which algorithm these calls use. ', text)
+        self.assertIn('\n\n| Call | Where |\n|---|---|\n' + '\n'.join(rows) + '\n\n', text)
+        # In a package it would be the functions that a program could call, and a page without such a call has no empty table.
+        package = {**{k: v for k, v in facts.items() if k != 'commit'}, 'package': 'a.rpm', 'sha256': 'a' * 64}
+        for one, *entries in (package, of(call('a.rpm!/a', None, 'EVP_CIPHER_fetch'))), (facts, of(call('a_test.go', 1, 'cipher.NewGCM'))), (facts, entry('a', 'SHA-256')): self.assertNotIn('Chosen at run time', self.shown(one, *entries))
+        for name in HOSTILE:
+            row, = [r for r in self.shown(facts, of(call('a.go', 1, name))).split('\n') if r.endswith('#L1) |')]
+            self.assertEqual(len(re.findall(r'(?<!\\)\|', row)), 3, name); self.assertNotRegex(re.sub(r'`[^`]*`|\]\([^)]*\)', '', row), r'[<>`\\$*~]|!\[|://|www\.|\u202e', name)
+
     def test_where_tests_stand_in_a_file(self):
         rust = ['use x;', '#[cfg(test)]', '#[allow(x)]', '// why', 'mod tests {', '    let a = r#"{', '}', '"#;', '}', '', 'fn real() {', '}', '#[cfg(test)]', 'use y;', '#[cfg(test)]', 'pub(crate) mod more {', '}', '']
         self.assertEqual(L.rust_tests(rust), [[2, 9], [15, 17]])
@@ -369,6 +396,7 @@ class Pages(unittest.TestCase):
         with changed(lists=lambda key: [(pathlib.Path('1.0'), {'version': '1.0', **({'images': [{'key': key, 'name': 'Right', 'version': '1.0'}]} if key == 'right-image' else {})})]):
             self.assertEqual(rows(image, package, RIGHT), ['Right', 'Right, package of the release', 'Right, container image'])
             self.assertEqual(rows(package), ['Right'])
+            self.assertEqual(rows({**package, 'what': 'the released program'}, RIGHT), ['Right', 'Right, released program'])
 
     def test_an_image_counts_what_is_in_it(self):
         layer = 'right.tar!/' + 'a' * 64 + '.tar!/'
@@ -539,7 +567,7 @@ class Index(unittest.TestCase):
         after = [self.algorithm('ML-KEM-768', quantum='post-quantum'), self.algorithm('ML-KEM-1024', quantum='post-quantum'), self.algorithm('X25519MLKEM768', quantum='hybrid'), self.algorithm('AES-256-GCM')]
         test, layer = self.algorithm('ML-DSA-44', 'tests/a.go', quantum='post-quantum'), self.algorithm('ML-DSA-65', 'right-image.tar!/' + 'a' * 64 + '.tar!/bin/x', quantum='post-quantum', said='is built in')
         text = self.made((WRONG, '1.0', [test, self.algorithm('SHA-256')]), (RIGHT, '2.0', [*after, test]), (RIGHT, '1.0', [self.algorithm('ML-DSA-87', quantum='post-quantum')]), (self.IMAGE, '1.0', [layer]), ({**RIGHT, 'key': 'first', 'name': 'A first'}, '3.0', after[:1]), front=True)
-        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '\n## Post-quantum algorithms in the source\n', L.MISSING, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
+        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '(docs/HARBOR.md)', '\n## Post-quantum algorithms in the source\n', L.MISSING, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
         self.assertEqual([text.count(part) for part in parts], [1] * len(parts))
         self.assertEqual(sorted(parts, key=text.index), parts)
         # The newest list of each source, without tests, and with a link to its page.

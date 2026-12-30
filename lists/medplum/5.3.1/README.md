@@ -23,6 +23,27 @@ npx qnsqy-cbom scan medplum --target-name Medplum --target-version 5.3.1 --outpu
 | SHA-1 | [packages/server/src/fhircast/utils.ts:213](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/fhircast/utils.ts#L213) |
 | SHA-256 | [packages/core/src/crypto.ts:21](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/core/src/crypto.ts#L21)<br>[packages/server/src/auth/preauthorize.ts:59](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/auth/preauthorize.ts#L59)<br>[packages/server/src/mcp/server-card.ts:33](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/mcp/server-card.ts#L33)<br>and 5 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `setProtectedHeader` | [packages/cli/src/utils.ts:315](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/cli/src/utils.ts#L315) |
+| `jwtVerify` | [packages/server/src/auth/external.ts:543](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/auth/external.ts#L543) |
+| `jwtVerify` | [packages/server/src/auth/google.ts:105](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/auth/google.ts#L105) |
+| `setProtectedHeader` | [packages/server/src/fhir/operations/smarthealthcards.ts:212](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/fhir/operations/smarthealthcards.ts#L212) |
+| `compactVerify` | [packages/server/src/fhir/operations/smarthealthcards.ts:230](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/fhir/operations/smarthealthcards.ts#L230) |
+| `importJWK` | [packages/server/src/fhir/operations/smarthealthcards.ts:426](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/fhir/operations/smarthealthcards.ts#L426) |
+| `importJWK` | [packages/server/src/fhir/operations/smarthealthcards.ts:436](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/fhir/operations/smarthealthcards.ts#L436) |
+| `compactDecrypt` | [packages/server/src/fhir/operations/smarthealthlinks.ts:414](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/fhir/operations/smarthealthlinks.ts#L414) |
+| `generateKeyPair` | [packages/server/src/oauth/keys.ts:147](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/oauth/keys.ts#L147) |
+| `setProtectedHeader` | [packages/server/src/oauth/keys.ts:298](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/oauth/keys.ts#L298) |
+| `jwtVerify` | [packages/server/src/oauth/keys.ts:333](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/oauth/keys.ts#L333) |
+| `jwtVerify` | [packages/server/src/oauth/token.ts:1030](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/oauth/token.ts#L1030) |
+| `jwtVerify` | [packages/server/src/oauth/utils.ts:1239](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/oauth/utils.ts#L1239) |
+| `jwtVerify` | [packages/server/src/oauth/utils.ts:1256](https://github.com/medplum/medplum/blob/87a80a0c8fdbbb35d6d8c080f522f382e610203a/packages/server/src/oauth/utils.ts#L1256) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

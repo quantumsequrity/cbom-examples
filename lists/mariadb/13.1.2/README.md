@@ -32,6 +32,14 @@ npx qnsqy-cbom scan server --ignore sql/sql_lex.h --ignore client/mysqltest.cc -
 | SHA-384 | [mysys_ssl/my_crypt.cc:401](https://github.com/MariaDB/server/blob/8d58226507635114bf4547ce4e10a61f3e578c00/mysys_ssl/my_crypt.cc#L401) |
 | SHA-512 | [mysys_ssl/my_crypt.cc:402](https://github.com/MariaDB/server/blob/8d58226507635114bf4547ce4e10a61f3e578c00/mysys_ssl/my_crypt.cc#L402)<br>[plugin/auth_ed25519/ref10/keypair.c:14](https://github.com/MariaDB/server/blob/8d58226507635114bf4547ce4e10a61f3e578c00/plugin/auth_ed25519/ref10/keypair.c#L14)<br>[plugin/auth_ed25519/ref10/open.c:26](https://github.com/MariaDB/server/blob/8d58226507635114bf4547ce4e10a61f3e578c00/plugin/auth_ed25519/ref10/open.c#L26)<br>and 3 more |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `crypt` | [sql/item_strfunc.cc:2545](https://github.com/MariaDB/server/blob/8d58226507635114bf4547ce4e10a61f3e578c00/sql/item_strfunc.cc#L2545) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

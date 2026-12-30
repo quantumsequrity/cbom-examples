@@ -27,7 +27,7 @@ Add an entry to `projects.json` and run `one` with its key.
 | `version` | a pattern for the version, when it is not one to five numbers with dots, or to stay on one line of versions |
 | `branch` | the branch, for `find: branch`. A new list of it is made after 30 days |
 | `folder` | scan only this folder of the source, `what` says in words what it is |
-| `package` | scan this file of the release and not the source, with `{version}` in its name |
+| `package` | scan this file of the release and not the source, with `{version}` in its name. `what` says what it is, when it is no package |
 | `unpack` | `true`: unpack the package first (a tar archive). The program reads at most 1 GB of an archive |
 | `images` | scan these container images and not the source. Each has `key`, `name` and `image` (with `{version}`), and `repo` and `tag` when it has versions of its own |
 | `ignore`, `deep` | the options of the same name for the scan |

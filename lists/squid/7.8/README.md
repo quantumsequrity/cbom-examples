@@ -22,6 +22,23 @@ npx qnsqy-cbom scan squid --target-name Squid --target-version 7.8 --output squi
 | RSA-512 | [src/ssl/support.cc:185](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/ssl/support.cc#L185) |
 | SHA-1 | [src/ssl/gadgets.cc:772](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/ssl/gadgets.cc#L772)<br>[src/ssl/gadgets.cc:783](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/ssl/gadgets.cc#L783)<br>[src/ssl/support.cc:900](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/ssl/support.cc#L900) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `crypt` | [src/auth/basic/getpwnam/basic_getpwnam_auth.cc:62](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/auth/basic/getpwnam/basic_getpwnam_auth.cc#L62) |
+| `crypt` | [src/auth/basic/getpwnam/basic_getpwnam_auth.cc:80](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/auth/basic/getpwnam/basic_getpwnam_auth.cc#L80) |
+| `crypt` | [src/auth/basic/NCSA/basic_ncsa_auth.cc:129](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/auth/basic/NCSA/basic_ncsa_auth.cc#L129) |
+| `crypt` | [src/auth/basic/NCSA/basic_ncsa_auth.cc:134](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/auth/basic/NCSA/basic_ncsa_auth.cc#L134) |
+| `crypt` | [src/auth/basic/NCSA/basic_ncsa_auth.cc:138](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/auth/basic/NCSA/basic_ncsa_auth.cc#L138) |
+| `crypt` | [src/auth/basic/NIS/basic_nis_auth.cc:81](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/auth/basic/NIS/basic_nis_auth.cc#L81) |
+| `EVP_get_digestbyname` | [src/ssl/crtd_message.cc:216](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/ssl/crtd_message.cc#L216) |
+| `X509_sign` | [src/ssl/gadgets.cc:61](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/ssl/gadgets.cc#L61) |
+| `EVP_get_digestbyname` | [src/ssl/gadgets.cc:722](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/ssl/gadgets.cc#L722) |
+| `EVP_get_digestbyname` | [src/ssl/support.cc:772](https://github.com/squid-cache/squid/blob/16716ff240b3d1fc07dd8cf019528d2c057a1683/src/ssl/support.cc#L772) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

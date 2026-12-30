@@ -21,6 +21,24 @@ npx qnsqy-cbom scan kafka --target-name "Apache Kafka" --target-version 4.4.0 --
 | SHA-256 | [clients/src/main/java/org/apache/kafka/common/security/ssl/CommonNameLoggingTrustManagerFactoryWrapper.java:183](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/ssl/CommonNameLoggingTrustManagerFactoryWrapper.java#L183)<br>[gradlew:218](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/gradlew#L218) |
 | SHA-512 | [release/gpg.py:87](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/release/gpg.py#L87) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `SecretKeyFactory.getInstance` | [clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java:88](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java#L88) |
+| `Cipher.getInstance` | [clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java:90](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java#L90) |
+| `KeyFactory.getInstance` | [clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java:97](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java#L97) |
+| `MessageDigest.getInstance` | [clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramFormatter.java:52](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramFormatter.java#L52) |
+| `Mac.getInstance` | [clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramFormatter.java:53](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramFormatter.java#L53) |
+| `SecretKeyFactory.getInstance` | [clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java:519](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java#L519) |
+| `Cipher.getInstance` | [clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java:521](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java#L521) |
+| `KeyFactory.getInstance` | [clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java:540](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java#L540) |
+| `Mac.getInstance` | [connect/runtime/src/main/java/org/apache/kafka/connect/runtime/distributed/Crypto.java:61](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/distributed/Crypto.java#L61) |
+| `KeyGenerator.getInstance` | [connect/runtime/src/main/java/org/apache/kafka/connect/runtime/distributed/Crypto.java:66](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/distributed/Crypto.java#L66) |
+| `MessageDigest.getInstance` | [storage/src/main/java/org/apache/kafka/storage/internals/log/SkimpyOffsetMap.java:80](https://github.com/apache/kafka/blob/1156b2752aaa28eafc0b4c4d387e63356793268d/storage/src/main/java/org/apache/kafka/storage/internals/log/SkimpyOffsetMap.java#L80) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

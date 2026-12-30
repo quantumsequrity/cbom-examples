@@ -53,6 +53,14 @@ npx qnsqy-cbom scan teleport --target-name Teleport --target-version 18.11.10 --
 | SHA-256 | [api/types/accessgraph/private_key.go:103](https://github.com/gravitational/teleport/blob/a2409e75364ef312099347782bd71e86dcaf8d10/api/types/accessgraph/private_key.go#L103)<br>[api/types/events/events.go:78](https://github.com/gravitational/teleport/blob/a2409e75364ef312099347782bd71e86dcaf8d10/api/types/events/events.go#L78)<br>[api/utils/keys/piv/yubikey.go:864](https://github.com/gravitational/teleport/blob/a2409e75364ef312099347782bd71e86dcaf8d10/api/utils/keys/piv/yubikey.go#L864)<br>and 70 more |
 | SHA3-256 | [lib/scopes/app/appsqdn.go:42](https://github.com/gravitational/teleport/blob/a2409e75364ef312099347782bd71e86dcaf8d10/lib/scopes/app/appsqdn.go#L42) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `jose.SignatureAlgorithm` | [lib/jwt/jwks.go:88](https://github.com/gravitational/teleport/blob/a2409e75364ef312099347782bd71e86dcaf8d10/lib/jwt/jwks.go#L88) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

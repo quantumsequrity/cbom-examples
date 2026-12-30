@@ -30,6 +30,15 @@ npx qnsqy-cbom scan nginx --target-name nginx --target-version 1.30.9 --output n
 | SHA-256 | [src/event/ngx_event_openssl.c:4986](https://github.com/nginx/nginx/blob/21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25/src/event/ngx_event_openssl.c#L4986)<br>[src/event/quic/ngx_event_quic_protection.c:73](https://github.com/nginx/nginx/blob/21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25/src/event/quic/ngx_event_quic_protection.c#L73)<br>[src/event/quic/ngx_event_quic_protection.c:99](https://github.com/nginx/nginx/blob/21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25/src/event/quic/ngx_event_quic_protection.c#L99)<br>and 3 more |
 | SHA-384 | [src/event/quic/ngx_event_quic_protection.c:84](https://github.com/nginx/nginx/blob/21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25/src/event/quic/ngx_event_quic_protection.c#L84) |
 
+## Chosen at run time
+
+The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".
+
+| Call | Where |
+|---|---|
+| `crypt_r` | [src/os/unix/ngx_user.c:25](https://github.com/nginx/nginx/blob/21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25/src/os/unix/ngx_user.c#L25) |
+| `crypt` | [src/os/unix/ngx_user.c:53](https://github.com/nginx/nginx/blob/21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25/src/os/unix/ngx_user.c#L53) |
+
 ## TLS settings
 
 | Protocol | Set in | Where |

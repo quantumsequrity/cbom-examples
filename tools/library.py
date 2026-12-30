@@ -778,7 +778,8 @@ def contents(doc):
     return found
 
 
-# Without this sentence a reader takes a compiled OpenSSL without ML-KEM in the list for a no.
+# Without these sentences a reader takes what the tool does not see yet for a no.
+MODULES = 'Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.\n\n'
 UNSEEN = 'Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.\n\n'
 
 
@@ -869,7 +870,7 @@ def page(p, facts, docs, change=''):
     where, link = Places(p, facts), f"[{p['name']}]({address(facts['repo'])})"
     made = datetime.datetime.fromisoformat(doc['metadata']['timestamp'])
     if 'package' in facts:
-        of = f"the package `{facts['package']}` of {link}{', ' + p['about'] if 'about' in p else ''} (SHA-256 `{facts['sha256']}`)"
+        of = f"{p.get('what', 'the package')} `{facts['package']}` of {link}{', ' + p['about'] if 'about' in p else ''} (SHA-256 `{facts['sha256']}`)"
         get, target = f"curl -LO {address(facts['repo'])}/releases/download/{facts['tag']}/{facts['package']}", facts['package']
         if 'unpack' in facts: get, target = f"{get}\nmkdir {key}\ntar -xf {facts['package']} -C {key}", key
     else:
@@ -884,6 +885,9 @@ def page(p, facts, docs, change=''):
     algorithms = collections.defaultdict(list)
     for what, c in entries['algorithm']: algorithms[what[1]].append(c)
     algorithms = sorted(((plain(n), where.cell(where.real(*cs))) for n, cs in algorithms.items() if where.real(*cs)), key=lambda r: r[0].lower())
+    # A reader who misses an algorithm finds here where it is chosen. In a package these are functions that a program could call, and that says little.
+    calls = [] if inside(facts) else [(code(o['symbol']), where.show(o)) for c in doc['components'] if c['name'] == 'Unknown (chosen at run time)'
+                                      for o in sorted(where.real(c), key=lambda o: (natural(o['location']), o.get('line') or 0)) if o.get('symbol')]
     libraries = [(plain(what[1]), plain(what[2]), where.cell(real)) for what, real in sorted(libraries_of(where, doc, twins(doc)), key=lambda r: r[0][1].lower())]
     settings = collections.defaultdict(set)
     for what, c in entries['protocol']:
@@ -908,7 +912,7 @@ def page(p, facts, docs, change=''):
 
 The cryptography in {of}, listed with [qnsqy-cbom]({TOOL}) {facts['tool']} on {day(made)}.
 
-**[{key}.cbom.json]({key}.cbom.json)** is the list as a CycloneDX {plain(doc['specVersion'])} file.{'' if inside(facts) else ' The tables below leave out tests.'}
+**[{key}.cbom.json]({key}.cbom.json)** is the list as a CycloneDX {plain(doc['specVersion'])} file. The tables below {f"name everything that was found inside, libraries included. {p['name']} may use only a part of it" if inside(facts) else 'leave out tests'}.
 {note}
 Make it yourself:
 
@@ -918,10 +922,12 @@ Make it yourself:
 ```
 
 {change}""" + table('Algorithms', ('Algorithm', 'Where'), algorithms) \
+        + table('Chosen at run time', ('Call', 'Where'), calls, word='The tool cannot tell which algorithm these calls use. Most often it comes from a variable, a setting or a key. In the file they stand under "Unknown (chosen at run time)".') \
         + table('Certificates', ('Name', 'Key', 'Signed with', 'Valid until', 'Where'), sorted(certificates)) \
         + table('TLS settings' if all(r[0].startswith('TLS') for r in protocols) else 'Settings of TLS and other protocols', ('Protocol', 'Set in', 'Where'), protocols) \
         + table('Libraries of cryptography', ('Library', 'Version', 'Where'), libraries) \
         + (UNSEEN if any(brings_more(c) and where.real(c) for c in doc['components']) else '') \
+        + (MODULES if inside(facts) and any(c['name'].startswith('Go standard library ') and where.real(c) for c in doc['components']) else '') \
         + 'See [about these files](../../../README.md#about-these-files).\n'
 
 
@@ -935,7 +941,7 @@ def front(data, got):
         (folder, facts), *rest = have[p['key']]
         at = f"lists/{p['key']}/{folder.name}"
         # The first row of a project is its source. A second one says what it is.
-        sort = ', container image' if 'images' in p else ', package of the release' if 'package' in p else ''
+        sort = ', container image' if 'images' in p else ', ' + p.get('what', 'the package of the release').removeprefix('the ') if 'package' in p else ''
         rows.append(f"| [{p['name']}{sort if twice[p['name']] > 1 else ''}]({at}) | {version_shown(facts)} | {'<br>'.join(f'[{key}.cbom.json]({at}/{key}.cbom.json)' for key, _, _ in files(p, facts))} |" + (' ' + '<br>'.join(f"[{version_shown(f)}](lists/{p['key']}/{d.name})" for d, f in rest) + ' |' if older else '') + '\n')
     names, folders, found = got
     after = found[True, 'quantum']
@@ -953,7 +959,7 @@ Make a list of your own project with [qnsqy-cbom]({TOOL}). It is open source (Ap
 npx qnsqy-cbom scan . --output cbom.json
 ```
 
-Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](docs/GITLAB.md).
+Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](docs/GITLAB.md). In Harbor: [keep the list beside the image](docs/HARBOR.md).
 
 """ + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each project, without tests. The page of a project says where each one stands. {MISSING}') + f"""## All projects
 
@@ -963,7 +969,7 @@ Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK
 ## About these files
 
 * Each list was made from the public source or package of the project, with the command on its page.
-* Findings, private keys, keystores, password hashes, signatures, switched-off checks and mail addresses are left out of the files here. You see them when you run the tool yourself.
+* Findings, private keys, keystores, password hashes, signatures, switched-off checks, mail addresses and what a certificate marks as the name of a person are left out of the files here. You see them when you run the tool yourself.
 * The projects did not make or check these files.
 * You maintain one of these projects, or want yours in the list? [Open an issue]({SITE}quantumsequrity/cbom-examples/issues).
 """
