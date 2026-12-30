@@ -1,0 +1,52 @@
+# Makes the website from the lists on "main", so after a person has merged them, and never from the branch "nightly".
+#
+# It only tests and builds, and puts nothing online, until the variable WEBSITE of this repository is "on" (Settings >
+# Secrets and variables > Actions > Variables) and Pages has the source "GitHub Actions" (Settings > Pages). The job that
+# runs our scripts can only read, and the job that may write to Pages runs nothing but the action for it.
+name: Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+
+jobs:
+  build:
+    name: Test and make the pages
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I tools/test_library.py
+      - run: python3 -I tools/test_site.py
+      - run: python3 -I tools/site.py
+      - if: vars.WEBSITE == 'on'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  deploy:
+    name: Put them on GitHub Pages
+    needs: build
+    if: vars.WEBSITE == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -8,13 +8,15 @@ python3 -I tools/library.py one harbor     # one project from start to end
 python3 -I tools/library.py pages          # write all pages, the front page and INDEX.md again
 python3 -I tools/library.py check          # check all lists
 python3 -I tools/test_library.py           # test the program with hostile and broken input
+python3 -I tools/site.py                   # write the website into the folder site
+python3 -I tools/test_site.py              # test the website with hostile input, and every link in it
 ```
 
 `one` finds the newest version, fetches it, scans it with the released [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) (loaded and compared with the SHA-256 in `projects.json`), cleans the list, checks it and writes the page. Nothing of a scanned project is ever run.
 
 ## Add a project
 
-Add an entry to `projects.json` and run `one` with its key.
+Add an entry to `projects.json` and one to [`web/about.json`](web/about.json), and run `one` with its key. The second one is for the website: a few words on what the project is, and what brings its TLS (`Go`, `OpenSSL`, `Java`, or nothing when it is something else).
 
 | Field | Meaning |
 |---|---|
@@ -41,6 +43,19 @@ A list in this library holds no findings, private keys, keystores, password hash
 The tables on a page show the code of a project. They leave out tests, benchmarks, examples, documentation and the folders `scripts` and `.github`, wherever such places stand, and one sentence on each page says what is left out there and what only the file has. `ASIDE` in `library.py` holds the patterns. They look at the names of folders and at clear beginnings and endings of a file, because any other word in the name of a file says nothing: `ssl_sample.c` and `proof.go` are code.
 
 Before a list comes in, it is checked against the official schema of CycloneDX, and it is refused when a private key, a password hash, a signature, a finding, a mail address or such a name is left in it.
+
+## The website
+
+[`site.py`](site.py) makes a website from the lists: a page for each project, for each algorithm and for each library, the index of the search field, and the facts that a search for data reads (schema.org `Dataset`). It writes into the folder `site`, which is not kept in git. The same lists give the same files, byte for byte. The style, the script of the search field, the icon and the words on the projects stand in [`web`](web).
+
+To see it on your own device:
+
+```
+python3 -I tools/site.py
+python3 -I -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+[A workflow](../.github/workflows/pages.yml) tests and builds it on every push to `main`. It puts it on GitHub Pages only when the variable `WEBSITE` of the repository is `on`.
 
 ## Every night
 
