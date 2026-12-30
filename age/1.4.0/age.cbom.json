@@ -1,0 +1,4116 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:740ea888-5484-42a2-a4fa-c112d9f526de",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T05:23:14Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "age",
+      "version": "1.4.0",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/FiloSottile/age",
+          "comment": "https://github.com/FiloSottile/age, commit 27282b6f4feedd127d810e21e119d1ca61fcbadb; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T05:23:14Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T05:23:14Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "125"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "39"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "859850"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "6"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "4"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "26"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "66"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 66 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "1"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 1 file was read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/FiloSottile/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "27282b6f4feedd127d810e21e119d1ca61fcbadb"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "age: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "armor/armor_test.go"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "cmd/age/age_test.go"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "doc/age.1.html"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "age.go:59: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "recipients_test.go:13: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "agessh/encrypted_keys.go:13: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "armor/armor.go:20: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cmd/age/age.go:24: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cmd/age/encrypted_keys.go:12: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cmd/age/parse.go:18: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cmd/age/pqc.go:15: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cmd/age/tui.go:26: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cmd/age-inspect/inspect.go:15: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cmd/age-keygen/keygen_test.go:14: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cmd/age-plugin-batchpass/plugin-batchpass.go:14: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "extra/age-plugin-pq/plugin-pq.go:11: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "extra/age-plugin-tag/plugin-tag.go:10: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "extra/age-plugin-tagpq/plugin-tagpq.go:10: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "internal/bech32/bech32_test.go:23: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "internal/format/format_test.go:19: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "internal/inspect/inspect.go:10: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "internal/inspect/inspect_test.go:9: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "internal/stream/stream_test.go:17: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "plugin/client.go:24: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "plugin/client_test.go:23: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "plugin/example_test.go:7: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "plugin/plugin.go:21: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "plugin/tui.go:7: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "tag/internal/age-plugin-tagtest/plugin-tagtest.go:16: imports a cryptographic library, and this tool read no call of it: filippo.io/age"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/chacha20-poly1305",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "ChaCha20",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "armor/armor_test.go",
+            "line": 71,
+            "additionalContext": "PEM block 2: AGE ENCRYPTED FILE"
+          },
+          {
+            "location": "cmd/age/testdata/armor.txt",
+            "line": 13,
+            "additionalContext": "PEM block 1: AGE ENCRYPTED FILE"
+          },
+          {
+            "location": "cmd/age/testdata/output_file.txt",
+            "line": 87,
+            "additionalContext": "PEM block 1: AGE ENCRYPTED FILE"
+          },
+          {
+            "location": "testdata/example.age",
+            "additionalContext": "age header"
+          },
+          {
+            "location": "testdata/example.zip.age",
+            "additionalContext": "age header"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "ChaCha20-Poly1305 is not on the CMVP approved lists"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/age_test.go",
+            "line": 152,
+            "additionalContext": "SSH public key (ecdsa-sha2-nistp256)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 on an SP 800-186 curve"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "SIGSUM.md",
+            "line": 10,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "SIGSUM.md",
+            "line": 11,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 179,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/age_test.go",
+            "line": 127,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/age_test.go",
+            "line": 142,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/testdata/ed25519.txt",
+            "line": 30,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/testdata/ed25519.txt",
+            "line": 32,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/testdata/encrypted_keys.txt",
+            "line": 92,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/testdata/encrypted_keys.txt",
+            "line": 94,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/testdata/pqc.txt",
+            "line": 207,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "doc/age.1.html",
+            "line": 305,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "doc/age.1.ronn",
+            "line": 195,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 EdDSA on edwards25519 (SP 800-186)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.9,
+                "value": "family-only, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/age.1.html",
+            "line": 304,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "doc/age.1.ronn",
+            "line": 194,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "family-only"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/age_test.go",
+            "line": 137,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "legacy-use-only"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA below 2048 bits: signature verification only, no key transport (SP 800-131A Rev. 2, Tables 2 and 5)"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-3072",
+      "name": "RSA-3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "3072",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 180,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "cmd/age/testdata/encrypted_keys.txt",
+            "line": 139,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "cmd/age/testdata/encrypted_keys.txt",
+            "line": 141,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "cmd/age/testdata/pqc.txt",
+            "line": 209,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "cmd/age/testdata/rsa.txt",
+            "line": 60,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "cmd/age/testdata/rsa.txt",
+            "line": 62,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-age-armor-not-read",
+      "name": "Unknown (age armor not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "armor/armor_test.go",
+            "line": 64,
+            "additionalContext": "PEM block 1: AGE ENCRYPTED FILE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the armored age header could not be read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "armor/armor_test.go",
+            "line": 71,
+            "additionalContext": "PEM block 2: AGE ENCRYPTED FILE"
+          },
+          {
+            "location": "cmd/age/testdata/armor.txt",
+            "line": 13,
+            "additionalContext": "PEM block 1: AGE ENCRYPTED FILE"
+          },
+          {
+            "location": "cmd/age/testdata/output_file.txt",
+            "line": 87,
+            "additionalContext": "PEM block 1: AGE ENCRYPTED FILE"
+          },
+          {
+            "location": "testdata/example.age",
+            "additionalContext": "age header"
+          },
+          {
+            "location": "testdata/example.zip.age",
+            "additionalContext": "age header"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "X25519 and X448 key agreement are not SP 800-56A Rev. 3 schemes"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/chacha20-poly1305",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "ChaCha20",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh.go",
+            "line": 419,
+            "symbol": "golang.org/x/crypto/chacha20poly1305.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 428,
+            "symbol": "golang.org/x/crypto/chacha20poly1305.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "internal/stream/stream.go",
+            "line": 69,
+            "symbol": "golang.org/x/crypto/chacha20poly1305.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "internal/stream/stream.go",
+            "line": 194,
+            "symbol": "golang.org/x/crypto/chacha20poly1305.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "internal/stream/stream.go",
+            "line": 277,
+            "symbol": "golang.org/x/crypto/chacha20poly1305.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "internal/stream/stream.go",
+            "line": 383,
+            "symbol": "golang.org/x/crypto/chacha20poly1305.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "pq.go",
+            "line": 72,
+            "symbol": "hpke.ChaCha20Poly1305",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "pq.go",
+            "line": 158,
+            "symbol": "hpke.ChaCha20Poly1305",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "primitives.go",
+            "line": 20,
+            "symbol": "golang.org/x/crypto/chacha20poly1305.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "primitives.go",
+            "line": 41,
+            "symbol": "golang.org/x/crypto/chacha20poly1305.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/internal/tagtest/tagtest.go",
+            "line": 86,
+            "symbol": "hpke.ChaCha20Poly1305",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/internal/tagtest/tagtest.go",
+            "line": 163,
+            "symbol": "hpke.ChaCha20Poly1305",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 185,
+            "symbol": "hpke.ChaCha20Poly1305",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag_test.go",
+            "line": 285,
+            "symbol": "hpke.ChaCha20Poly1305",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdh-p-256",
+      "name": "ECDH-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tag/internal/tagtest/tagtest.go",
+            "line": 26,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 98,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag_test.go",
+            "line": 278,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 135,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 206,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 215,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 248,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 252,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hkdf-sha-256",
+      "name": "HKDF-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "HKDF",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh.go",
+            "line": 254,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 269,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 366,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 375,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "pq.go",
+            "line": 72,
+            "symbol": "hpke.HKDFSHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "pq.go",
+            "line": 158,
+            "symbol": "hpke.HKDFSHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "primitives.go",
+            "line": 53,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "primitives.go",
+            "line": 66,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/internal/tagtest/tagtest.go",
+            "line": 86,
+            "symbol": "hpke.HKDFSHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/internal/tagtest/tagtest.go",
+            "line": 163,
+            "symbol": "hpke.HKDFSHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 165,
+            "symbol": "crypto/hkdf.Extract",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 185,
+            "symbol": "hpke.HKDFSHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag_test.go",
+            "line": 285,
+            "symbol": "hpke.HKDFSHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "testkit_test.go",
+            "line": 409,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "x25519.go",
+            "line": 91,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "x25519.go",
+            "line": 190,
+            "symbol": "golang.org/x/crypto/hkdf.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "primitives.go",
+            "line": 58,
+            "symbol": "crypto/hmac.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ml-kem-768",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "algorithmFamily": "ML-KEM",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pq.go",
+            "line": 36,
+            "symbol": "hpke.MLKEM768X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "pq.go",
+            "line": 106,
+            "symbol": "hpke.MLKEM768X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "pq.go",
+            "line": 115,
+            "symbol": "hpke.MLKEM768X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/internal/tagtest/tagtest.go",
+            "line": 108,
+            "symbol": "hpke.MLKEM768P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 108,
+            "symbol": "hpke.MLKEM768P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 117,
+            "symbol": "hpke.MLKEM768P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag_test.go",
+            "line": 268,
+            "symbol": "hpke.MLKEM768P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "post-quantum"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:part.of",
+          "value": "ML-KEM-768-X25519, MLKEM768-P256"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ml-kem-768-x25519",
+      "name": "ML-KEM-768-X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pq.go",
+            "line": 36,
+            "symbol": "hpke.MLKEM768X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "pq.go",
+            "line": 106,
+            "symbol": "hpke.MLKEM768X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "pq.go",
+            "line": 115,
+            "symbol": "hpke.MLKEM768X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "hybrid"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/mlkem768-p256",
+      "name": "MLKEM768-P256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tag/internal/tagtest/tagtest.go",
+            "line": 108,
+            "symbol": "hpke.MLKEM768P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 108,
+            "symbol": "hpke.MLKEM768P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 117,
+            "symbol": "hpke.MLKEM768P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag_test.go",
+            "line": 268,
+            "symbol": "hpke.MLKEM768P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "hybrid"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 36,
+            "symbol": "crypto/rsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 50,
+            "symbol": "crypto/rsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 93,
+            "symbol": "crypto/rsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 102,
+            "symbol": "crypto/rsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-oaep-sha-256-enc",
+      "name": "RSA-OAEP-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "algorithmFamily": "RSAES-OAEP",
+          "padding": "oaep",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh.go",
+            "line": 96,
+            "symbol": "crypto/rsa.EncryptOAEP",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 147,
+            "symbol": "crypto/rsa.DecryptOAEP",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/scrypt",
+      "name": "scrypt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        },
+        "oid": "1.3.6.1.4.1.11591.4.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "scrypt.go",
+            "line": 77,
+            "symbol": "golang.org/x/crypto/scrypt.Key",
+            "additionalContext": "r 8, p 1: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scrypt.go",
+            "line": 193,
+            "symbol": "golang.org/x/crypto/scrypt.Key",
+            "additionalContext": "r 8, p 1: call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh.go",
+            "line": 37,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 135,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tag/tag.go",
+            "line": 152,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "testkit_test.go",
+            "line": 196,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "testkit_test.go",
+            "line": 203,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "testkit_test.go",
+            "line": 259,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh.go",
+            "line": 324,
+            "symbol": "crypto/sha512.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/x25519",
+      "name": "x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh.go",
+            "line": 243,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 248,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 258,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 300,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 360,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "agessh/agessh.go",
+            "line": 370,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "plugin/encode.go",
+            "line": 92,
+            "symbol": "crypto/ecdh.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "plugin/encode.go",
+            "line": 103,
+            "symbol": "crypto/ecdh.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "x25519.go",
+            "line": 73,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "x25519.go",
+            "line": 78,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "x25519.go",
+            "line": 130,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "x25519.go",
+            "line": 182,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/filippo.io-edwards25519-v1.2.0",
+      "name": "filippo.io/edwards25519 v1.2.0",
+      "version": "v1.2.0",
+      "purl": "pkg:golang/filippo.io/edwards25519@v1.2.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 9,
+            "symbol": "filippo.io/edwards25519",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "filippo.io/edwards25519"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "filippo.io/edwards25519"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/filippo.io/edwards25519@v1.2.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/filippo.io-hpke-v0.4.0",
+      "name": "filippo.io/hpke v0.4.0",
+      "version": "v0.4.0",
+      "purl": "pkg:golang/filippo.io/hpke@v0.4.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 10,
+            "symbol": "filippo.io/hpke",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "filippo.io/hpke"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "filippo.io/hpke"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/filippo.io/hpke@v0.4.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/filippo.io-nistec-v0.0.4",
+      "name": "filippo.io/nistec v0.0.4",
+      "version": "v0.0.4",
+      "purl": "pkg:golang/filippo.io/nistec@v0.0.4",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 11,
+            "symbol": "filippo.io/nistec",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "filippo.io/nistec"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "filippo.io/nistec"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/filippo.io/nistec@v0.0.4"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/golang.org-x-crypto-v0.55.0",
+      "name": "golang.org/x/crypto v0.55.0",
+      "version": "v0.55.0",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.55.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 12,
+            "symbol": "golang.org/x/crypto",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "golang.org/x/crypto"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "golang.org/x/crypto"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/golang.org/x/crypto@v0.55.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/01156e52df2a22d251365d2785ba7700",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:01156e52df2a22d251365d2785ba77007971e07e1b2fdaec974657b6d871c8e1",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "01156e52df2a22d251365d2785ba77007971e07e1b2fdaec974657b6d871c8e1"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/testdata/ed25519.txt",
+            "line": 32,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:+zVeL+41XwHzoYumILhNlvT/UznGC2S6VNF+uhQnDJs"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-ed25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/09d786b8fd718993f8a1e1af729ad494",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:09d786b8fd718993f8a1e1af729ad4943554a1396db294b12115963a4ffc74d0",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "09d786b8fd718993f8a1e1af729ad4943554a1396db294b12115963a4ffc74d0"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.9,
+                "value": "family-only, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/age_test.go",
+            "line": 127,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "family-only"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the fields of the SSH public key could not be read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/22099795a8f57c09a10da211b7754a82",
+      "name": "RSA public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:22099795a8f57c09a10da211b7754a829bbbc4f8d6bf5860b9934e85fdc1221f",
+          "algorithmRef": "crypto/algorithm/rsa",
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "22099795a8f57c09a10da211b7754a829bbbc4f8d6bf5860b9934e85fdc1221f"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.9,
+                "value": "family-only, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/age.1.html",
+            "line": 304,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "doc/age.1.ronn",
+            "line": 194,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "family-only"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the fields of the SSH public key could not be read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/3b8dc6efa7973f9acbfbab7ff20806d0",
+      "name": "RSA-3072 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:3b8dc6efa7973f9acbfbab7ff20806d0e90934b49f27cb9d555b4b23a696ee23",
+          "algorithmRef": "crypto/algorithm/rsa-3072",
+          "size": 3072,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "3b8dc6efa7973f9acbfbab7ff20806d0e90934b49f27cb9d555b4b23a696ee23"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-3072"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/testdata/encrypted_keys.txt",
+            "line": 141,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:boMBmshtDA3ABEAVR4x2mGYIwVLoXd2inQH1DjvGQLU"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/3cc1f8e7a2ccf87ee2cf1b3f6846c6a0",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:3cc1f8e7a2ccf87ee2cf1b3f6846c6a0f81bcb6e3f94380d45e6d832cef4984c",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "3cc1f8e7a2ccf87ee2cf1b3f6846c6a0f81bcb6e3f94380d45e6d832cef4984c"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "SIGSUM.md",
+            "line": 11,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:84tGX80tSUrTDhCDzOFr8JIkhFPKlADoVxL/757QkIs"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-ed25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/413442536144d32b0c4589bc1b1d6fa7",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:413442536144d32b0c4589bc1b1d6fa7fb56a467b388a7c79676c4f27c1b516c",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "413442536144d32b0c4589bc1b1d6fa7fb56a467b388a7c79676c4f27c1b516c"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.9,
+                "value": "family-only, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/age.1.html",
+            "line": 305,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "doc/age.1.ronn",
+            "line": 195,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "family-only"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the fields of the SSH public key could not be read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/5c8c00c29256b0733007d9ca5188b0f9",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:5c8c00c29256b0733007d9ca5188b0f9c692df4f4dfa97fd009329544e32a0ac",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "5c8c00c29256b0733007d9ca5188b0f9c692df4f4dfa97fd009329544e32a0ac"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 179,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/testdata/ed25519.txt",
+            "line": 30,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          },
+          {
+            "location": "cmd/age/testdata/pqc.txt",
+            "line": 207,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:cp09gX/q55xtd9YsGvw//QeRN6gr1pdoRpmHXaFubAk"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-ed25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/6515fb2abb5c04986156b63baec857a7",
+      "name": "ECDSA-P-256 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:6515fb2abb5c04986156b63baec857a7f5634446c749a3245bdb74aafed4e417",
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256",
+          "size": 256,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "6515fb2abb5c04986156b63baec857a7f5634446c749a3245bdb74aafed4e417"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ecdsa-p-256"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/age_test.go",
+            "line": 152,
+            "additionalContext": "SSH public key (ecdsa-sha2-nistp256)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:ukQgstxBoB0k+NpM2JoyvnCzA4l9GNWxxTu+5ukKyAo"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ecdsa-sha2-nistp256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/666ee609c1d2c8292b0518e53e4b0716",
+      "name": "RSA-3072 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:666ee609c1d2c8292b0518e53e4b071691489891a4e653a7f223af7d33c40661",
+          "algorithmRef": "crypto/algorithm/rsa-3072",
+          "size": 3072,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "666ee609c1d2c8292b0518e53e4b071691489891a4e653a7f223af7d33c40661"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-3072"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/testdata/encrypted_keys.txt",
+            "line": 139,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:cCab6hsO7l/AoxLW17wyE+Ys6I6e5sIhEyGACzb6+Ko"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/6955be9afc6bac7be515ff5012361cf3",
+      "name": "RSA-3072 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:6955be9afc6bac7be515ff5012361cf3dd3bff325a56bfd5a78d0155b9909162",
+          "algorithmRef": "crypto/algorithm/rsa-3072",
+          "size": 3072,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "6955be9afc6bac7be515ff5012361cf3dd3bff325a56bfd5a78d0155b9909162"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-3072"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/testdata/rsa.txt",
+            "line": 62,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:0ZzznXuYbqnhSu0wnSpk6U2UgS0cDh5cHdKJ7lMZ6Ws"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/74ccd806003ab98a67038d244f5824d3",
+      "name": "RSA-3072 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:74ccd806003ab98a67038d244f5824d3e8d8d63856ab964b2108bc00b276ac54",
+          "algorithmRef": "crypto/algorithm/rsa-3072",
+          "size": 3072,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "74ccd806003ab98a67038d244f5824d3e8d8d63856ab964b2108bc00b276ac54"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-3072"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "agessh/agessh_test.go",
+            "line": 180,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "cmd/age/testdata/pqc.txt",
+            "line": 209,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "cmd/age/testdata/rsa.txt",
+            "line": 60,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:jw/33qsDe5h4NL5uE6OUE4PEw2GTIKoNIgAvCsNc7RQ"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/95ebb60d55f30449952240c767031e4f",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:95ebb60d55f30449952240c767031e4febc331483ebe41f1594430e861edf2d5",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "95ebb60d55f30449952240c767031e4febc331483ebe41f1594430e861edf2d5"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "SIGSUM.md",
+            "line": 10,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:2dE3TtYjYMiN3nIjqDuJGOkI7p4J357ZdHnURnT90O0"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-ed25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/97856fc816256e7a761f8d43fb0f8c2f",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:97856fc816256e7a761f8d43fb0f8c2f325ddab42b04a5f898439dc092ce66bc",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "97856fc816256e7a761f8d43fb0f8c2f325ddab42b04a5f898439dc092ce66bc"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/testdata/encrypted_keys.txt",
+            "line": 92,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:nsDdbmnrhBx9u2IimRMdsiP/scgBj3IeyIuzxuYTjBQ"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-ed25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/9e671b1ccded8566c7691e5664cfe788",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:9e671b1ccded8566c7691e5664cfe788562ce946c216145f03e0b839df9301f2",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "9e671b1ccded8566c7691e5664cfe788562ce946c216145f03e0b839df9301f2"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/age_test.go",
+            "line": 142,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:baqJQcVDEweKmw1OiZxGooCG2MGxYtwsQQzzOstxmiA"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-ed25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/fca9e1970eba08103079fb1dba8de56b",
+      "name": "RSA-1024 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:fca9e1970eba08103079fb1dba8de56b05b36ae941e65fcdc9048d81a32e294e",
+          "algorithmRef": "crypto/algorithm/rsa-1024",
+          "size": 1024,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "fca9e1970eba08103079fb1dba8de56b05b36ae941e65fcdc9048d81a32e294e"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-1024"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/age_test.go",
+            "line": 137,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:kMeT8Ks5DWiYYFeaHzRWF5PboELZ+AK8Q13I0ctZIEU"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/fd871e13662c117500c176f75e1e64e2",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:fd871e13662c117500c176f75e1e64e204644458ec41d9a4c7cadca58f5efa7f",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "size": 255,
+          "format": "OpenSSH public key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "fd871e13662c117500c176f75e1e64e204644458ec41d9a4c7cadca58f5efa7f"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cmd/age/testdata/encrypted_keys.txt",
+            "line": 94,
+            "additionalContext": "SSH public key (ssh-ed25519)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:x7zysewEDELrVWL/AIou3IXFhEwfvX17Nn+FquKaWkY"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-ed25519"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/algorithm/unknown-age-armor-not-read",
+        "crypto/code/chacha20-poly1305",
+        "crypto/code/ed25519",
+        "crypto/code/hkdf-sha-256",
+        "crypto/code/hmac-sha-256",
+        "crypto/code/ml-kem-768-x25519",
+        "crypto/code/mlkem768-p256",
+        "crypto/code/rsa-1024",
+        "crypto/code/rsa-2048",
+        "crypto/code/rsa-oaep-sha-256-enc",
+        "crypto/code/scrypt",
+        "crypto/code/sha-256",
+        "crypto/code/sha-512",
+        "crypto/library/filippo.io-edwards25519-v1.2.0",
+        "crypto/library/filippo.io-hpke-v0.4.0",
+        "crypto/library/filippo.io-nistec-v0.0.4",
+        "crypto/library/golang.org-x-crypto-v0.55.0",
+        "crypto/public-key/01156e52df2a22d251365d2785ba7700",
+        "crypto/public-key/09d786b8fd718993f8a1e1af729ad494",
+        "crypto/public-key/22099795a8f57c09a10da211b7754a82",
+        "crypto/public-key/3b8dc6efa7973f9acbfbab7ff20806d0",
+        "crypto/public-key/3cc1f8e7a2ccf87ee2cf1b3f6846c6a0",
+        "crypto/public-key/413442536144d32b0c4589bc1b1d6fa7",
+        "crypto/public-key/6515fb2abb5c04986156b63baec857a7",
+        "crypto/public-key/666ee609c1d2c8292b0518e53e4b0716",
+        "crypto/public-key/6955be9afc6bac7be515ff5012361cf3",
+        "crypto/public-key/95ebb60d55f30449952240c767031e4f",
+        "crypto/public-key/9e671b1ccded8566c7691e5664cfe788",
+        "crypto/public-key/fca9e1970eba08103079fb1dba8de56b",
+        "crypto/public-key/fd871e13662c117500c176f75e1e64e2"
+      ]
+    },
+    {
+      "ref": "crypto/code/ml-kem-768-x25519",
+      "dependsOn": [
+        "crypto/code/ml-kem-768",
+        "crypto/code/x25519"
+      ]
+    },
+    {
+      "ref": "crypto/code/mlkem768-p256",
+      "dependsOn": [
+        "crypto/code/ecdh-p-256",
+        "crypto/code/ml-kem-768"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/01156e52df2a22d251365d2785ba7700",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/09d786b8fd718993f8a1e1af729ad494",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/22099795a8f57c09a10da211b7754a82",
+      "dependsOn": [
+        "crypto/algorithm/rsa"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/3b8dc6efa7973f9acbfbab7ff20806d0",
+      "dependsOn": [
+        "crypto/algorithm/rsa-3072"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/3cc1f8e7a2ccf87ee2cf1b3f6846c6a0",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/413442536144d32b0c4589bc1b1d6fa7",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/5c8c00c29256b0733007d9ca5188b0f9",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/6515fb2abb5c04986156b63baec857a7",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa-p-256"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/666ee609c1d2c8292b0518e53e4b0716",
+      "dependsOn": [
+        "crypto/algorithm/rsa-3072"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/6955be9afc6bac7be515ff5012361cf3",
+      "dependsOn": [
+        "crypto/algorithm/rsa-3072"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/74ccd806003ab98a67038d244f5824d3",
+      "dependsOn": [
+        "crypto/algorithm/rsa-3072"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/95ebb60d55f30449952240c767031e4f",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/97856fc816256e7a761f8d43fb0f8c2f",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/9e671b1ccded8566c7691e5664cfe788",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/fca9e1970eba08103079fb1dba8de56b",
+      "dependsOn": [
+        "crypto/algorithm/rsa-1024"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/fd871e13662c117500c176f75e1e64e2",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    }
+  ]
+}

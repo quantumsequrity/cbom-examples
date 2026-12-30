@@ -336,6 +336,8 @@ class Pages(unittest.TestCase):
     def test_where_tests_stand_in_a_file(self):
         rust = ['use x;', '#[cfg(test)]', '#[allow(x)]', '// why', 'mod tests {', '    let a = r#"{', '}', '"#;', '}', '', 'fn real() {', '}', '#[cfg(test)]', 'use y;', '#[cfg(test)]', 'pub(crate) mod more {', '}', '']
         self.assertEqual(L.rust_tests(rust), [[2, 9], [15, 17]])
+        for row, wanted in {'#[cfg(all(test, feature = "sqlite"))]': [[1, 3]], '#[cfg(all(unix, any(a, all(b, c)), test))] // why': [[1, 3]], '#[cfg(any(test, feature = "x"))]': [], '#[cfg(all(unix, not(test)))]': [], '#[cfg(all(unix, any(x, all(test, y))))]': [], '#[cfg(feature = "test")]': []}.items():
+            self.assertEqual(L.rust_tests([row, 'mod tests {', '}', '']), wanted, row)
         erlang = ['-ifdef(TEST).', 'a.', '-endif.', '-ifdef(X).', '-ifdef(TEST).', '-ifdef(Y).', '-endif.', '-else.', 'b.', '-endif.', '-endif.', '-ifndef(TEST).', 'c.', '-endif.']
         self.assertEqual(L.erlang_tests(erlang), [[1, 3], [5, 8]])
 

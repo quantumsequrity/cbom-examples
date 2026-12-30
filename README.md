@@ -6,6 +6,8 @@ Find an algorithm or a library: [INDEX.md](INDEX.md).
 
 | Project | Version | CycloneDX file | Older lists |
 |---|---|---|---|
+| [age](age/1.4.0) | 1.4.0 | [age.cbom.json](age/1.4.0/age.cbom.json) |  |
+| [Ansible](ansible/2.22.1) | 2.22.1 | [ansible.cbom.json](ansible/2.22.1/ansible.cbom.json) |  |
 | [Apache APISIX](apisix/3.21.0) | 3.21.0 | [apisix.cbom.json](apisix/3.21.0/apisix.cbom.json) |  |
 | [Apache CloudStack](cloudstack/main-2358f5f) | main, 29 December 2026 | [cloudstack.cbom.json](cloudstack/main-2358f5f/cloudstack.cbom.json) | [4.23.0.0](cloudstack/4.23.0.0) |
 | [Apache Kafka](kafka/4.4.0) | 4.4.0 | [kafka.cbom.json](kafka/4.4.0/kafka.cbom.json) |  |
@@ -19,6 +21,7 @@ Find an algorithm or a library: [INDEX.md](INDEX.md).
 | [Boulder](boulder/0.20261214.0) | 0.20261214.0 | [boulder.cbom.json](boulder/0.20261214.0/boulder.cbom.json) |  |
 | [Caddy](caddy/2.11.9) | 2.11.9 | [caddy.cbom.json](caddy/2.11.9/caddy.cbom.json) |  |
 | [CCF](ccf/7.0.34) | 7.0.34 | [ccf.cbom.json](ccf/7.0.34/ccf.cbom.json) | [7.0.13](ccf/7.0.13) |
+| [Certbot](certbot/5.12.1) | 5.12.1 | [certbot.cbom.json](certbot/5.12.1/certbot.cbom.json) |  |
 | [Chroma](chroma/1.5.9) | 1.5.9 | [chroma.cbom.json](chroma/1.5.9/chroma.cbom.json) |  |
 | [Cilium](cilium/1.20.6) | 1.20.6 | [cilium.cbom.json](cilium/1.20.6/cilium.cbom.json) |  |
 | [ClickHouse](clickhouse/26.12.11.7-stable) | 26.12.11.7-stable | [clickhouse.cbom.json](clickhouse/26.12.11.7-stable/clickhouse.cbom.json) |  |
@@ -61,15 +64,19 @@ Find an algorithm or a library: [INDEX.md](INDEX.md).
 | [LocalAI](localai/5.3.1) | 5.3.1 | [localai.cbom.json](localai/5.3.1/localai.cbom.json) |  |
 | [Mail-Archiver](mail-archiver/2612.1) | 2612.1 | [mail-archiver.cbom.json](mail-archiver/2612.1/mail-archiver.cbom.json) |  |
 | [MariaDB Server](mariadb/13.1.2) | 13.1.2 | [mariadb.cbom.json](mariadb/13.1.2/mariadb.cbom.json) |  |
+| [Mastodon](mastodon/5.0.4) | 5.0.4 | [mastodon.cbom.json](mastodon/5.0.4/mastodon.cbom.json) |  |
 | [Mattermost](mattermost/12.2.1) | 12.2.1 | [mattermost.cbom.json](mattermost/12.2.1/mattermost.cbom.json) |  |
 | [Medplum](medplum/5.3.1) | 5.3.1 | [medplum.cbom.json](medplum/5.3.1/medplum.cbom.json) |  |
 | [Milvus](milvus/3.0.8) | 3.0.8 | [milvus.cbom.json](milvus/3.0.8/milvus.cbom.json) |  |
 | [MLflow](mlflow/3.19.0) | 3.19.0 | [mlflow.cbom.json](mlflow/3.19.0/mlflow.cbom.json) |  |
 | [Moby](moby/29.10.2) | 29.10.2 | [moby.cbom.json](moby/29.10.2/moby.cbom.json) |  |
 | [NATS Server](nats-server/2.15.4) | 2.15.4 | [nats-server.cbom.json](nats-server/2.15.4/nats-server.cbom.json) |  |
+| [Nebula](nebula/1.12.0) | 1.12.0 | [nebula.cbom.json](nebula/1.12.0/nebula.cbom.json) |  |
 | [NetBird](netbird/0.86.1) | 0.86.1 | [netbird.cbom.json](netbird/0.86.1/netbird.cbom.json) |  |
 | [Nextcloud Server](nextcloud/35.0.4) | 35.0.4 | [nextcloud.cbom.json](nextcloud/35.0.4/nextcloud.cbom.json) |  |
 | [nginx](nginx/1.30.9) | 1.30.9 | [nginx.cbom.json](nginx/1.30.9/nginx.cbom.json) |  |
+| [Nginx Proxy Manager](nginx-proxy-manager/2.17.1) | 2.17.1 | [nginx-proxy-manager.cbom.json](nginx-proxy-manager/2.17.1/nginx-proxy-manager.cbom.json) |  |
+| [Nginx Server Configs](server-configs-nginx/5.0.2) | 5.0.2 | [server-configs-nginx.cbom.json](server-configs-nginx/5.0.2/server-configs-nginx.cbom.json) |  |
 | [Ollama](ollama/0.40.26) | 0.40.26 | [ollama.cbom.json](ollama/0.40.26/ollama.cbom.json) |  |
 | [Open WebUI](open-webui/0.14.3) | 0.14.3 | [open-webui.cbom.json](open-webui/0.14.3/open-webui.cbom.json) |  |
 | [OpenCost](opencost/1.122.0) | 1.122.0 | [opencost.cbom.json](opencost/1.122.0/opencost.cbom.json)<br>[opencost-ui.cbom.json](opencost/1.122.0/opencost-ui.cbom.json)<br>[opencost-parquet-exporter.cbom.json](opencost/1.122.0/opencost-parquet-exporter.cbom.json) |  |
@@ -86,12 +93,16 @@ Find an algorithm or a library: [INDEX.md](INDEX.md).
 | [Rancher](rancher/2.16.0) | 2.16.0 | [rancher.cbom.json](rancher/2.16.0/rancher.cbom.json) |  |
 | [Ray](ray/2.61.0) | 2.61.0 | [ray.cbom.json](ray/2.61.0/ray.cbom.json) |  |
 | [Redis](redis/8.12.2) | 8.12.2 | [redis.cbom.json](redis/8.12.2/redis.cbom.json) |  |
+| [restic](restic/0.20.0) | 0.20.0 | [restic.cbom.json](restic/0.20.0/restic.cbom.json) |  |
 | [Rocket.Chat](rocket-chat/9.1.2) | 9.1.2 | [rocket-chat.cbom.json](rocket-chat/9.1.2/rocket-chat.cbom.json) |  |
 | [RustDesk](rustdesk/1.5.5) | 1.5.5 | [rustdesk.cbom.json](rustdesk/1.5.5/rustdesk.cbom.json) |  |
 | [RustDesk Server](rustdesk-server/1.1.16) | 1.1.16 | [rustdesk-server.cbom.json](rustdesk-server/1.1.16/rustdesk-server.cbom.json) |  |
+| [SOPS](sops/3.13.3) | 3.13.3 | [sops.cbom.json](sops/3.13.3/sops.cbom.json) |  |
+| [SPIRE](spire/1.17.0) | 1.17.0 | [spire.cbom.json](spire/1.17.0/spire.cbom.json) |  |
 | [Squid](squid/7.8) | 7.8 | [squid.cbom.json](squid/7.8/squid.cbom.json) |  |
 | [step-ca](step-ca/0.31.0) | 0.31.0 | [step-ca.cbom.json](step-ca/0.31.0/step-ca.cbom.json) |  |
 | [Synapse](synapse/1.167.1) | 1.167.1 | [synapse.cbom.json](synapse/1.167.1/synapse.cbom.json) |  |
+| [Syncthing](syncthing/2.2.0) | 2.2.0 | [syncthing.cbom.json](syncthing/2.2.0/syncthing.cbom.json) |  |
 | [Tailscale](tailscale/1.106.7) | 1.106.7 | [tailscale.cbom.json](tailscale/1.106.7/tailscale.cbom.json) |  |
 | [Teleport](teleport/18.11.10) | 18.11.10 | [teleport.cbom.json](teleport/18.11.10/teleport.cbom.json) |  |
 | [ThunderID](thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](thunderid/main-18e4f2d/thunderid.cbom.json) | [1.1.2](thunderid/1.1.2) |
@@ -101,6 +112,7 @@ Find an algorithm or a library: [INDEX.md](INDEX.md).
 | [Valkey](valkey/9.2.2) | 9.2.2 | [valkey.cbom.json](valkey/9.2.2/valkey.cbom.json) |  |
 | [Vaultwarden](vaultwarden/1.38.0) | 1.38.0 | [vaultwarden.cbom.json](vaultwarden/1.38.0/vaultwarden.cbom.json) |  |
 | [vLLM](vllm/0.36.0) | 0.36.0 | [vllm.cbom.json](vllm/0.36.0/vllm.cbom.json) |  |
+| [Warpgate](warpgate/0.32.0) | 0.32.0 | [warpgate.cbom.json](warpgate/0.32.0/warpgate.cbom.json) |  |
 | [Wazuh](wazuh/5.0.0) | 5.0.0 | [wazuh.cbom.json](wazuh/5.0.0/wazuh.cbom.json) |  |
 | [Weaviate](weaviate/1.41.3) | 1.41.3 | [weaviate.cbom.json](weaviate/1.41.3/weaviate.cbom.json) |  |
 | [ZITADEL](zitadel/4.23.2) | 4.23.2 | [zitadel.cbom.json](zitadel/4.23.2/zitadel.cbom.json) |  |

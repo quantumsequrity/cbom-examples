@@ -1,0 +1,2431 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:76a192b7-7d0f-41bd-b137-ab6ab8dc71c2",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T05:17:56Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      },
+      {
+        "phase": "post-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Nebula",
+      "version": "1.12.0",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/slackhq/nebula",
+          "comment": "https://github.com/slackhq/nebula, commit fb4ef139cbb4af67d142c72083fb735f56460e50; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T05:17:56Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T05:17:56Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "452"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "29"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "6176995"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "4"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "6"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "24"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "nebula"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programFiles",
+        "value": "4"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programsReadBy",
+        "value": "Compiled programs: 4 files were read, by the names in their tables only. They say what a program can call and what is built in, not what it uses. What a program loads while it runs is not seen. Code without a name is looked for by the fixed tables of algorithms, in a file where no name tells an algorithm."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "405"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 405 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "1"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 1 file was read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeNotRead.assembler",
+        "value": "2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/slackhq/nebula"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "fb4ef139cbb4af67d142c72083fb735f56460e50"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "nebula: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "pki_test.go"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "cert/ca_pool_test.go"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "cert/cert_v1_test.go"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "cert/cert_v2_test.go"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "connection_state_test.go:10: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "handshake_manager_test.go:9: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "outside_relay_test.go:9: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "pki.go:22: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cert/asn1.go:4: imports a cryptographic library, and this tool read no call of it: golang.org/x/crypto"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cert/pem.go:12: imports a cryptographic library, and this tool read no call of it: golang.org/x/crypto"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "cert/p256/p256.go:10: imports a cryptographic library, and this tool read no call of it: golang.org/x/crypto"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "examples/config.yml:8: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "handshake/credential.go:6: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "handshake/helpers_test.go:8: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "handshake/machine.go:9: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "handshake/machine_test.go:8: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "handshake/patterns.go:6: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "handshake/patterns_test.go:6: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "noiseutil/aesgcm.go:8: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "noiseutil/boring.go:8: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "noiseutil/chachapoly.go:8: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "noiseutil/cipher_state.go:8: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "noiseutil/cipher_state_test.go:8: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "noiseutil/fips140.go:18: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "noiseutil/notboring.go:8: imports a cryptographic library, and this tool read no call of it: github.com/flynn/noise"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "pkclient/pkclient_cgo.go:12: imports a cryptographic library, and this tool read no call of it: github.com/miekg/pkcs11"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "sshd/server.go:14: imports a cryptographic library, and this tool read no call of it: golang.org/x/crypto"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "sshd/session.go:10: imports a cryptographic library, and this tool read no call of it: golang.org/x/crypto"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-nebula-certificate-not-read",
+      "name": "Unknown (PEM block NEBULA CERTIFICATE not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/ca_pool_test.go",
+            "line": 22,
+            "additionalContext": "PEM block 1: NEBULA CERTIFICATE"
+          },
+          {
+            "location": "cert/ca_pool_test.go",
+            "line": 28,
+            "additionalContext": "PEM block 2: NEBULA CERTIFICATE"
+          },
+          {
+            "location": "cert/ca_pool_test.go",
+            "line": 38,
+            "additionalContext": "PEM block 3: NEBULA CERTIFICATE"
+          },
+          {
+            "location": "cert/ca_pool_test.go",
+            "line": 47,
+            "additionalContext": "PEM block 4: NEBULA CERTIFICATE"
+          },
+          {
+            "location": "cert/ca_pool_test.go",
+            "line": 57,
+            "additionalContext": "PEM block 5: NEBULA CERTIFICATE"
+          },
+          {
+            "location": "cert/ca_pool_test.go",
+            "line": 66,
+            "additionalContext": "PEM block 6: NEBULA CERTIFICATE"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 90,
+            "additionalContext": "PEM block 3: NEBULA CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "this tool does not know what stands under this label"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-nebula-certificate-v2-not-read",
+      "name": "Unknown (PEM block NEBULA CERTIFICATE V2 not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pki_test.go",
+            "line": 160,
+            "additionalContext": "PEM block 1: NEBULA CERTIFICATE V2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the block is not valid base64"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-nebula-ecdsa-p256-public-key-not-read",
+      "name": "Unknown (PEM block NEBULA ECDSA P256 PUBLIC KEY not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/cert_v1_test.go",
+            "line": 160,
+            "additionalContext": "PEM block 2: NEBULA ECDSA P256 PUBLIC KEY"
+          },
+          {
+            "location": "cert/cert_v2_test.go",
+            "line": 170,
+            "additionalContext": "PEM block 2: NEBULA ECDSA P256 PUBLIC KEY"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 290,
+            "additionalContext": "PEM block 15: NEBULA ECDSA P256 PUBLIC KEY"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 360,
+            "additionalContext": "PEM block 19: NEBULA ECDSA P256 PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the key is in a format this tool does not read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-nebula-ed25519-public-key-not-read",
+      "name": "Unknown (PEM block NEBULA ED25519 PUBLIC KEY not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/pem_test.go",
+            "line": 355,
+            "additionalContext": "PEM block 18: NEBULA ED25519 PUBLIC KEY"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 371,
+            "additionalContext": "PEM block 21: NEBULA ED25519 PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the key is in a format this tool does not read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-nebula-p256-public-key-not-read",
+      "name": "Unknown (PEM block NEBULA P256 PUBLIC KEY not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/cert_v1_test.go",
+            "line": 154,
+            "additionalContext": "PEM block 1: NEBULA P256 PUBLIC KEY"
+          },
+          {
+            "location": "cert/cert_v2_test.go",
+            "line": 164,
+            "additionalContext": "PEM block 1: NEBULA P256 PUBLIC KEY"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 284,
+            "additionalContext": "PEM block 14: NEBULA P256 PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the key is in a format this tool does not read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-nebula-x25519-public-key-not-read",
+      "name": "Unknown (PEM block NEBULA X25519 PUBLIC KEY not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/pem_test.go",
+            "line": 279,
+            "additionalContext": "PEM block 13: NEBULA X25519 PUBLIC KEY"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 296,
+            "additionalContext": "PEM block 16: NEBULA X25519 PUBLIC KEY"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 366,
+            "additionalContext": "PEM block 20: NEBULA X25519 PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the key is in a format this tool does not read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-not-a-nebula-certificate-not-read",
+      "name": "Unknown (PEM block NOT A NEBULA CERTIFICATE not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/pem_test.go",
+            "line": 97,
+            "additionalContext": "PEM block 4: NOT A NEBULA CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "this tool does not know what stands under this label"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-not-a-nebula-public-key-not-read",
+      "name": "Unknown (PEM block NOT A NEBULA PUBLIC KEY not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/pem_test.go",
+            "line": 301,
+            "additionalContext": "PEM block 17: NOT A NEBULA PUBLIC KEY"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 376,
+            "additionalContext": "PEM block 22: NOT A NEBULA PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the key is in a format this tool does not read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-pem-block-test-not-read",
+      "name": "Unknown (PEM block TEST not read)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/pem_test.go",
+            "line": 43,
+            "additionalContext": "PEM block 1: TEST"
+          },
+          {
+            "location": "cert/pem_test.go",
+            "line": 43,
+            "additionalContext": "PEM block 2: TEST"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the block is not valid base64"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/crypto.go",
+            "line": 59,
+            "symbol": "crypto/aes.NewCipher",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/crypto.go",
+            "line": 88,
+            "symbol": "crypto/aes.NewCipher",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-gcm",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/crypto.go",
+            "line": 64,
+            "symbol": "cipher.NewGCM",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/crypto.go",
+            "line": 93,
+            "symbol": "cipher.NewGCM",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/argon2id",
+      "name": "Argon2id",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/crypto.go",
+            "line": 140,
+            "symbol": "golang.org/x/crypto/argon2.IDKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdh-p-256",
+      "name": "ECDH-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/cert_v1.go",
+            "line": 151,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v1.go",
+            "line": 174,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v2.go",
+            "line": 190,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v2.go",
+            "line": 213,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/helper_test.go",
+            "line": 141,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert_test/cert.go",
+            "line": 168,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/sign.go",
+            "line": 454,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "noiseutil/nist.go",
+            "line": 13,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "noiseutil/pkcs11.go",
+            "line": 14,
+            "symbol": "crypto/ecdh.P256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/cert_v1.go",
+            "line": 125,
+            "symbol": "crypto/ecdsa.VerifyASN1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v2.go",
+            "line": 164,
+            "symbol": "crypto/ecdsa.VerifyASN1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/p256/p256_test.go",
+            "line": 16,
+            "symbol": "crypto/ecdsa.SignASN1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/sign.go",
+            "line": 67,
+            "symbol": "crypto/ecdsa.SignASN1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/helper_test.go",
+            "line": 31,
+            "symbol": "crypto/ecdsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/p256/p256_test.go",
+            "line": 13,
+            "symbol": "crypto/ecdsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/sign_test.go",
+            "line": 78,
+            "symbol": "crypto/ecdsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/sign_test.go",
+            "line": 119,
+            "symbol": "crypto/ecdsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert_test/cert.go",
+            "line": 35,
+            "symbol": "crypto/ecdsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/ca.go",
+            "line": 282,
+            "symbol": "crypto/ecdsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/cert_v1.go",
+            "line": 118,
+            "symbol": "crypto/ed25519.Verify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v2.go",
+            "line": 157,
+            "symbol": "crypto/ed25519.Verify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v2_test.go",
+            "line": 252,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/helper_test.go",
+            "line": 29,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/sign.go",
+            "line": 54,
+            "symbol": "crypto/ed25519.Sign",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/sign_test.go",
+            "line": 41,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/sign_test.go",
+            "line": 141,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert_test/cert.go",
+            "line": 33,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/ca.go",
+            "line": 275,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/print_test.go",
+            "line": 243,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/sign_test.go",
+            "line": 124,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/sign_test.go",
+            "line": 212,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/sign_test.go",
+            "line": 367,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/sign_test.go",
+            "line": 441,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/verify_test.go",
+            "line": 74,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/verify_test.go",
+            "line": 192,
+            "symbol": "golang.org/x/crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "connection_manager_test.go",
+            "line": 386,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "connection_manager_test.go",
+            "line": 401,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "e2e/sshd_test.go",
+            "line": 87,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "e2e/sshd_test.go",
+            "line": 96,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "sshd_reload_test.go",
+            "line": 43,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "sshd_reload_test.go",
+            "line": 63,
+            "symbol": "crypto/ed25519.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "overlay/tun_windows.go",
+            "line": 420,
+            "symbol": "crypto.MD5.New",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "sshd_reload_test.go",
+            "line": 190,
+            "symbol": "crypto/rsa.GenerateKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 271,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 272,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 273,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 274,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 275,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 276,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 279,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 280,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 281,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/workflows/release.yml",
+            "line": 285,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v1.go",
+            "line": 104,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v1.go",
+            "line": 124,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v2.go",
+            "line": 139,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v2.go",
+            "line": 163,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/sign.go",
+            "line": 66,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "firewall.go",
+            "line": 322,
+            "symbol": "crypto/sha256.Sum256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/x25519",
+      "name": "x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cert/cert_v1.go",
+            "line": 169,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/cert_v2.go",
+            "line": 208,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert/helper_test.go",
+            "line": 132,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cert_test/cert.go",
+            "line": 159,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "cmd/nebula-cert/sign.go",
+            "line": 445,
+            "symbol": "golang.org/x/crypto/curve25519.X25519",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/github.com-flynn-noise-v1.1.0",
+      "name": "github.com/flynn/noise v1.1.0",
+      "version": "v1.1.0",
+      "purl": "pkg:golang/github.com/flynn/noise@v1.1.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 12,
+            "symbol": "github.com/flynn/noise",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "github.com/flynn/noise"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "github.com/flynn/noise"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/github.com/flynn/noise@v1.1.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/github.com-miekg-pkcs11-v1.1.2",
+      "name": "github.com/miekg/pkcs11 v1.1.2",
+      "version": "v1.1.2",
+      "purl": "pkg:golang/github.com/miekg/pkcs11@v1.1.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 18,
+            "symbol": "github.com/miekg/pkcs11",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "github.com/miekg/pkcs11"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "github.com/miekg/pkcs11"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/github.com/miekg/pkcs11@v1.1.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/golang.org-x-crypto-v0.58.0",
+      "name": "golang.org/x/crypto v0.58.0",
+      "version": "v0.58.0",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 27,
+            "symbol": "golang.org/x/crypto",
+            "additionalContext": "package file: requires this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "golang.org/x/crypto"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "golang.org/x/crypto"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:golang/golang.org/x/crypto@v0.58.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Go module"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/algorithm/unknown-pem-block-nebula-certificate-not-read",
+        "crypto/algorithm/unknown-pem-block-nebula-certificate-v2-not-read",
+        "crypto/algorithm/unknown-pem-block-nebula-ecdsa-p256-public-key-not-read",
+        "crypto/algorithm/unknown-pem-block-nebula-ed25519-public-key-not-read",
+        "crypto/algorithm/unknown-pem-block-nebula-p256-public-key-not-read",
+        "crypto/algorithm/unknown-pem-block-nebula-x25519-public-key-not-read",
+        "crypto/algorithm/unknown-pem-block-not-a-nebula-certificate-not-read",
+        "crypto/algorithm/unknown-pem-block-not-a-nebula-public-key-not-read",
+        "crypto/algorithm/unknown-pem-block-test-not-read",
+        "crypto/code/aes",
+        "crypto/code/aes-gcm",
+        "crypto/code/argon2id",
+        "crypto/code/ecdh-p-256",
+        "crypto/code/ecdsa",
+        "crypto/code/ecdsa-p-256",
+        "crypto/code/ed25519",
+        "crypto/code/md5",
+        "crypto/code/rsa-2048",
+        "crypto/code/sha-256",
+        "crypto/code/x25519",
+        "crypto/library/github.com-flynn-noise-v1.1.0",
+        "crypto/library/github.com-miekg-pkcs11-v1.1.2",
+        "crypto/library/golang.org-x-crypto-v0.58.0"
+      ]
+    }
+  ]
+}

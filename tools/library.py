@@ -481,11 +481,18 @@ def tests_within(root, doc):
     return found
 
 
+def only_for_tests(row):
+    """Whether a line of Rust says that what follows is built for tests alone: cfg(test), or cfg(all(test, ...))."""
+    m = re.match(r'#\[cfg\((?:test|all\((.*)\))\)\]', row)
+    # any(test, ...) and not(test) inside of it do not say so.
+    return bool(m) and (m[1] is None or 'test' in [x.strip() for x in re.sub(r'\((?:[^()]|\([^()]*\))*\)', '()', m[1]).split(',')])
+
+
 def rust_tests(rows):
     """From #[cfg(test)] in front of a module to the bracket that closes the module."""
     blocks, end = [], 0
     for i, row in enumerate(rows):
-        if i < end or not row.startswith('#[cfg(test)]'): continue
+        if i < end or not only_for_tests(row): continue
         follows = next((x for x in rows[i + 1:] if x.strip() and not x.startswith(('#[', '//'))), '')
         if not re.match(r'(?:pub(?:\(\w+\))? )?mod \w+ \{\s*$', follows): continue
         # A "}" inside a text over several lines does not count: no empty line comes after it.

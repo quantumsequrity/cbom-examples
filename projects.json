@@ -6,6 +6,22 @@
   },
   "projects": [
     {
+      "key": "age",
+      "name": "age",
+      "repo": "FiloSottile/age",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|/tagtest/|^doc/"
+    },
+    {
+      "key": "ansible",
+      "name": "Ansible",
+      "repo": "ansible/ansible",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^hacking/"
+    },
+    {
       "key": "apisix",
       "name": "Apache APISIX",
       "repo": "apache/apisix",
@@ -74,6 +90,16 @@
       "tag": "ccf-{version}",
       "package": "ccf_devel_{version}_x86_64.rpm",
       "deep": true
+    },
+    {
+      "key": "certbot",
+      "name": "Certbot",
+      "repo": "certbot/certbot",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "packages/**"
+      ]
     },
     {
       "key": "chroma",
@@ -445,6 +471,14 @@
       "tests": "{usual}|-t\\.c"
     },
     {
+      "key": "mastodon",
+      "name": "Mastodon",
+      "repo": "mastodon/mastodon",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^spec/"
+    },
+    {
       "key": "mattermost",
       "name": "Mattermost",
       "repo": "mattermost/mattermost",
@@ -505,6 +539,13 @@
       "tests": "{usual}|^server/configs/"
     },
     {
+      "key": "nebula",
+      "name": "Nebula",
+      "repo": "slackhq/nebula",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
       "key": "netbird",
       "name": "NetBird",
       "repo": "netbirdio/netbird",
@@ -528,6 +569,14 @@
       "find": "release",
       "tag": "release-{version}",
       "version": "\\d+\\.\\d*[02468]\\.\\d+"
+    },
+    {
+      "key": "nginx-proxy-manager",
+      "name": "Nginx Proxy Manager",
+      "repo": "NginxProxyManager/nginx-proxy-manager",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^backend/schema/"
     },
     {
       "key": "ollama",
@@ -707,6 +756,13 @@
       ]
     },
     {
+      "key": "restic",
+      "name": "restic",
+      "repo": "restic/restic",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
       "key": "rocket-chat",
       "name": "Rocket.Chat",
       "repo": "RocketChat/Rocket.Chat",
@@ -736,6 +792,31 @@
       "tag": "{version}"
     },
     {
+      "key": "server-configs-nginx",
+      "name": "Nginx Server Configs",
+      "repo": "h5bp/server-configs-nginx",
+      "find": "release",
+      "tag": "{version}",
+      "ignore": [
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "key": "sops",
+      "name": "SOPS",
+      "repo": "getsops/sops",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "spire",
+      "name": "SPIRE",
+      "repo": "spiffe/spire",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|/acmetest/|_fake\\.go$"
+    },
+    {
       "key": "squid",
       "name": "Squid",
       "repo": "squid-cache/squid",
@@ -758,6 +839,14 @@
       "find": "release",
       "tag": "v{version}",
       "tests": "{usual}|^(demo|complement|docker/complement)/"
+    },
+    {
+      "key": "syncthing",
+      "name": "Syncthing",
+      "repo": "syncthing/syncthing",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^man/"
     },
     {
       "key": "tailscale",
@@ -841,6 +930,16 @@
       "find": "release",
       "tag": "v{version}",
       "tests": "{usual}|^\\.buildkite/"
+    },
+    {
+      "key": "warpgate",
+      "name": "Warpgate",
+      "repo": "warp-tech/warpgate",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "vendor/**"
+      ]
     },
     {
       "key": "wazuh",
