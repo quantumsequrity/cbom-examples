@@ -1,0 +1,4388 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:cd56220c-c2f1-4786-b300-9e4ca3100b82",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:04:26Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Keycloak",
+      "version": "26.8.4",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/keycloak/keycloak",
+          "comment": "https://github.com/keycloak/keycloak, commit 25276dfef2cd63ca74882346ba44a4d90cf31488; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:04:26Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:04:26Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "9595"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "92"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "91453060"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "17"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "700"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "51"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "3"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "9"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "keycloak"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "6769"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 6769 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "143"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 143 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeNotRead.Windows batch",
+        "value": "4"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignorePattern",
+        "value": "test"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignorePattern",
+        "value": "tests"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignorePattern",
+        "value": "testsuite"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/keycloak/keycloak"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "25276dfef2cd63ca74882346ba44a4d90cf31488"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "keycloak: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "docs/documentation/server_admin/topics/clients/oidc/con-confidential-client-credentials.adoc"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "docs/documentation/server_admin/topics/oid4vci/proofs.adoc"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "docs/guides/operator/advanced-configuration.adoc"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "mvnw.cmd:99: names cryptography in a form that this tool does not read: a cryptographic library"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": ".mvn/maven-build-cache-config.xml:23: names cryptography in a form that this tool does not read: a TLS, cipher or key setting"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "js/apps/admin-ui/src/clients/add/__tests__/mock-serverinfo.json:7132: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "js/apps/admin-ui/src/context/server-info/__tests__/mock.json:6990: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "model/jpa/src/main/resources/META-INF/jpa-changelog-1.8.0-db2.xml:134: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "model/jpa/src/main/resources/META-INF/jpa-changelog-1.8.0.xml:132: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "services/src/main/resources/keycloak-default-client-profiles.json:89: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "themes/src/main/resources/theme/base/login/webauthn-register.ftl:34: names cryptography in a form that this tool does not read: a TLS, cipher or key setting"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "themes/src/main/resources/theme/keycloak.v2/login/webauthn-register.ftl:34: names cryptography in a form that this tool does not read: a TLS, cipher or key setting"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "federation/ipatuura/README.md!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "125"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-jose-algorithm-es256",
+      "name": "Unknown (JOSE algorithm ES256)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "other"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "docs/documentation/server_admin/topics/oid4vci/requesting-credentials.adoc",
+            "line": 242,
+            "symbol": "token 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/8b1ce02ba902add8751d3c189a706828",
+      "name": "certificate (not read)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "adoc"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.4,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.4,
+                "value": "assumed, assumed"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "docs/guides/operator/advanced-configuration.adoc",
+            "line": 376,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "8b1ce02ba902add8751d3c189a706828dba4583a8111a772fdce9872988a6051"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the certificate structure could not be read"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jwe/enc/AesCbcHmacShaEncryptionProvider.java",
+            "line": 168,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jwe/enc/AesGcmEncryptionProvider.java",
+            "line": 151,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java",
+            "line": 80,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java",
+            "line": 113,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java",
+            "line": 115,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-128-kw",
+      "name": "AES-128-KW",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-wrap",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "mode": "other",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/AesKeyWrapAlgorithmProvider.java",
+            "line": 36,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/AesKeyWrapAlgorithmProvider.java",
+            "line": 43,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-cbc",
+      "name": "AES-CBC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "mode": "cbc",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java",
+            "line": 143,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 143,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java",
+            "line": 208,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-gcm",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java",
+            "line": 148,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 148,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java",
+            "line": 213,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-kw",
+      "name": "AES-KW",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-wrap",
+          "algorithmFamily": "AES",
+          "mode": "other",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/AesKeyWrapAlgorithmProvider.java",
+            "line": 39,
+            "symbol": "new AESWrapEngine",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/AesKeyWrapAlgorithmProvider.java",
+            "line": 46,
+            "symbol": "new AESWrapEngine",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java",
+            "line": 86,
+            "symbol": "new AESWrapEngine",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java",
+            "line": 119,
+            "symbol": "new AESWrapEngine",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/argon2",
+      "name": "Argon2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/hash/Argon2PasswordHashProvider.java",
+            "line": 127,
+            "symbol": "new Argon2BytesGenerator",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/dsa",
+      "name": "DSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "DSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/DSAKeyValueType.java",
+            "line": 211,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/DSAKeyValueType.java",
+            "line": 234,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ec",
+      "name": "EC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "common/src/main/java/org/keycloak/common/util/KeyUtils.java",
+            "line": 88,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "common/src/main/java/org/keycloak/common/util/KeyUtils.java",
+            "line": 90,
+            "symbol": "new ECGenParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCECDSACryptoProvider.java",
+            "line": 81,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java",
+            "line": 132,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java",
+            "line": 199,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java",
+            "line": 125,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 118,
+            "symbol": "AlgorithmParameters.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 119,
+            "symbol": "new ECGenParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSECDSACryptoProvider.java",
+            "line": 86,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSEcdhEsAlgorithmProvider.java",
+            "line": 142,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSEcdhEsAlgorithmProvider.java",
+            "line": 205,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/keys/AbstractGeneratedEcKeyProviderFactory.java",
+            "line": 117,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/keys/GeneratedEcdhKeyProvider.java",
+            "line": 58,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/keys/GeneratedEcdsaKeyProvider.java",
+            "line": 58,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdh",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java",
+            "line": 208,
+            "symbol": "KeyAgreement.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java",
+            "line": 183,
+            "symbol": "KeyAgreement.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdsa-sha-256",
+      "name": "ECDSA-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java",
+            "line": 139,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java",
+            "line": 206,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSCertificateUtilsProvider.java",
+            "line": 139,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSCertificateUtilsProvider.java",
+            "line": 208,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/eddsa",
+      "name": "EdDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "services/src/main/java/org/keycloak/keys/GeneratedEddsaKeyProvider.java",
+            "line": 51,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/keys/GeneratedEddsaKeyProviderFactory.java",
+            "line": 135,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
+            "line": 229,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "distribution/downloads/src/main/java/CopyDependencies.java",
+            "line": 92,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "misc/scripts/kcw",
+            "line": 113,
+            "symbol": "md5sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/cache/ComputedKey.java",
+            "line": 34,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/saml/core/src/main/java/org/keycloak/adapters/saml/config/PemUtils.java",
+            "line": 145,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "adapters/saml/core/src/main/java/org/keycloak/adapters/saml/config/PemUtils.java",
+            "line": 159,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "common/src/main/java/org/keycloak/common/util/KeyUtils.java",
+            "line": 70,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jwk/JWKParser.java",
+            "line": 140,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/RSAKeyValueType.java",
+            "line": 103,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/RSAKeyValueType.java",
+            "line": 122,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": ".github/scripts/ansible/azure_vm_manager.sh",
+            "line": 25,
+            "symbol": "ssh-keygen",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-oaep-sha-256-enc",
+      "name": "RSA-OAEP-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "algorithmFamily": "RSAES-OAEP",
+          "padding": "oaep",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultRsaKeyEncryption256JWEAlgorithmProvider.java",
+            "line": 21,
+            "symbol": "new OAEPParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronRsaKeyEncryption256JWEAlgorithmProvider.java",
+            "line": 39,
+            "symbol": "new OAEPParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java",
+            "line": 143,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java",
+            "line": 200,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java",
+            "line": 316,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSCertificateUtilsProvider.java",
+            "line": 143,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSCertificateUtilsProvider.java",
+            "line": 203,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSCertificateUtilsProvider.java",
+            "line": 319,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pss-sig",
+      "name": "RSA-PSS",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PSS",
+          "padding": "other",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.10"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 184,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 188,
+            "symbol": "new PSSParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "distribution/downloads/src/main/java/CopyDependencies.java",
+            "line": 93,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "server-spi-private/src/main/java/org/keycloak/protocol/saml/util/ArtifactBindingUtils.java",
+            "line": 48,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "common/src/main/java/org/keycloak/common/util/KeyUtils.java",
+            "line": 100,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "js/themes-vendor/src/main/js/web-crypto-shim.js",
+            "line": 15,
+            "symbol": "sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "misc/scripts/find-dependency.sh",
+            "line": 33,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "mvnw",
+            "line": 233,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "operator/src/main/java/org/keycloak/operator/Utils.java",
+            "line": 120,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "server-spi-private/src/main/java/org/keycloak/broker/provider/AbstractIdentityProvider.java",
+            "line": 141,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/protocol/docker/DockerKeyIdentifier.java",
+            "line": 37,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/signing/vcdm/Ed255192018Suite.java",
+            "line": 129,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/protocol/oidc/mappers/SHA256PairwiseSubMapper.java",
+            "line": 90,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/protocol/oidc/par/endpoints/AbstractParEndpoint.java",
+            "line": 88,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/services/clientpolicy/executor/PKCEEnforcerExecutor.java",
+            "line": 230,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
+            "line": 283,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/services/util/MtlsHoKTokenUtil.java",
+            "line": 139,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "services/src/main/java/org/keycloak/utils/BrokerUtil.java",
+            "line": 44,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "384",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 4
+        },
+        "oid": "2.16.840.1.101.3.4.2.2"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "js/themes-vendor/src/main/js/web-crypto-shim.js",
+            "line": 19,
+            "symbol": "sha384",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "model/jpa/src/main/java/org/keycloak/storage/jpa/JpaHashUtils.java",
+            "line": 44,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha1prng",
+      "name": "SHA1PRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronCertificateUtilsProvider.java",
+            "line": 99,
+            "symbol": "SecureRandom.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java",
+            "line": 126,
+            "symbol": "SecureRandom.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/unknown-chosen-at-run-time",
+      "name": "Unknown (chosen at run time)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen",
+            "digest",
+            "tag",
+            "keyderive",
+            "sign"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.0,
+                "value": "mentioned, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "common/src/main/java/org/keycloak/common/crypto/PemUtilsProvider.java",
+            "line": 150,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "common/src/main/java/org/keycloak/common/util/KeyUtils.java",
+            "line": 79,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/crypto/AsymmetricSignatureSignerContext.java",
+            "line": 51,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/crypto/AsymmetricSignatureVerifierContext.java",
+            "line": 60,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/crypto/MacSignatureSignerContext.java",
+            "line": 47,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/crypto/MacSignatureVerifierContext.java",
+            "line": 45,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jwe/enc/AesCbcHmacShaEncryptionProvider.java",
+            "line": 150,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jwk/AKPUtils.java",
+            "line": 32,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jwk/EdECUtilsImpl.java",
+            "line": 108,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jws/crypto/HMACProvider.java",
+            "line": 53,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jws/crypto/HashUtils.java",
+            "line": 59,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/org/keycloak/jose/jws/crypto/RSAProvider.java",
+            "line": 57,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java",
+            "line": 212,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java",
+            "line": 196,
+            "symbol": "ECNamedCurveTable.getParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java",
+            "line": 108,
+            "symbol": "ECNamedCurveTable.getParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java",
+            "line": 131,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java",
+            "line": 137,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java",
+            "line": 153,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java",
+            "line": 185,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/default/src/main/java/org/keycloak/crypto/def/DefaultRsaKeyEncryptionJWEAlgorithmProvider.java",
+            "line": 36,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java",
+            "line": 79,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java",
+            "line": 112,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronRsaKeyEncryptionJWEAlgorithmProvider.java",
+            "line": 55,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 128,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 138,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 153,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+            "line": 200,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSCertificateUtilsProvider.java",
+            "line": 214,
+            "symbol": "new JcaContentSignerBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java",
+            "line": 155,
+            "symbol": "ECNamedCurveTable.getByName",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java",
+            "line": 198,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java",
+            "line": 203,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java",
+            "line": 218,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java",
+            "line": 245,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "saml-core/src/main/java/org/keycloak/saml/SignatureAlgorithm.java",
+            "line": 87,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/SignatureUtil.java",
+            "line": 212,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/SignatureUtil.java",
+            "line": 214,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "server-spi-private/src/main/java/org/keycloak/models/utils/SHAPasswordEncoder.java",
+            "line": 60,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "server-spi/src/main/java/org/keycloak/models/utils/HmacOTP.java",
+            "line": 160,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the call takes its algorithm from a variable, and the code does not say which one it is"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.apache.santuario-xmlsec-3.0.6",
+      "name": "Apache Santuario 3.0.6 (Maven package org.apache.santuario:xmlsec)",
+      "version": "3.0.6",
+      "purl": "pkg:maven/org.apache.santuario/xmlsec@3.0.6",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pom.xml",
+            "line": 620,
+            "symbol": "org.apache.santuario:xmlsec",
+            "additionalContext": "package file: this version is set for the parts of the project that ask for it"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Apache Santuario"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.apache.santuario:xmlsec"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.apache.santuario/xmlsec@3.0.6"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.apache.santuario-xmlsec-open",
+      "name": "Apache Santuario (Maven package org.apache.santuario:xmlsec, version not settled)",
+      "purl": "pkg:maven/org.apache.santuario/xmlsec",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "quarkus/runtime/pom.xml",
+            "line": 684,
+            "symbol": "org.apache.santuario:xmlsec",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "saml-core-api/pom.xml",
+            "line": 50,
+            "symbol": "org.apache.santuario:xmlsec",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "saml-core/pom.xml",
+            "line": 55,
+            "symbol": "org.apache.santuario:xmlsec",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Apache Santuario"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.apache.santuario:xmlsec"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.apache.santuario/xmlsec"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bc-fips-2.1.3",
+      "name": "Bouncy Castle FIPS for Java 2.1.3 (Maven package org.bouncycastle:bc-fips)",
+      "version": "2.1.3",
+      "purl": "pkg:maven/org.bouncycastle/bc-fips@2.1.3",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pom.xml",
+            "line": 438,
+            "symbol": "org.bouncycastle:bc-fips",
+            "additionalContext": "package file: this version is set for the parts of the project that ask for it"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle FIPS for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bc-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bc-fips@2.1.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bc-fips-open",
+      "name": "Bouncy Castle FIPS for Java (Maven package org.bouncycastle:bc-fips, version not settled)",
+      "purl": "pkg:maven/org.bouncycastle/bc-fips",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/fips1402/pom.xml",
+            "line": 62,
+            "symbol": "org.bouncycastle:bc-fips",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle FIPS for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bc-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bc-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bcpkix-fips-2.1.13",
+      "name": "Bouncy Castle FIPS for Java 2.1.13 (Maven package org.bouncycastle:bcpkix-fips)",
+      "version": "2.1.13",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-fips@2.1.13",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pom.xml",
+            "line": 433,
+            "symbol": "org.bouncycastle:bcpkix-fips",
+            "additionalContext": "package file: this version is set for the parts of the project that ask for it"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle FIPS for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bcpkix-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bcpkix-fips@2.1.13"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bcpkix-fips-open",
+      "name": "Bouncy Castle FIPS for Java (Maven package org.bouncycastle:bcpkix-fips, version not settled)",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-fips",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/fips1402/pom.xml",
+            "line": 70,
+            "symbol": "org.bouncycastle:bcpkix-fips",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle FIPS for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bcpkix-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bcpkix-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bcpkix-jdk18on-open",
+      "name": "Bouncy Castle for Java (Maven package org.bouncycastle:bcpkix-jdk18on, version not settled)",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/saml/core/pom.xml",
+            "line": 69,
+            "symbol": "org.bouncycastle:bcpkix-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "crypto/default/pom.xml",
+            "line": 61,
+            "symbol": "org.bouncycastle:bcpkix-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "dependencies/server-min/pom.xml",
+            "line": 46,
+            "symbol": "org.bouncycastle:bcpkix-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bcpkix-jdk18on"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bcpkix-jdk18on"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bcprov-jdk18on-open",
+      "name": "Bouncy Castle for Java (Maven package org.bouncycastle:bcprov-jdk18on, version not settled)",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/saml/core/pom.xml",
+            "line": 64,
+            "symbol": "org.bouncycastle:bcprov-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "adapters/spi/adapter-spi/pom.xml",
+            "line": 39,
+            "symbol": "org.bouncycastle:bcprov-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "adapters/spi/jboss-adapter-core/pom.xml",
+            "line": 56,
+            "symbol": "org.bouncycastle:bcprov-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "crypto/default/pom.xml",
+            "line": 57,
+            "symbol": "org.bouncycastle:bcprov-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "dependencies/server-min/pom.xml",
+            "line": 42,
+            "symbol": "org.bouncycastle:bcprov-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "integration/client-cli/client-cli-dist/pom.xml",
+            "line": 57,
+            "symbol": "org.bouncycastle:bcprov-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bcprov-jdk18on"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bctls-fips-2.1.25",
+      "name": "Bouncy Castle FIPS for Java 2.1.25 (Maven package org.bouncycastle:bctls-fips)",
+      "version": "2.1.25",
+      "purl": "pkg:maven/org.bouncycastle/bctls-fips@2.1.25",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pom.xml",
+            "line": 443,
+            "symbol": "org.bouncycastle:bctls-fips",
+            "additionalContext": "package file: this version is set for the parts of the project that ask for it"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle FIPS for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bctls-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bctls-fips@2.1.25"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bctls-fips-open",
+      "name": "Bouncy Castle FIPS for Java (Maven package org.bouncycastle:bctls-fips, version not settled)",
+      "purl": "pkg:maven/org.bouncycastle/bctls-fips",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/fips1402/pom.xml",
+            "line": 66,
+            "symbol": "org.bouncycastle:bctls-fips",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle FIPS for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bctls-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bctls-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bcutil-fips-2.1.8",
+      "name": "Bouncy Castle FIPS for Java 2.1.8 (Maven package org.bouncycastle:bcutil-fips)",
+      "version": "2.1.8",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-fips@2.1.8",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "pom.xml",
+            "line": 448,
+            "symbol": "org.bouncycastle:bcutil-fips",
+            "additionalContext": "package file: this version is set for the parts of the project that ask for it"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle FIPS for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bcutil-fips"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bcutil-fips@2.1.8"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bcutil-jdk18on-open",
+      "name": "Bouncy Castle for Java (Maven package org.bouncycastle:bcutil-jdk18on, version not settled)",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "util/embedded-ldap/pom.xml",
+            "line": 130,
+            "symbol": "org.bouncycastle:bcutil-jdk18on",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bcutil-jdk18on"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bcutil-jdk18on"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.wildfly.security-wildfly-elytron-open",
+      "name": "WildFly Elytron (Maven package org.wildfly.security:wildfly-elytron, version not settled)",
+      "purl": "pkg:maven/org.wildfly.security/wildfly-elytron",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "adapters/saml/wildfly-elytron/pom.xml",
+            "line": 69,
+            "symbol": "org.wildfly.security:wildfly-elytron",
+            "additionalContext": "package file: named without a version that this file settles"
+          },
+          {
+            "location": "crypto/elytron/pom.xml",
+            "line": 54,
+            "symbol": "org.wildfly.security:wildfly-elytron",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "WildFly Elytron"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.wildfly.security:wildfly-elytron"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.wildfly.security/wildfly-elytron"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm--noble-hashes-2.0.1",
+      "name": "@noble/hashes 2.0.1 (npm)",
+      "version": "2.0.1",
+      "purl": "pkg:npm/%40noble/hashes@2.0.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "js/pnpm-lock.yaml",
+            "line": 1098,
+            "symbol": "@noble/hashes",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "@noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "@noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/%40noble/hashes@2.0.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm--noble-hashes-asked--2.0.1-f725cdd432c5",
+      "name": "@noble/hashes ^2.0.1 (npm, asked for)",
+      "purl": "pkg:npm/%40noble/hashes",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "js/themes-vendor/package.json",
+            "line": 26,
+            "symbol": "@noble/hashes",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "@noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": "^2.0.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "@noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/%40noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/4ae5412e97d711047738486a73f6b090",
+      "name": "TLS 1.2 settings: Java program, TLS13StartTlsHandler.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "util/embedded-ldap/src/main/java/org/keycloak/util/ldap/TLS13StartTlsHandler.java",
+            "line": 105,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/4d459089c8c8b6c3ef77bbb02fadcadd",
+      "name": "TLS settings: Java program, AbstractDelegatingSSLSocket.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/AbstractDelegatingSSLSocket.java",
+            "line": 86,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "chosen at run time"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/75b5c620891f9c1b96fb2cc2b3ae43b0",
+      "name": "TLS settings: Java program, AbstractDelegatingSSLSocket.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/AbstractDelegatingSSLSocket.java",
+            "line": 74,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.note",
+          "value": "a part of the list is chosen at run time or has a name that is not known"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/aad1b2e1fe38981e954fe7021867c9d7",
+      "name": "TLS 1.3 settings: Java program, JGroupsConfigurator.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/embedded/JGroupsConfigurator.java",
+            "line": 240,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/cc5c960a7b34734f54e3f0e65c059e82",
+      "name": "TLS 1.3 settings: Java program, TLS13StartTlsHandler.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "util/embedded-ldap/src/main/java/org/keycloak/util/ldap/TLS13StartTlsHandler.java",
+            "line": 105,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/4ccb4369f274d45086f9494e79e75be8",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:4ccb4369f274d45086f9494e79e75be88fed3dff17a33965416816cd1250d3a7",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "SubjectPublicKeyInfo (DER)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "4ccb4369f274d45086f9494e79e75be88fed3dff17a33965416816cd1250d3a7"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "federation/ipatuura/README.md!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "125"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/certificate/8b1ce02ba902add8751d3c189a706828",
+        "crypto/code/aes",
+        "crypto/code/aes-128-kw",
+        "crypto/code/aes-cbc",
+        "crypto/code/aes-gcm",
+        "crypto/code/aes-kw",
+        "crypto/code/argon2",
+        "crypto/code/dsa",
+        "crypto/code/ec",
+        "crypto/code/ecdh",
+        "crypto/code/ecdsa-sha-256",
+        "crypto/code/eddsa",
+        "crypto/code/hmac-sha-256",
+        "crypto/code/md5",
+        "crypto/code/rsa",
+        "crypto/code/rsa-2048",
+        "crypto/code/rsa-oaep-sha-256-enc",
+        "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/code/rsa-pss-sig",
+        "crypto/code/sha-1",
+        "crypto/code/sha-256",
+        "crypto/code/sha-384",
+        "crypto/code/sha-512",
+        "crypto/code/sha1prng",
+        "crypto/code/unknown-chosen-at-run-time",
+        "crypto/library/maven-org.apache.santuario-xmlsec-3.0.6",
+        "crypto/library/maven-org.apache.santuario-xmlsec-open",
+        "crypto/library/maven-org.bouncycastle-bc-fips-2.1.3",
+        "crypto/library/maven-org.bouncycastle-bc-fips-open",
+        "crypto/library/maven-org.bouncycastle-bcpkix-fips-2.1.13",
+        "crypto/library/maven-org.bouncycastle-bcpkix-fips-open",
+        "crypto/library/maven-org.bouncycastle-bcpkix-jdk18on-open",
+        "crypto/library/maven-org.bouncycastle-bcprov-jdk18on-open",
+        "crypto/library/maven-org.bouncycastle-bctls-fips-2.1.25",
+        "crypto/library/maven-org.bouncycastle-bctls-fips-open",
+        "crypto/library/maven-org.bouncycastle-bcutil-fips-2.1.8",
+        "crypto/library/maven-org.bouncycastle-bcutil-jdk18on-open",
+        "crypto/library/maven-org.wildfly.security-wildfly-elytron-open",
+        "crypto/library/npm--noble-hashes-2.0.1",
+        "crypto/library/npm--noble-hashes-asked--2.0.1-f725cdd432c5",
+        "crypto/protocol/tls/4ae5412e97d711047738486a73f6b090",
+        "crypto/protocol/tls/4d459089c8c8b6c3ef77bbb02fadcadd",
+        "crypto/protocol/tls/75b5c620891f9c1b96fb2cc2b3ae43b0",
+        "crypto/protocol/tls/aad1b2e1fe38981e954fe7021867c9d7",
+        "crypto/protocol/tls/cc5c960a7b34734f54e3f0e65c059e82",
+        "crypto/public-key/4ccb4369f274d45086f9494e79e75be8"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/4ccb4369f274d45086f9494e79e75be8",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    }
+  ]
+}

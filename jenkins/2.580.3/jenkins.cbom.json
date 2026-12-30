@@ -1,0 +1,3801 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:abedaae5-619c-47e5-be1c-76a400e109b1",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:08:37Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      },
+      {
+        "phase": "post-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Jenkins",
+      "version": "2.580.3",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/jenkinsci/jenkins",
+          "comment": "https://github.com/jenkinsci/jenkins, commit 134a68096eb24391de1d12108606f268c7a95645; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:08:37Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:08:37Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "13340"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "51"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "30842948"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "200"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "9"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "jenkins"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programFiles",
+        "value": "511"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programsReadBy",
+        "value": "Compiled programs: 511 files were read, by the names in their tables only. They say what a program can call and what is built in, not what it uses. What a program loads while it runs is not seen. Code without a name is looked for by the fixed tables of algorithms, in a file where no name tells an algorithm."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "2188"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 2188 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "53"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 53 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeNotRead.Windows batch",
+        "value": "3"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/jenkinsci/jenkins"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "134a68096eb24391de1d12108606f268c7a95645"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "jenkins: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "test/src/test/resources/hudson/model/HudsonTest/simpleConfigSubmit/secret.key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "test/src/test/resources/hudson/model/QueueTest/recover_from_legacy_list.zip!/identity.key.enc"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "test/src/test/resources/hudson/model/QueueTest/recover_from_legacy_list.zip!/secrets/master.key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "test/src/test/resources/hudson/model/QueueTest/recover_from_legacy_list.zip!/secrets/org.jenkinsci.main.modules.instance_identity.InstanceIdentity.KEY"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "test/src/test/resources/hudson/tasks/BatchFileTest/canLoadUnstableReturnFromDisk.zip!/canLoadUnstableReturnFromDisk.zip"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "test/src/test/resources/hudson/tasks/ShellTest/canLoadUnstableReturnFromDisk.zip!/canLoadUnstableReturnFromDisk.zip"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "test/src/test/resources/hudson/util/SecretCompatTest/canReadPreSec304Secrets/secrets/master.key"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/model/UsageStatistics.java!/embedded-hex-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "legacy-use-only"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA below 2048 bits: signature verification only, no key transport (SP 800-131A Rev. 2, Tables 2 and 5)"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "317"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/hudson/cli/id_rsa.pub",
+            "line": 1,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "war/src/main/webapp/WEB-INF/update-center-rootCAs/jenkins-update-center-root-ca",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/java/jenkins/install/SetupWizardTest.java",
+            "line": 424,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "test/src/test/resources/plugins/invalid-signature-update-center-core-cm.json!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "war/src/main/webapp/WEB-INF/update-center-rootCAs/jenkins-update-center-root-ca-2",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "13"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-512",
+      "name": "RSA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "512",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/hudson/model/hudson.tasks.Maven.MavenInstaller.json.html!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/src/test/resources/hudson/model/hudson.tools.JDKInstaller.json.html!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/src/test/resources/hudson/model/update-center.json.zip!/update-center.json!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA below 1024 bits is disallowed (SP 800-131A Rev. 2, Table 2)"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "151"
+        },
+        {
+          "name": "qnsqy-cbom:file.encoding",
+          "value": "UTF-8 with a byte order mark"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-md5-sig",
+      "name": "RSA-PKCS1-1.5-MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.4"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/hudson/model/hudson.tasks.Maven.MavenInstaller.json.html!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/src/test/resources/hudson/model/hudson.tools.JDKInstaller.json.html!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/src/test/resources/hudson/model/update-center.json.zip!/update-center.json!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "MD2, MD4 and MD5 are not on the CMVP approved lists"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "151"
+        },
+        {
+          "name": "qnsqy-cbom:file.encoding",
+          "value": "UTF-8 with a byte order mark"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-1-2048-sig",
+      "name": "RSA-PKCS1-1.5-SHA-1-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "2048",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "war/src/main/webapp/WEB-INF/update-center-rootCAs/jenkins-update-center-root-ca",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "legacy-use-only"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "signatures over SHA-1: verification only; SHA-1 is disallowed for digital signature generation (SP 800-131A Rev. 2, Table 8)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "4096",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/java/jenkins/install/SetupWizardTest.java",
+            "line": 424,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "test/src/test/resources/plugins/invalid-signature-update-center-core-cm.json!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "war/src/main/webapp/WEB-INF/update-center-rootCAs/jenkins-update-center-root-ca-2",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "13"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown-asn.1-structure-not-recognised",
+      "name": "Unknown (ASN.1 structure not recognised)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.0,
+                "value": "assumed, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/hudson/model/HudsonTest/simpleConfigSubmit/secret.key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "assumed"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:read",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the file has a key or certificate extension, but its content is not a structure this tool reads"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/1b635c9679351fe3322372210bf31f88",
+      "name": "C=US, ST=DE, O=CloudBees, Inc., CN=update-center, Email=operations+update-center@cloudbees.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "00C648513B037E7CCE",
+          "subjectName": "C=US, ST=DE, O=CloudBees, Inc., CN=update-center, Email=operations+update-center@cloudbees.com",
+          "issuerName": "C=US, ST=DE, O=CloudBees, Inc., CN=update-center, Email=operations+update-center@cloudbees.com",
+          "notValidBefore": "2020-05-29T01:28:14Z",
+          "notValidAfter": "2030-05-27T01:28:14Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+          "subjectPublicKeyRef": "crypto/public-key/85ce4ff89bdd6f8dd23c9fa5605323be",
+          "certificateFormat": "X.509 (DER)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "be63bfd28dd67685eb1954ec973d1d8e71037ce24c9441e3271eda58bd249b11"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/85ce4ff89bdd6f8dd23c9fa5605323be"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/plugins/invalid-signature-update-center-core-cm.json!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "1b635c9679351fe3322372210bf31f887c3a3df9e2ca0f5b0d3762c0233d5552"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "13"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "6ccb9e1d40a73baa62815ae8421e62146b061ad106812f70e3988d7fa9fb9b90"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "1906075694"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1590715694"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "6ccb9e1d40a73baa62815ae8421e62146b061ad106812f70e3988d7fa9fb9b90"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "be63bfd28dd67685eb1954ec973d1d8e71037ce24c9441e3271eda58bd249b11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/2ed6fe80e57af16a2a2626e8a8235a6d",
+      "name": "C=US, ST=California, L=San Jose, O=Jenkins Project, CN=Kohsuke Kawaguchi, Email=kk@kohsuke.org",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "00E0EC3B1F752A868C",
+          "subjectName": "C=US, ST=California, L=San Jose, O=Jenkins Project, CN=Kohsuke Kawaguchi, Email=kk@kohsuke.org",
+          "issuerName": "C=US, ST=California, L=San Jose, O=Jenkins Project, CN=Kohsuke Kawaguchi, Email=kk@kohsuke.org",
+          "notValidBefore": "2018-04-08T19:57:10Z",
+          "notValidAfter": "2028-04-05T19:57:10Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+          "subjectPublicKeyRef": "crypto/public-key/8d4acd18d1aca0757263188562c6b34a",
+          "certificateFormat": "X.509 (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "bbbe8ff2245860e5ccfa52ba0410d21e0baaddd64b845e899e8c4126f4ad3c5f"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "11c6e5d4302de955c601b56b5072d2367eb40187"
+            },
+            {
+              "commonExtensionName": "authorityKeyIdentifier",
+              "commonExtensionValue": "11c6e5d4302de955c601b56b5072d2367eb40187"
+            },
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:TRUE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/8d4acd18d1aca0757263188562c6b34a"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "war/src/main/webapp/WEB-INF/update-center-rootCAs/jenkins-update-center-root-ca-2",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "2ed6fe80e57af16a2a2626e8a8235a6d1342e48cdf634a1cfabce9341545e5b9"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "40f7cc5c543f1849b14c47ae728a9a76b23902df30131f6e56a8a92ce093525b"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "1838577430"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1523217430"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "40f7cc5c543f1849b14c47ae728a9a76b23902df30131f6e56a8a92ce093525b"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "bbbe8ff2245860e5ccfa52ba0410d21e0baaddd64b845e899e8c4126f4ad3c5f"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/9414cf7138d2b584f1d20362dfad4cc1",
+      "name": "C=US, ST=California, L=San Jose, O=Jenkins Project, CN=Kohsuke Kawaguchi, Email=kk@kohsuke.org",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "00D84C2F7B5A290443",
+          "subjectName": "C=US, ST=California, L=San Jose, O=Jenkins Project, CN=Kohsuke Kawaguchi, Email=kk@kohsuke.org",
+          "issuerName": "C=US, ST=California, L=San Jose, O=Jenkins Project, CN=Kohsuke Kawaguchi, Email=kk@kohsuke.org",
+          "notValidBefore": "2011-04-19T06:43:29Z",
+          "notValidAfter": "2021-04-16T06:43:29Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-1-2048-sig",
+          "subjectPublicKeyRef": "crypto/public-key/8ebdf46ba27ce8ef70125bbb114f88d8",
+          "certificateFormat": "X.509 (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "1a431fe653525dd2f79a7dc0f5ebcc0dde10a8865a09d43d63a1d7e34c1726a3"
+          },
+          "certificateState": [
+            {
+              "state": "deactivated",
+              "reason": "expired at the time of the scan"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "d55adf1d7933bed31d4010bfa2c9efe604dce48a"
+            },
+            {
+              "commonExtensionName": "authorityKeyIdentifier",
+              "commonExtensionValue": "d55adf1d7933bed31d4010bfa2c9efe604dce48a"
+            },
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:TRUE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-1-2048-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/8ebdf46ba27ce8ef70125bbb114f88d8"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "war/src/main/webapp/WEB-INF/update-center-rootCAs/jenkins-update-center-root-ca",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "9414cf7138d2b584f1d20362dfad4cc16fada35c2963d2120bffe3d31f566b53"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "bc6a0beea6b46754d3c14331e210b6b384203ca5cfa5ab94dbdd792e442d4560"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "1618555409"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1303195409"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.5"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "bc6a0beea6b46754d3c14331e210b6b384203ca5cfa5ab94dbdd792e442d4560"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "1a431fe653525dd2f79a7dc0f5ebcc0dde10a8865a09d43d63a1d7e34c1726a3"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/9b216a2ff434f542e80a6522c29a3dcd",
+      "name": "O=local-development, OU=local-development, CN=local-development, Email=example@example.invalid",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "608EDE81935BC18EA2BEA1ED8EFA698064035D3E",
+          "subjectName": "O=local-development, OU=local-development, CN=local-development, Email=example@example.invalid",
+          "issuerName": "O=local-development, OU=local-development, CN=local-development, Email=example@example.invalid",
+          "notValidBefore": "2026-02-26T12:18:41Z",
+          "notValidAfter": "2031-01-31T12:18:41Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+          "subjectPublicKeyRef": "crypto/public-key/8aa49188ee34e161092193df9010c925",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "java",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "a2cb7141e334b7db3adc2a1faf9f77a7b0f334448652400f2708edf786942056"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "3a71f7cca815526c59ad57199f0db3b94a6e0cb1"
+            },
+            {
+              "commonExtensionName": "authorityKeyIdentifier",
+              "commonExtensionValue": "3a71f7cca815526c59ad57199f0db3b94a6e0cb1"
+            },
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:TRUE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/8aa49188ee34e161092193df9010c925"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/java/jenkins/install/SetupWizardTest.java",
+            "line": 424,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "9b216a2ff434f542e80a6522c29a3dcdeb725dfd9d956c01f1aaba73308b2f19"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "5c9848a596bf9b6314297f26fbf8db06ecbb8978e4611c3cbd0c7b633c931797"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "1927628321"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1772108321"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "5c9848a596bf9b6314297f26fbf8db06ecbb8978e4611c3cbd0c7b633c931797"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "a2cb7141e334b7db3adc2a1faf9f77a7b0f334448652400f2708edf786942056"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/b160504a54632738abaaca2e15dccb3b",
+      "name": "C=US, ST=California, O=Jenkins Project, CN=Community Update Center",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "00DEADBEF4",
+          "subjectName": "C=US, ST=California, O=Jenkins Project, CN=Community Update Center",
+          "issuerName": "C=US, ST=California, L=San Jose, O=Jenkins Project, CN=Kohsuke Kawaguchi, Email=kk@kohsuke.org",
+          "notValidBefore": "2014-01-27T21:04:07Z",
+          "notValidAfter": "2015-01-27T21:04:07Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-md5-sig",
+          "subjectPublicKeyRef": "crypto/public-key/48e9f696d67ab598b5f0ab8efeef37b1",
+          "certificateFormat": "X.509 (DER)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "8c8816ecd33477a287f00cd761931b355f15287882209a24f2e6047bfdc37901"
+          },
+          "certificateState": [
+            {
+              "state": "deactivated",
+              "reason": "expired at the time of the scan"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-md5-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/48e9f696d67ab598b5f0ab8efeef37b1"
+            },
+            {
+              "type": "issuerCertificate",
+              "ref": "crypto/certificate/9414cf7138d2b584f1d20362dfad4cc1"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/hudson/model/hudson.tasks.Maven.MavenInstaller.json.html!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/src/test/resources/hudson/model/hudson.tools.JDKInstaller.json.html!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/src/test/resources/hudson/model/update-center.json.zip!/update-center.json!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "b160504a54632738abaaca2e15dccb3b4f9f372a4ab6f5a777a551e756767978"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "151"
+        },
+        {
+          "name": "qnsqy-cbom:file.encoding",
+          "value": "UTF-8 with a byte order mark"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, program-code"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerLink",
+          "value": "by name only, a key identifier is missing; the signature was not checked"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "bc6a0beea6b46754d3c14331e210b6b384203ca5cfa5ab94dbdd792e442d4560"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "1422392647"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1390856647"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.4"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "0580caabdb1814e9901f7342e681e5e1a388f56a8eef01a31028a5c4b39bd4a7"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "8c8816ecd33477a287f00cd761931b355f15287882209a24f2e6047bfdc37901"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "cryptoFunctions": [
+            "keygen",
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/Util.java",
+            "line": 708,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/util/Protector.java",
+            "line": 101,
+            "symbol": "KeyGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/security/CryptoConfidentialKey.java",
+            "line": 46,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/slaves/EncryptedSlaveAgentJnlpFile.java",
+            "line": 97,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/bcrypt",
+      "name": "bcrypt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "bcrypt",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 343,
+            "symbol": "BCrypt.hashpw",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 518,
+            "symbol": "BCrypt.hashpw",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 533,
+            "symbol": "BCrypt.hashpw",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 538,
+            "symbol": "BCrypt.hashpw",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 562,
+            "symbol": "BCrypt.checkpw",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 568,
+            "symbol": "BCrypt.checkpw",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 574,
+            "symbol": "BCrypt.checkpw",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ffdh",
+      "name": "FFDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 165,
+            "symbol": "AlgorithmParameterGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 168,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 174,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 176,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 178,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 186,
+            "symbol": "KeyAgreement.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "keygen",
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/jenkins/security/HMACConfidentialKey.java",
+            "line": 118,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/security/HMACConfidentialKey.java",
+            "line": 134,
+            "symbol": "KeyGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/security/HMACConfidentialKey.java",
+            "line": 138,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/Util.java",
+            "line": 670,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/scheduler/Hash.java",
+            "line": 82,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/pbkdf2-sha-512",
+      "name": "PBKDF2-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "PBKDF2",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java",
+            "line": 1095,
+            "symbol": "new PBEKeySpec",
+            "additionalContext": "210000 iterations: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java",
+            "line": 1101,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 138,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/test/java/hudson/security/HudsonPrivateSecurityRealmTest.java",
+            "line": 151,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:protection.kdf.iterations",
+          "value": "210000"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/model/UsageStatistics.java",
+            "line": 136,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/model/UsageStatistics.java",
+            "line": 308,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/security/RSAConfidentialKey.java",
+            "line": 88,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "test/src/test/java/hudson/model/UsageStatisticsTest.java",
+            "line": 113,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/jenkins/security/RSAConfidentialKey.java",
+            "line": 81,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-1-sig",
+      "name": "RSA-PKCS1-1.5-SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/jenkins/util/JSONSignatureValidator.java",
+            "line": 121,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/test/java/jenkins/security/RSADigitalSignatureConfidentialKeyTest.java",
+            "line": 50,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-512-sig",
+      "name": "RSA-PKCS1-1.5-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.13"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/jenkins/util/JSONSignatureValidator.java",
+            "line": 100,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/model/UpdateCenter.java",
+            "line": 1324,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/model/UpdateCenter.java",
+            "line": 1873,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/util/JSONSignatureValidator.java",
+            "line": 120,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/Util.java",
+            "line": 703,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/Util.java",
+            "line": 2060,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/model/UpdateCenter.java",
+            "line": 1325,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/model/UpdateCenter.java",
+            "line": 1889,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/security/csrf/DefaultCrumbIssuer.java",
+            "line": 100,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/util/ConsistentHash.java",
+            "line": 323,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/security/apitoken/ApiTokenStore.java",
+            "line": 252,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/model/UpdateCenter.java",
+            "line": 1326,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/model/UpdateCenter.java",
+            "line": 1905,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/util/JSONSignatureValidator.java",
+            "line": 99,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha1prng",
+      "name": "SHA1PRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/jenkins/security/ConfidentialStore.java",
+            "line": 117,
+            "symbol": "SecureRandom.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/unknown-chosen-at-run-time",
+      "name": "Unknown (chosen at run time)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.0,
+                "value": "mentioned, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 200,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 204,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 249,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 262,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/cli/Connection.java",
+            "line": 265,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/model/UsageStatistics.java",
+            "line": 256,
+            "symbol": "KeyGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/util/Secret.java",
+            "line": 238,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/hudson/util/Secret.java",
+            "line": 239,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/main/java/jenkins/security/RSADigitalSignatureConfidentialKey.java",
+            "line": 53,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the call takes its algorithm from a variable, and the code does not say which one it is"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.apache.sshd-sshd-common-2.19.0",
+      "name": "Apache MINA SSHD 2.19.0 (Maven package org.apache.sshd:sshd-common)",
+      "version": "2.19.0",
+      "purl": "pkg:maven/org.apache.sshd/sshd-common@2.19.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cli/pom.xml",
+            "line": 44,
+            "symbol": "org.apache.sshd:sshd-common",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Apache MINA SSHD"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.apache.sshd:sshd-common"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.apache.sshd/sshd-common@2.19.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.apache.sshd-sshd-core-2.19.0",
+      "name": "Apache MINA SSHD 2.19.0 (Maven package org.apache.sshd:sshd-core)",
+      "version": "2.19.0",
+      "purl": "pkg:maven/org.apache.sshd/sshd-core@2.19.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cli/pom.xml",
+            "line": 50,
+            "symbol": "org.apache.sshd:sshd-core",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Apache MINA SSHD"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.apache.sshd:sshd-core"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.apache.sshd/sshd-core@2.19.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/maven-org.bouncycastle-bcprov-jdk18on-1.85.2",
+      "name": "Bouncy Castle for Java 1.85.2 (Maven package org.bouncycastle:bcprov-jdk18on)",
+      "version": "1.85.2",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.85.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "cli/pom.xml",
+            "line": 56,
+            "symbol": "org.bouncycastle:bcprov-jdk18on",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "Bouncy Castle for Java"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "org.bouncycastle:bcprov-jdk18on"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.85.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Maven"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/18a625c2ff95f8aa06851b240508ff48",
+      "name": "RSA-1024 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:18a625c2ff95f8aa06851b240508ff48820c1e06612e3c9d9c593615079c78a8",
+          "algorithmRef": "crypto/algorithm/rsa-1024",
+          "size": 1024,
+          "format": "SubjectPublicKeyInfo (DER)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "18a625c2ff95f8aa06851b240508ff48820c1e06612e3c9d9c593615079c78a8"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-1024"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/main/java/hudson/model/UsageStatistics.java!/embedded-hex-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "317"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/48e9f696d67ab598b5f0ab8efeef37b1",
+      "name": "RSA-512 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:48e9f696d67ab598b5f0ab8efeef37b19d7fd12974071ca248e64ffc8513c81f",
+          "algorithmRef": "crypto/algorithm/rsa-512",
+          "size": 512,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "48e9f696d67ab598b5f0ab8efeef37b19d7fd12974071ca248e64ffc8513c81f"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-512"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/hudson/model/hudson.tasks.Maven.MavenInstaller.json.html!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/src/test/resources/hudson/model/hudson.tools.JDKInstaller.json.html!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/src/test/resources/hudson/model/update-center.json.zip!/update-center.json!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "151"
+        },
+        {
+          "name": "qnsqy-cbom:file.encoding",
+          "value": "UTF-8 with a byte order mark"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/60b0ae069afb995d56a3bc564cebc678",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:60b0ae069afb995d56a3bc564cebc678be774ec890942aaf65271126b5041285",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "PKCS#1 (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "60b0ae069afb995d56a3bc564cebc678be774ec890942aaf65271126b5041285"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/hudson/cli/id_rsa.pub",
+            "line": 1,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:vgN5oTAk7Plp/d16lzJn+koNDjenZ4dlf6YdRO8hpZo"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/85ce4ff89bdd6f8dd23c9fa5605323be",
+      "name": "RSA-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:85ce4ff89bdd6f8dd23c9fa5605323be118913e4939cd6a4ecabd625db12e1c4",
+          "algorithmRef": "crypto/algorithm/rsa-4096",
+          "size": 4096,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "85ce4ff89bdd6f8dd23c9fa5605323be118913e4939cd6a4ecabd625db12e1c4"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-4096"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/resources/plugins/invalid-signature-update-center-core-cm.json!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "13"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/8aa49188ee34e161092193df9010c925",
+      "name": "RSA-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:8aa49188ee34e161092193df9010c925435bcda862388cdc03893e07d703182d",
+          "algorithmRef": "crypto/algorithm/rsa-4096",
+          "size": 4096,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "8aa49188ee34e161092193df9010c925435bcda862388cdc03893e07d703182d"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-4096"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/src/test/java/jenkins/install/SetupWizardTest.java",
+            "line": 424,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/8d4acd18d1aca0757263188562c6b34a",
+      "name": "RSA-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:8d4acd18d1aca0757263188562c6b34a992671b2219131c7b8ddf29c8274348d",
+          "algorithmRef": "crypto/algorithm/rsa-4096",
+          "size": 4096,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "8d4acd18d1aca0757263188562c6b34a992671b2219131c7b8ddf29c8274348d"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-4096"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "war/src/main/webapp/WEB-INF/update-center-rootCAs/jenkins-update-center-root-ca-2",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/8ebdf46ba27ce8ef70125bbb114f88d8",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:8ebdf46ba27ce8ef70125bbb114f88d891a7546004c91eba177b180427242457",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "8ebdf46ba27ce8ef70125bbb114f88d891a7546004c91eba177b180427242457"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "war/src/main/webapp/WEB-INF/update-center-rootCAs/jenkins-update-center-root-ca",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/algorithm/unknown-asn.1-structure-not-recognised",
+        "crypto/certificate/1b635c9679351fe3322372210bf31f88",
+        "crypto/certificate/2ed6fe80e57af16a2a2626e8a8235a6d",
+        "crypto/certificate/9b216a2ff434f542e80a6522c29a3dcd",
+        "crypto/certificate/b160504a54632738abaaca2e15dccb3b",
+        "crypto/code/aes",
+        "crypto/code/bcrypt",
+        "crypto/code/ffdh",
+        "crypto/code/hmac-sha-256",
+        "crypto/code/md5",
+        "crypto/code/pbkdf2-sha-512",
+        "crypto/code/rsa",
+        "crypto/code/rsa-2048",
+        "crypto/code/rsa-pkcs1-1.5-sha-1-sig",
+        "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/code/rsa-pkcs1-1.5-sha-512-sig",
+        "crypto/code/sha-1",
+        "crypto/code/sha-256",
+        "crypto/code/sha-512",
+        "crypto/code/sha1prng",
+        "crypto/code/unknown-chosen-at-run-time",
+        "crypto/library/maven-org.apache.sshd-sshd-common-2.19.0",
+        "crypto/library/maven-org.apache.sshd-sshd-core-2.19.0",
+        "crypto/library/maven-org.bouncycastle-bcprov-jdk18on-1.85.2",
+        "crypto/public-key/18a625c2ff95f8aa06851b240508ff48"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/1b635c9679351fe3322372210bf31f88",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+        "crypto/public-key/85ce4ff89bdd6f8dd23c9fa5605323be"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/2ed6fe80e57af16a2a2626e8a8235a6d",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+        "crypto/public-key/8d4acd18d1aca0757263188562c6b34a"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/9414cf7138d2b584f1d20362dfad4cc1",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-1-2048-sig",
+        "crypto/public-key/8ebdf46ba27ce8ef70125bbb114f88d8"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/9b216a2ff434f542e80a6522c29a3dcd",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-4096-sig",
+        "crypto/public-key/8aa49188ee34e161092193df9010c925"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/b160504a54632738abaaca2e15dccb3b",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-md5-sig",
+        "crypto/certificate/9414cf7138d2b584f1d20362dfad4cc1",
+        "crypto/public-key/48e9f696d67ab598b5f0ab8efeef37b1"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/18a625c2ff95f8aa06851b240508ff48",
+      "dependsOn": [
+        "crypto/algorithm/rsa-1024"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/48e9f696d67ab598b5f0ab8efeef37b1",
+      "dependsOn": [
+        "crypto/algorithm/rsa-512"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/60b0ae069afb995d56a3bc564cebc678",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/85ce4ff89bdd6f8dd23c9fa5605323be",
+      "dependsOn": [
+        "crypto/algorithm/rsa-4096"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/8aa49188ee34e161092193df9010c925",
+      "dependsOn": [
+        "crypto/algorithm/rsa-4096"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/8d4acd18d1aca0757263188562c6b34a",
+      "dependsOn": [
+        "crypto/algorithm/rsa-4096"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/8ebdf46ba27ce8ef70125bbb114f88d8",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    }
+  ]
+}

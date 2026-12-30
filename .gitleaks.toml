@@ -1,0 +1,11 @@
+# The secret scan that runs before each push. Everything of its own rules stays on.
+# A name in a public certificate, such as "O=authentik, OU=Self-signed", looks like an API key to one of them.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Names in public certificates"
+regexTarget = "line"
+regexes = ['''^\s*"(name|subjectName|issuerName)": "([^"]*, )?(C|ST|L|O|OU|CN)=[^"]*",?\s*$''']

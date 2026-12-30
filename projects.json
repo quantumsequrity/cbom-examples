@@ -6,6 +6,17 @@
   },
   "projects": [
     {
+      "key": "apisix",
+      "name": "Apache APISIX",
+      "repo": "apache/apisix",
+      "find": "release",
+      "tag": "{version}",
+      "ignore": [
+        "apisix/cli/config.lua"
+      ],
+      "tests": "{usual}|^(t|ci|benchmark)/"
+    },
+    {
       "key": "argo-cd",
       "name": "Argo CD",
       "repo": "argoproj/argo-cd",
@@ -18,6 +29,31 @@
       "repo": "artifact-keeper/artifact-keeper",
       "find": "release",
       "tag": "v{version}"
+    },
+    {
+      "key": "authelia",
+      "name": "Authelia",
+      "repo": "authelia/authelia",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^internal/suites/|test_resources"
+    },
+    {
+      "key": "authentik",
+      "name": "authentik",
+      "about": "identity provider",
+      "repo": "goauthentik/authentik",
+      "find": "release",
+      "tag": "version/{version}",
+      "tests": "{usual}|^website/|^blueprints/schema\\.json|^schema\\.yml|\\.spec\\."
+    },
+    {
+      "key": "caddy",
+      "name": "Caddy",
+      "repo": "caddyserver/caddy",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^caddytest/"
     },
     {
       "key": "ccf",
@@ -38,6 +74,34 @@
       "tests": "(^|/)(test|tests|testdata)/|^(\\.github|tools|developer)/|/simulator/|/debug/"
     },
     {
+      "key": "containerd",
+      "name": "containerd",
+      "repo": "containerd/containerd",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "vendor"
+      ]
+    },
+    {
+      "key": "coredns",
+      "name": "CoreDNS",
+      "repo": "coredns/coredns",
+      "find": "release",
+      "tag": "v{version}",
+      "version": "\\d+\\.\\d+\\.\\d+"
+    },
+    {
+      "key": "envoy",
+      "name": "Envoy",
+      "repo": "envoyproxy/envoy",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "mobile/library/common/config/certificates.inc"
+      ]
+    },
+    {
       "key": "etcd",
       "name": "etcd",
       "repo": "etcd-io/etcd",
@@ -52,6 +116,21 @@
       "tag": "v{version}"
     },
     {
+      "key": "grafana",
+      "name": "Grafana",
+      "repo": "grafana/grafana",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^devenv/|testutil|\\.spec\\."
+    },
+    {
+      "key": "haproxy",
+      "name": "HAProxy",
+      "repo": "haproxy/haproxy",
+      "find": "tag",
+      "tag": "v{version}"
+    },
+    {
       "key": "harbor",
       "name": "Harbor",
       "repo": "goharbor/harbor",
@@ -59,11 +138,46 @@
       "tag": "v{version}"
     },
     {
+      "key": "headscale",
+      "name": "Headscale",
+      "repo": "juanfont/headscale",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^integration/"
+    },
+    {
+      "key": "helm",
+      "name": "Helm",
+      "repo": "helm/helm",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^KEYS$|repotest"
+    },
+    {
       "key": "hestiacp",
       "name": "HestiaCP",
       "repo": "hestiacp/hestiacp",
       "find": "release",
       "tag": "{version}"
+    },
+    {
+      "key": "home-assistant",
+      "name": "Home Assistant Core",
+      "repo": "home-assistant/core",
+      "find": "release",
+      "tag": "{version}",
+      "ignore": [
+        "tests"
+      ]
+    },
+    {
+      "key": "immich",
+      "name": "Immich",
+      "about": "photo server",
+      "repo": "immich-app/immich",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|\\.spec\\."
     },
     {
       "key": "ipfs-cluster",
@@ -80,6 +194,64 @@
       ]
     },
     {
+      "key": "jellyfin",
+      "name": "Jellyfin",
+      "repo": "jellyfin/jellyfin",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "jenkins",
+      "name": "Jenkins",
+      "repo": "jenkinsci/jenkins",
+      "find": "release",
+      "tag": "jenkins-{version}",
+      "version": "\\d+\\.\\d+\\.\\d+"
+    },
+    {
+      "key": "keycloak",
+      "name": "Keycloak",
+      "repo": "keycloak/keycloak",
+      "find": "release",
+      "tag": "{version}",
+      "ignore": [
+        "test",
+        "tests",
+        "testsuite"
+      ]
+    },
+    {
+      "key": "kong",
+      "name": "Kong Gateway",
+      "repo": "Kong/kong",
+      "find": "release",
+      "tag": "{version}",
+      "tests": "{usual}|^(spec|t)/|^(UPGRADE|CHANGELOG)"
+    },
+    {
+      "key": "kubernetes",
+      "name": "Kubernetes",
+      "repo": "kubernetes/kubernetes",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "vendor"
+      ],
+      "tests": "{usual}|testcerts"
+    },
+    {
+      "key": "litellm",
+      "name": "LiteLLM",
+      "about": "LLM gateway",
+      "repo": "BerriAI/litellm",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "litellm/rust/crates/python-bridge/src/http.rs",
+        "surface_tests.rs"
+      ]
+    },
+    {
       "key": "mail-archiver",
       "name": "Mail-Archiver",
       "repo": "s1t5/mail-archiver",
@@ -92,6 +264,71 @@
           "image": "docker.io/s1t5/mailarchiver:{version}"
         }
       ]
+    },
+    {
+      "key": "mariadb",
+      "name": "MariaDB Server",
+      "repo": "MariaDB/server",
+      "find": "release",
+      "tag": "mariadb-{version}",
+      "version": "\\d+\\.\\d+\\.([2-9]|\\d\\d+)",
+      "ignore": [
+        "sql/sql_lex.h",
+        "client/mysqltest.cc"
+      ],
+      "tests": "{usual}|-t\\.c"
+    },
+    {
+      "key": "mattermost",
+      "name": "Mattermost",
+      "repo": "mattermost/mattermost",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^server/build/docker/|^server/docker-compose|\\.github/|\\.spec\\."
+    },
+    {
+      "key": "mosquitto",
+      "name": "Eclipse Mosquitto",
+      "repo": "eclipse-mosquitto/mosquitto",
+      "find": "tag",
+      "tag": "v{version}",
+      "tests": "{usual}|^(fuzzing|www)/"
+    },
+    {
+      "key": "nats-server",
+      "name": "NATS Server",
+      "repo": "nats-io/nats-server",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "test"
+      ],
+      "tests": "{usual}|^server/configs/"
+    },
+    {
+      "key": "netbird",
+      "name": "NetBird",
+      "repo": "netbirdio/netbird",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "nextcloud",
+      "name": "Nextcloud Server",
+      "repo": "nextcloud/server",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "resources/config/ca-bundle.crt"
+      ]
+    },
+    {
+      "key": "nginx",
+      "name": "nginx",
+      "repo": "nginx/nginx",
+      "find": "release",
+      "tag": "release-{version}",
+      "version": "\\d+\\.\\d*[02468]\\.\\d+"
     },
     {
       "key": "opencost",
@@ -134,6 +371,27 @@
       ]
     },
     {
+      "key": "postgresql",
+      "name": "PostgreSQL",
+      "repo": "postgres/postgres",
+      "find": "tag",
+      "tag": "REL_{version}",
+      "version": "[0-9]+_[0-9]+",
+      "ignore": [
+        "test",
+        "sql",
+        "expected"
+      ]
+    },
+    {
+      "key": "prometheus",
+      "name": "Prometheus",
+      "repo": "prometheus/prometheus",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|testutil"
+    },
+    {
       "key": "rabbitmq",
       "name": "RabbitMQ",
       "repo": "rabbitmq/rabbitmq-server",
@@ -163,6 +421,32 @@
       ]
     },
     {
+      "key": "redis",
+      "name": "Redis",
+      "repo": "redis/redis",
+      "find": "release",
+      "tag": "{version}",
+      "ignore": [
+        "TLS.md"
+      ]
+    },
+    {
+      "key": "rustdesk",
+      "name": "RustDesk",
+      "repo": "rustdesk/rustdesk",
+      "find": "release",
+      "tag": "{version}"
+    },
+    {
+      "key": "synapse",
+      "name": "Synapse",
+      "about": "Matrix server",
+      "repo": "element-hq/synapse",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^(demo|complement|docker/complement)/"
+    },
+    {
       "key": "thunderid",
       "name": "ThunderID",
       "repo": "thunder-id/thunderid",
@@ -179,12 +463,55 @@
       "tag": "{version}"
     },
     {
+      "key": "tomcat",
+      "name": "Apache Tomcat",
+      "repo": "apache/tomcat",
+      "find": "tag",
+      "tag": "{version}",
+      "tests": "{usual}|^KEYS$|^webapps/docs/"
+    },
+    {
+      "key": "traefik",
+      "name": "Traefik",
+      "repo": "traefik/traefik",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^integration/|\\.spec\\."
+    },
+    {
+      "key": "valkey",
+      "name": "Valkey",
+      "repo": "valkey-io/valkey",
+      "find": "release",
+      "tag": "{version}",
+      "ignore": [
+        "tests",
+        "src/unit"
+      ]
+    },
+    {
       "key": "vaultwarden",
       "name": "Vaultwarden",
       "repo": "dani-garcia/vaultwarden",
       "find": "release",
       "tag": "{version}",
       "tests": "{usual}|^playwright/"
+    },
+    {
+      "key": "vllm",
+      "name": "vLLM",
+      "about": "LLM inference server",
+      "repo": "vllm-project/vllm",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^\\.buildkite/"
+    },
+    {
+      "key": "zulip",
+      "name": "Zulip",
+      "repo": "zulip/zulip",
+      "find": "release",
+      "tag": "{version}"
     }
   ]
 }

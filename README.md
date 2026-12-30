@@ -4,23 +4,59 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 
 | Project | Version | CycloneDX file | Older lists |
 |---|---|---|---|
+| [Apache APISIX](apisix/3.21.0) | 3.21.0 | [apisix.cbom.json](apisix/3.21.0/apisix.cbom.json) |  |
 | [Apache CloudStack](cloudstack/main-2358f5f) | main, 29 December 2026 | [cloudstack.cbom.json](cloudstack/main-2358f5f/cloudstack.cbom.json) | [4.23.0.0](cloudstack/4.23.0.0) |
+| [Apache Tomcat](tomcat/11.0.30) | 11.0.30 | [tomcat.cbom.json](tomcat/11.0.30/tomcat.cbom.json) |  |
 | [Argo CD](argo-cd/3.6.7) | 3.6.7 | [argo-cd.cbom.json](argo-cd/3.6.7/argo-cd.cbom.json) |  |
 | [Artifact Keeper](artifact-keeper/1.13.5) | 1.13.5 | [artifact-keeper.cbom.json](artifact-keeper/1.13.5/artifact-keeper.cbom.json) |  |
+| [Authelia](authelia/4.39.28) | 4.39.28 | [authelia.cbom.json](authelia/4.39.28/authelia.cbom.json) |  |
+| [authentik](authentik/2026.11.1) | 2026.11.1 | [authentik.cbom.json](authentik/2026.11.1/authentik.cbom.json) |  |
+| [Caddy](caddy/2.11.9) | 2.11.9 | [caddy.cbom.json](caddy/2.11.9/caddy.cbom.json) |  |
 | [CCF](ccf/7.0.34) | 7.0.34 | [ccf.cbom.json](ccf/7.0.34/ccf.cbom.json) | [7.0.13](ccf/7.0.13) |
+| [containerd](containerd/2.4.4) | 2.4.4 | [containerd.cbom.json](containerd/2.4.4/containerd.cbom.json) |  |
+| [CoreDNS](coredns/1.15.0) | 1.15.0 | [coredns.cbom.json](coredns/1.15.0/coredns.cbom.json) |  |
+| [Eclipse Mosquitto](mosquitto/2.1.4) | 2.1.4 | [mosquitto.cbom.json](mosquitto/2.1.4/mosquitto.cbom.json) |  |
+| [Envoy](envoy/1.40.2) | 1.40.2 | [envoy.cbom.json](envoy/1.40.2/envoy.cbom.json) |  |
 | [etcd](etcd/3.7.5) | 3.7.5 | [etcd.cbom.json](etcd/3.7.5/etcd.cbom.json) |  |
 | [Gitea](gitea/29.0.0) | 29.0.0 | [gitea.cbom.json](gitea/29.0.0/gitea.cbom.json) |  |
+| [Grafana](grafana/13.4.1) | 13.4.1 | [grafana.cbom.json](grafana/13.4.1/grafana.cbom.json) |  |
+| [HAProxy](haproxy/3.5.0) | 3.5.0 | [haproxy.cbom.json](haproxy/3.5.0/haproxy.cbom.json) |  |
 | [Harbor](harbor/2.16.0) | 2.16.0 | [harbor.cbom.json](harbor/2.16.0/harbor.cbom.json) |  |
+| [Headscale](headscale/0.29.9) | 0.29.9 | [headscale.cbom.json](headscale/0.29.9/headscale.cbom.json) |  |
+| [Helm](helm/4.3.3) | 4.3.3 | [helm.cbom.json](helm/4.3.3/helm.cbom.json) |  |
 | [HestiaCP](hestiacp/1.10.11) | 1.10.11 | [hestiacp.cbom.json](hestiacp/1.10.11/hestiacp.cbom.json) |  |
+| [Home Assistant Core](home-assistant/2026.12.4) | 2026.12.4 | [home-assistant.cbom.json](home-assistant/2026.12.4/home-assistant.cbom.json) |  |
+| [Immich](immich/4.0.1) | 4.0.1 | [immich.cbom.json](immich/4.0.1/immich.cbom.json) |  |
 | [IPFS Cluster](ipfs-cluster/1.1.6) | 1.1.6 | [ipfs-cluster.cbom.json](ipfs-cluster/1.1.6/ipfs-cluster.cbom.json) |  |
+| [Jellyfin](jellyfin/12.4) | 12.4 | [jellyfin.cbom.json](jellyfin/12.4/jellyfin.cbom.json) |  |
+| [Jenkins](jenkins/2.580.3) | 2.580.3 | [jenkins.cbom.json](jenkins/2.580.3/jenkins.cbom.json) |  |
+| [Keycloak](keycloak/26.8.4) | 26.8.4 | [keycloak.cbom.json](keycloak/26.8.4/keycloak.cbom.json) |  |
+| [Kong Gateway](kong/3.9.5) | 3.9.5 | [kong.cbom.json](kong/3.9.5/kong.cbom.json) |  |
+| [Kubernetes](kubernetes/1.38.0) | 1.38.0 | [kubernetes.cbom.json](kubernetes/1.38.0/kubernetes.cbom.json) |  |
+| [LiteLLM](litellm/1.116.0) | 1.116.0 | [litellm.cbom.json](litellm/1.116.0/litellm.cbom.json) |  |
 | [Mail-Archiver](mail-archiver/2612.1) | 2612.1 | [mail-archiver.cbom.json](mail-archiver/2612.1/mail-archiver.cbom.json) |  |
+| [MariaDB Server](mariadb/13.1.2) | 13.1.2 | [mariadb.cbom.json](mariadb/13.1.2/mariadb.cbom.json) |  |
+| [Mattermost](mattermost/12.2.1) | 12.2.1 | [mattermost.cbom.json](mattermost/12.2.1/mattermost.cbom.json) |  |
+| [NATS Server](nats-server/2.15.4) | 2.15.4 | [nats-server.cbom.json](nats-server/2.15.4/nats-server.cbom.json) |  |
+| [NetBird](netbird/0.86.1) | 0.86.1 | [netbird.cbom.json](netbird/0.86.1/netbird.cbom.json) |  |
+| [Nextcloud Server](nextcloud/35.0.4) | 35.0.4 | [nextcloud.cbom.json](nextcloud/35.0.4/nextcloud.cbom.json) |  |
+| [nginx](nginx/1.30.9) | 1.30.9 | [nginx.cbom.json](nginx/1.30.9/nginx.cbom.json) |  |
 | [OpenCost](opencost/1.122.0) | 1.122.0 | [opencost.cbom.json](opencost/1.122.0/opencost.cbom.json)<br>[opencost-ui.cbom.json](opencost/1.122.0/opencost-ui.cbom.json)<br>[opencost-parquet-exporter.cbom.json](opencost/1.122.0/opencost-parquet-exporter.cbom.json) |  |
 | [OpenLIT](openlit/2.3.0) | 2.3.0 | [openlit.cbom.json](openlit/2.3.0/openlit.cbom.json) |  |
+| [PostgreSQL](postgresql/19.0) | 19.0 | [postgresql.cbom.json](postgresql/19.0/postgresql.cbom.json) |  |
+| [Prometheus](prometheus/3.17.0) | 3.17.0 | [prometheus.cbom.json](prometheus/3.17.0/prometheus.cbom.json) |  |
 | [RabbitMQ](rabbitmq/4.4.2) | 4.4.2 | [rabbitmq.cbom.json](rabbitmq/4.4.2/rabbitmq.cbom.json) |  |
 | [RabbitMQ, container image](rabbitmq-image/4.4.2) | 4.4.2 | [rabbitmq-image.cbom.json](rabbitmq-image/4.4.2/rabbitmq-image.cbom.json) |  |
+| [Redis](redis/8.12.2) | 8.12.2 | [redis.cbom.json](redis/8.12.2/redis.cbom.json) |  |
+| [RustDesk](rustdesk/1.5.5) | 1.5.5 | [rustdesk.cbom.json](rustdesk/1.5.5/rustdesk.cbom.json) |  |
+| [Synapse](synapse/1.167.1) | 1.167.1 | [synapse.cbom.json](synapse/1.167.1/synapse.cbom.json) |  |
 | [ThunderID](thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](thunderid/main-18e4f2d/thunderid.cbom.json) | [1.1.2](thunderid/1.1.2) |
 | [TinyPilot](tinypilot/2.5.0) | 2.5.0 | [tinypilot.cbom.json](tinypilot/2.5.0/tinypilot.cbom.json) |  |
+| [Traefik](traefik/3.8.3) | 3.8.3 | [traefik.cbom.json](traefik/3.8.3/traefik.cbom.json) |  |
+| [Valkey](valkey/9.2.2) | 9.2.2 | [valkey.cbom.json](valkey/9.2.2/valkey.cbom.json) |  |
 | [Vaultwarden](vaultwarden/1.38.0) | 1.38.0 | [vaultwarden.cbom.json](vaultwarden/1.38.0/vaultwarden.cbom.json) |  |
+| [vLLM](vllm/0.36.0) | 0.36.0 | [vllm.cbom.json](vllm/0.36.0/vllm.cbom.json) |  |
+| [Zulip](zulip/13.5) | 13.5 | [zulip.cbom.json](zulip/13.5/zulip.cbom.json) |  |
 
 ## Make one for your project
 
