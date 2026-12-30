@@ -4,11 +4,12 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 
 | Project | Version | CycloneDX file |
 |---|---|---|
-| [Harbor](harbor/2.16.0) | 2.16.0 | [harbor.cbom.json](harbor/2.16.0/harbor.cbom.json) |
-| [Artifact Keeper](artifact-keeper/1.13.5) | 1.13.5 | [artifact-keeper.cbom.json](artifact-keeper/1.13.5/artifact-keeper.cbom.json) |
-| [ThunderID](thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](thunderid/main-18e4f2d/thunderid.cbom.json) |
 | [Apache CloudStack](cloudstack/main-2358f5f) | main, 29 December 2026 | [cloudstack.cbom.json](cloudstack/main-2358f5f/cloudstack.cbom.json) |
+| [Artifact Keeper](artifact-keeper/1.13.5) | 1.13.5 | [artifact-keeper.cbom.json](artifact-keeper/1.13.5/artifact-keeper.cbom.json) |
 | [CCF](ccf/7.0.13) | 7.0.13 | [ccf.cbom.json](ccf/7.0.13/ccf.cbom.json) |
+| [Harbor](harbor/2.16.0) | 2.16.0 | [harbor.cbom.json](harbor/2.16.0/harbor.cbom.json) |
+| [OpenCost](opencost/1.122.0) | 1.122.0 | [opencost.cbom.json](opencost/1.122.0/opencost.cbom.json)<br>[opencost-ui.cbom.json](opencost/1.122.0/opencost-ui.cbom.json)<br>[opencost-parquet-exporter.cbom.json](opencost/1.122.0/opencost-parquet-exporter.cbom.json) |
+| [ThunderID](thunderid/main-18e4f2d) | main, 24 December 2026 | [thunderid.cbom.json](thunderid/main-18e4f2d/thunderid.cbom.json) |
 
 ## Make one for your project
 
