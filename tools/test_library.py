@@ -233,6 +233,14 @@ class Private(unittest.TestCase):
             with self.assertRaises((L.Stop, ValueError, TypeError), msg=change): L.look_facts(RIGHT, {**facts_of(RIGHT, '1.0'), **change}, '1.0')
         with self.assertRaises(L.Stop): L.look_facts(RIGHT, facts_of(RIGHT, '1.0'), '1.1')
 
+    def test_a_folder_of_ours_is_no_project(self):
+        with tempfile.TemporaryDirectory() as t, changed(ROOT=pathlib.Path(t)):
+            for key, right in (('right', True), ('tools', False), ('gitlab', False), ('../x', False)):
+                (L.ROOT / 'projects.json').write_text(json.dumps({'tool': TOOL, 'projects': [{**RIGHT, 'key': key}]}), encoding='utf-8')
+                if right: L.load()
+                else:
+                    with self.assertRaises(L.Stop, msg=key): L.load()
+
     def test_a_link_instead_of_a_file_is_not_read(self):
         with tempfile.TemporaryDirectory() as t:
             f = pathlib.Path(t) / 'list'; f.symlink_to('/etc/hostname')
@@ -355,6 +363,100 @@ class Changes(unittest.TestCase):
         new = document(RIGHT, '2.0', *(library('1.10', layer('b') + at) for at in ('bin/a', 'bin/b', 'site-packages/libx-1.10.info/M')), library('7.1', layer('b') + 'same'), library('3.0', layer('b') + 'more'))
         text = L.image_changes(RIGHT, *((None, {'version': v}, {'right': d}) for v, d in (('1.0', old), ('2.0', new))), None)
         self.assertEqual(self.rows(text), ['| Library | File | Before | Now |', '| libx | `bin/a`<br>`bin/b`<br>`site-packages/libx-1.10.info/M` | 1.9 | 1.10 |', '| libx | `more` | not there | 3.0 |'])
+
+
+class Index(unittest.TestCase):
+    """The page on which a reader finds an algorithm or a library."""
+    IMAGE = {**RIGHT, 'key': 'right-image', 'images': [{'key': 'right-image', 'name': 'Right', 'image': 'example.com/right/right:{version}'}]}
+
+    def algorithm(self, name, where='a.go', primitive='unknown', said=None, quantum='vulnerable', **more):
+        made = entry(name + where, name, where, properties=[{'name': 'qnsqy-cbom:quantum', 'value': quantum}])
+        made['cryptoProperties']['algorithmProperties'] = {'primitive': primitive, **more}
+        if said: made['evidence']['occurrences'][0]['additionalContext'] = said
+        return made
+
+    def library(self, name, version=None, where='a.lock', said=None, purl=None):
+        return {'type': 'library', 'bom-ref': name + where, 'name': name, **({'version': version} if version else {}), **({'purl': purl} if purl else {}),
+                'evidence': {'occurrences': [{'location': where, **({'additionalContext': said} if said else {})}]}}
+
+    def made(self, *given):
+        """The index of a library that holds these lists: (project, version, entries)."""
+        with tempfile.TemporaryDirectory() as t, changed(lists=lambda key, real=L.lists: real(key, pathlib.Path(t))):
+            for p, version, entries in given:
+                facts = facts_of(p, version)
+                if 'images' in p:
+                    facts = {k: v for k, v in facts.items() if k not in ('commit', 'date')}
+                    facts['images'] = [{'key': p['key'], 'name': 'Right', 'version': version, 'image': 'example.com/right/right:' + version, 'sha256': 'a' * 64, 'date': '2026-12-29'}]
+                store(pathlib.Path(t), p, version, document(p, version, *entries), facts)
+            return L.index({'tool': TOOL, 'projects': list({p['key']: p for p, _, _ in given}.values())})
+
+    def rows(self, text, title):
+        part = text.split(f'\n## {title}\n')[1].split('\n## ')[0] if f'\n## {title}\n' in text else ''
+        return [r for r in part.split('\n') if r.startswith('| ')][1:]
+
+    def test_a_name_is_split_and_nothing_of_it_is_lost(self):
+        for name, facts, rows in (
+                ('AES-256-GCM', {'primitive': 'ae', 'mode': 'gcm'}, [('AES-256', 'GCM')]), ('AES-CBC', {'primitive': 'block-cipher', 'mode': 'cbc'}, [('AES', 'CBC')]), ('AES-256', {'primitive': 'block-cipher'}, [('AES-256', '')]),
+                ('AES-128-CBC-HMAC-SHA-256', {'primitive': 'ae', 'mode': 'cbc'}, [('AES-128', 'CBC-HMAC-SHA-256')]), ('3DES-168-CBC', {'primitive': 'block-cipher', 'mode': 'cbc'}, [('3DES', '168-CBC')]),
+                ('ChaCha20-Poly1305', {'primitive': 'ae'}, [('ChaCha20-Poly1305', '')]), ('RSA-PKCS1-1.5-SHA-256-2048', {'primitive': 'signature', 'parameterSetIdentifier': '2048'}, [('RSA-PKCS1-1.5', 'SHA-256-2048'), ('RSA-2048', '')]),
+                ('RSA-PSS-SHA-384', {'primitive': 'signature'}, [('RSA-PSS', 'SHA-384')]), ('RSA-4096', {'primitive': 'unknown', 'parameterSetIdentifier': '4096'}, [('RSA-4096', '')]), ('RSA', {}, [('RSA', '')]),
+                ('ECDSA-P-256-SHA-256', {'primitive': 'signature'}, [('ECDSA-P-256', 'SHA-256')]), ('ECDSA-SHA-384', {'primitive': 'signature'}, [('ECDSA', 'SHA-384')]), ('ECDSA-P-384', {'primitive': 'signature'}, [('ECDSA-P-384', '')]),
+                ('ECDHE-P-256', {'primitive': 'key-agree'}, [('ECDHE', 'P-256')]), ('EC-secp256k1', {'primitive': 'unknown'}, [('EC', 'secp256k1')]), ('x25519', {'primitive': 'key-agree'}, [('x25519', '')]), ('HMAC-SHA-1', {'primitive': 'mac'}, [('HMAC', 'SHA-1')]),
+                ('PBKDF2-SHA3-512', {'primitive': 'kdf'}, [('PBKDF2', 'SHA3-512')]), ('SHA-512/256', {'primitive': 'hash'}, [('SHA-512/256', '')]), ('SHA3-256', {'primitive': 'hash'}, [('SHA3-256', '')]), ('BLAKE2b-256', {'primitive': 'hash'}, [('BLAKE2b-256', '')])):
+            got = L.rows_of(self.algorithm(name, **facts))
+            self.assertEqual(got, rows, name); self.assertEqual('-'.join(filter(None, got[0])), name)
+        for name in ('ML-KEM-768', 'ML-DSA-44', 'X25519MLKEM768', 'ssh-mldsa44-ed25519'): self.assertEqual(L.rows_of(self.algorithm(name, quantum='hybrid', primitive='key-agree')), [(name, '')])
+
+    def test_source_and_image_are_kept_apart(self):
+        layer, late = 'right-image.tar!/' + 'a' * 64 + '.tar!/', 'is built in, replaced by layer 3 of image 1'
+        text = self.made((RIGHT, '1.0', [self.algorithm('AES-256-GCM', primitive='ae'), self.algorithm('AES-256-CBC', primitive='block-cipher'), self.algorithm('ML-KEM-768', quantum='post-quantum'), self.algorithm('DES', 'tests/a.go'), self.library('liba 2.1 (npm)', '2.1', purl='pkg:npm/liba@2.1')]),
+                         (self.IMAGE, '1.0', [self.library('OpenSSL 3.5.10-r0 (apk package)', '3.5.10-r0', layer + 'lib/apk', 'is there'), self.library('OpenSSL 3.5.10', '3.5.10', layer + 'usr/lib/libssl.so.3', 'is built in'), self.library('libssl.so.3 (OpenSSL)', '3', layer + 'usr/lib/libssl.so.3', 'is there'),
+                                              self.library('GnuTLS 3.8', '3.8', layer + 'bin/x', 'is linked with it'), self.library('liby.so.2 (not known to this tool)', '2', layer + 'usr/lib/liby.so.2', 'is there'), self.algorithm('ARIA-128-CBC', layer + 'usr/lib/libssl.so.3', 'block-cipher'),
+                                              self.algorithm('X25519MLKEM768', layer + 'usr/lib/libssl.so.3', quantum='hybrid'), self.algorithm('MD5', layer + 'usr/lib/libssl.so.3', 'hash', late)]))
+        self.assertEqual(self.rows(text, 'Post-quantum algorithms'), ['| ML-KEM-768 | [Right][right] |'])
+        self.assertEqual(self.rows(text, 'Other algorithms'), ['| AES-256 | [Right][right] (CBC, GCM) |'])
+        self.assertEqual(self.rows(text, 'Libraries in one or two projects'), ['| [Right][right] | liba (npm) 2.1 |'])
+        self.assertEqual(self.rows(text, 'In packages and images'), ['| [Right][right-image] | liby.so.2 2; OpenSSL 3.5.10-r0 | X25519MLKEM768, ARIA |'])
+        self.assertTrue(text.endswith('\n[right]: right/1.0\n[right-image]: right-image/1.0\n'))
+
+    def test_only_the_newest_list_counts_and_a_broken_one_stops_nothing(self):
+        text = self.made((RIGHT, '1.9', [self.algorithm('DES')]), (RIGHT, '1.10', [self.algorithm('SHA-256')]), (WRONG, '1.0', [self.algorithm('MD5'), entry('k', 'RSA-2048 private key', kind='related-crypto-material')]))
+        self.assertEqual(self.rows(text, 'Other algorithms'), ['| SHA-256 | [Right][right] |'])
+        self.assertTrue(text.endswith('\n[right]: right/1.10\n'))
+
+    def test_a_long_row_opens_with_a_click_and_loses_no_project(self):
+        many = [{**RIGHT, 'key': f'p{n}', 'name': f'P{n}'} for n in range(10, 35)]
+        text = self.made(*((p, '1.0', [self.algorithm('SHA-256'), self.library(f'libx v1.{n}', f'v1.{n}')]) for n, p in enumerate(many)))
+        row, = self.rows(text, 'Other algorithms')
+        self.assertEqual(re.findall(r'\[P\d+\]\[(p\d+)\]', row), [p['key'] for p in many])
+        self.assertIn('[P19][p19] <details><summary>and 15 more</summary>[P20][p20], ', row); self.assertTrue(row.endswith('[P34][p34]</details> |'))
+        self.assertIn('| libx | [P10][p10] (v1.0), [P11][p11] (v1.1), ', text)
+        self.assertEqual(L.folded([str(n) for n in range(12)]), ', '.join(map(str, range(12))))
+
+    def test_the_version_of_a_library(self):
+        cargo, pypi = 'pkg:cargo/x', 'pkg:pypi/x'
+        text = self.made((RIGHT, '1.0', [self.library('ring 0.18 (crates.io, asked for)', purl=cargo), self.library('ring 0.17.14 (crates.io)', '0.17.14', purl=cargo), self.library('ring 0.16.20 (crates.io)', '0.16.20', purl=cargo), self.library('ring >= 1 (PyPI, asked for)', purl=pypi),
+                                         self.library('passlib (PyPI, version not settled)', purl=pypi), self.library('github.com/a/b (Go module, another one stands in for it, version not settled)'), self.library('X for Java 2.1 (Maven package org.x:a)', '2.1', purl='pkg:maven/org.x/a')]))
+        self.assertEqual(self.rows(text, 'Libraries in one or two projects'), ['| [Right][right] | github.com/a/b; passlib (PyPI); ring (crates.io) 0.16.20, 0.17.14; ring (PyPI) &#62;= 1; X for Java 2.1 |'])
+
+    def test_hostile_names_stay_inside_their_cell(self):
+        plain, layer = None, 'right-image.tar!/' + 'a' * 64 + '.tar!/'
+        for name in ['x', *HOSTILE, '[Right][right]', 'x</details>', '</summary>x']:
+            alone = [self.library(f'{name} 2', '2', layer + 'a'), self.library(f'lib2 {name}', name, layer + 'a'), self.algorithm(name, layer + 'a')]
+            given = [self.algorithm(name), self.algorithm('RSA-PSS-' + name), self.algorithm(name + '-SHA-256'), self.library(f'{name} 1 (npm)', '1', purl='pkg:npm/x'), self.library(f'lib {name}', name, 'b.lock'), self.library(f'y v{name} (Go module, asked for)', where='c.lock')]
+            text = self.made(*(({**RIGHT, 'key': f'p{n}', 'name': f'P{n}'}, '1.0', given) for n in range(14)), (self.IMAGE, '1.0', alone), (RIGHT, '1.0', [self.library(f'{name} 3', '3'), self.library(f'lib3 {name}', name)]))
+            rows = [r for r in text.split('\n') if r.startswith('|')]
+            shape = ([len(re.findall(r'(?<!\\)\|', r)) for r in rows], text.count('\n'), len(re.findall(r'\[P\d+\]\[p\d+\]', text)), text.count('<details>'), text.count('</details>'))
+            if plain is None: plain = shape
+            self.assertEqual(shape, plain, name)
+            outside = re.sub(r'(?<=\| )\[Right\]\[right(-image)?\]|\[P\d+\]\[p\d+\]|</?details>|<summary>and \d+ more</summary>', '', '\n'.join(rows))
+            self.assertNotRegex(outside, r'[\[\]<>`\\$*~]|://|www\.|\u202e', name)
+
+    def test_every_name_leads_to_a_page(self):
+        text = (HERE.parent / 'INDEX.md').read_text(encoding='utf-8')
+        leads = dict(re.findall(r'^\[([\w-]+)\]: (.+)$', text, re.M))
+        self.assertEqual(set(re.findall(r'\]\[([\w-]+)\]', text)), set(leads))
+        for at in leads.values(): self.assertTrue((HERE.parent / at / 'README.md').is_file(), at)
 
 
 if __name__ == '__main__': unittest.main()

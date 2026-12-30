@@ -2,6 +2,8 @@
 
 Lists of the cryptography inside open-source projects: algorithms, certificates, public keys, TLS settings and libraries, each with its place in the code. Such a list is called a Cryptography Bill of Materials (CBOM).
 
+Find an algorithm or a library: [INDEX.md](INDEX.md).
+
 | Project | Version | CycloneDX file | Older lists |
 |---|---|---|---|
 | [Apache APISIX](apisix/3.21.0) | 3.21.0 | [apisix.cbom.json](apisix/3.21.0/apisix.cbom.json) |  |
@@ -88,7 +90,7 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 npx qnsqy-cbom scan . --output cbom.json
 ```
 
-[qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows. Such a list also goes into OWASP Dependency-Track 5: [how](DEPENDENCY-TRACK.md).
+[qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows. Such a list also goes into OWASP Dependency-Track 5: [how](DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](GITLAB.md).
 
 ## About these files
 

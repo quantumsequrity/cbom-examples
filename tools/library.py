@@ -5,7 +5,7 @@
   python3 -I tools/library.py one harbor     one project from start to end: find the newest version, fetch it, scan it,
                                              leave out what does not belong in a public list, check it, write its page
   python3 -I tools/library.py take FOLDER    take in the lists that "one --out FOLDER" has made, each one checked again
-  python3 -I tools/library.py pages          write every page and the front page again
+  python3 -I tools/library.py pages          write every page, the front page and INDEX.md again
   python3 -I tools/library.py check          check every list in the library
 
 The projects stand in projects.json, and tools/README.md explains its fields. Needs Python 3.12 or newer and git.
@@ -61,7 +61,7 @@ def load():
     fit(WORD, table['tool']['version'], 'the version of the program')
     fit(SHA256, table['tool']['archive'], 'the SHA-256 of the archive')
     fit(SHA256, table['tool']['program'], 'the SHA-256 of the program')
-    seen = {'tools'}
+    seen = {'tools', 'gitlab'}
     for p in table['projects']:
         key = fit(KEY, p.get('key'), 'a key')
         if key in seen: raise Stop(f'{key}: this key stands in the table twice, or is the name of a folder of ours')
@@ -861,6 +861,8 @@ def front(table):
 
 Lists of the cryptography inside open-source projects: algorithms, certificates, public keys, TLS settings and libraries, each with its place in the code. Such a list is called a Cryptography Bill of Materials (CBOM).
 
+Find an algorithm or a library: [INDEX.md](INDEX.md).
+
 | Project | Version | CycloneDX file |{' Older lists |' if older else ''}
 |---|---|---|{'---|' if older else ''}
 {''.join(rows)}
@@ -870,7 +872,7 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 npx qnsqy-cbom scan . --output cbom.json
 ```
 
-[qnsqy-cbom]({TOOL}) is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows. Such a list also goes into OWASP Dependency-Track 5: [how](DEPENDENCY-TRACK.md).
+[qnsqy-cbom]({TOOL}) is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows. Such a list also goes into OWASP Dependency-Track 5: [how](DEPENDENCY-TRACK.md). In a GitLab pipeline: [how](GITLAB.md).
 
 ## About these files
 
@@ -879,6 +881,97 @@ npx qnsqy-cbom scan . --output cbom.json
 * The projects did not make or check these files.
 * You maintain one of these projects, or want yours in the list? [Open an issue]({SITE}quantumsequrity/cbom-examples/issues).
 """
+
+
+# ---------------------------------------------------------------- the index
+
+def after_quantum(c): return any(q['name'] == 'qnsqy-cbom:quantum' and q['value'] in ('post-quantum', 'hybrid') for q in c.get('properties', []))
+
+
+def rows_of(c):
+    """Where the index shows an algorithm: its row, and the rest of its name. AES-256-GCM is "GCM" in the row AES-256."""
+    name, facts = c['name'], c['cryptoProperties'].get('algorithmProperties', {})
+    if after_quantum(c): m = None
+    elif name.startswith('AES'): m = re.fullmatch(r'(AES(?:-\d+)?)-(\D.*)', name)
+    elif name.startswith('RSA'): m = re.fullmatch(r'(RSA-(?:OAEP|PSS|PKCS1-1\.5))-(.+)', name)
+    elif facts.get('primitive') in ('block-cipher', 'stream-cipher', 'key-wrap', 'mac', 'key-agree') or 'mode' in facts or name.startswith('EC-'): m = re.fullmatch(r'([^-]+)-(.+)', name)
+    else: m = re.fullmatch(r'(.+?)-((?:SHA3?|MD|GOSTR)-?\d.*)', name)
+    if not m: return [(name, '')]
+    # A signature with a key of 2048 bits is also found under RSA-2048.
+    return [(m[1], m[2])] + ([('RSA-' + facts['parameterSetIdentifier'], '')] if name.startswith('RSA') and facts.get('parameterSetIdentifier') else [])
+
+
+REGISTRY = {'cargo': 'crates.io', 'npm': 'npm', 'pypi': 'PyPI', 'composer': 'Packagist', 'gem': 'RubyGems', 'nuget': 'NuGet', 'vcpkg': 'vcpkg'}
+
+
+def library_of(c):
+    """The name of a library in the index, its version, and whether it is only asked for. A file such as libssl.so.3 goes under the library that it is."""
+    _, name, version, asked = label(c)
+    if asked: version = ASKED.fullmatch(c['name'])[2] or ''
+    if (m := re.fullmatch(r'\S+\.(?:so|a|dll|dylib)\S* \((.+)\)', c['name'])) and 'not known to this tool' not in m[1]: name = m[1]
+    registry = REGISTRY.get(re.match(r'(?:pkg:(\w+)/)?', c.get('purl') or '')[1])
+    return name + (f' ({registry})' if registry else ''), version, asked
+
+
+def natural(text): return [int(x) if x.isdecimal() else x for x in re.split(r'([0-9]+)', text.lower())]
+
+
+def folded(items, most=10, sign=', '):
+    """A long cell shows its beginning, and the rest after a click."""
+    if len(items) <= most + 2: return sign.join(items)
+    return sign.join(items[:most]) + f" <details><summary>and {len(items) - most} more</summary>{sign.join(items[most:])}</details>"
+
+
+def index(data):
+    """The page on which a reader finds the projects with an algorithm or a library: from the newest list of each project, without tests."""
+    # What stands in a source and what is in a package or an image are two things: (is it a source, sort) -> row -> project -> the rest of the name, or versions.
+    names, folders = {}, {}
+    found = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(set)))
+    for p in data['projects']:
+        for folder, facts in lists(p['key'])[:1]:
+            try: docs = read_lists(p, folder, facts, data['tool'])
+            except Exception: continue  # "check" says which list has a fault.
+            key, where, source = p['key'], Places(p, facts), 'commit' in facts
+            names[key], folders[key] = p['name'], f'{key}/{folder.name}'
+            for c in (c for doc in docs.values() for c in doc['components']):
+                what = label(c)
+                if not what or what[0] == 'protocol': continue
+                # A later layer of an image can replace a file, and a program that is linked with a library does not hold it.
+                if not (where.real(c) if 'images' not in facts else [o for o in spots(c) if not re.search(LATER.pattern + '|is linked with', o.get('additionalContext') or '')]): continue
+                if what[0] == 'library':
+                    name, version, asked = library_of(c)
+                    found[source, 'library'][name][key].add((version, asked))
+                else:
+                    for row, rest in rows_of(c): found[source, 'quantum' if after_quantum(c) else 'other'][row][key].add(rest)
+
+    def rests(those): return sorted((plain(x) for x in those if x), key=natural)
+    def versions(those):
+        """A version that is only asked for counts when no file settles one, and a "3" beside a "3.5.10" says nothing more."""
+        settled = {v for v, asked in those if not asked} or {v for v, _ in those}
+        return rests(v for v in settled if not any(re.match(re.escape(v) + '[.~+-]', w) for w in settled))
+    def by_name(keys): return sorted(keys, key=lambda key: names[key].lower())
+    def link(key, more=()): return f'[{names[key]}][{key}]' + (f" ({', '.join(more)})" if more else '')
+    def by_row(rows, more): return [(plain(row), folded([link(key, more(rows[row][key])) for key in by_name(rows[row])])) for row in sorted(rows, key=natural)]
+    def of_project(rows, key): return [' '.join([plain(row), ', '.join(versions(rows[row][key]))]).strip() for row in sorted(rows, key=natural) if key in rows[row]]
+
+    libraries = found[True, 'library']
+    many, few = ({row: at for row, at in libraries.items() if (len(at) > 2) == often} for often in (True, False))
+    single = [(link(key), folded(of_project(few, key), 20, '; ')) for key in by_name({key for at in few.values() for key in at})]
+    whole = [(link(key), folded(of_project(found[False, 'library'], key), sign='; '), folded([plain(row) for sort in ('quantum', 'other') for row in sorted(found[False, sort], key=natural) if key in found[False, sort][row]]))
+             for key in by_name({key for (source, _), rows in list(found.items()) if not source for at in rows.values() for key in at})]
+    def part(title, word, head, rows): return table(title, head, rows, 1000).replace('\n\n', f'\n\n{word}\n\n' if word else '\n\n', 1)
+    return f"""# Find an algorithm or a library
+
+Made from the newest list of each project in [the library](README.md), without tests. A name leads to the page of the project, which says where the algorithm or the library stands. In brackets is the rest of its name, such as the mode, or the version of a library: AES-256 (GCM) is AES-256-GCM.
+
+What a project names in its source and what only sits in a library inside a package or an image are two different things, so packages and images have [a table of their own](#in-packages-and-images).
+
+""" + part('Post-quantum algorithms', 'A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.', ('Algorithm', 'In the source of'), by_row(found[True, 'quantum'], rests)) \
+        + part('Other algorithms', '', ('Algorithm', 'In the source of'), by_row(found[True, 'other'], rests)) \
+        + part('Libraries', 'Where no file of a project settles the version, the range that it asks for stands there, such as &gt;= 2.1.', ('Library', 'In the source of'), by_row(many, versions)) \
+        + part('Libraries in one or two projects', '', ('Project', 'Libraries'), single) \
+        + part('In packages and images', 'These are programs together with their libraries. A library such as OpenSSL brings many algorithms, and the project may use only a few of them.', ('Project', 'Libraries', 'Algorithms'), whole) \
+        + ''.join(f'[{key}]: {at}\n' for key, at in folders.items())
 
 
 def read(file, most=20 * MEGABYTE):
@@ -1023,7 +1116,8 @@ def run(a, table, holder):
     def program():
         if not loaded: loaded.append(a.tool.resolve() if a.tool else released_program(tool, holder))
         return loaded[0]
-    def write_front(): (ROOT / 'README.md').write_text(front(table), encoding='utf-8')
+    def write_front():
+        for name, text in (('README.md', front(table)), ('INDEX.md', index(table))): (ROOT / name).write_text(text, encoding='utf-8')
     if a.command in ('one', 'take') and not a.what: raise Stop('name the project, or the folder')
     some = [project(table, a.what)] if a.what and a.command != 'take' else table['projects']
     if a.command == 'newer':

@@ -5,7 +5,7 @@
 ```
 python3 -I tools/library.py newer          # which projects have a version that the library lacks
 python3 -I tools/library.py one harbor     # one project from start to end
-python3 -I tools/library.py pages          # write all pages and the front page again
+python3 -I tools/library.py pages          # write all pages, the front page and INDEX.md again
 python3 -I tools/library.py check          # check all lists
 python3 -I tools/test_library.py           # test the program with hostile and broken input
 ```
