@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Mastodon](https://github.com/mastodon/mastodon) 5.0.4, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[mastodon.cbom.json](mastodon.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[mastodon.cbom.json](mastodon.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it.
 
 Make it yourself:
 
@@ -28,7 +28,7 @@ npx qnsqy-cbom scan mastodon --target-name Mastodon --target-version 5.0.4 --out
 | RSA | [app/lib/multibase.rb:56](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/lib/multibase.rb#L56)<br>[app/models/keypair.rb:62](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/models/keypair.rb#L62) |
 | RSA-2048 | [app/models/account.rb:578](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/models/account.rb#L578)<br>[db/migrate/20190715164535_add_instance_actor.rb:13](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/db/migrate/20190715164535_add_instance_actor.rb#L13)<br>[lib/mastodon/cli/accounts.rb:610](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/lib/mastodon/cli/accounts.rb#L610) |
 | RSA-PKCS1-1.5 | [dist/nginx.conf:43](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/dist/nginx.conf#L43) |
-| SHA-256 | [app/helpers/theme_helper.rb:106](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/helpers/theme_helper.rb#L106)<br>[app/lib/activitypub/linked_data_signature.rb:34](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/lib/activitypub/linked_data_signature.rb#L34)<br>[app/lib/activitypub/linked_data_signature.rb:53](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/lib/activitypub/linked_data_signature.rb#L53)<br>and 17 more |
+| SHA-256 | [app/helpers/theme_helper.rb:106](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/helpers/theme_helper.rb#L106)<br>[app/lib/activitypub/linked_data_signature.rb:34](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/lib/activitypub/linked_data_signature.rb#L34)<br>[app/lib/activitypub/linked_data_signature.rb:53](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/app/lib/activitypub/linked_data_signature.rb#L53)<br>and 19 more |
 | SHA-384 | [config/vite/plugin-assets-manifest.mts:57](https://github.com/mastodon/mastodon/blob/ba8e15a133d7c6f9561ef3ae6345fe3e3f840400/config/vite/plugin-assets-manifest.mts#L57) |
 
 ## TLS settings

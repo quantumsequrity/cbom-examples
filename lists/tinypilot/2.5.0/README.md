@@ -2,7 +2,7 @@
 
 The cryptography in the source of [TinyPilot](https://github.com/tiny-pilot/tinypilot) 2.5.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[tinypilot.cbom.json](tinypilot.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[tinypilot.cbom.json](tinypilot.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything in it.
 
 Make it yourself:
 
@@ -23,6 +23,7 @@ npx qnsqy-cbom scan tinypilot --target-name TinyPilot --target-version 2.5.0 --o
 | FFDHE | [debian-pkg/usr/share/tinypilot/templates/tinypilot.conf.j2:44](https://github.com/tiny-pilot/tinypilot/blob/75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee/debian-pkg/usr/share/tinypilot/templates/tinypilot.conf.j2#L44) |
 | HMAC-SHA-384 | [debian-pkg/usr/share/tinypilot/templates/tinypilot.conf.j2:44](https://github.com/tiny-pilot/tinypilot/blob/75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee/debian-pkg/usr/share/tinypilot/templates/tinypilot.conf.j2#L44) |
 | PBKDF2-SHA-256 | [app/password.py:5](https://github.com/tiny-pilot/tinypilot/blob/75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee/app/password.py#L5) |
+| RSA-4096 | [debian-pkg/opt/tinypilot-privileged/scripts/cycle-nginx-tls-keys:42](https://github.com/tiny-pilot/tinypilot/blob/75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee/debian-pkg/opt/tinypilot-privileged/scripts/cycle-nginx-tls-keys#L42)<br>[debian-pkg/opt/tinypilot-privileged/scripts/generate-nginx-ca-keypair:51](https://github.com/tiny-pilot/tinypilot/blob/75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee/debian-pkg/opt/tinypilot-privileged/scripts/generate-nginx-ca-keypair#L51) |
 | RSA-PKCS1-1.5 | [debian-pkg/usr/share/tinypilot/templates/tinypilot.conf.j2:44](https://github.com/tiny-pilot/tinypilot/blob/75d8d96e6a6a6fe0cf660290b1caa48ce1d9fbee/debian-pkg/usr/share/tinypilot/templates/tinypilot.conf.j2#L44) |
 
 ## TLS settings

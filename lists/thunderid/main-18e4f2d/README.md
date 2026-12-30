@@ -2,7 +2,7 @@
 
 The cryptography in the backend of [ThunderID](https://github.com/thunder-id/thunderid) (`main`, 24 December 2026), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 29 December 2026.
 
-**[thunderid.cbom.json](thunderid.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[thunderid.cbom.json](thunderid.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it, and also 1 certificate and 1 public key, which the tables do not show.
 
 Make it yourself:
 

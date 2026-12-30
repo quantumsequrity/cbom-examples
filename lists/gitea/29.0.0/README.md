@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Gitea](https://github.com/go-gitea/gitea) 29.0.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[gitea.cbom.json](gitea.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[gitea.cbom.json](gitea.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and documentation. The file has all of it, and also 1 public key, which the tables do not show.
 
 Make it yourself:
 
@@ -41,7 +41,6 @@ npx qnsqy-cbom scan gitea --target-name Gitea --target-version 29.0.0 --output g
 | RSA | [models/asymkey/ssh_key.go:65](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/models/asymkey/ssh_key.go#L65)<br>[cmd/cert.go:111](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/cmd/cert.go#L111)<br>[modules/generate/generate.go:112](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/modules/generate/generate.go#L112)<br>and 1 more |
 | RSA-4096 | [services/oauth2_provider/jwtsigningkey.go:354](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/services/oauth2_provider/jwtsigningkey.go#L354) |
 | RSA-PKCS1-1.5 | [routers/api/packages/chef/auth.go:259](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/routers/api/packages/chef/auth.go#L259)<br>[services/oauth2_provider/jwtsigningkey.go:282](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/services/oauth2_provider/jwtsigningkey.go#L282) |
-| RSA-PKCS1-1.5-4096 | [SECURITY.md:57](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/SECURITY.md#L57) |
 | RSA-PKCS1-1.5-SHA-1 | [services/packages/alpine/repository.go:278](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/services/packages/alpine/repository.go#L278) |
 | RSA-PKCS1-1.5-SHA-256 | [services/oauth2_provider/jwtsigningkey.go:251](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/services/oauth2_provider/jwtsigningkey.go#L251) |
 | RSA-PKCS1-1.5-SHA-384 | [services/oauth2_provider/jwtsigningkey.go:253](https://github.com/go-gitea/gitea/blob/e6ebf1e5bc01b3221743a1cd0615cf37d7dc8f03/services/oauth2_provider/jwtsigningkey.go#L253) |

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [authentik](https://github.com/goauthentik/authentik) 2026.11.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[authentik.cbom.json](authentik.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[authentik.cbom.json](authentik.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, the website, the description of the API and the folder `scripts`. The file has all of it, and also 5 certificates and 5 public keys, which the tables do not show.
 
 Make it yourself:
 

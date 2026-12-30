@@ -18,7 +18,7 @@ How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/REA
 
 ## Post-quantum algorithms in the source
 
-From the newest list of each project, without tests. The page of a project says where each one stands. A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.
+From the newest list of each project, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. A project that is missing here can still use one of them: Go (from 1.24 on) and OpenSSL (from 3.5 on) offer X25519MLKEM768 for TLS by themselves.
 
 | Project | Version | Algorithms |
 |---|---|---|

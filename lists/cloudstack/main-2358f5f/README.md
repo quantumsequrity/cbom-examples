@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Apache CloudStack](https://github.com/apache/cloudstack) (`main`, 29 December 2026), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[cloudstack.cbom.json](cloudstack.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[cloudstack.cbom.json](cloudstack.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folders `.github`, `tools` and `developer`. The file has all of it, and also 2 certificates and 3 public keys, which the tables do not show.
 
 Make it yourself:
 

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [OpenVPN](https://github.com/OpenVPN/openvpn) 2.7.10, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[openvpn.cbom.json](openvpn.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[openvpn.cbom.json](openvpn.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples and documentation. The file has all of it, and also `Unknown (TLS1-PRF)`, which the tables do not show.
 
 Make it yourself:
 

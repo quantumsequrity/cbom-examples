@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Databend](https://github.com/databendlabs/databend) (`main`, 29 December 2026), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[databend.cbom.json](databend.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[databend.cbom.json](databend.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks and the folders `scripts` and `.github`. The file has all of it, and also 1 public key, which the tables do not show.
 
 Make it yourself:
 
@@ -22,7 +22,7 @@ npx qnsqy-cbom scan databend --target-name Databend --target-version main-04c93a
 | ECDSA-P-384-SHA-384 | [src/query/users/src/jwt/key_pair.rs:57](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/users/src/jwt/key_pair.rs#L57) |
 | Ed25519 | [src/query/users/src/jwt/key_pair.rs:60](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/users/src/jwt/key_pair.rs#L60) |
 | HMAC-SHA-256 | [src/common/storage/src/azblob_presign.rs:605](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/common/storage/src/azblob_presign.rs#L605)<br>[src/query/service/src/servers/http/v1/query/credential_binding.rs:70](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/service/src/servers/http/v1/query/credential_binding.rs#L70) |
-| MD5 | [benchmark/disk_cache_merge_into/control_insert_only.sql:8](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/benchmark/disk_cache_merge_into/control_insert_only.sql#L8)<br>[benchmark/disk_cache_merge_into/create.sql:40](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/benchmark/disk_cache_merge_into/create.sql#L40)<br>[benchmark/disk_cache_merge_into/create.sql:41](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/benchmark/disk_cache_merge_into/create.sql#L41)<br>and 8 more |
+| MD5 | [src/query/functions/src/scalars/hash.rs:140](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/functions/src/scalars/hash.rs#L140)<br>[src/query/service/src/interpreters/interpreter.rs:418](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/service/src/interpreters/interpreter.rs#L418)<br>[src/query/service/src/interpreters/interpreter.rs:434](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/service/src/interpreters/interpreter.rs#L434)<br>and 2 more |
 | ML-KEM-1024 | [src/common/base/src/tls.rs:154](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/common/base/src/tls.rs#L154) |
 | ML-KEM-768 | [src/common/base/src/tls.rs:153](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/common/base/src/tls.rs#L153) |
 | RSA-PKCS1-1.5-SHA-256 | [src/query/users/src/jwt/jwk.rs:93](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/users/src/jwt/jwk.rs#L93)<br>[src/query/users/src/jwt/key_pair.rs:44](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/users/src/jwt/key_pair.rs#L44)<br>[src/query/users/src/jwt/key_pair.rs:93](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/src/query/users/src/jwt/key_pair.rs#L93) |
@@ -55,7 +55,7 @@ npx qnsqy-cbom scan databend --target-name Databend --target-version main-04c93a
 | blake2b_simd | 1.0.3 | [Cargo.lock:1464](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L1464) |
 | blake3 | 1.8.2 | [Cargo.lock:1475](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L1475) |
 | cbc | 0.1.2 | [Cargo.lock:1844](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L1844) |
-| chacha20 | 0.10.0 | [Cargo.lock:1917](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L1917)<br>[benchmark/Cargo.lock:362](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/benchmark/Cargo.lock#L362) |
+| chacha20 | 0.10.0 | [Cargo.lock:1917](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L1917) |
 | ctr | 0.9.2 | [Cargo.lock:2684](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L2684) |
 | ecdsa | 0.16.9 | [Cargo.lock:6230](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L6230) |
 | ed25519-compact | 2.1.1 | [Cargo.lock:6244](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L6244) |
@@ -81,11 +81,9 @@ npx qnsqy-cbom scan databend --target-name Databend --target-version main-04c93a
 | pkcs8 | 0.10.2 | [Cargo.lock:10757](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L10757) |
 | polyval | 0.6.2 | [Cargo.lock:10831](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L10831) |
 | primeorder | 0.13.6 | [Cargo.lock:10952](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L10952) |
-| ring | 0.17.14 | [Cargo.lock:12147](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L12147)<br>[benchmark/Cargo.lock:2103](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/benchmark/Cargo.lock#L2103) |
+| ring | 0.17.14 | [Cargo.lock:12147](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L12147) |
 | rsa | 0.9.8 | [Cargo.lock:12360](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L12360) |
-| rustls | 0.23.40 | [benchmark/Cargo.lock:2159](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/benchmark/Cargo.lock#L2159) |
 | rustls | 0.23.48 | [Cargo.lock:12561](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L12561) |
-| rustls-webpki | 0.103.13 | [benchmark/Cargo.lock:2183](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/benchmark/Cargo.lock#L2183) |
 | rustls-webpki | 0.103.15 | [Cargo.lock:12599](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L12599) |
 | salsa20 | 0.10.2 | [Cargo.lock:12749](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L12749) |
 | schannel | 0.1.27 | [Cargo.lock:12773](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L12773) |
@@ -96,6 +94,6 @@ npx qnsqy-cbom scan databend --target-name Databend --target-version main-04c93a
 | sha1 | 0.11.0 | [Cargo.lock:13126](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L13126) |
 | sha2 | 0.10.9 | [Cargo.lock:13137](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L13137) |
 | sha2 | 0.11.1 | [Cargo.lock:13148](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L13148) |
-| tiny-keccak | 2.0.2 | [Cargo.lock:14386](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L14386)<br>[benchmark/Cargo.lock:2472](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/benchmark/Cargo.lock#L2472) |
+| tiny-keccak | 2.0.2 | [Cargo.lock:14386](https://github.com/databendlabs/databend/blob/04c93ad8cf9276a5055adf2863c10eb4ce9db466/Cargo.lock#L14386) |
 
 See [about these files](../../../README.md#about-these-files).

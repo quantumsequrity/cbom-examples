@@ -2,7 +2,7 @@
 
 The cryptography in the source of [vLLM](https://github.com/vllm-project/vllm) 0.36.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[vllm.cbom.json](vllm.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[vllm.cbom.json](vllm.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples and the folder `.buildkite`. The file has all of it, and also 1 public key, `Unknown (args.ssl_ciphers)` and `Unknown (self.args.ssl_ciphers)`, which the tables do not show.
 
 Make it yourself:
 

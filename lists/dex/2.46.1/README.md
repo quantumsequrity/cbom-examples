@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Dex](https://github.com/dexidp/dex) 2.46.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[dex.cbom.json](dex.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[dex.cbom.json](dex.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples and documentation. The file has all of it.
 
 Make it yourself:
 
@@ -33,7 +33,7 @@ npx qnsqy-cbom scan dex --target-name Dex --target-version 2.46.1 --output dex.c
 | RSA | [cmd/dex/serve.go:175](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/serve.go#L175)<br>[cmd/dex/serve.go:176](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/serve.go#L176) |
 | RSA-2048 | [connector/ldap/gen-certs.sh:21](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/connector/ldap/gen-certs.sh#L21)<br>[connector/ldap/gen-certs.sh:22](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/connector/ldap/gen-certs.sh#L22)<br>[server/signer/rotation.go:53](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/rotation.go#L53)<br>and 1 more |
 | RSA-PKCS1-1.5 | [cmd/dex/serve.go:175](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/serve.go#L175)<br>[cmd/dex/serve.go:176](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/serve.go#L176)<br>[cmd/dex/serve.go:169](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/serve.go#L169)<br>and 2 more |
-| RSA-PKCS1-1.5-SHA-256 | [README.md:20](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/README.md#L20)<br>[cmd/dex/config.go:579](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/config.go#L579)<br>[cmd/dex/config.go:582](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/config.go#L582)<br>and 7 more |
+| RSA-PKCS1-1.5-SHA-256 | [cmd/dex/config.go:579](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/config.go#L579)<br>[cmd/dex/config.go:582](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/cmd/dex/config.go#L582)<br>[server/discovery/discovery.go:144](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/discovery/discovery.go#L144)<br>and 6 more |
 | RSA-PKCS1-1.5-SHA-384 | [server/signer/keyset.go:17](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/keyset.go#L17)<br>[server/tokens/claims.go:19](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/tokens/claims.go#L19) |
 | RSA-PKCS1-1.5-SHA-512 | [server/signer/keyset.go:17](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/keyset.go#L17)<br>[server/tokens/claims.go:20](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/tokens/claims.go#L20) |
 | SHA-256 | [server/oauth2/pkce.go:16](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/oauth2/pkce.go#L16)<br>[server/signer/vault.go:380](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/vault.go#L380)<br>[server/signer/vault.go:384](https://github.com/dexidp/dex/blob/75eb19238e10fc4750e7efb05a4031b254b04029/server/signer/vault.go#L384)<br>and 5 more |

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Harbor](https://github.com/goharbor/harbor) 2.16.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[harbor.cbom.json](harbor.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[harbor.cbom.json](harbor.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it, and also 2 certificates and 2 public keys, which the tables do not show.
 
 Make it yourself:
 
@@ -25,13 +25,13 @@ npx qnsqy-cbom scan harbor --target-name Harbor --target-version 2.16.0 --output
 | ECDSA | [src/common/http/tls.go:73](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/http/tls.go#L73)<br>[src/common/http/tls.go:74](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/http/tls.go#L74)<br>[src/common/http/tls.go:77](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/http/tls.go#L77) |
 | MD5 | [tools/release/release_utils.sh:12](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/tools/release/release_utils.sh#L12)<br>[tools/release/release_utils.sh:14](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/tools/release/release_utils.sh#L14) |
 | PBKDF2 | [src/common/utils/encrypt.go:91](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/utils/encrypt.go#L91) |
-| RSA-4096 | [src/jobservice/ca.crt:1](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/jobservice/ca.crt#L1)<br>[src/jobservice/server.crt:1](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/jobservice/server.crt#L1)<br>[src/jobservice/generateCerts.sh:19](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/jobservice/generateCerts.sh#L19)<br>and 1 more |
+| RSA-4096 | [src/jobservice/ca.crt:1](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/jobservice/ca.crt#L1)<br>[src/jobservice/server.crt:1](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/jobservice/server.crt#L1)<br>[make/photon/prepare/scripts/gencert.sh:17](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/make/photon/prepare/scripts/gencert.sh#L17)<br>and 10 more |
 | RSA-PKCS1-1.5 | [src/common/http/tls.go:75](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/http/tls.go#L75)<br>[src/common/http/tls.go:76](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/http/tls.go#L76)<br>[src/common/http/tls.go:78](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/http/tls.go#L78)<br>and 2 more |
 | RSA-PKCS1-1.5-SHA-1 | [src/jobservice/server.crt:1](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/jobservice/server.crt#L1) |
 | RSA-PKCS1-1.5-SHA-256-4096 | [src/jobservice/ca.crt:1](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/jobservice/ca.crt#L1) |
 | RSA-PSS | [src/pkg/token/options.go:48](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/pkg/token/options.go#L48)<br>[src/pkg/token/options.go:89](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/pkg/token/options.go#L89) |
 | SHA-1 | [src/common/utils/encrypt.go:64](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/utils/encrypt.go#L64) |
-| SHA-256 | [make/photon/valkey/Dockerfile.base:26](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/make/photon/valkey/Dockerfile.base#L26)<br>[src/common/utils/encrypt.go:65](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/utils/encrypt.go#L65)<br>[src/common/utils/encrypt.go:66](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/utils/encrypt.go#L66)<br>and 4 more |
+| SHA-256 | [make/photon/prepare/scripts/gencert.sh:25](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/make/photon/prepare/scripts/gencert.sh#L25)<br>[make/photon/prepare/scripts/gencert.sh:32](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/make/photon/prepare/scripts/gencert.sh#L32)<br>[make/photon/prepare/scripts/gencert.sh:35](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/make/photon/prepare/scripts/gencert.sh#L35)<br>and 20 more |
 | x25519 | [src/common/http/tls.go:69](https://github.com/goharbor/harbor/blob/e69b1bfab9c945cdbddf74d04d19200011108af0/src/common/http/tls.go#L69) |
 
 ## Chosen at run time

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [containerd](https://github.com/containerd/containerd) 2.4.4, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[containerd.cbom.json](containerd.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[containerd.cbom.json](containerd.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folder `.github`. The file has all of it. The scan did not read `vendor`.
 
 Make it yourself:
 

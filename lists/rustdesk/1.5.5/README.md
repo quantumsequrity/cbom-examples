@@ -2,7 +2,7 @@
 
 The cryptography in the source of [RustDesk](https://github.com/rustdesk/rustdesk) 1.5.5, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[rustdesk.cbom.json](rustdesk.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[rustdesk.cbom.json](rustdesk.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folder `.github`. The file has all of it, and also 1 certificate and 3 public keys, which the tables do not show.
 
 Make it yourself:
 
@@ -17,7 +17,9 @@ npx qnsqy-cbom scan rustdesk --target-name RustDesk --target-version 1.5.5 --out
 |---|---|
 | Ed25519 | [res/update/generate_update_metadata.py:130](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/res/update/generate_update_metadata.py#L130)<br>[res/update/generate_update_metadata.py:151](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/res/update/generate_update_metadata.py#L151)<br>[res/update/generate_update_metadata.py:235](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/res/update/generate_update_metadata.py#L235) |
 | MD5 | [build.py:250](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/build.py#L250)<br>[build.py:1078](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/build.py#L1078)<br>[libs/portable/generate.py:35](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/libs/portable/generate.py#L35)<br>and 3 more |
+| RSA-2048 | `src/platform/windows_delete_test_cert.cc!/embedded-hex-1` |
 | RSA-PKCS1-1.5-4096 | [appimage/ubuntu-archive-keyring.asc:1](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/appimage/ubuntu-archive-keyring.asc#L1) |
+| RSA-PKCS1-1.5-SHA-1-2048 | `src/platform/windows_delete_test_cert.cc!/embedded-hex-1` |
 | SHA-256 | [appimage/build-apprun.sh:27](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/appimage/build-apprun.sh#L27)<br>[res/update/generate_update_metadata.py:48](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/res/update/generate_update_metadata.py#L48)<br>[src/hbbs_http/sync.rs:195](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/src/hbbs_http/sync.rs#L195)<br>and 1 more |
 
 ## TLS settings

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) 1.13.6, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[artifact-keeper.cbom.json](artifact-keeper.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[artifact-keeper.cbom.json](artifact-keeper.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks, examples, documentation and the folders `scripts` and `.github`. The file has all of it, and also 5 certificates, 11 public keys and `Unknown (a JOSE algorithm that is not registered)`, which the tables do not show.
 
 Make it yourself:
 
@@ -15,11 +15,11 @@ npx qnsqy-cbom scan artifact-keeper --target-name "Artifact Keeper" --target-ver
 
 | | Before | Now |
 |---|---|---|
-| ECDHE-P-256 | in the list only in tests | [backend/src/tls_provider.rs:145](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/tls_provider.rs#L145) |
-| ECDHE-P-384 | in the list only in tests | [backend/src/tls_provider.rs:145](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/tls_provider.rs#L145) |
+| ECDHE-P-256 | in the list only in documentation | [backend/src/tls_provider.rs:145](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/tls_provider.rs#L145) |
+| ECDHE-P-384 | in the list only in documentation | [backend/src/tls_provider.rs:145](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/tls_provider.rs#L145) |
 | TLS, Rust program | in the list only in tests | [backend/src/tls_provider.rs:145](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/tls_provider.rs#L145) |
 
-This compares the two lists. What the source only says in another way than before can look new or gone here. 1 entry is in both versions, but not in the same files. Tests are left out here. The whole comparison:
+This compares the two lists. What the source only says in another way than before can look new or gone here. 1 entry is in both versions, but not in the same files. What the tables below leave out is left out here, too. The whole comparison:
 
 ```
 npx qnsqy-cbom diff ../1.13.5/artifact-keeper.cbom.json artifact-keeper.cbom.json
@@ -56,7 +56,7 @@ npx qnsqy-cbom diff ../1.13.5/artifact-keeper.cbom.json artifact-keeper.cbom.jso
 | RSA-PSS-SHA-384 | [backend/src/api/handlers/sso.rs:3030](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/sso.rs#L3030)<br>[backend/src/services/ci_oidc_service.rs:1888](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/services/ci_oidc_service.rs#L1888) |
 | RSA-PSS-SHA-512 | [backend/src/api/handlers/sso.rs:3031](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/sso.rs#L3031)<br>[backend/src/services/ci_oidc_service.rs:1889](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/services/ci_oidc_service.rs#L1889) |
 | SHA-1 | [backend/src/api/handlers/alpine.rs:377](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/alpine.rs#L377)<br>[backend/src/api/handlers/maven.rs:2779](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/maven.rs#L2779)<br>[backend/src/api/handlers/maven.rs:5582](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/maven.rs#L5582)<br>and 6 more |
-| SHA-256 | [backend/benches/serve_verify.rs:85](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/benches/serve_verify.rs#L85)<br>[backend/src/api/handlers/agent_plugins.rs:652](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/agent_plugins.rs#L652)<br>[backend/src/api/handlers/alpine.rs:2455](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/alpine.rs#L2455)<br>and 137 more |
+| SHA-256 | [backend/src/api/handlers/agent_plugins.rs:652](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/agent_plugins.rs#L652)<br>[backend/src/api/handlers/alpine.rs:2455](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/alpine.rs#L2455)<br>[backend/src/api/handlers/bazel.rs:614](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/bazel.rs#L614)<br>and 138 more |
 | SHA-384 | [backend/src/migration_repair.rs:85](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/migration_repair.rs#L85)<br>[backend/src/migration_repair.rs:319](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/migration_repair.rs#L319)<br>[backend/src/migration_repair.rs:339](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/migration_repair.rs#L339) |
 | SHA-512 | [backend/src/api/handlers/maven.rs:5593](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/maven.rs#L5593)<br>[backend/src/api/handlers/maven.rs:6517](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/maven.rs#L6517)<br>[backend/src/api/handlers/npm.rs:7295](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/npm.rs#L7295)<br>and 2 more |
 | SHAKE256 | [backend/src/api/handlers/protobuf_wire.rs:235](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/api/handlers/protobuf_wire.rs#L235) |
@@ -77,7 +77,7 @@ The tool cannot tell which algorithm these calls use. Most often it comes from a
 |---|---|---|
 | TLS | Rust program | [backend/src/tls_provider.rs:145](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/tls_provider.rs#L145) |
 | TLS | code | [backend/src/services/crypto_report.rs:311](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/services/crypto_report.rs#L311)<br>[backend/src/services/ldap_service.rs:642](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/backend/src/services/ldap_service.rs#L642) |
-| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend.alpine:33](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/docker/Dockerfile.backend.alpine#L33)<br>[docker/Dockerfile.backend:1078](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/docker/Dockerfile.backend#L1078)<br>[docker/Dockerfile.backend:1152](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/docker/Dockerfile.backend#L1152)<br>and 8 more |
+| TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.backend.alpine:33](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/docker/Dockerfile.backend.alpine#L33)<br>[docker/Dockerfile.backend:1078](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/docker/Dockerfile.backend#L1078)<br>[docker/Dockerfile.backend:1152](https://github.com/artifact-keeper/artifact-keeper/blob/a5febd0c31371e3783648259ccaa3398b55ec18d/docker/Dockerfile.backend#L1152)<br>and 4 more |
 
 ## Libraries of cryptography
 

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Grafana](https://github.com/grafana/grafana) 13.4.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[grafana.cbom.json](grafana.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[grafana.cbom.json](grafana.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, documentation and the folders `scripts`, `.github` and `devenv`. The file has all of it, and also 2 public keys and `Unknown (PEM block CERTIFICATE not read)`, which the tables do not show.
 
 Make it yourself:
 
@@ -38,7 +38,7 @@ npx qnsqy-cbom scan grafana --target-name Grafana --target-version 13.4.1 --outp
 | RSA-PSS-SHA-384 | [pkg/login/social/connectors/social_base.go:423](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/login/social/connectors/social_base.go#L423)<br>[pkg/services/auth/jwt/auth.go:74](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/services/auth/jwt/auth.go#L74)<br>[pkg/services/auth/jwt/auth.go:112](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/services/auth/jwt/auth.go#L112)<br>and 1 more |
 | RSA-PSS-SHA-512 | [pkg/login/social/connectors/social_base.go:423](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/login/social/connectors/social_base.go#L423)<br>[pkg/services/auth/jwt/auth.go:74](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/services/auth/jwt/auth.go#L74)<br>[pkg/services/auth/jwt/auth.go:112](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/services/auth/jwt/auth.go#L112)<br>and 1 more |
 | SHA-1 | [apps/provisioning/pkg/repository/local/local.go:326](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/apps/provisioning/pkg/repository/local/local.go#L326)<br>[pkg/infra/filestorage/db_filestorage.go:53](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/infra/filestorage/db_filestorage.go#L53)<br>[pkg/infra/slugify/slugify.go:59](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/infra/slugify/slugify.go#L59)<br>and 5 more |
-| SHA-256 | [apps/plugins/pkg/app/install/storefingerprint.go:18](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/apps/plugins/pkg/app/install/storefingerprint.go#L18)<br>[hack/make-aggregator-pki.sh:21](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/hack/make-aggregator-pki.sh#L21)<br>[hack/make-aggregator-pki.sh:30](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/hack/make-aggregator-pki.sh#L30)<br>and 48 more |
+| SHA-256 | [apps/plugins/pkg/app/install/storefingerprint.go:18](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/apps/plugins/pkg/app/install/storefingerprint.go#L18)<br>[hack/make-aggregator-pki.sh:21](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/hack/make-aggregator-pki.sh#L21)<br>[hack/make-aggregator-pki.sh:30](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/hack/make-aggregator-pki.sh#L30)<br>and 47 more |
 | SHA-512 | [pkg/router/discovery_handler.go:185](https://github.com/grafana/grafana/blob/fe71560c5b99cec28dd57b2ebd72aae7bdd6212b/pkg/router/discovery_handler.go#L185) |
 
 ## Chosen at run time

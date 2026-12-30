@@ -34,13 +34,30 @@ SHA256 = re.compile(r'[0-9a-f]{64}')
 DATE = re.compile(r'20[0-9]{2}-[01][0-9]-[0-3][0-9]')
 VERSION = r'[0-9]{1,9}(\.[0-9]{1,9}){0,4}'
 
-FIELDS = {'key', 'name', 'about', 'what', 'repo', 'find', 'tag', 'version', 'branch', 'folder', 'package', 'unpack', 'images', 'deep', 'ignore', 'tests'}
+FIELDS = {'key', 'name', 'about', 'what', 'repo', 'find', 'tag', 'version', 'branch', 'folder', 'package', 'unpack', 'images', 'deep', 'ignore', 'without', 'keep'}
 IMAGE_FIELDS = {'key', 'name', 'image', 'repo', 'tag', 'version'}
 FACTS = {'version', 'repo', 'tag', 'branch', 'commit', 'date', 'made', 'tool', 'folder', 'package', 'unpack', 'images', 'sha256', 'deep', 'ignore', 'tests'}
 IMAGE_FACTS = {'key', 'name', 'version', 'image', 'sha256', 'date'}
 
-# Places that the tables of a page leave out: tests, examples, documentation, the scripts around a project.
-TESTS = r'(^|[/_.-])(tests?|testing|testdata|testsuite|test_fixtures|fixtures?|mocks?|samples?|examples?|e2e|fuzz|fuzzing|scripts|docs|proof|formal)([/_.-]|$)|\.spec\.\w+$|^\.github/'
+# What the tables of a page leave out: the words of the page, and the places that they stand for. A place is known by a whole word
+# in the name of a folder (tests/, reg-tests/, sample-app/) or by a clear beginning or ending of a file (test_a.py, a_test.go).
+# Any other word in the name of a file says nothing: ssl_sample.c and proof.go are code. Rather too narrow than too broad: a test
+# that is shown can be seen, and gets a pattern of its own in projects.json, but nobody notices code that is missing.
+def folder(words): return rf'(?:^|/)(?:[^/]*[_.-])?(?:{words})(?:[_.-][^/]*)?/'
+
+
+CODE = 'go|rs|py|[cm]?[jt]sx?|rb|lua|c|cc|cpp|h|hpp|sh|pl|ex|exs|swift|dart'
+ASIDE = {
+    'tests': folder(r'(?<!self[_-])tests?|testing|testdata|testsuites?|testutils?|fixtures?|mocks?|e2e|fuzz|fuzzing') + r'|(?:^|/)spec/|(?:^|/)tests?(?:[_.-][^/]*)?$|(?<!self)[_.-]tests?\.(?:' + CODE + ')$'
+             r'|\.spec\.[cm]?[jt]sx?$|(?-i:[A-Za-z0-9]Tests?)\.(?:java|kt|cs)$|(?:^|/)(?:conftest\.py|testing\.go|\.env\.test)$',
+    'benchmarks': r'(?:^|/)benches/',
+    'examples': folder('examples?|samples?') + r'|(?:^|/)example\.\w+$|(?:^|/)\.env\.(?:example|sample)$',
+    'documentation': r'(?:^|/)(?:docs?|documentation)/|\.(?:md|mdx|rst|adoc|pod)$',
+    '`scripts`': r'(?:^|/)scripts/',
+    '`.github`': r'(?:^|/)\.github/',
+}
+# A project can have words of its own for more of it: plain ones, or the name of a folder between two backticks.
+WORDS = re.compile(r'(?=.{1,60}$)(?:[A-Za-z]+(?: [A-Za-z]+)*(?: \(`[\w./-]+`\))?|`[\w./-]+`)')
 
 # A branch moves every day. A new list of it after this many days is enough.
 BRANCH_DAYS = 30
@@ -81,13 +98,22 @@ def load():
             if set(i) - IMAGE_FIELDS or not i.get('name') or ('repo' in i) != ('tag' in i): raise Stop(f'{key}: an image with a field that is not known, or that lacks one')
         if len({i['key'] for i in p.get('images', [])}) != len(p.get('images', [])): raise Stop(f'{key}: two images with the same key')
         if 'folder' in p: fit(FOLDER, p['folder'], key + ': folder')
-        re.compile(p.get('version', VERSION)); tests_of(p)
+        re.compile(p.get('version', VERSION))
+        if 'without' in p and not (isinstance(p['without'], dict) and p['without']): raise Stop(f'{key}: without has words and a pattern for each')
+        for words in p.get('without', {}): fit(WORDS, words, key + ': the words for what the page leaves out')
+        for pattern in (*p.get('without', {}).values(), *(p[k] for k in ('keep',) if k in p)):
+            try: everything = re.search(pattern, '')
+            except (re.error, TypeError): raise Stop(f'{key}: a pattern that is none') from None
+            if everything: raise Stop(f'{key}: a pattern that fits every place')
     return table
 
 
-def tests_of(p):
-    """Which paths of a project are tests: the usual ones, or its own pattern, in which {usual} stands for the usual ones."""
-    return re.compile(p.get('tests', '{usual}').replace('{usual}', TESTS), re.I)
+def aside_of(p):
+    """What the page of a project leaves out, as (words, pattern) in the order in which a place is looked at, and the pattern of what is its code all the same.
+    The words of the project itself say most, so they come first."""
+    own, keep = p.get('without', {}), p.get('keep')
+    order = dict.fromkeys([*(words for words in own if words not in ASIDE), '`.github`', *ASIDE])
+    return [(words, re.compile('|'.join(filter(None, (ASIDE.get(words), own.get(words)))), re.I)) for words in order], re.compile(keep, re.I) if keep else None
 
 
 def project(table, key):
@@ -566,18 +592,36 @@ WRAPPING = re.compile(r'^(?:([^!/]+)\.\w+!/\1|[^!/]+)(?:!/(?:content|data\.tar(?
 OFFSET = re.compile(r'!/embedded-(?:pem|der|hex)(?:-at)?-\d+(?=!/|$)')
 
 
+def listed(words):
+    """One word, "a and b", or "a, b and c"."""
+    *first, last = words
+    return f"{', '.join(first)} and {last}" if first else last
+
+
 class Places:
     """Where the entries of one list stand, as a page shows it."""
     def __init__(self, p, facts):
-        self.facts, self.tests, self.within = facts, tests_of(p), facts.get('tests', {})
+        self.facts, self.within, (self.aside, self.keep) = facts, facts.get('tests', {}), aside_of(p)
+        self.words, self.known = [*ASIDE, *(words for words in p.get('without', {}) if words not in ASIDE)], {}
+
+    def why(self, o):
+        """The words for a place that the tables leave out, such as "tests". None for the code of the project."""
+        path, line = o['location'], o.get('line')
+        if path not in self.known:
+            at = OFFSET.sub('', path)
+            self.known[path] = None if self.keep and self.keep.search(at) else next((words for words, pattern in self.aside if pattern.search(at)), None)
+        return self.known[path] or ('tests' if line and any(first <= line <= last for first, last in self.within.get(path, ())) else None)
+
+    def told(self, words):
+        """These words in the order of a page, the folders last: tests, documentation and the folders `scripts` and `ci`."""
+        words = [w for w in self.words if w in words]
+        folders = [w for w in words if w.startswith('`')]
+        return listed([w for w in words if w not in folders] + ([f"the folder{'s' if len(folders) > 1 else ''} {listed(folders)}"] if folders else []))
 
     def real(self, *entries):
-        """The places outside of tests, each one once."""
+        """The places that the tables show, each one once."""
         seen = {}
-        for o in (o for c in entries for o in spots(c)):
-            path, line = o['location'], o.get('line')
-            if self.tests.search(OFFSET.sub('', path)) or line and any(first <= line <= last for first, last in self.within.get(path, ())): continue
-            seen.setdefault((path, line), o)
+        for o in (o for c in entries for o in spots(c) if not self.why(o)): seen.setdefault((o['location'], o.get('line')), o)
         return list(seen.values())
 
     def file(self, o):
@@ -647,7 +691,7 @@ def label(c, several=()):
 
 
 def libraries_of(places, doc, several):
-    """The libraries of a list outside of tests, with their places. One that is only asked for counts when no file settles its version."""
+    """The libraries of a list with the places that a table shows. One that is only asked for counts when no file settles its version."""
     found = [(what, real) for c in doc['components'] if (what := label(c, several)) and what[0] == 'library' and (real := places.real(c))]
     settled = {what[1] for what, _ in found if not what[3]}
     return [(what, real) for what, real in found if not what[3] or what[1] not in settled]
@@ -683,14 +727,14 @@ class View:
     """What a page shows of one list, by name, for the comparison of two versions."""
     def __init__(self, p, facts, doc, touched, several):
         self.places = Places(p, facts)
-        self.names, self.found, self.versions, self.settings = set(), collections.defaultdict(list), collections.defaultdict(set), collections.defaultdict(dict)
+        self.names, self.found, self.versions, self.settings = collections.defaultdict(set), collections.defaultdict(list), collections.defaultdict(set), collections.defaultdict(dict)
         for what, _ in libraries_of(self.places, doc, several): self.versions[what[:2]].add(what[2])
         for c in doc['components']:
             what = label(c, several)
             if not what: continue
             name = what[:2] if what[0] == 'library' else what
             real = self.places.real(c)
-            self.names.add(name)
+            self.names[name].update(words for o in spots(c) if (words := self.places.why(o)))
             self.found[name] += real
             if real and what[0] == 'protocol':
                 for q in c.get('properties', []):
@@ -700,7 +744,10 @@ class View:
 
     def files(self, name): return {self.places.file(o) for o in self.found.get(name, [])}
 
-    def cell(self, name): return self.places.cell(self.found[name]) if self.found.get(name) else 'in the list only in tests' if name in self.names else 'not in the list'
+    def cell(self, name):
+        if self.found.get(name): return self.places.cell(self.found[name])
+        if name not in self.names: return 'not in the list'
+        return 'in the list only in ' + self.places.told(self.names[name]) if self.names[name] else 'in the list, but without a place'
 
 
 def compared(p, before, now, program):
@@ -715,7 +762,7 @@ def compared(p, before, now, program):
 
 def changes(p, before, now, program):
     """What is different from the list before: algorithms that are new or gone, other versions of libraries, other settings.
-    Tests, and entries that only stand in other places, are left out."""
+    What the tables of the page leave out, and entries that only stand in other places, are not told."""
     touched = compared(p, before, now, program)
     several = twins(before[2][p['key']], now[2][p['key']])
     old, new = (View(p, facts, docs[p['key']], touched, several) for _, facts, docs in (before, now))
@@ -743,7 +790,7 @@ def changes(p, before, now, program):
     if rows: text += '| | Before | Now |\n|---|---|---|\n' + ''.join(f"| {' | '.join(r)} |\n" for r in rows[:40]) + (f'| and {len(rows) - 40} more | | |\n' if len(rows) > 40 else '') + '\nThis compares the two lists. What the source only says in another way than before can look new or gone here. '
     else: text += 'No algorithm, library or setting is new, gone or of another version. '
     if moved: text += f"{moved} {'entry is' if moved == 1 else 'entries are'} in both versions, but not in the same files. "
-    return text + f"Tests are left out here. The whole comparison:\n\n```\nnpx qnsqy-cbom diff ../{before[0].name}/{p['key']}.cbom.json {p['key']}.cbom.json\n```\n\n"
+    return text + f"What the tables below leave out is left out here, too. The whole comparison:\n\n```\nnpx qnsqy-cbom diff ../{before[0].name}/{p['key']}.cbom.json {p['key']}.cbom.json\n```\n\n"
 
 
 def version_shown(facts):
@@ -778,6 +825,9 @@ def contents(doc):
     return found
 
 
+# The one name for all calls whose algorithm comes from a variable, a setting or a key. In a source they have a table of their own.
+CHOSEN = 'Unknown (chosen at run time)'
+
 # Without these sentences a reader takes what the tool does not see yet for a no.
 MODULES = 'Not in this list yet: a module of a Go program that has no release of its own (its version is v0.0.0 with a date), and a second main version of a module, such as v4 beside v5.\n\n'
 UNSEEN = 'Not in this list yet: the post-quantum algorithms that OpenSSL brings from 3.5 on (ML-KEM, ML-DSA, SLH-DSA), and its X25519, Ed25519 and TLS 1.3. The tool names the library and its version, but does not see these parts of a compiled one.\n\n'
@@ -793,6 +843,43 @@ def unseen(doc, there):
     """The sentences on what the tool does not see yet in the libraries of a program. THERE tells which places of an entry count."""
     here = [c for c in doc['components'] if kind(c) == 'library' and there(c)]
     return (UNSEEN if any(map(brings_more, here)) else '') + (MODULES if any(c['name'].startswith('Go standard library ') for c in here) else '')
+
+
+def in_words(names, most=8):
+    """Names of entries that only the file has, each once."""
+    names = sorted(set(names), key=natural)
+    return [*map(code, names[:most]), *([f"{len(names) - most} more name{'s' if len(names) - most > 1 else ''}"] if len(names) > most else [])]
+
+
+def only_in_file(where, doc):
+    """What the list of a source or a package has and its tables have not: the words for the places that they leave out, and the entries that no table has a row for.
+    A certificate can name a person, so there is only a number of them."""
+    package, left, keys, names = inside(where.facts), set(), collections.Counter(), set()
+    # A package has a table of its certificates, and that names the key of each, too.
+    told = {a.get('ref') for c in doc['components'] if package and kind(c) == 'certificate' and where.real(c) for a in c['cryptoProperties'].get('certificateProperties', {}).get('relatedCryptographicAssets', [])}
+    for c in doc['components']:
+        left.update(words for o in spots(c) if (words := where.why(o)))
+        real = where.real(c)
+        if not real or label(c): continue
+        if kind(c) == 'certificate': keys['certificate'] += not package
+        elif kind(c) == 'related-crypto-material' and c['cryptoProperties'].get('relatedCryptoMaterialProperties', {}).get('type') == 'public-key': keys['public key'] += c['bom-ref'] not in told
+        elif c['name'] == CHOSEN and not package and all(o.get('symbol') for o in real): pass
+        else: names.add(c['name'])
+    return left, [f"{keys[k]} {k}{'s' if keys[k] > 1 else ''}" for k in ('certificate', 'public key') if keys[k]] + in_words(names)
+
+
+def on_the_tables(p, where, doc):
+    """The sentences of a page on its own tables: what they leave out, what only the file has, and what the scan did not read."""
+    left, more = only_in_file(where, doc)
+    these, said = 'the tables below', []
+    if inside(where.facts):
+        said.append(f"The tables below name {'what' if left or more else 'everything that'} was found inside, libraries included. {p['name']} may use only a part of it.")
+        these = 'the tables'
+    if left: said.append(f"{these.capitalize()} leave out {where.told(left)}. The file has all of it{f', and also {listed(more)}, which the tables do not show' if more else ''}.")
+    elif more: said.append(f'The file also has {listed(more)}, which {these} do not show.')
+    elif not said: said.append('The tables below name everything in it.')
+    if where.facts.get('ignore'): said.append(f"The scan did not read {listed([code(re.sub(r'^[*][*]/|/[*][*]$', '', x)) for x in where.facts['ignore']])}.")
+    return ' '.join(said)
 
 
 def held(file):
@@ -846,6 +933,7 @@ def page_of_images(p, facts, docs, change=''):
         at = f"{i['image'].rsplit(':', 1)[0]}@sha256:{i['sha256']}"
         calls.append(f"docker pull {at}\ndocker save {at} -o {i['key']}.tar\n" + call(i['key'] + '.tar', facts, i['key'], i['name'], i['version']))
     several = len(images) > 1
+    unknown = in_words(c['name'] for doc in docs.values() for c in doc['components'] if kind(c) == 'algorithm' and c['name'].startswith('Unknown') and any(not LATER.search(o.get('additionalContext') or '') for o in spots(c)))
     return f"""# {p['name']} {facts['version']}
 
 The cryptography in {p['what'] if 'what' in p else 'the ' + ('two', 'three', 'four', 'five', 'six')[len(images) - 2] + ' container images' if 1 < len(images) < 7 else 'the container images' if several else 'the container image'} of {link} {facts['version']}{', ' + p['about'] if 'about' in p else ''}, listed with [qnsqy-cbom]({TOOL}) {facts['tool']} on {day(made)}. {'Each image is' if several else 'It is'} the one for Linux on x86-64 with this digest:
@@ -853,7 +941,7 @@ The cryptography in {p['what'] if 'what' in p else 'the ' + ('two', 'three', 'fo
 | Image | Made on | Digest | CycloneDX file |
 |---|---|---|---|
 {''.join('| ' + ' | '.join(r) + ' |' + chr(10) for r in rows)}
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them {p['name']} uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them {p['name']} uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.{f" So do{'es' if len(unknown) == 1 else ''} {listed(unknown)}, which the number leaves out." if unknown else ''}
 
 Make it yourself:
 
@@ -892,18 +980,15 @@ def page(p, facts, docs, change=''):
     for what, c in entries['algorithm']: algorithms[what[1]].append(c)
     algorithms = sorted(((plain(n), where.cell(where.real(*cs))) for n, cs in algorithms.items() if where.real(*cs)), key=lambda r: r[0].lower())
     # A reader who misses an algorithm finds here where it is chosen. In a package these are functions that a program could call, and that says little.
-    calls = [] if inside(facts) else [(code(o['symbol']), where.show(o)) for c in doc['components'] if c['name'] == 'Unknown (chosen at run time)'
+    calls = [] if inside(facts) else [(code(o['symbol']), where.show(o)) for c in doc['components'] if c['name'] == CHOSEN
                                       for o in sorted(where.real(c), key=lambda o: (natural(o['location']), o.get('line') or 0)) if o.get('symbol')]
     libraries = [(plain(what[1]), plain(what[2]), where.cell(real)) for what, real in sorted(libraries_of(where, doc, twins(doc)), key=lambda r: r[0][1].lower())]
     settings = collections.defaultdict(set)
     for what, c in entries['protocol']:
         real = where.real(c)
         if real: settings[where.cell(real), what[1], what[3]].add(what[2])
-    def listed(versions):
-        versions = sorted(v for v in versions if v)
-        return ' ' + ', '.join(versions[:-1]) + (' and ' if versions[:-1] else '') + versions[-1] if versions else ''
     same = collections.defaultdict(list)
-    for (at, n, by), versions in settings.items(): same[plain(n + listed(versions)), plain(by)].append(at)
+    for (at, n, by), versions in settings.items(): same[plain(n + (' ' + listed(sorted(filter(None, versions))) if any(versions) else '')), plain(by)].append(at)
     protocols = sorted((n, by, at) for (n, by), ats in same.items() for at in (['<br>'.join(sorted(ats)[:3]) + f'<br>and {len(ats) - 3} more'] if len(ats) > 5 else ats))
     certificates = []
     names = {c['bom-ref']: c['name'] for c in doc['components']}
@@ -918,7 +1003,7 @@ def page(p, facts, docs, change=''):
 
 The cryptography in {of}, listed with [qnsqy-cbom]({TOOL}) {facts['tool']} on {day(made)}.
 
-**[{key}.cbom.json]({key}.cbom.json)** is the list as a CycloneDX {plain(doc['specVersion'])} file. The tables below {f"name everything that was found inside, libraries included. {p['name']} may use only a part of it" if inside(facts) else 'leave out tests'}.
+**[{key}.cbom.json]({key}.cbom.json)** is the list as a CycloneDX {plain(doc['specVersion'])} file. {on_the_tables(p, where, doc)}
 {note}
 Make it yourself:
 
@@ -970,7 +1055,7 @@ To test how a program matches names of algorithms: [all names in these lists](na
 
 How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
 
-""" + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each project, without tests. The page of a project says where each one stands. {MISSING}') + f"""## All projects
+""" + table('Post-quantum algorithms in the source', ('Project', 'Version', 'Algorithms'), those, 1000, word=f'From the newest list of each project, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. {MISSING}') + f"""## All projects
 
 | Project | Version | CycloneDX file |{' Older lists |' if older else ''}
 |---|---|---|{'---|' if older else ''}
@@ -1024,7 +1109,7 @@ def folded(items, most=10, sign=', '):
 
 
 def gathered(data):
-    """What the newest list of each project names, without tests: the names of the projects, their folders, and what is found."""
+    """What the tables of the newest list of each project name: the names of the projects, their folders, and what is found."""
     # What stands in a source and what is in a package or an image are two things: (is it a source, sort) -> row -> project -> the rest of the name, or versions.
     names, folders = {}, {}
     found = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(set)))
@@ -1072,7 +1157,7 @@ def index(got):
     def part(title, word, head, rows): return table(title, head, rows, 1000, word=word)
     return f"""# Find an algorithm or a library
 
-Made from the newest list of each project in [the library](README.md), without tests. A name leads to the page of the project, which says where the algorithm or the library stands. In brackets is the rest of its name, such as the mode, or the version of a library: AES-256 (GCM) is AES-256-GCM.
+Made from the newest list of each project in [the library](README.md), without tests, examples and documentation. A name leads to the page of the project, which says where the algorithm or the library stands and what is left out. In brackets is the rest of its name, such as the mode, or the version of a library: AES-256 (GCM) is AES-256-GCM.
 
 What a project names in its source and what only sits in a library inside a package or an image are two different things, so packages and images have [a table of their own](#in-packages-and-images).
 

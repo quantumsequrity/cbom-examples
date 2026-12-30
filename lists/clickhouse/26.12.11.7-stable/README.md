@@ -2,7 +2,7 @@
 
 The cryptography in the source of [ClickHouse](https://github.com/ClickHouse/ClickHouse) 26.12.11.7-stable, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[clickhouse.cbom.json](clickhouse.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[clickhouse.cbom.json](clickhouse.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folders `ci` and `utils`. The file has all of it, and also `Unknown (KECCAK-256)`, which the tables do not show.
 
 Make it yourself:
 

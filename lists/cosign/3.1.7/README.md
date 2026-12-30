@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Cosign](https://github.com/sigstore/cosign) 3.1.7, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[cosign.cbom.json](cosign.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[cosign.cbom.json](cosign.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folder `.github`. The file has all of it, and also 1 public key, which the tables do not show.
 
 Make it yourself:
 
@@ -18,7 +18,7 @@ npx qnsqy-cbom scan cosign --target-name Cosign --target-version 3.1.7 --output 
 | AES-128-GCM | [internal/pkg/cosign/tsa/client/client.go:65](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/internal/pkg/cosign/tsa/client/client.go#L65) |
 | AES-256-GCM | [internal/pkg/cosign/tsa/client/client.go:66](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/internal/pkg/cosign/tsa/client/client.go#L66) |
 | ChaCha20-Poly1305 | [internal/pkg/cosign/tsa/client/client.go:67](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/internal/pkg/cosign/tsa/client/client.go#L67) |
-| EC-P-256 | [README.md:489](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/README.md#L489)<br>[release/release-cosign.pub:1](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/release/release-cosign.pub#L1) |
+| EC-P-256 | [release/release-cosign.pub:1](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/release/release-cosign.pub#L1) |
 | ECDSA | [pkg/cosign/keys.go:113](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/pkg/cosign/keys.go#L113)<br>[pkg/cosign/pivkey/pivkey.go:184](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/pkg/cosign/pivkey/pivkey.go#L184)<br>[pkg/cosign/pkcs11key/pkcs11key.go:238](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/pkg/cosign/pkcs11key/pkcs11key.go#L238) |
 | Ed25519 | [pkg/cosign/keys.go:121](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/pkg/cosign/keys.go#L121) |
 | RSA | [pkg/cosign/keys.go:119](https://github.com/sigstore/cosign/blob/b885999ed48e497e2d8992e9bb89a3b69eedf687/pkg/cosign/keys.go#L119) |

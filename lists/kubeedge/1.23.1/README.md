@@ -2,7 +2,7 @@
 
 The cryptography in the source of [KubeEdge](https://github.com/kubeedge/kubeedge) 1.23.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[kubeedge.cbom.json](kubeedge.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[kubeedge.cbom.json](kubeedge.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, documentation and the folder `.github`. The file has all of it. The scan did not read `vendor`.
 
 Make it yourself:
 

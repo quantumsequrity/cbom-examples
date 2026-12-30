@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Langfuse](https://github.com/langfuse/langfuse) 4.107.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[langfuse.cbom.json](langfuse.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[langfuse.cbom.json](langfuse.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks and the folders `scripts` and `.github`. The file has all of it.
 
 Make it yourself:
 
@@ -27,7 +27,7 @@ npx qnsqy-cbom scan langfuse --target-name Langfuse --target-version 4.107.0 --o
 | PBKDF2-SHA-256 | [web/src/features/auth-credentials/lib/passwordHash.ts:41](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/web/src/features/auth-credentials/lib/passwordHash.ts#L41)<br>[web/src/features/auth-credentials/lib/passwordHash.ts:68](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/web/src/features/auth-credentials/lib/passwordHash.ts#L68) |
 | RSA-PKCS1-1.5-SHA-256 | [web/src/ee/features/support-access/server/conductorOneAuth.ts:26](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/web/src/ee/features/support-access/server/conductorOneAuth.ts#L26) |
 | SHA-1 | [worker/src/features/eventsDispatch/readiness.ts:82](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/worker/src/features/eventsDispatch/readiness.ts#L82) |
-| SHA-256 | [ai-gateway/Dockerfile:54](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/ai-gateway/Dockerfile#L54)<br>[ai-gateway/src/crypto.rs:106](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/ai-gateway/src/crypto.rs#L106)<br>[ai-gateway/src/crypto.rs:110](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/ai-gateway/src/crypto.rs#L110)<br>and 66 more |
+| SHA-256 | [ai-gateway/Dockerfile:54](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/ai-gateway/Dockerfile#L54)<br>[ai-gateway/src/crypto.rs:106](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/ai-gateway/src/crypto.rs#L106)<br>[ai-gateway/src/crypto.rs:110](https://github.com/langfuse/langfuse/blob/c4270b9ee2cf12d7d65319808c51ac4e032d47e5/ai-gateway/src/crypto.rs#L110)<br>and 62 more |
 
 ## TLS settings
 

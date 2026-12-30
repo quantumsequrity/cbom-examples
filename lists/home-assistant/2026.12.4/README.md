@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Home Assistant Core](https://github.com/home-assistant/core) 2026.12.4, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[home-assistant.cbom.json](home-assistant.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[home-assistant.cbom.json](home-assistant.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folder `.github`. The file has all of it, and also `Unknown (self._ssl_cipher_list)`, `Unknown (ssl_cipher)` and `Unknown (XSalsa20)`, which the tables do not show. The scan did not read `tests`.
 
 Make it yourself:
 
@@ -15,7 +15,7 @@ npx qnsqy-cbom scan core --ignore tests --target-name "Home Assistant Core" --ta
 
 | Algorithm | Where |
 |---|---|
-| bcrypt | [homeassistant/auth/providers/homeassistant.py:127](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/auth/providers/homeassistant.py#L127)<br>[homeassistant/auth/providers/homeassistant.py:136](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/auth/providers/homeassistant.py#L136)<br>[homeassistant/auth/providers/homeassistant.py:144](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/auth/providers/homeassistant.py#L144)<br>and 1 more |
+| bcrypt | [homeassistant/auth/providers/homeassistant.py:127](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/auth/providers/homeassistant.py#L127)<br>[homeassistant/auth/providers/homeassistant.py:136](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/auth/providers/homeassistant.py#L136)<br>[homeassistant/auth/providers/homeassistant.py:144](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/auth/providers/homeassistant.py#L144) |
 | BLAKE2s-40 | [homeassistant/components/tts/&#95;&#95;init&#95;&#95;.py:963](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/tts/__init__.py#L963) |
 | EC-P-224 | [homeassistant/components/iseo_argo_ble/&#95;&#95;init&#95;&#95;.py:32](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/iseo_argo_ble/__init__.py#L32)<br>[homeassistant/components/iseo_argo_ble/config_flow.py:42](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/iseo_argo_ble/config_flow.py#L42) |
 | EC-P-256 | [homeassistant/components/html5/config_flow.py:22](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/html5/config_flow.py#L22) |
@@ -43,7 +43,7 @@ The tool cannot tell which algorithm these calls use. Most often it comes from a
 | Protocol | Set in | Where |
 |---|---|---|
 | TLS | Python ssl | [homeassistant/components/airos/helpers.py:9](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/airos/helpers.py#L9) |
-| TLS | code | [homeassistant/components/airos/helpers.py:8](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/airos/helpers.py#L8)<br>[homeassistant/components/elmax/common.py:19](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/elmax/common.py#L19)<br>[homeassistant/components/http/server.py:217](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/http/server.py#L217)<br>and 10 more |
+| TLS | code | [homeassistant/components/airos/helpers.py:8](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/airos/helpers.py#L8)<br>[homeassistant/components/elmax/common.py:19](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/elmax/common.py#L19)<br>[homeassistant/components/http/server.py:217](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/http/server.py#L217)<br>and 9 more |
 | TLS | code | [homeassistant/components/reolink/host.py:99](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/reolink/host.py#L99) |
 | TLS | code | [homeassistant/components/rest/data.py:106](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/rest/data.py#L106) |
 | TLS | code | [homeassistant/components/rest_command/services.py:57](https://github.com/home-assistant/core/blob/cd52891c1d391d0dcb625381e3a9462a06baab25/homeassistant/components/rest_command/services.py#L57) |

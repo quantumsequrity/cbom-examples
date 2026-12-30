@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Vaultwarden](https://github.com/dani-garcia/vaultwarden) 1.38.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[vaultwarden.cbom.json](vaultwarden.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[vaultwarden.cbom.json](vaultwarden.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it.
 
 Make it yourself:
 

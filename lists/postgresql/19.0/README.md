@@ -2,7 +2,7 @@
 
 The cryptography in the source of [PostgreSQL](https://github.com/postgres/postgres) 19.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[postgresql.cbom.json](postgresql.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[postgresql.cbom.json](postgresql.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out the folders `scripts` and `.github`. The file has all of it. The scan did not read `test`, `sql` and `expected`.
 
 Make it yourself:
 
@@ -58,10 +58,11 @@ The tool cannot tell which algorithm these calls use. Most often it comes from a
 | `EVP_get_digestbynid` | [src/backend/libpq/be-secure-openssl.c:2371](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/backend/libpq/be-secure-openssl.c#L2371) |
 | `EVP_get_digestbynid` | [src/interfaces/libpq/fe-secure-openssl.c:416](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/interfaces/libpq/fe-secure-openssl.c#L416) |
 
-## TLS settings
+## Settings of TLS and other protocols
 
 | Protocol | Set in | Where |
 |---|---|---|
+| PostgreSQL password hashing | settings file | [src/backend/utils/misc/postgresql.conf.sample:1](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/backend/utils/misc/postgresql.conf.sample#L1) |
 | TLS | C program | [src/backend/libpq/be-secure-openssl.c:2178](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/backend/libpq/be-secure-openssl.c#L2178) |
 | TLS | C program | [src/backend/libpq/be-secure-openssl.c:456](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/backend/libpq/be-secure-openssl.c#L456) |
 | TLS | C program | [src/interfaces/libpq/fe-secure-openssl.c:838](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/interfaces/libpq/fe-secure-openssl.c#L838) |

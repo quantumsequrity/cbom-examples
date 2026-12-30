@@ -2,7 +2,7 @@
 
 The cryptography in the source of [restic](https://github.com/restic/restic) 0.20.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[restic.cbom.json](restic.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[restic.cbom.json](restic.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has all of it, and also 2 public keys, which the tables do not show.
 
 Make it yourself:
 

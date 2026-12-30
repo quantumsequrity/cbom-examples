@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Kubernetes](https://github.com/kubernetes/kubernetes) 1.38.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[kubernetes.cbom.json](kubernetes.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[kubernetes.cbom.json](kubernetes.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and examples. The file has all of it, and also 1 certificate, 1 public key and `Unknown (XSalsa20-Poly1305)`, which the tables do not show. The scan did not read `vendor`.
 
 Make it yourself:
 
@@ -65,7 +65,7 @@ The tool cannot tell which algorithm these calls use. Most often it comes from a
 
 | Protocol | Set in | Where |
 |---|---|---|
-| TLS 1.2 | code | [cluster/gce/windows/configure.ps1:33](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/windows/configure.ps1#L33)<br>[cluster/gce/windows/k8s-node-setup.psm1:336](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/windows/k8s-node-setup.psm1#L336)<br>[cluster/gce/windows/testonly/install-ssh.psm1:69](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/windows/testonly/install-ssh.psm1#L69) |
+| TLS 1.2 | code | [cluster/gce/windows/configure.ps1:33](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/windows/configure.ps1#L33)<br>[cluster/gce/windows/k8s-node-setup.psm1:336](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/cluster/gce/windows/k8s-node-setup.psm1#L336) |
 | TLS 1.2 and 1.3 | Go program | [staging/src/k8s.io/apiserver/pkg/server/secure_serving.go:54](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/staging/src/k8s.io/apiserver/pkg/server/secure_serving.go#L54) |
 | TLS 1.2 and 1.3 | Go program | [staging/src/k8s.io/client-go/transport/transport.go:95](https://github.com/kubernetes/kubernetes/blob/bc998a1c03da86cbfa27d4904077a94ac827033f/staging/src/k8s.io/client-go/transport/transport.go#L95) |
 

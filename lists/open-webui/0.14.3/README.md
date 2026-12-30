@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Open WebUI](https://github.com/open-webui/open-webui) 0.14.3, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[open-webui.cbom.json](open-webui.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[open-webui.cbom.json](open-webui.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out the folder `scripts`. The file has all of it.
 
 Make it yourself:
 

@@ -6,7 +6,7 @@ The cryptography in the official container image of [RabbitMQ](https://github.co
 |---|---|---|---|
 | `docker.io/library/rabbitmq:4.4.2` | 28 December 2026 | `sha256:226989c6d516fcaaa67c575bf60e463712ea1d4586515466fc7e39029e419a5a` | [rabbitmq-image.cbom.json](rabbitmq-image.cbom.json) |
 
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them RabbitMQ uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them RabbitMQ uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)` and `Unknown (CTR, block cipher not known)`, which the number leaves out.
 
 Make it yourself:
 

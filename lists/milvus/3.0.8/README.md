@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Milvus](https://github.com/milvus-io/milvus) 3.0.8, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[milvus.cbom.json](milvus.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[milvus.cbom.json](milvus.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and examples. The file has all of it.
 
 Make it yourself:
 

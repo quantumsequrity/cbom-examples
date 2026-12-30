@@ -2,7 +2,7 @@
 
 The cryptography in the source of [TiKV](https://github.com/tikv/tikv) 8.5.8, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[tikv.cbom.json](tikv.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[tikv.cbom.json](tikv.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folder `scripts`. The file has all of it.
 
 Make it yourself:
 
@@ -20,7 +20,6 @@ npx qnsqy-cbom scan tikv --target-name TiKV --target-version 8.5.8 --output tikv
 | AES-256-CTR | [components/encryption/src/io.rs:482](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/encryption/src/io.rs#L482) |
 | AES-256-GCM | [components/encryption/src/crypter.rs:163](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/encryption/src/crypter.rs#L163)<br>[components/encryption/src/crypter.rs:176](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/encryption/src/crypter.rs#L176) |
 | MD5 | [components/cloud/aws/src/s3.rs:458](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/cloud/aws/src/s3.rs#L458)<br>[components/tidb_query_expr/src/impl_encryption.rs:31](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/tidb_query_expr/src/impl_encryption.rs#L31) |
-| RSA-PKCS1-1.5-4096 | [SECURITY.md:47](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/SECURITY.md#L47) |
 | SHA-1 | [components/cloud/azure/src/token_credentials/certificate_credentials.rs:129](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/cloud/azure/src/token_credentials/certificate_credentials.rs#L129)<br>[components/tidb_query_expr/src/impl_encryption.rs:40](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/tidb_query_expr/src/impl_encryption.rs#L40)<br>[components/tidb_query_expr/src/impl_encryption.rs:153](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/tidb_query_expr/src/impl_encryption.rs#L153)<br>and 1 more |
 | SHA-224 | [components/tidb_query_expr/src/impl_encryption.rs:56](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/tidb_query_expr/src/impl_encryption.rs#L56) |
 | SHA-256 | [components/backup-stream/src/router.rs:1850](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/backup-stream/src/router.rs#L1850)<br>[components/cloud/azure/src/token_credentials/certificate_credentials.rs:122](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/cloud/azure/src/token_credentials/certificate_credentials.rs#L122)<br>[components/external_storage/src/lib.rs:493](https://github.com/tikv/tikv/blob/a1fdd6a59bb9c8a282c15677e1894501a52425cf/components/external_storage/src/lib.rs#L493)<br>and 3 more |

@@ -2,7 +2,7 @@
 
 The cryptography in the source of [llama.cpp](https://github.com/ggml-org/llama.cpp) 13810, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[llama-cpp.cbom.json](llama-cpp.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[llama-cpp.cbom.json](llama-cpp.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples and the folders `scripts` and `.github`. The file has all of it.
 
 Make it yourself:
 
@@ -17,8 +17,8 @@ npx qnsqy-cbom scan llama.cpp --target-name llama.cpp --target-version 13810 --o
 |---|---|
 | CTR_DRBG | [vendor/cpp-httplib/httplib.cpp:17859](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L17859)<br>[vendor/cpp-httplib/httplib.cpp:17979](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L17979)<br>[vendor/cpp-httplib/httplib.cpp:18035](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L18035) |
 | MD5 | [vendor/cpp-httplib/httplib.cpp:6681](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6681)<br>[vendor/cpp-httplib/httplib.cpp:6727](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6727)<br>[vendor/cpp-httplib/httplib.cpp:6729](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6729)<br>and 2 more |
-| SHA-1 | [ui/lib/demo/src/cli.ts:182](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/ui/lib/demo/src/cli.ts#L182) |
-| SHA-256 | [conversion/base.py:2247](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/conversion/base.py#L2247)<br>[convert_hf_to_gguf_update.py:341](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/convert_hf_to_gguf_update.py#L341)<br>[vendor/cpp-httplib/httplib.cpp:6685](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6685)<br>and 4 more |
+| SHA-1 | [gguf-py/gguf/scripts/gguf_hash.py:31](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/gguf-py/gguf/scripts/gguf_hash.py#L31)<br>[gguf-py/gguf/scripts/gguf_hash.py:33](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/gguf-py/gguf/scripts/gguf_hash.py#L33)<br>[gguf-py/gguf/scripts/gguf_hash.py:68](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/gguf-py/gguf/scripts/gguf_hash.py#L68) |
+| SHA-256 | [conversion/base.py:2247](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/conversion/base.py#L2247)<br>[convert_hf_to_gguf_update.py:341](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/convert_hf_to_gguf_update.py#L341)<br>[gguf-py/gguf/scripts/gguf_hash.py:32](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/gguf-py/gguf/scripts/gguf_hash.py#L32)<br>and 6 more |
 | SHA-512 | [vendor/cpp-httplib/httplib.cpp:6689](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6689)<br>[vendor/cpp-httplib/httplib.cpp:6755](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6755)<br>[vendor/cpp-httplib/httplib.cpp:6757](https://github.com/ggml-org/llama.cpp/blob/2bbde6cd123cb9e344cb7fe4f58746c7f28a204d/vendor/cpp-httplib/httplib.cpp#L6757)<br>and 2 more |
 
 ## Chosen at run time

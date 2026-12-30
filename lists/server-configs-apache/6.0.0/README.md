@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Apache Server Configs](https://github.com/h5bp/server-configs-apache) 6.0.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[server-configs-apache.cbom.json](server-configs-apache.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[server-configs-apache.cbom.json](server-configs-apache.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything in it.
 
 Make it yourself:
 

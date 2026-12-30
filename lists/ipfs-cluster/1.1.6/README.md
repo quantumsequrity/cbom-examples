@@ -6,7 +6,7 @@ The cryptography in the container image of [IPFS Cluster](https://github.com/ipf
 |---|---|---|---|
 | `docker.io/ipfs/ipfs-cluster:v1.1.6` | 11 May 2026 | `sha256:58ca3196ae77b8ef2e1487ed505598da45a3012688964287a8f5a2e49ce19f10` | [ipfs-cluster.cbom.json](ipfs-cluster.cbom.json) |
 
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them IPFS Cluster uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them IPFS Cluster uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)`, `Unknown (CTR, block cipher not known)` and `Unknown (HSalsa20)`, which the number leaves out.
 
 Make it yourself:
 

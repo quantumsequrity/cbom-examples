@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Squid](https://github.com/squid-cache/squid) 7.8, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[squid.cbom.json](squid.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[squid.cbom.json](squid.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything in it.
 
 Make it yourself:
 

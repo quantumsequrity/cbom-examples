@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Mattermost](https://github.com/mattermost/mattermost) 12.2.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[mattermost.cbom.json](mattermost.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[mattermost.cbom.json](mattermost.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation, the development environment and the folder `.github`. The file has all of it, and also 6 public keys, which the tables do not show.
 
 Make it yourself:
 
@@ -27,7 +27,7 @@ npx qnsqy-cbom scan mattermost --target-name Mattermost --target-version 12.2.1 
 | HMAC-SHA-256 | [server/public/model/saml_relay_state.go:32](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/public/model/saml_relay_state.go#L32)<br>[server/public/model/saml_relay_state.go:56](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/public/model/saml_relay_state.go#L56) |
 | PBKDF2-SHA-256 | [server/channels/app/password/hashers/pbkdf2.go:136](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/password/hashers/pbkdf2.go#L136)<br>[server/public/model/remote_cluster.go:432](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/public/model/remote_cluster.go#L432)<br>[server/public/model/remote_cluster.go:490](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/public/model/remote_cluster.go#L490) |
 | RSA | [server/channels/app/server.go:1368](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/server.go#L1368)<br>[server/channels/app/server.go:1369](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/server.go#L1369) |
-| RSA-2048 | [server/channels/utils/license-public-key.txt:1](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/utils/license-public-key.txt#L1) |
+| RSA-2048 | [server/channels/utils/license-public-key-test.txt:1](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/utils/license-public-key-test.txt#L1)<br>[server/channels/utils/license-public-key.txt:1](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/utils/license-public-key.txt#L1) |
 | RSA-3072 | [server/channels/app/plugin_public_keys.go:6](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/plugin_public_keys.go#L6) |
 | RSA-PKCS1-1.5 | [server/channels/app/server.go:1368](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/server.go#L1368)<br>[server/channels/app/server.go:1369](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/server.go#L1369)<br>[server/channels/app/server.go:1366](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/server.go#L1366)<br>and 1 more |
 | RSA-PKCS1-1.5-2048 | [server/platform/services/upgrader/pubkey.gpg:1](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/platform/services/upgrader/pubkey.gpg#L1) |

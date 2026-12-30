@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Qdrant](https://github.com/qdrant/qdrant) 1.21.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[qdrant.cbom.json](qdrant.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[qdrant.cbom.json](qdrant.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and benchmarks. The file has all of it.
 
 Make it yourself:
 
@@ -16,7 +16,7 @@ npx qnsqy-cbom scan qdrant --target-name Qdrant --target-version 1.21.0 --output
 | Algorithm | Where |
 |---|---|
 | HMAC-SHA-256 | [src/common/auth/jwt_parser.rs:15](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/src/common/auth/jwt_parser.rs#L15) |
-| SHA-256 | [lib/collection/src/common/sha_256.rs:16](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/lib/collection/src/common/sha_256.rs#L16)<br>[lib/common/io_bridge_object_store/src/append/context/goog4.rs:43](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/lib/common/io_bridge_object_store/src/append/context/goog4.rs#L43)<br>[lib/common/io_bridge_object_store/src/append/context/goog4.rs:80](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/lib/common/io_bridge_object_store/src/append/context/goog4.rs#L80)<br>and 7 more |
+| SHA-256 | [lib/collection/src/common/sha_256.rs:16](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/lib/collection/src/common/sha_256.rs#L16)<br>[lib/common/io_bridge_object_store/src/append/context/goog4.rs:43](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/lib/common/io_bridge_object_store/src/append/context/goog4.rs#L43)<br>[lib/common/io_bridge_object_store/src/append/context/goog4.rs:80](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/lib/common/io_bridge_object_store/src/append/context/goog4.rs#L80)<br>and 5 more |
 
 ## TLS settings
 

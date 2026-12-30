@@ -175,7 +175,7 @@ class Packages(unittest.TestCase):
         self.assertIn('\nThe cryptography in the released program `right-linux` of [Right](https://github.com/some/right) (SHA-256 `', text)
         self.assertIn(' libraries included. Right may use only a part of it.\n', text)
         self.assertFalse(told(program, entry('a', 'SHA-256', 'right-linux', line=None))[1])
-        text, said = told(facts_of(RIGHT, '1.0'), go('go.mod')); self.assertFalse(said); self.assertIn(' file. The tables below leave out tests.\n', text)
+        text, said = told(facts_of(RIGHT, '1.0'), go('go.mod')); self.assertFalse(said); self.assertIn(' file. The tables below name everything in it.\n', text)
         # The same for a program in an image, when no later layer has replaced it.
         image, there = {**facts_of(RIGHT, '1.0'), 'images': [{'key': 'right', 'name': 'Right', 'version': '1.0', 'image': 'example.com/right/right:1.0', 'sha256': 'a' * 64, 'date': '2026-12-29'}]}, go('usr/bin/x')
         for words, wanted in ('is built in, by the text "go1.27.3" (ELF, x86-64, 64 bits)', True), ('is built in, by the text "go1.27.3" (ELF, x86-64, 64 bits), replaced by layer 9 of image 1', False):
@@ -318,6 +318,14 @@ class Private(unittest.TestCase):
                 else:
                     with self.assertRaises(L.Stop, msg=keys): L.load()
 
+    def test_a_row_says_in_plain_words_what_a_page_leaves_out(self):
+        with tempfile.TemporaryDirectory() as t, changed(HERE=pathlib.Path(t)):
+            def loaded(**more): (L.HERE / 'projects.json').write_text(json.dumps({'tool': TOOL, 'projects': [{**RIGHT, **more}]}), encoding='utf-8'); return L.load()
+            for more in ({'without': {'tests': '^t/', '`ci/a.b`': '^ci/', 'the keys of the makers (`KEYS`)': '^KEYS$'}}, {'keep': '^scripts/'}): loaded(**more)
+            for more in ({'tests': '^t/'}, {'without': {'tests': '('}}, {'without': {'tests': ''}}, {'without': {'tests': 'x*'}}, {'without': {}}, {'without': '^t/'}, {'without': {'': '^t/'}}, {'without': {'a|b': '^t/'}}, {'without': {'<b>': '^t/'}}, {'without': {'`ci`.': '^ci/', '[x](y)': 'x'}},
+                         {'without': {'a' * 80: 'x'}}, {'keep': '('}, {'keep': ''}, {'keep': ['x']}):
+                with self.assertRaises(L.Stop, msg=more): loaded(**more)
+
     def test_a_link_instead_of_a_file_is_not_read(self):
         with tempfile.TemporaryDirectory() as t:
             f = pathlib.Path(t) / 'list'; f.symlink_to('/etc/hostname')
@@ -347,6 +355,85 @@ class Pages(unittest.TestCase):
         for path in ('../x.go', '/etc/x', 'a/../../x', './x'):
             text = self.shown(facts_of(RIGHT, '1.0'), entry('a', 'SHA-256', path))
             self.assertNotIn('/blob/', text, path)
+
+    # Code of the program, although a word in the name of the file sounds like a test, an example or a document.
+    SHOWN = ['src/ssl_sample.c', 'shared/peerauth/proof.go', 'app/lib/activitypub/object_integrity_proof.rb', 'src/lib/server/signed-proof.ts', 'synapse/_scripts/hash_password.py', 'src/services/conda_scripts.rs',
+             'pkg/router/view_docs.go', 'web/api/docs.ts', 'src/platform/windows_delete_test_cert.cc', 'utils/license-public-key-test.txt', 'misc/postgresql.conf.sample', 'proof/a.go', 'formal/a.go', 'crypto/fips/self_test.c',
+             'crypto/self-tests/kat.c', 'src/attest.go', 'latest/a.go', 'src/Attests.go', 'lib/testimony.py', 'src/testnet.rs', 'api/openapi.spec.json', 'hack/update-openapi-spec.sh', 'src/LATEST.java', 'src/benchmark.go', 'scripts.py', 'src/docs.rs', 'github/a.go']
+    ASIDE = {'tests': ['a_test.go', 'src/a_tests.rs', 'src/tests.rs', 'a.test.ts', 'a.test.tsx', 'a.spec.ts', 'test_a.py', 'test.sh', 'src/ATest.java', 'src/ATests.cs', 'conftest.py', 'lib/testing.go', 'deploy/.env.test', 'test/a.c', 'Tests/a.c', 'x/testdata/a.pem',
+                       'reg-tests/a.vtc', 'src/__tests__/a.ts', 'unit_tests/a.c', 'a-tests.jar!/b.class', 'spec/a.rb', 'e2e/a.ts', 'x/fixtures/a.pem', 'pkg/_mock/a.go', 'fuzz/a.c', 'testsuite/a.c', 'internal/testutil/a.go', 'examples/a_test.go'],
+             'benchmarks': ['lib/benches/a.rs'], 'examples': ['examples/a.go', 'sample-app/a.go', 'sample_apps/a.lock', 'example.yaml', 'deploy/.env.example'],
+             'documentation': ['docs/a.yaml', 'doc/a.conf', 'Documentation/a.txt', 'README.md', 'x/README.md!/embedded-der-1', 'a.rst', 'a.mdx'], '`scripts`': ['scripts/a.sh', 'x/scripts/a.py'], '`.github`': ['.github/workflows/test.yml', 'x/.github/a.yml']}
+
+    def test_a_word_in_the_name_of_a_file_does_not_make_it_a_test(self):
+        why = L.Places(RIGHT, facts_of(RIGHT, '1.0')).why
+        for path in self.SHOWN: self.assertIsNone(why({'location': path}), path)
+        for words, paths in self.ASIDE.items():
+            for path in paths: self.assertEqual(why({'location': path}), words, path)
+
+    def test_code_of_the_projects_is_shown_and_their_tests_are_not(self):
+        rows = {p['key']: p for p in L.load()['projects']}
+        def why(key, path): return L.Places(rows[key], facts_of(RIGHT, '1.0')).why({'location': path})
+        for key, path in (('haproxy', 'src/ssl_sample.c'), ('netbird', 'shared/management/certposture/proof.go'), ('netbird', 'shared/peerauth/proof.go'), ('zitadel', 'apps/login/src/lib/server/signed-proof.ts'), ('mastodon', 'app/lib/activitypub/object_integrity_proof.rb'),
+                          ('synapse', 'synapse/_scripts/hash_password.py'), ('synapse', 'synapse/_scripts/register_new_matrix_user.py'), ('dify', 'api/services/external_agents/test_service.py'), ('harbor', 'make/photon/prepare/scripts/gencert.sh'),
+                          ('jitsi-meet', 'doc/debian/jitsi-meet/jitsi-meet.example'), ('teleport', 'examples/chart/event-handler/templates/certificate.yaml'), ('cloudstack', 'scripts/util/keystore-setup'), ('zulip', 'scripts/setup/generate_secrets.py'), ('wazuh', 'api/scripts/wazuh_manager_apid.py')):
+            self.assertIsNone(why(key, path), path)
+        for key, path, words in (('teleport', 'lib/auth/testauthority/testauthority.go', 'tests'), ('kong', 't/01-pdk/a.t', 'tests'), ('spire', 'conf/agent/dummy_root_ca.crt', 'examples'), ('zitadel', 'benchmark/Makefile', 'benchmarks'), ('ray', 'ci/env/test/install.sh', '`ci`')): self.assertEqual(why(key, path), words, path)
+
+    def test_a_project_can_leave_out_more_and_keep_what_is_its_code(self):
+        p = {**RIGHT, 'without': {'tests': '^t/', '`ci`': '^ci/', 'the website': '^www/'}, 'keep': '^(api/scripts|t/real)/'}
+        why = L.Places(p, facts_of(RIGHT, '1.0', tests={'api/scripts/a.rs': [[1, 5]]})).why
+        self.assertEqual([why({'location': x, 'line': 9}) for x in ('t/a.t', 'tests/a.c', 'ci/test/a.sh', 'www/docs/a.yaml', 'scripts/a.sh', 'api/scripts/a.rs', 't/real/a.c', 'src/a.c')], ['tests', 'tests', '`ci`', 'the website', '`scripts`', None, None, None])
+        # A test inside of a file of the program stays one.
+        self.assertEqual(why({'location': 'api/scripts/a.rs', 'line': 3}), 'tests')
+
+    def told(self, facts, *entries, **more):
+        """What the page says about its own tables, behind the name of the file."""
+        text = L.page({**RIGHT, **more}, facts, {'right': document(RIGHT, '1.0', *entries)})
+        return re.search(r'^\*\*\[right\.cbom\.json\].* is the list as a CycloneDX 1\.7 file\. (.*)$', text, re.M)[1]
+
+    def test_a_page_says_what_its_tables_leave_out(self):
+        facts, code, test = facts_of(RIGHT, '1.0'), entry('a', 'SHA-256'), entry('b', 'DES', 'a_test.go')
+        self.assertEqual(self.told(facts, code), 'The tables below name everything in it.')
+        self.assertEqual(self.told(facts, code, test), 'The tables below leave out tests. The file has all of it.')
+        self.assertEqual(self.told(facts_of(RIGHT, '1.0', tests={'a.go': [[1, 1]]}), code, entry('c', 'MD5', 'b.go')), 'The tables below leave out tests. The file has all of it.')
+        self.assertEqual(self.told(facts, code, entry('b', 'DES', 'scripts/a.sh')), 'The tables below leave out the folder `scripts`. The file has all of it.')
+        # Each word stands there only when the list has such a place, in a fixed order, and folders come last.
+        every = [entry(path, 'DES', path) for path in ('ci/a.sh', 'www/a.html', 'docs/a.md', '.github/a.yml', 'examples/a.go', 'scripts/a.sh', 'benches/a.rs', 'a_test.go')]
+        own = {'the website': '^www/', '`ci`': '^ci/', '`tools`': '^tools/'}
+        self.assertEqual(self.told(facts, code, *every, without=own), 'The tables below leave out tests, benchmarks, examples, documentation, the website and the folders `scripts`, `.github` and `ci`. The file has all of it.')
+        self.assertEqual(self.told(facts, code, *every[:2], without=own), 'The tables below leave out the website and the folder `ci`. The file has all of it.')
+        # What the scan did not read is not in the file either.
+        self.assertEqual(self.told({**facts, 'ignore': ['**/vendor/**', 'a/b.c']}, code, test), 'The tables below leave out tests. The file has all of it. The scan did not read `vendor` and `a/b.c`.')
+        package = {**{k: v for k, v in facts.items() if k != 'commit'}, 'package': 'a.rpm', 'sha256': 'a' * 64}
+        self.assertEqual(self.told(package, entry('a', 'SHA-256', 'a.rpm!/a')), 'The tables below name everything that was found inside, libraries included. Right may use only a part of it.')
+        self.assertEqual(self.told(package, entry('a', 'SHA-256', 'a.rpm!/a'), entry('b', 'DES', 'a.rpm!/usr/share/doc/a')), 'The tables below name what was found inside, libraries included. Right may use only a part of it. The tables leave out documentation. The file has all of it.')
+
+    def test_a_page_says_what_only_the_file_has(self):
+        def key(ref, name='RSA-2048 public key', where='a.pem', sort='public-key'): return entry(ref, name, where, cryptoProperties={'assetType': 'related-crypto-material', 'relatedCryptoMaterialProperties': {'type': sort}})
+        def person(ref, name, where='a.pem'): return entry(ref, name, where, cryptoProperties={'assetType': 'certificate', 'certificateProperties': {'notValidAfter': '2030-01-01T00:00:00Z'}})
+        facts, code = facts_of(RIGHT, '1.0'), entry('a', 'SHA-256')
+        self.assertEqual(self.told(facts, code, key('k')), 'The file also has 1 public key, which the tables below do not show.')
+        unknown = [entry(f'u{n}', name, f'{n}.go') for n, name in enumerate(['Unknown (XSalsa20)', 'Unknown (KECCAK-256)', 'Unknown (XSalsa20)'])]
+        few = [person('c', 'O=x, CN=Jane Doe'), person('d', 'CN=John Roe'), key('k'), key('l'), *unknown, entry('b', 'DES', 'a_test.go')]
+        self.assertEqual(self.told(facts, code, *few), 'The tables below leave out tests. The file has all of it, and also 2 certificates, 2 public keys, `Unknown (KECCAK-256)` and `Unknown (XSalsa20)`, which the tables do not show.')
+        text = L.page(RIGHT, facts, {'right': document(RIGHT, '1.0', code, *few)}); self.assertNotIn('Jane', text); self.assertNotIn('Roe', text)
+        # Those that only stand in tests are tests, a call that is chosen at run time has a table of its own, and a name that no table can hold is told, too.
+        call = entry('r', 'Unknown (chosen at run time)'); call['evidence']['occurrences'][0]['symbol'] = 'hash.New'
+        self.assertEqual(self.told(facts, code, person('c', 'CN=x', 'test/a.pem'), key('k', where='test/a.pem'), call), 'The tables below leave out tests. The file has all of it.')
+        self.assertEqual(self.told(facts, code, entry('r', L.CHOSEN)), 'The file also has `Unknown (chosen at run time)`, which the tables below do not show.')
+        self.assertEqual(self.told(facts, code, key('p', 'Placeholder for RSA PUBLIC KEY', sort='other')), 'The file also has `Placeholder for RSA PUBLIC KEY`, which the tables below do not show.')
+        many = [entry(f'u{n}', f'Unknown (x{n})') for n in range(12)]
+        self.assertIn('`Unknown (x7)` and 1 more name, which', self.told(facts, code, *many[:9]))
+        self.assertEqual(self.told(facts, code, *many), 'The file also has ' + ', '.join(f'`Unknown (x{n})`' for n in range(8)) + ' and 4 more names, which the tables below do not show.')
+        # A package has a table of certificates, and calls that are chosen at run time stand only in its file.
+        package = {**{k: v for k, v in facts.items() if k != 'commit'}, 'package': 'a.rpm', 'sha256': 'a' * 64}
+        self.assertEqual(self.told(package, entry('a', 'SHA-256', 'a.rpm!/a'), person('c', 'CN=x', 'a.rpm!/a.pem'), key('k', where='a.rpm!/a.pem'), {**call, 'evidence': {'occurrences': [{'location': 'a.rpm!/a', 'symbol': 'hash.New'}]}}),
+                         'The tables below name what was found inside, libraries included. Right may use only a part of it. The file also has 1 public key and `Unknown (chosen at run time)`, which the tables do not show.')
+        own = person('c', 'CN=x', 'a.rpm!/a.pem'); own['cryptoProperties']['certificateProperties']['relatedCryptographicAssets'] = [{'type': 'publicKey', 'ref': 'k'}]
+        self.assertEqual(self.told(package, entry('a', 'SHA-256', 'a.rpm!/a'), own, key('k', where='a.rpm!/a.pem')), 'The tables below name everything that was found inside, libraries included. Right may use only a part of it.')
+        for name in HOSTILE:
+            said = self.told(facts, code, entry('u', f'Unknown ({name})')); self.assertRegex(said, r'^The file also has `[^`]*`, which the tables below do not show\.$', name)
 
     def test_tests_are_left_out(self):
         facts = facts_of(RIGHT, '1.0', tests={'a.rs': [[10, 20], [30, 40]]})
@@ -412,6 +499,15 @@ class Pages(unittest.TestCase):
         self.assertIn('| `usr/lib/libcrypto.so.3` | OpenSSL | 3.5.10 | 1 |\n| `bin/x` | linked with OpenSSL |  | 1 |\n', text)
         self.assertIn('| `etc/a.pem` | 1 |  |\n', text)
 
+    def test_the_page_of_an_image_says_which_names_only_the_file_has(self):
+        layer, facts = 'right.tar!/' + 'a' * 64 + '.tar!/', {**facts_of(RIGHT, '1.0'), 'images': [{'key': key, 'name': 'Right', 'version': '1.0', 'image': 'example.com/right/right:1.0', 'sha256': 'a' * 64, 'date': '2026-12-29'} for key in ('right', 'more')]}
+        def of(name, where, said='is built in'): c = entry(name + where, name, layer + where); c['evidence']['occurrences'][0]['additionalContext'] = said; return c
+        def told(*entries): return L.page(RIGHT, facts, {'right': document(RIGHT, '1.0', of('SHA-256', 'bin/a')), 'more': document(RIGHT, '1.0', of('SHA-256', 'bin/a'), *entries)})
+        self.assertIn(' A file that a later layer of the image replaces stands only in the CycloneDX file.\n', told())
+        self.assertIn(' stands only in the CycloneDX file. So does `Unknown (HSalsa20)`, which the number leaves out.\n', told(of('Unknown (HSalsa20)', 'bin/a')))
+        self.assertIn(' A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (chosen at run time)` and `Unknown (HSalsa20)`, which the number leaves out.\n',
+                      told(of('Unknown (HSalsa20)', 'bin/a'), of('Unknown (HSalsa20)', 'bin/b'), of('Unknown (chosen at run time)', 'bin/a'), of('Unknown (x)', 'bin/a', 'is built in, replaced by layer 3 of image 1')))
+
 
     def test_a_compiled_openssl_brings_more_than_the_list_says(self):
         def library(name, version, where, said): return {'type': 'library', 'bom-ref': name + where, 'name': name, 'version': version, 'evidence': {'occurrences': [{'location': where, 'additionalContext': said}]}}
@@ -463,12 +559,21 @@ class Changes(unittest.TestCase):
         with changed(compared=lambda *args: {'a'}):
             text = L.changes(RIGHT, *((pathlib.Path(v), facts_of(RIGHT, v), {'right': d}) for v, d in (('1.0', old), ('2.0', new))), None)
         self.assertEqual(len(self.rows(text)), 1); self.assertTrue(self.rows(text)[0].startswith('| DES | in the list only in tests | [a.go:1]('))
+        old = document(RIGHT, '1.0', *(entry('a', 'DES', path) for path in ('scripts/a.sh', 'docs/a.md', 'scripts/b.sh', '.github/a.yml')))
+        with changed(compared=lambda *args: {'a'}):
+            text = L.changes(RIGHT, *((pathlib.Path(v), facts_of(RIGHT, v), {'right': d}) for v, d in (('1.0', old), ('2.0', new))), None)
+        self.assertTrue(self.rows(text)[0].startswith('| DES | in the list only in documentation and the folders `scripts` and `.github` | [a.go:1]('))
+        # The curve of a public key has no place of its own.
+        bare = entry('a', 'DES'); del bare['evidence']
+        with changed(compared=lambda *args: {'a'}):
+            text = L.changes(RIGHT, *((pathlib.Path(v), facts_of(RIGHT, v), {'right': d}) for v, d in (('1.0', document(RIGHT, '1.0', bare)), ('2.0', new))), None)
+        self.assertTrue(self.rows(text)[0].startswith('| DES | in the list, but without a place | [a.go:1]('))
 
     def test_nothing_new_is_said_in_one_sentence(self):
         doc = document(RIGHT, '1.0', entry('a', 'DES'))
         with changed(compared=lambda *args: {'a'}):
             text = L.changes(RIGHT, *((pathlib.Path(v), facts_of(RIGHT, v), {'right': doc}) for v in ('1.0', '2.0')), None)
-        self.assertEqual(self.rows(text), []); self.assertIn('No algorithm, library or setting is new, gone or of another version. Tests are left out here.', text)
+        self.assertEqual(self.rows(text), []); self.assertIn('No algorithm, library or setting is new, gone or of another version. What the tables below leave out is left out here, too.', text)
 
     def test_an_image_has_one_row_for_each_new_version_of_a_library(self):
         layer = lambda sign: 'right.tar!/' + sign * 64 + '.tar!/'
@@ -551,6 +656,7 @@ class Index(unittest.TestCase):
                          (self.IMAGE, '1.0', [self.library('OpenSSL 3.5.10-r0 (apk package)', '3.5.10-r0', layer + 'lib/apk', 'is there'), self.library('OpenSSL 3.5.10', '3.5.10', layer + 'usr/lib/libssl.so.3', 'is built in'), self.library('libssl.so.3 (OpenSSL)', '3', layer + 'usr/lib/libssl.so.3', 'is there'),
                                               self.library('GnuTLS 3.8', '3.8', layer + 'bin/x', 'is linked with it'), self.library('liby.so.2 (not known to this tool)', '2', layer + 'usr/lib/liby.so.2', 'is there'), self.algorithm('ARIA-128-CBC', layer + 'usr/lib/libssl.so.3', 'block-cipher'),
                                               self.algorithm('X25519MLKEM768', layer + 'usr/lib/libssl.so.3', quantum='hybrid'), self.algorithm('MD5', layer + 'usr/lib/libssl.so.3', 'hash', late)]))
+        self.assertIn('\nMade from the newest list of each project in [the library](README.md), without tests, examples and documentation. A name leads to the page of the project, which says where the algorithm or the library stands and what is left out. ', text)
         self.assertEqual(self.rows(text, 'Post-quantum algorithms'), ['| ML-KEM-768 | [Right][right] |'])
         self.assertEqual(self.rows(text, 'Other algorithms'), ['| AES-256 | [Right][right] (CBC, GCM) |'])
         self.assertEqual(self.rows(text, 'Libraries in one or two projects'), ['| [Right][right] | liba (npm) 2.1 |'])
@@ -597,6 +703,7 @@ class Index(unittest.TestCase):
         parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '(docs/HARBOR.md)', '(names/README.md)', '(ssh/README.md)', '\n## Post-quantum algorithms in the source\n', L.MISSING, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
         self.assertEqual([text.count(part) for part in parts], [1] * len(parts))
         self.assertEqual(sorted(parts, key=text.index), parts)
+        self.assertIn('\n\nFrom the newest list of each project, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. ' + L.MISSING, text)
         # The newest list of each source, without tests, and with a link to its page.
         self.assertEqual(self.rows(text, 'Post-quantum algorithms in the source'), ['| [A first](lists/first/3.0) | 3.0 | ML-KEM-768 |', '| [Right](lists/right/2.0) | 2.0 | ML-KEM-768, ML-KEM-1024, X25519MLKEM768 |'])
         self.assertEqual(self.rows(text, 'All projects')[1:3], ['| [Right](lists/right/2.0) | 2.0 | [right.cbom.json](lists/right/2.0/right.cbom.json) | [1.0](lists/right/1.0) |', '| [Right, container image](lists/right-image/1.0) | 1.0 | [right-image.cbom.json](lists/right-image/1.0/right-image.cbom.json) |  |'])

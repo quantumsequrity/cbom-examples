@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Medplum](https://github.com/medplum/medplum) 5.3.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[medplum.cbom.json](medplum.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[medplum.cbom.json](medplum.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, documentation and the folders `scripts` and `.github`. The file has all of it.
 
 Make it yourself:
 

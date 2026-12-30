@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Eclipse Mosquitto](https://github.com/eclipse-mosquitto/mosquitto) 2.1.4, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[mosquitto.cbom.json](mosquitto.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[mosquitto.cbom.json](mosquitto.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and documentation. The file has all of it.
 
 Make it yourself:
 

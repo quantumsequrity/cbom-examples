@@ -2,7 +2,7 @@
 
 The cryptography in the released program `cosign-linux-amd64` of [Cosign](https://github.com/sigstore/cosign) (SHA-256 `51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe`), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[cosign-program.cbom.json](cosign-program.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything that was found inside, libraries included. Cosign may use only a part of it.
+**[cosign-program.cbom.json](cosign-program.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name what was found inside, libraries included. Cosign may use only a part of it. The file also has `Unknown (CBC, block cipher not known)`, `Unknown (CFB, block cipher not known)`, `Unknown (CTR, block cipher not known)`, `Unknown (EAX, block cipher not known)` and `Unknown (XSalsa20-Poly1305)`, which the tables do not show.
 
 Make it yourself:
 

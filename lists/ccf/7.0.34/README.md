@@ -2,7 +2,7 @@
 
 The cryptography in the package `ccf_devel_7.0.34_x86_64.rpm` of [CCF](https://github.com/microsoft/CCF), the Confidential Consortium Framework (SHA-256 `e7acf7d07fef462aedf6f615c7a9e04316523b42676ceccc66e1991b772c6553`), listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[ccf.cbom.json](ccf.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything that was found inside, libraries included. CCF may use only a part of it.
+**[ccf.cbom.json](ccf.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name what was found inside, libraries included. CCF may use only a part of it. The file also has `Unknown (chosen at run time)`, which the tables do not show.
 
 Make it yourself:
 
@@ -18,7 +18,7 @@ npx qnsqy-cbom scan ccf_devel_7.0.34_x86_64.rpm --deep --target-name CCF --targe
 | RSA-2048, now RSA-3072 | `opt/ccf/bin/keygenerator.sh`, line 89 | `opt/ccf/bin/keygenerator.sh`, line 89 |
 | pyca/cryptography | not in the list | &#62;= 49, &#60; 51 (asked for) |
 
-This compares the two lists. What the source only says in another way than before can look new or gone here. 30 entries are in both versions, but not in the same files. Tests are left out here. The whole comparison:
+This compares the two lists. What the source only says in another way than before can look new or gone here. 30 entries are in both versions, but not in the same files. What the tables below leave out is left out here, too. The whole comparison:
 
 ```
 npx qnsqy-cbom diff ../7.0.13/ccf.cbom.json ccf.cbom.json

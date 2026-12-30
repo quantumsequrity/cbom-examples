@@ -2,7 +2,7 @@
 
 The cryptography in the source of [MLflow](https://github.com/mlflow/mlflow) 3.19.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[mlflow.cbom.json](mlflow.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[mlflow.cbom.json](mlflow.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, documentation, the package manager Yarn and the folders `scripts` and `.github`. The file has all of it.
 
 Make it yourself:
 

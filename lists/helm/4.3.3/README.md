@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Helm](https://github.com/helm/helm) 4.3.3, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[helm.cbom.json](helm.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[helm.cbom.json](helm.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, the keys of the makers (`KEYS`) and the folder `scripts`. The file has all of it.
 
 Make it yourself:
 

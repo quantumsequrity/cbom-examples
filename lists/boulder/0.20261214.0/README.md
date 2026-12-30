@@ -2,7 +2,7 @@
 
 The cryptography in the source of [Boulder](https://github.com/letsencrypt/boulder) 0.20261214.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
 
-**[boulder.cbom.json](boulder.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests.
+**[boulder.cbom.json](boulder.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folder `.github`. The file has all of it, and also 8 public keys, which the tables do not show. The scan did not read `vendor`.
 
 Make it yourself:
 
@@ -33,7 +33,7 @@ npx qnsqy-cbom scan boulder --ignore '**/vendor/**' --target-name Boulder --targ
 | RSA-PKCS1-1.5-SHA-256 | [wfe2/verify.go:44](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/wfe2/verify.go#L44)<br>[wfe2/verify.go:74](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/wfe2/verify.go#L74) |
 | RSA-PSS-SHA-256 | [privatekey/privatekey.go:35](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/privatekey/privatekey.go#L35)<br>[privatekey/privatekey.go:40](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/privatekey/privatekey.go#L40) |
 | SHA-1 | [issuance/issuer.go:58](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/issuance/issuer.go#L58) |
-| SHA-256 | [bs3/bs3test/bs3test.go:73](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/bs3/bs3test/bs3test.go#L73)<br>[ca/crl.go:158](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/ca/crl.go#L158)<br>[core/util.go:110](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/core/util.go#L110)<br>and 20 more |
+| SHA-256 | [ca/crl.go:158](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/ca/crl.go#L158)<br>[core/util.go:110](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/core/util.go#L110)<br>[core/util.go:135](https://github.com/letsencrypt/boulder/blob/68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57/core/util.go#L135)<br>and 19 more |
 
 ## Chosen at run time
 

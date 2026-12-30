@@ -6,7 +6,7 @@ The cryptography in the container image of [Mail-Archiver](https://github.com/s1
 |---|---|---|---|
 | `docker.io/s1t5/mailarchiver:2612.1` | 18 December 2026 | `sha256:30dbbc816c3f968a803f0d20022bff04c02f974da5825128b00a1ef9953ab6e8` | [mail-archiver.cbom.json](mail-archiver.cbom.json) |
 
-The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them Mail-Archiver uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file.
+The tables below have one row for each file with cryptography. The number says how many algorithms a file holds, each size and mode counted, and not how many of them Mail-Archiver uses. Where no library is named, the tool found algorithms in the file but not whose they are: it is a settings file, source code, or a program that does not say which library it holds or calls. A file that a later layer of the image replaces stands only in the CycloneDX file. So do `Unknown (AES-128-GCM-SIV)`, `Unknown (AES-256-GCM-SIV)`, `Unknown (Balloon)`, `Unknown (chosen at run time)`, `Unknown (Composite ML-DSA, its parts not known)`, `Unknown (HMAC-Streebog-256)`, `Unknown (HMAC-Streebog-512)`, `Unknown (Salsa20/12)` and 2 more names, which the number leaves out.
 
 Make it yourself:
 

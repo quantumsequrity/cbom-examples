@@ -11,7 +11,9 @@
       "repo": "FiloSottile/age",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|/tagtest/|^doc/"
+      "without": {
+        "tests": "/tagtest/"
+      }
     },
     {
       "key": "ansible",
@@ -19,7 +21,9 @@
       "repo": "ansible/ansible",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^hacking/"
+      "without": {
+        "`hacking`": "^hacking/"
+      }
     },
     {
       "key": "apisix",
@@ -30,7 +34,11 @@
       "ignore": [
         "apisix/cli/config.lua"
       ],
-      "tests": "{usual}|^(t|ci|benchmark)/"
+      "without": {
+        "tests": "^t/",
+        "benchmarks": "^benchmark/",
+        "`ci`": "^ci/"
+      }
     },
     {
       "key": "argo-cd",
@@ -44,7 +52,10 @@
       "name": "Artifact Keeper",
       "repo": "artifact-keeper/artifact-keeper",
       "find": "release",
-      "tag": "v{version}"
+      "tag": "v{version}",
+      "without": {
+        "tests": "/mcp_shadow_fixtures\\.rs$|/tls_test_support\\.rs$|^docker/Dockerfile\\.redteam$"
+      }
     },
     {
       "key": "authelia",
@@ -52,7 +63,9 @@
       "repo": "authelia/authelia",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^internal/suites/|test_resources"
+      "without": {
+        "tests": "^internal/suites/"
+      }
     },
     {
       "key": "authentik",
@@ -61,7 +74,11 @@
       "repo": "goauthentik/authentik",
       "find": "release",
       "tag": "version/{version}",
-      "tests": "{usual}|^website/|^blueprints/schema\\.json|^schema\\.yml|\\.spec\\."
+      "without": {
+        "the website": "^website/",
+        "the description of the API": "^blueprints/schema\\.json$|^schema\\.yml$",
+        "examples": "\\.stories\\.ts$"
+      }
     },
     {
       "key": "boulder",
@@ -71,7 +88,10 @@
       "tag": "v{version}",
       "ignore": [
         "**/vendor/**"
-      ]
+      ],
+      "without": {
+        "tests": "^bs3/bs3test/"
+      }
     },
     {
       "key": "caddy",
@@ -79,7 +99,9 @@
       "repo": "caddyserver/caddy",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^caddytest/"
+      "without": {
+        "tests": "^caddytest/"
+      }
     },
     {
       "key": "ccf",
@@ -99,7 +121,10 @@
       "tag": "v{version}",
       "ignore": [
         "packages/**"
-      ]
+      ],
+      "without": {
+        "tests": "^certbot-ci/"
+      }
     },
     {
       "key": "chroma",
@@ -107,7 +132,9 @@
       "repo": "chroma-core/chroma",
       "find": "release",
       "tag": "{version}",
-      "tests": "{usual}|(^|/)\\.yarn/"
+      "without": {
+        "the package manager Yarn": "/\\.yarn/"
+      }
     },
     {
       "key": "cilium",
@@ -117,8 +144,7 @@
       "tag": "v{version}",
       "ignore": [
         "**/vendor/**"
-      ],
-      "tests": "{usual}|^Documentation/"
+      ]
     },
     {
       "key": "clickhouse",
@@ -127,7 +153,10 @@
       "find": "release",
       "tag": "v{version}",
       "version": "\\d+(\\.\\d+){3}-(stable|lts)",
-      "tests": "{usual}|^ci/|^utils/"
+      "without": {
+        "`ci`": "^ci/",
+        "`utils`": "^utils/"
+      }
     },
     {
       "key": "cloudstack",
@@ -135,7 +164,12 @@
       "repo": "apache/cloudstack",
       "find": "release",
       "tag": "{version}",
-      "tests": "(^|/)(test|tests|testdata)/|^(\\.github|tools|developer)/|/simulator/|/debug/"
+      "without": {
+        "tests": "/simulator/|/debug/",
+        "`tools`": "^tools/",
+        "`developer`": "^developer/"
+      },
+      "keep": "^scripts/"
     },
     {
       "key": "codex",
@@ -143,7 +177,10 @@
       "repo": "openai/codex",
       "find": "tag",
       "tag": "rust-v{version}",
-      "tests": "{usual}|/custom_ca_probe\\.rs$"
+      "without": {
+        "tests": "/custom_ca_probe\\.rs$"
+      },
+      "keep": "^codex-rs/skills/src/assets/"
     },
     {
       "key": "containerd",
@@ -161,15 +198,17 @@
       "repo": "coredns/coredns",
       "find": "release",
       "tag": "v{version}",
-      "version": "\\d+\\.\\d+\\.\\d+"
+      "version": "\\d+\\.\\d+\\.\\d+",
+      "without": {
+        "tests": "^plugin/file/example_org\\.go$"
+      }
     },
     {
       "key": "cosign",
       "name": "Cosign",
       "repo": "sigstore/cosign",
       "find": "release",
-      "tag": "v{version}",
-      "tests": "{usual}|^specs/"
+      "tag": "v{version}"
     },
     {
       "key": "cosign-program",
@@ -192,7 +231,10 @@
       "name": "Databend",
       "repo": "databendlabs/databend",
       "find": "release",
-      "tag": "v{version}-nightly"
+      "tag": "v{version}-nightly",
+      "without": {
+        "benchmarks": "^benchmark/"
+      }
     },
     {
       "key": "databend-programs",
@@ -216,14 +258,22 @@
       "name": "Dex",
       "repo": "dexidp/dex",
       "find": "release",
-      "tag": "v{version}"
+      "tag": "v{version}",
+      "without": {
+        "tests": "^server/signer/mock\\.go$"
+      }
     },
     {
       "key": "dify",
       "name": "Dify",
       "repo": "langgenius/dify",
       "find": "release",
-      "tag": "{version}"
+      "tag": "{version}",
+      "without": {
+        "tests": "-test-vector\\.json$",
+        "`api/dev`": "^api/dev/"
+      },
+      "keep": "^api/(?:adapters|repositories|services)/external_agents/test_|^connectors/agent-plugin/scripts/"
     },
     {
       "key": "envoy",
@@ -233,7 +283,10 @@
       "tag": "v{version}",
       "ignore": [
         "mobile/library/common/config/certificates.inc"
-      ]
+      ],
+      "without": {
+        "tests": "_test\\.cc\\.patch$"
+      }
     },
     {
       "key": "etcd",
@@ -262,7 +315,10 @@
       "repo": "grafana/grafana",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^devenv/|testutil|\\.spec\\."
+      "without": {
+        "tests": "/sqlstore_testinfra\\.go$",
+        "`devenv`": "^devenv/"
+      }
     },
     {
       "key": "haproxy",
@@ -276,7 +332,8 @@
       "name": "Harbor",
       "repo": "goharbor/harbor",
       "find": "release",
-      "tag": "v{version}"
+      "tag": "v{version}",
+      "keep": "^make/photon/prepare/scripts/"
     },
     {
       "key": "headscale",
@@ -284,7 +341,9 @@
       "repo": "juanfont/headscale",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^integration/"
+      "without": {
+        "tests": "^integration/"
+      }
     },
     {
       "key": "helm",
@@ -292,7 +351,10 @@
       "repo": "helm/helm",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^KEYS$|repotest"
+      "without": {
+        "tests": "/repotest/",
+        "the keys of the makers (`KEYS`)": "^KEYS$"
+      }
     },
     {
       "key": "hestiacp",
@@ -309,7 +371,10 @@
       "tag": "{version}",
       "ignore": [
         "tests"
-      ]
+      ],
+      "without": {
+        "tests": "^packages/pytest-homeassistant/"
+      }
     },
     {
       "key": "immich",
@@ -317,8 +382,7 @@
       "about": "photo server",
       "repo": "immich-app/immich",
       "find": "release",
-      "tag": "v{version}",
-      "tests": "{usual}|\\.spec\\."
+      "tag": "v{version}"
     },
     {
       "key": "ipfs-cluster",
@@ -340,7 +404,9 @@
       "repo": "istio/istio",
       "find": "release",
       "tag": "{version}",
-      "tests": "{usual}|^pkg/testcerts/"
+      "without": {
+        "tests": "^pkg/testcerts/"
+      }
     },
     {
       "key": "jellyfin",
@@ -363,7 +429,7 @@
       "repo": "jitsi/jitsi-meet",
       "find": "release",
       "tag": "stable/jitsi-meet_{version}",
-      "tests": "{usual}|/debug\\.keystore$"
+      "keep": "^doc/debian/"
     },
     {
       "key": "k3s",
@@ -379,7 +445,9 @@
       "repo": "apache/kafka",
       "find": "tag",
       "tag": "{version}",
-      "tests": "{usual}|/testFixtures/"
+      "without": {
+        "tests": "/testFixtures/"
+      }
     },
     {
       "key": "keycloak",
@@ -399,7 +467,9 @@
       "repo": "Kong/kong",
       "find": "release",
       "tag": "{version}",
-      "tests": "{usual}|^(spec|t)/|^(UPGRADE|CHANGELOG)"
+      "without": {
+        "tests": "^t/"
+      }
     },
     {
       "key": "kubeedge",
@@ -420,7 +490,9 @@
       "ignore": [
         "vendor"
       ],
-      "tests": "{usual}|testcerts"
+      "without": {
+        "tests": "/testcerts/|^cluster/gce/windows/testonly/"
+      }
     },
     {
       "key": "langfuse",
@@ -428,7 +500,10 @@
       "repo": "langfuse/langfuse",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|\\.servertest\\."
+      "without": {
+        "tests": "\\.servertest\\.ts$",
+        "benchmarks": "^packages/mcp-bench/"
+      }
     },
     {
       "key": "lego",
@@ -454,14 +529,21 @@
       "ignore": [
         "litellm/rust/crates/python-bridge/src/http.rs",
         "surface_tests.rs"
-      ]
+      ],
+      "without": {
+        "tests": "/crates/testkit/"
+      }
     },
     {
       "key": "llama-cpp",
       "name": "llama.cpp",
       "repo": "ggml-org/llama.cpp",
       "find": "tag",
-      "tag": "b{version}"
+      "tag": "b{version}",
+      "without": {
+        "examples": "^ui/lib/demo/"
+      },
+      "keep": "^gguf-py/gguf/scripts/"
     },
     {
       "key": "localai",
@@ -469,7 +551,12 @@
       "repo": "mudler/LocalAI",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|/(sshtest|mailtest|oauthtest|oauthtokentest)/"
+      "without": {
+        "tests": "/(?:sshtest|mailtest|oauthtest|oauthtokentest|carriertest|ollamatest|oauthfixture)/",
+        "examples": "/hostopsdemo/",
+        "benchmarks": "^backend/cpp/llama-cpp/bench/"
+      },
+      "keep": "^launcher/scripts/portable-linux/AppRun$"
     },
     {
       "key": "mail-archiver",
@@ -496,15 +583,16 @@
         "sql/sql_lex.h",
         "client/mysqltest.cc"
       ],
-      "tests": "{usual}|-t\\.c"
+      "without": {
+        "tests": "-t\\.c$|/unittest/"
+      }
     },
     {
       "key": "mastodon",
       "name": "Mastodon",
       "repo": "mastodon/mastodon",
       "find": "release",
-      "tag": "v{version}",
-      "tests": "{usual}|^spec/"
+      "tag": "v{version}"
     },
     {
       "key": "mattermost",
@@ -512,7 +600,9 @@
       "repo": "mattermost/mattermost",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^server/build/docker/|^server/docker-compose|\\.github/|\\.spec\\."
+      "without": {
+        "the development environment": "^server/build/docker/|^server/docker-compose"
+      }
     },
     {
       "key": "medplum",
@@ -527,7 +617,9 @@
       "repo": "milvus-io/milvus",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^configs/cert/"
+      "without": {
+        "examples": "^configs/cert/"
+      }
     },
     {
       "key": "mlflow",
@@ -535,7 +627,9 @@
       "repo": "mlflow/mlflow",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|(^|/)\\.?yarn/releases/"
+      "without": {
+        "the package manager Yarn": "/\\.?yarn/releases/"
+      }
     },
     {
       "key": "moby",
@@ -545,15 +639,17 @@
       "tag": "docker-v{version}",
       "ignore": [
         "**/vendor/**"
-      ]
+      ],
+      "without": {
+        "tests": "^hack/generate-test-"
+      }
     },
     {
       "key": "mosquitto",
       "name": "Eclipse Mosquitto",
       "repo": "eclipse-mosquitto/mosquitto",
       "find": "tag",
-      "tag": "v{version}",
-      "tests": "{usual}|^(fuzzing|www)/"
+      "tag": "v{version}"
     },
     {
       "key": "nats-server",
@@ -564,7 +660,9 @@
       "ignore": [
         "test"
       ],
-      "tests": "{usual}|^server/configs/"
+      "without": {
+        "tests": "^server/configs/"
+      }
     },
     {
       "key": "nebula",
@@ -578,7 +676,10 @@
       "name": "NetBird",
       "repo": "netbirdio/netbird",
       "find": "release",
-      "tag": "v{version}"
+      "tag": "v{version}",
+      "without": {
+        "tests": "/nmaptest/|/certtest/"
+      }
     },
     {
       "key": "nextcloud",
@@ -588,7 +689,10 @@
       "tag": "v{version}",
       "ignore": [
         "resources/config/ca-bundle.crt"
-      ]
+      ],
+      "without": {
+        "tests": "^build/integration/"
+      }
     },
     {
       "key": "nginx",
@@ -604,14 +708,19 @@
       "repo": "NginxProxyManager/nginx-proxy-manager",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^backend/schema/"
+      "without": {
+        "the description of the API": "^backend/schema/"
+      }
     },
     {
       "key": "ollama",
       "name": "Ollama",
       "repo": "ollama/ollama",
       "find": "release",
-      "tag": "v{version}"
+      "tag": "v{version}",
+      "without": {
+        "tests": "^internal/decisiontest/"
+      }
     },
     {
       "key": "open-webui",
@@ -653,7 +762,11 @@
       "find": "release",
       "tag": "v{version}",
       "version": "\\d+(_\\d+){2,3}",
-      "tests": "{usual}|^docker/library/|^Documentation/|^ci/"
+      "without": {
+        "`ci`": "^ci/",
+        "`docker/library`": "^docker/library/"
+      },
+      "keep": "/oe-module-weno/scripts/"
     },
     {
       "key": "openlit",
@@ -675,15 +788,16 @@
       "repo": "opensearch-project/OpenSearch",
       "find": "release",
       "tag": "{version}",
-      "tests": "{usual}|/internalClusterTest/|/testnode\\."
+      "without": {
+        "tests": "^qa/|/internalClusterTest/|/testnode\\.crt$"
+      }
     },
     {
       "key": "openvpn",
       "name": "OpenVPN",
       "repo": "OpenVPN/openvpn",
       "find": "release",
-      "tag": "v{version}",
-      "tests": "{usual}|^doc/"
+      "tag": "v{version}"
     },
     {
       "key": "pgbouncer",
@@ -711,8 +825,7 @@
       "name": "Prometheus",
       "repo": "prometheus/prometheus",
       "find": "release",
-      "tag": "v{version}",
-      "tests": "{usual}|testutil"
+      "tag": "v{version}"
     },
     {
       "key": "pulsar",
@@ -720,7 +833,9 @@
       "repo": "apache/pulsar",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^pip/"
+      "without": {
+        "tests": "^gradle/setup-test-gpg\\.sh$"
+      }
     },
     {
       "key": "qdrant",
@@ -741,7 +856,9 @@
         "demo",
         "rabbitmq_ct_helpers"
       ],
-      "tests": "{usual}|^deps/rabbitmq_prometheus/docker/"
+      "without": {
+        "examples": "^deps/rabbitmq_prometheus/docker/"
+      }
     },
     {
       "key": "rabbitmq-image",
@@ -771,7 +888,11 @@
       "repo": "ray-project/ray",
       "find": "release",
       "tag": "ray-{version}",
-      "tests": "{usual}|^(doc|ci|release)/"
+      "without": {
+        "`ci`": "^ci/",
+        "`release`": "^release/",
+        "`.buildkite`": "^\\.buildkite/"
+      }
     },
     {
       "key": "redis",
@@ -781,7 +902,11 @@
       "tag": "{version}",
       "ignore": [
         "TLS.md"
-      ]
+      ],
+      "without": {
+        "tests": "^utils/gen-test-certs\\.sh$",
+        "benchmarks": "^tools/bitroar-intarray-bench\\.py$"
+      }
     },
     {
       "key": "restic",
@@ -796,7 +921,10 @@
       "repo": "RocketChat/Rocket.Chat",
       "find": "release",
       "tag": "{version}",
-      "tests": "{usual}|^\\.yarn/|/docker-compose/|^development/"
+      "without": {
+        "the package manager Yarn": "^\\.yarn/",
+        "the development environment": "/docker-compose/|^development/"
+      }
     },
     {
       "key": "rustdesk",
@@ -834,7 +962,10 @@
       "name": "SOPS",
       "repo": "getsops/sops",
       "find": "release",
-      "tag": "v{version}"
+      "tag": "v{version}",
+      "without": {
+        "tests": "^pgp/sops_functional_tests_key\\.asc$"
+      }
     },
     {
       "key": "spire",
@@ -842,7 +973,10 @@
       "repo": "spiffe/spire",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|/acmetest/|_fake\\.go$"
+      "without": {
+        "tests": "/acmetest/|_fake\\.go$",
+        "examples": "^conf/(?:agent|server)/dummy_|/generate_dummy_ca\\.sh$"
+      }
     },
     {
       "key": "squid",
@@ -869,8 +1003,7 @@
         "testing",
         "src/libcharon/plugins/vici/vici_control.c",
         "src/libcharon/plugins/vici/vici_query.c"
-      ],
-      "tests": "{usual}|\\.pod$"
+      ]
     },
     {
       "key": "synapse",
@@ -879,7 +1012,11 @@
       "repo": "element-hq/synapse",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^(demo|complement|docker/complement)/"
+      "without": {
+        "tests": "^complement/|^docker/complement/",
+        "examples": "^demo/",
+        "`scripts-dev`": "^scripts-dev/"
+      }
     },
     {
       "key": "syncthing",
@@ -887,7 +1024,9 @@
       "repo": "syncthing/syncthing",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^man/"
+      "without": {
+        "documentation": "^man/"
+      }
     },
     {
       "key": "tailscale",
@@ -895,7 +1034,10 @@
       "repo": "tailscale/tailscale",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^tempfork/sshtest/|^tstest/"
+      "without": {
+        "tests": "^tempfork/sshtest/|^tstest/",
+        "examples": "^cmd/ssh-auth-none-demo/"
+      }
     },
     {
       "key": "teleport",
@@ -903,7 +1045,10 @@
       "repo": "gravitational/teleport",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^rfd/|/testenv/|mocku2f|/testuser\\."
+      "without": {
+        "tests": "/(?:testenv|mocku2f|testauthority|fakeissuer|difftest)/|/testuser\\.|/service_mock\\.go$|/Dockerfile-test$"
+      },
+      "keep": "^examples/chart/"
     },
     {
       "key": "thunderid",
@@ -926,7 +1071,8 @@
       "name": "TinyPilot",
       "repo": "tiny-pilot/tinypilot",
       "find": "release",
-      "tag": "{version}"
+      "tag": "{version}",
+      "keep": "^debian-pkg/"
     },
     {
       "key": "tomcat",
@@ -934,7 +1080,9 @@
       "repo": "apache/tomcat",
       "find": "tag",
       "tag": "{version}",
-      "tests": "{usual}|^KEYS$|^webapps/docs/"
+      "without": {
+        "the keys of the makers (`KEYS`)": "^KEYS$"
+      }
     },
     {
       "key": "traefik",
@@ -942,7 +1090,9 @@
       "repo": "traefik/traefik",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^integration/|\\.spec\\."
+      "without": {
+        "tests": "^integration/"
+      }
     },
     {
       "key": "valkey",
@@ -953,7 +1103,10 @@
       "ignore": [
         "tests",
         "src/unit"
-      ]
+      ],
+      "without": {
+        "tests": "^utils/gen-test-certs\\.sh$"
+      }
     },
     {
       "key": "vaultwarden",
@@ -961,7 +1114,9 @@
       "repo": "dani-garcia/vaultwarden",
       "find": "release",
       "tag": "{version}",
-      "tests": "{usual}|^playwright/"
+      "without": {
+        "tests": "^playwright/"
+      }
     },
     {
       "key": "vllm",
@@ -970,7 +1125,9 @@
       "repo": "vllm-project/vllm",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|^\\.buildkite/"
+      "without": {
+        "`.buildkite`": "^\\.buildkite/"
+      }
     },
     {
       "key": "warpgate",
@@ -980,7 +1137,10 @@
       "tag": "v{version}",
       "ignore": [
         "vendor/**"
-      ]
+      ],
+      "without": {
+        "tests": "^helm/e2e\\.sh$"
+      }
     },
     {
       "key": "wazuh",
@@ -991,7 +1151,13 @@
       "ignore": [
         "packages/**/cacert.pem"
       ],
-      "tests": "{usual}|^ruleset/"
+      "without": {
+        "the rules for checking other systems": "^ruleset/",
+        "tests": "/task_manager/qa/",
+        "examples": "/https_client/demo/",
+        "benchmarks": "^tools/manager_benchmark/"
+      },
+      "keep": "^api/scripts/"
     },
     {
       "key": "weaviate",
@@ -1006,14 +1172,18 @@
       "repo": "zitadel/zitadel",
       "find": "release",
       "tag": "v{version}",
-      "tests": "{usual}|/acceptance/|/integration/"
+      "without": {
+        "tests": "/acceptance/|/integration/",
+        "benchmarks": "^benchmark/"
+      }
     },
     {
       "key": "zulip",
       "name": "Zulip",
       "repo": "zulip/zulip",
       "find": "release",
-      "tag": "{version}"
+      "tag": "{version}",
+      "keep": "^scripts/"
     }
   ]
 }
