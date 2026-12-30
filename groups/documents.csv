@@ -1,0 +1,45 @@
+document,title,groups,level,groups with test vectors,section,words there,note
+RFC 7253,The OCB Authenticated-Encryption Algorithm,none,no group,,,,
+RFC 7539,ChaCha20 and Poly1305 for IETF Protocols,none,no group,,,,
+RFC 7664,Dragonfly Key Exchange,any elliptic curve or finite field group,any,none,2.1,Domain parameters for the ECC groups used by Dragonfly are,
+RFC 7748,Elliptic Curves for Security,"Curve25519, Curve448",above 128,"Curve25519, Curve448",4.2,Curve448,
+RFC 8032,Edwards-Curve Digital Signature Algorithm (EdDSA),"Ed25519, Ed448",above 128,"Ed25519, Ed448",5.2,Ed448ph and Ed448,
+RFC 8125,Requirements for Password-Authenticated Key Agreement (PAKE) Schemes,none,no group,,,,
+RFC 8391,XMSS: eXtended Merkle Signature Scheme,none,no group,,,,
+RFC 8439,ChaCha20 and Poly1305 for IETF Protocols,none,no group,,,,
+RFC 8452,AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption,none,no group,,,,
+RFC 8554,Leighton-Micali Hash-Based Signatures,none,no group,,,,
+RFC 8645,Re-keying Mechanisms for Symmetric Keys,none,no group,,,,
+RFC 8937,Randomness Improvements for Security Protocols,none,no group,,,,
+RFC 9106,Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications,none,no group,,,,
+RFC 9180,Hybrid Public Key Encryption,"P-256, P-384, P-521, X25519, X448",above 128,"X25519, P-256, P-521 (its JSON file: X448 too, P-384 not)",7.1,"DHKEM(P-384,",
+RFC 9380,Hashing to Elliptic Curves,"P-256, P-384, P-521, curve25519, edwards25519, curve448, edwards448, secp256k1, BLS12-381",above 128,"P-256, P-384, P-521, curve25519, edwards25519, curve448, edwards448, secp256k1, BLS12-381",8.3,Suites for NIST P-384,
+RFC 9381,Verifiable Random Functions (VRFs),"P-256, edwards25519",128 only,"P-256, edwards25519, RSA",5.5,This document defines ECVRF-P256-SHA256-TAI as follows,"two curves, four suites; the three RSA suites leave the length of the modulus open. Section 7.10 says how a later document can add a suite"
+RFC 9382,"SPAKE2, a Password-Authenticated Key Exchange","P-256, P-384, P-521, edwards25519, edwards448",above 128,P-256,6,|    P-384     | SHA256 [RFC6234],
+RFC 9474,RSA Blind Signatures,"RSA, the length of the modulus is a parameter",any,RSA 4096,4,"modulus_len, the length in bytes of the RSA modulus n",
+RFC 9496,The ristretto255 and decaf448 Groups,"ristretto255, decaf448",above 128,"ristretto255, decaf448",5,decaf448,
+RFC 9497,Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups,"ristretto255, decaf448, P-256, P-384, P-521",above 128,"ristretto255, decaf448, P-256, P-384, P-521",4.4,"OPRF(P-384, SHA-384)",
+RFC 9591,The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures,"Ed25519, ristretto255, P-256, secp256k1, Ed448",above 128,"Ed25519, ristretto255, P-256, secp256k1, Ed448",6,"FROST(Ed448, SHAKE256)","Ed448 is the only one above 128 bits, there is no NIST curve above P-256"
+RFC 9771,Properties of Authenticated Encryption with Associated Data (AEAD) Algorithms,none,no group,,,,
+RFC 9807,The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol,"ristretto255, curve25519, P-256",128 only,"ristretto255, curve25519, P-256",7,The above recommended configurations target 128-bit security.,the group is a parameter; every recommended configuration and every test vector is at 128 bits
+RFC 9858,Additional Parameter Sets for HSS/LMS Hash-Based Signatures,none,no group,,,,
+RFC 9861,KangarooTwelve and TurboSHAKE,none,no group,,,,
+draft-irtf-cfrg-aead-limits-13,Usage Limits on AEAD Algorithms,none,no group,,,,
+draft-irtf-cfrg-bbs-blind-signatures-07,Blind BBS Signatures,BLS12-381,128 only,BLS12-381,10,protocols ciphersuite sigma-proofs_Shake128_BLS12381,uses a suite of the Sigma protocols draft
+draft-irtf-cfrg-bbs-per-verifier-linkability-07,BBS per Verifier Linkability,BLS12-381,128 only,BLS12-381,12,sigma-proofs_Shake128_BLS12381 Sigma ciphersuite,uses the suites of the blind signatures draft and a suite of the Sigma protocols draft
+draft-irtf-cfrg-bbs-signatures-16,The BBS Signature Scheme,BLS12-381,128 only,BLS12-381,7.3,BLS12-381 Ciphersuite,section 7.2 says how another document can add a suite
+draft-irtf-cfrg-bls-signature-07,BLS Signatures,BLS12-381,128 only,none yet,4.2,The following ciphersuites are all built on the BLS12-381 elliptic,
+draft-irtf-cfrg-concrete-hybrid-kems-04,Concrete Hybrid PQ/T Key Encapsulation Mechanisms,"P-256, X25519, P-384",above 128,"P-256, X25519, P-384",4.3,MLKEM1024-P384,each with ML-KEM; pull request 71 proposes P-521
+draft-irtf-cfrg-cpace-21,"CPace, a balanced composable PAKE","X25519, X448, ristretto255, decaf448, P-256, P-384, P-521",above 128,"X25519, X448, ristretto255, decaf448, P-256, P-384, P-521",5,CPACE-P384_XMD:SHA-384_SSWU_NU_-SHA384,
+draft-irtf-cfrg-cryptography-specification-03,Guidelines for Writing Cryptography Specifications,none,no group,,,,
+draft-irtf-cfrg-fiat-shamir-04,Fiat-Shamir Transformation,"any; two sponges, SHAKE128 and TurboSHAKE128",128 only,the scalar field of P-256,9.1,This instantiation targets 128-bit,"the group is that of the proof, but both sponges target 128 bits"
+draft-irtf-cfrg-frodokem-security-considerations-00,Security Considerations for FrodoKEM,none,no group,,,,
+draft-irtf-cfrg-hybrid-kems-12,Hybrid PQ/T Key Encapsulation Mechanisms,any nominal group,any,"none, they are in the concrete draft",4.2,A nominal group comprises a set G together,
+draft-irtf-cfrg-kemeleon-02,Kemeleon Encodings,none,no group,,,,
+draft-irtf-cfrg-longfellow-00,Longfellow ZK,none,no group,,5.1,to provide at least 115 bits of security.,"proofs over finite fields, among them the base fields of P-256, P-384 and P-521; no group and no discrete logarithm"
+draft-irtf-cfrg-ml-kem-security-considerations-01,ML-KEM Security Considerations,none,no group,,,,
+draft-irtf-cfrg-pairing-friendly-curves-16,Pairing-Friendly Curves,"BLS12-381, BN462, BLS48-581",above 128,"BLS12-381, BN462, BLS48-581",4.3,For 256-bit Security,
+draft-irtf-cfrg-rsa-guidance-10,Implementation Guidance for the PKCS #1 RSA Cryptography Specification,"RSA, any length of the modulus",any,"RSA 2048, 2049, 3072, 4096",6.2.1,"that have sizes determined by the public modulus value, not the",
+draft-irtf-cfrg-sigma-protocols-04,Sigma Proofs for Linear Relations,"P-256, BLS12-381",128 only,"P-256, BLS12-381",8,"For all ciphersuites, the scalar serialization length Ns = 32 equals","a suite above 128 bits also needs a sponge above 128 bits, which the Fiat-Shamir draft does not have yet"
+draft-irtf-cfrg-signature-key-blinding-11,Key Blinding for Signature Schemes,"Ed25519, Ed448, the curves of ECDSA",above 128,"Ed25519, P-384 (ECDSA)",5,Ed448ph and Ed448,
+draft-irtf-cfrg-vdaf-22,Verifiable Distributed Aggregation Functions,none,no group,,,,
