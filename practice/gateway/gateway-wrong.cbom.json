@@ -1,0 +1,118 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T12:00:00Z",
+    "component": {
+      "type": "device",
+      "bom-ref": "gateway",
+      "name": "Bedside Gateway",
+      "version": "2.3"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signing",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": ["sign", "verify"],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [{ "field": "name", "confidence": 1.0 }],
+        "occurrences": [
+          { "location": "etc/gateway/server.pem", "line": 1 }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert-web",
+      "name": "Certificate of the web interface",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=gateway.example.com",
+          "issuerName": "CN=Example Devices CA",
+          "notValidBefore": "2026-03-01T00:00:00Z",
+          "notValidAfter": "2036-03-01T00:00:00Z",
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "alg-rsa-2048" },
+            { "type": "publicKey", "ref": "key-web" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-web",
+      "name": "Public key in the certificate",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048,
+          "relatedCryptographicAssets": [
+            { "type": "algorithm", "ref": "alg-rsa-2048" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner",
+          "cryptoFunctions": ["encapsulate", "decapsulate"],
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "tls-web",
+      "name": "TLS 1.3 of the web interface",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [{ "name": "TLS_AES_256_GCM_SHA384" }],
+          "relatedCryptographicAssets": [
+            { "type": "keyExchange", "ref": "alg-x25519mlkem768" }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          { "location": "etc/nginx/nginx.conf", "line": 12 }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl",
+      "name": "openssl",
+      "version": "3.5.0"
+    }
+  ],
+  "dependencies": [
+    { "ref": "gateway", "dependsOn": ["tls-web", "lib-openssl"] },
+    { "ref": "tls-web", "dependsOn": ["cert-web", "alg-x25519mlkem768"] },
+    { "ref": "cert-web", "dependsOn": ["alg-rsa-2048", "key-web"] },
+    { "ref": "lib-openssl",
+      "provides": ["alg-rsa-2048", "alg-x25519mlkem768"] }
+  ]
+}

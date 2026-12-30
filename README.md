@@ -18,6 +18,8 @@ Which TLS groups and which curves for signature keys 116 projects have in their 
 
 Test vectors for suites above 128 bits: [HPKE and others](vectors/README.md).
 
+Files to practise with, from our free course on such lists: [a small made-up shop](practice/README.md).
+
 How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
 
 ## Lists that name a post-quantum algorithm

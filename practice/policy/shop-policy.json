@@ -1,0 +1,14 @@
+{
+  "id": "example-shop",
+  "title": "Rules of the Example Shop for 2027",
+  "source": "Made up for practice",
+  "severity": "high",
+  "advice": "Repair it, or write down an exception with a reason and an end date.",
+  "deny": [
+    { "algorithm": "md5" },
+    { "algorithm": "sha1" },
+    { "algorithm": "3des" },
+    { "algorithm": "rc4" },
+    { "algorithm": "rsa", "maxBits": 2047, "note": "RSA below 2048 bits" }
+  ]
+}
