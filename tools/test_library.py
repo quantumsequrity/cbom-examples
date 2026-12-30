@@ -207,6 +207,12 @@ class Private(unittest.TestCase):
         self.assertEqual(left['tls']['cryptoProperties']['protocolProperties'], {'cipherSuites': [{'name': 'A', 'algorithms': ['curve']}, {'name': 'B'}]})
         self.assertEqual(left['tls']['properties'], [{'name': 'y', 'value': 'z'}])
 
+    def test_the_file_of_a_secret_key_is_not_told_by_another_entry(self):
+        for name in ('Kerberos keys (aes256-cts-hmac-sha1-96): user.keytab', 'TSIG key', '2048-bit secret key'):
+            doc = document(RIGHT, '1.0', entry('key', name, 'user.keytab', 'related-crypto-material', line=None), entry('beside', 'AES-256-CTS', 'user.keytab', line=None), entry('rsa', 'RSA', 'e.go'))
+            L.clean(doc)
+            self.assertEqual([c['bom-ref'] for c in doc['components']], ['rsa'], name)
+
     def test_a_list_with_something_private_is_stopped(self):
         good, facts = document(RIGHT, '1.0', entry('a', 'SHA-256')), facts_of(RIGHT, '1.0')
         L.look(json.dumps(good), 'Right', '1.0', facts, TOOL)
@@ -274,12 +280,22 @@ class Pages(unittest.TestCase):
                           library('ring 0.17 (crates.io, asked for)'), library('ring 0.17.14 (crates.io)', '0.17.14'), library('github.com/j/jwt v4.5.2', 'v4.5.2'), library('github.com/j/jwt v5.3.1', 'v5.3.1'))
         self.assertEqual(re.findall(r'^\| (\S.*?) \| (.*?) \| \[', text, re.M), [('blake3 (crates.io)', '1.8.5'), ('blake3 (PyPI)', 'not named there'), ('github.com/j/jwt', 'v4.5.2'), ('github.com/j/jwt', 'v5.3.1'),
                          ('ring', '0.17.14'), ('X for Java (org.x:a)', '2.1'), ('X for Java (org.x:b)', 'not named there')])
+        text = self.shown(facts_of(RIGHT, '1.0'), library('github.com/a/b (Go module, another one stands in for it, version not settled)'))
+        self.assertIn('| github.com/a/b | another module stands in for it | [a.lock:1]', text)
+
+    def test_settings_say_where_they_are_set(self):
+        def seen(where): return [{'name': 'qnsqy-cbom:seenIn', 'value': where}]
+        text = self.shown(facts_of(RIGHT, '1.0'), entry('a', 'TLS settings: TLS settings, ca.json', 'ca.json', 'protocol', properties=seen('settings')), entry('b', 'TLS 1.2 settings: Go program, a.go', 'a.go', 'protocol', properties=seen('program-code')),
+                          entry('c', 'TLS 1.3 settings: Go program, a.go', 'a.go', 'protocol', properties=seen('program-code')), entry('d', 'TLS settings: TLS settings, opts.go', 'opts.go', 'protocol', properties=seen('program-code')),
+                          entry('e', 'SSH', 'a.go', 'protocol', line=7), entry('f', 'PostgreSQL connection', 'a.yaml', 'protocol', properties=seen('settings')))
+        self.assertEqual(re.findall(r'^\| (\S.*?) \| (.*?) \| \[', text, re.M), [('PostgreSQL connection', 'settings file'), ('SSH', 'code'), ('TLS', 'code'), ('TLS', 'settings file'), ('TLS 1.2 and 1.3', 'Go program')])
 
     def test_a_second_row_of_a_project_says_what_it_is(self):
         image, package = {**RIGHT, 'key': 'right-image', 'images': [{'key': 'right-image'}]}, {**RIGHT, 'key': 'right-package', 'package': 'a.rpm'}
         with tempfile.TemporaryDirectory() as t, changed(ROOT=pathlib.Path(t), lists=lambda key: [(pathlib.Path('1.0'), {'version': '1.0', **({'images': [{'key': key, 'name': 'Right', 'version': '1.0'}]} if key == 'right-image' else {})})]):
             self.assertEqual(re.findall(r'^\| \[(.*?)\]', L.front({'projects': [image, package, RIGHT]}), re.M), ['Right', 'Right, package of the release', 'Right, container image'])
             self.assertEqual(re.findall(r'^\| \[(.*?)\]', L.front({'projects': [package]}), re.M), ['Right'])
+            for name in re.findall(r'\]\(([\w.-]+)\)', L.front({'projects': [package]})): self.assertTrue((HERE.parent / name).is_file(), name)
 
     def test_an_image_counts_what_is_in_it(self):
         layer = 'right.tar!/' + 'a' * 64 + '.tar!/'

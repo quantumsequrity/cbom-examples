@@ -1,0 +1,4194 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:6bd6b808-f2e2-4852-b070-db7724085c5c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:12:20Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      },
+      {
+        "phase": "operations"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Apache Kafka",
+      "version": "4.4.0",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/apache/kafka",
+          "comment": "https://github.com/apache/kafka, commit 1156b2752aaa28eafc0b4c4d387e63356793268d; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:12:20Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:12:20Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "7546"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "42"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "86395129"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "61"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "1"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "10"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "kafka"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "6728"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 6728 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "13"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 13 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeNotRead.Windows batch",
+        "value": "37"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/apache/kafka"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "1156b2752aaa28eafc0b4c4d387e63356793268d"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "kafka: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "server/src/testFixtures/resources/minikdc-krb5.conf"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/examples/docker-compose-files/cluster/combined/ssl/docker-compose.yml:44: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/examples/docker-compose-files/cluster/isolated/ssl/docker-compose.yml:95: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/examples/docker-compose-files/single-node/ssl/docker-compose.yml:43: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/examples/fixtures/client-secrets/client-ssl.properties:22: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/examples/fixtures/file-input/server.properties:26: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/test/fixtures/file-input/server.properties:27: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/test/fixtures/mode/combined/docker-compose.yml:49: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/test/fixtures/mode/isolated/docker-compose.yml:109: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "docker/test/fixtures/secrets/client-ssl.properties:19: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "tests/kafkatest/services/templates/zookeeper.properties:24: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128-cts",
+      "name": "AES-128-CTS",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "mode": "cbc",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "server/src/testFixtures/resources/minikdc-krb5.conf",
+            "line": 21,
+            "symbol": "Kerberos"
+          },
+          {
+            "location": "server/src/testFixtures/resources/minikdc-krb5.conf",
+            "line": 22,
+            "symbol": "Kerberos"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 197 in a mode of the SP 800-38 series"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-cbc",
+      "name": "AES-256-CBC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "cbc",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "docker/examples/fixtures/secrets/kafka.truststore.jks",
+            "additionalContext": "keystore"
+          },
+          {
+            "location": "docker/test/fixtures/secrets/kafka.truststore.jks",
+            "additionalContext": "keystore"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 197 in a mode of the SP 800-38 series"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-1",
+      "name": "HMAC-SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "server/src/testFixtures/resources/minikdc-krb5.conf",
+            "line": 21,
+            "symbol": "Kerberos"
+          },
+          {
+            "location": "server/src/testFixtures/resources/minikdc-krb5.conf",
+            "line": 22,
+            "symbol": "Kerberos"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 198-1 with an approved hash function"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/test/scala/integration/kafka/api/ClientOAuthIntegrationTest.scala",
+            "line": 370,
+            "symbol": "token 1"
+          },
+          {
+            "location": "docker/examples/fixtures/secrets/kafka.truststore.jks",
+            "additionalContext": "keystore"
+          },
+          {
+            "location": "docker/test/fixtures/secrets/kafka.truststore.jks",
+            "additionalContext": "keystore"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 198-1 with an approved hash function"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/pbkdf2-sha-256",
+      "name": "PBKDF2-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "PBKDF2",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "docker/examples/fixtures/secrets/kafka.truststore.jks",
+            "additionalContext": "keystore"
+          },
+          {
+            "location": "docker/test/fixtures/secrets/kafka.truststore.jks",
+            "additionalContext": "keystore"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the standing of this function was not checked by this tool"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/pkcs12-kdf-sha-256",
+      "name": "PKCS12-KDF-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "docker/examples/fixtures/secrets/kafka.truststore.jks",
+            "additionalContext": "keystore"
+          },
+          {
+            "location": "docker/test/fixtures/secrets/kafka.truststore.jks",
+            "additionalContext": "keystore"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the standing of this function was not checked by this tool"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 48,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 67,
+            "additionalContext": "PEM block 2: CERTIFICATE"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 91,
+            "additionalContext": "PEM block 3: CERTIFICATE"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 114,
+            "additionalContext": "PEM block 4: CERTIFICATE"
+          },
+          {
+            "location": "tests/docker/ssh/authorized_keys",
+            "line": 15,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "tests/docker/ssh/id_rsa.pub",
+            "line": 1,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "2048",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 48,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 67,
+            "additionalContext": "PEM block 2: CERTIFICATE"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 114,
+            "additionalContext": "PEM block 4: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/internals/secured/ClientAssertionRequestFormatterTest.java",
+            "line": 46,
+            "symbol": "token 1"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 91,
+            "additionalContext": "PEM block 3: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/d15724f3bb9e5395931ea427f50c2cce",
+      "name": "CN=TestCA2",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "7E4F5EF4",
+          "subjectName": "CN=TestCA2",
+          "issuerName": "CN=TestCA2",
+          "notValidBefore": "2020-09-28T09:02:41Z",
+          "notValidAfter": "2120-09-04T09:02:41Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+          "subjectPublicKeyRef": "crypto/public-key/46e45b8b7248992eb9abed72f3634b4c",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "java",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "e4f1d129e54e0fdc6ab0180da06eb86056c955a1285add78998c03b8ef674877"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:TRUE"
+            },
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "602003951f92de13a9d999d49c104dc93bf021bd"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/46e45b8b7248992eb9abed72f3634b4c"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 67,
+            "additionalContext": "PEM block 2: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "d15724f3bb9e5395931ea427f50c2cce2630cd8864fab0d593f168f9df0039cc"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "8dfa688b569ebddf87bbe51865e08552ca5d51c5a1c1c7d4adaf7e301eea732c"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "4754883761"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1601283761"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "8dfa688b569ebddf87bbe51865e08552ca5d51c5a1c1c7d4adaf7e301eea732c"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "e4f1d129e54e0fdc6ab0180da06eb86056c955a1285add78998c03b8ef674877"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/d59e75b10eb947aa21596889d0dd595b",
+      "name": "CN=TestBroker",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "6AD06713",
+          "subjectName": "CN=TestBroker",
+          "issuerName": "CN=TestCA1",
+          "notValidBefore": "2020-09-28T09:02:44Z",
+          "notValidAfter": "2120-09-04T09:02:44Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+          "subjectPublicKeyRef": "crypto/public-key/1126f3a1dc32f3a033487068eeff8b3e",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "java",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "2ed6ef6629f86117f27a05ac11da538cac76f381b6ba73b8d50b5c57c88cd403"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "authorityKeyIdentifier",
+              "commonExtensionValue": "5fb2f29ca10f5906f8f0c94495dae305ce590e58"
+            },
+            {
+              "commonExtensionName": "subjectAlternativeName",
+              "commonExtensionValue": "DNS:localhost"
+            },
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "65adfb6ecf20d93f4b95fe3d157f8d6dd63a1b5a"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/1126f3a1dc32f3a033487068eeff8b3e"
+            },
+            {
+              "type": "issuerCertificate",
+              "ref": "crypto/certificate/f0da0e111a87280252ffbc6f3553ef3f"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 91,
+            "additionalContext": "PEM block 3: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "d59e75b10eb947aa21596889d0dd595b001f497c471a7f7935077bbcb8c7d0f6"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerLink",
+          "value": "by name and key identifier; the signature was not checked"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "080fd4554c1afc4a8151758aeffa284553553883f85bd4aa3b259bea699720ae"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "4754883764"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1601283764"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "60b06e33934cb0c7b18104e1e15b7f6ebd94d1273ea27f2ed2ba1daf5b8d3bea"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "2ed6ef6629f86117f27a05ac11da538cac76f381b6ba73b8d50b5c57c88cd403"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/f0da0e111a87280252ffbc6f3553ef3f",
+      "name": "CN=TestCA1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "4AD7571D",
+          "subjectName": "CN=TestCA1",
+          "issuerName": "CN=TestCA1",
+          "notValidBefore": "2020-09-28T09:02:40Z",
+          "notValidAfter": "2120-09-04T09:02:40Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+          "subjectPublicKeyRef": "crypto/public-key/a469001634325b8805275c6b7d37aedf",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "java",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "906338133d5679c2ee97f36a4a06bcdbfe6e98c9069540c137eaf6e2b762ace0"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:TRUE"
+            },
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "5fb2f29ca10f5906f8f0c94495dae305ce590e58"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/a469001634325b8805275c6b7d37aedf"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 48,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 114,
+            "additionalContext": "PEM block 4: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "f0da0e111a87280252ffbc6f3553ef3f8bf53cc739f4b319a9fcab4fbf8f7243"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "080fd4554c1afc4a8151758aeffa284553553883f85bd4aa3b259bea699720ae"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "4754883760"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1601283760"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "080fd4554c1afc4a8151758aeffa284553553883f85bd4aa3b259bea699720ae"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "906338133d5679c2ee97f36a4a06bcdbfe6e98c9069540c137eaf6e2b762ace0"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/3des-cbc",
+      "name": "3DES-CBC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "3DES",
+          "mode": "cbc",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/ClientAssertionKeycloakIntegrationTest.java",
+            "line": 1161,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/ClientAssertionKeycloakIntegrationTest.java",
+            "line": 1164,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 384,
+            "symbol": "JceOpenSSLPKCS8EncryptorBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/dsa",
+      "name": "DSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/network/SslTransportLayerTest.java",
+            "line": 1361,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ec",
+      "name": "EC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/ClientAssertionKeycloakIntegrationTest.java",
+            "line": 1128,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ec-p-256",
+      "name": "EC-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "ellipticCurve": "nist/P-256",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.3.1.7"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/ClientAssertionKeycloakIntegrationTest.java",
+            "line": 1129,
+            "symbol": "new ECGenParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/internals/secured/OAuthBearerTest.java",
+            "line": 261,
+            "symbol": "new ECGenParameterSpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdsa-p-256-sha-256",
+      "name": "ECDSA-P-256-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 66,
+            "symbol": "AlgorithmIdentifiers.ECDSA_USING_P256_CURVE_AND_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdsa-sha-256",
+      "name": "ECDSA-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java",
+            "line": 116,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/ClientAssertionKeycloakIntegrationTest.java",
+            "line": 1232,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/InternalRequestSignatureTest.java",
+            "line": 60,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/InternalRequestSignatureTest.java",
+            "line": 133,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/resources/InternalConnectResourceTest.java",
+            "line": 134,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/resources/InternalConnectResourceTest.java",
+            "line": 192,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-512",
+      "name": "HMAC-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "metadata/src/main/java/org/apache/kafka/controller/DelegationTokenControlManager.java",
+            "line": 136,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "server-common/src/main/java/org/apache/kafka/security/DelegationTokenManager.java",
+            "line": 61,
+            "symbol": "new SecretKeySpec",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "server-common/src/main/java/org/apache/kafka/security/DelegationTokenManager.java",
+            "line": 66,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/jks-keyprotector-sha-1",
+      "name": "JKS-KeyProtector-SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 160,
+            "symbol": "KeyStore.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 195,
+            "symbol": "KeyStore.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/kafkatest/tests/connect/connect_test.py",
+            "line": 131,
+            "symbol": "hashlib.md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/pkcs12-kdf-sha-1",
+      "name": "PKCS12-KDF-SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/ClientAssertionKeycloakIntegrationTest.java",
+            "line": 1157,
+            "symbol": "new PBEParameterSpec",
+            "additionalContext": "10000 iterations: call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:protection.kdf.iterations",
+          "value": "10000"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/docker/Dockerfile",
+            "line": 73,
+            "symbol": "ssh-keygen",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/ClientAssertionKeycloakIntegrationTest.java",
+            "line": 1122,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "core/src/test/scala/integration/kafka/api/ClientOAuthIntegrationTest.scala",
+            "line": 71,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java",
+            "line": 112,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 60,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 85,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 109,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 144,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 179,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 202,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 223,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/BrokerJwtValidatorTest.java",
+            "line": 244,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/ClientAssertionKeycloakIntegrationTest.java",
+            "line": 1233,
+            "symbol": "Signature.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/DefaultJwtValidatorTest.java",
+            "line": 62,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/DefaultJwtValidatorTest.java",
+            "line": 85,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/DefaultJwtValidatorTest.java",
+            "line": 111,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/OAuthBearerLoginCallbackHandlerTest.java",
+            "line": 62,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/OAuthBearerValidatorCallbackHandlerTest.java",
+            "line": 76,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/OAuthBearerValidatorCallbackHandlerTest.java",
+            "line": 125,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/OAuthBearerValidatorCallbackHandlerTest.java",
+            "line": 158,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/OAuthBearerValidatorCallbackHandlerTest.java",
+            "line": 275,
+            "symbol": "AlgorithmIdentifiers.RSA_USING_SHA256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 384,
+            "symbol": "JceOpenSSLPKCS8EncryptorBuilder",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/ssl/CommonNameLoggingTrustManagerFactoryWrapper.java",
+            "line": 183,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "gradlew",
+            "line": 218,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "release/gpg.py",
+            "line": 87,
+            "symbol": "hashlib.sha512",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/unknown-chosen-at-run-time",
+      "name": "Unknown (chosen at run time)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen",
+            "digest",
+            "tag",
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.0,
+                "value": "mentioned, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java",
+            "line": 88,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java",
+            "line": 90,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java",
+            "line": 97,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramFormatter.java",
+            "line": 52,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramFormatter.java",
+            "line": 53,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java",
+            "line": 519,
+            "symbol": "SecretKeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java",
+            "line": 521,
+            "symbol": "Cipher.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java",
+            "line": 540,
+            "symbol": "KeyFactory.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/internals/secured/AccessTokenBuilder.java",
+            "line": 200,
+            "symbol": "setAlgorithmHeaderValue",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/oauthbearer/internals/secured/OAuthBearerTest.java",
+            "line": 259,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 154,
+            "symbol": "KeyPairGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 441,
+            "symbol": "DefaultSignatureAlgorithmIdentifierFinder.find",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 442,
+            "symbol": "DefaultDigestAlgorithmIdentifierFinder.find",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 516,
+            "symbol": "DefaultSignatureAlgorithmIdentifierFinder.find",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "clients/src/testFixtures/java/org/apache/kafka/test/TestSslUtils.java",
+            "line": 518,
+            "symbol": "DefaultDigestAlgorithmIdentifierFinder.find",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "connect/runtime/src/main/java/org/apache/kafka/connect/runtime/distributed/Crypto.java",
+            "line": 61,
+            "symbol": "Mac.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "connect/runtime/src/main/java/org/apache/kafka/connect/runtime/distributed/Crypto.java",
+            "line": 66,
+            "symbol": "KeyGenerator.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "storage/src/main/java/org/apache/kafka/storage/internals/log/SkimpyOffsetMap.java",
+            "line": 80,
+            "symbol": "MessageDigest.getInstance",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the call takes its algorithm from a variable, and the code does not say which one it is"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/pypi-pycrypto-open",
+      "name": "PyCrypto (PyPI, version not settled)",
+      "purl": "pkg:pypi/pycrypto",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/docker/requirements.txt",
+            "line": 20,
+            "symbol": "pycrypto",
+            "additionalContext": "package file: named without a version that this file settles"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "PyCrypto"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pycrypto"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:pypi/pycrypto"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "PyPI"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/kerberos/490a1af8615596d30984a3d62168f5c3",
+      "name": "Kerberos settings: minikdc-krb5.conf",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "version": "5",
+          "relatedCryptographicAssets": [
+            {
+              "type": "encryption",
+              "ref": "crypto/algorithm/aes-128-cts"
+            },
+            {
+              "type": "mac",
+              "ref": "crypto/algorithm/hmac-sha-1"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "server/src/testFixtures/resources/minikdc-krb5.conf",
+            "line": 21,
+            "symbol": "Kerberos"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kerberos.enctypes",
+          "value": "aes128-cts-hmac-sha1-96"
+        },
+        {
+          "name": "qnsqy-cbom:kerberos.linesRefused",
+          "value": "line 27: no equals sign: refused by MIT Kerberos and Heimdal"
+        },
+        {
+          "name": "qnsqy-cbom:kerberos.setting.default_tgs_enctypes",
+          "value": "aes128-cts-hmac-sha1-96"
+        },
+        {
+          "name": "qnsqy-cbom:kerberos.setting.default_tkt_enctypes",
+          "value": "aes128-cts-hmac-sha1-96"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:protocol.name",
+          "value": "Kerberos"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/settings/0ca8bf2e8f61af86f8d2eda8232d6d5d",
+      "name": "Kafka",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/kafkatest/services/kafka/templates/kafka.properties",
+            "line": 69,
+            "symbol": "Kafka"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "left to the default"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Kafka"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.notRecognised",
+          "value": "unrecognised or incomplete setting"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/settings/4987ad395aa565593f09b55ac3b9c998",
+      "name": "Kafka",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/kafkatest/services/kafka/templates/kafka.properties",
+            "line": 68,
+            "symbol": "Kafka"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "left to the default"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Kafka"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.notRecognised",
+          "value": "unrecognised or incomplete setting"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/4b9224805cf6f810eaa0f76a25986bc3",
+      "name": "TLS settings: Java program, SslSender.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/network/SslSender.java",
+            "line": 48,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "chosen at run time"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/4c8d4acf073789019ada2cb3d2431910",
+      "name": "TLS settings: Java program, DefaultSslEngineFactory.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java",
+            "line": 243,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "chosen at run time"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/593c0d82713d2bcc23f4264145c35e16",
+      "name": "TLS settings: Java program, DefaultSslEngineFactory.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java",
+            "line": 245,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "chosen at run time"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/712ecca29d52fcda8b6bb83518601b6e",
+      "name": "TLS settings: Java program, SslTransportLayerTest.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/network/SslTransportLayerTest.java",
+            "line": 648,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "chosen at run time"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/72557cbde6edeb6d8fd7076b82d16959",
+      "name": "TLS settings: Java program, DefaultSslEngineFactory.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/main/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactory.java",
+            "line": 191,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.note",
+          "value": "a part of the list is chosen at run time or has a name that is not known"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "chosen at run time"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/76f5adba4c48f613c2572d16df6664f2",
+      "name": "TLS settings: Scala program, SocketServerTest.scala",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/test/scala/unit/kafka/network/SocketServerTest.scala",
+            "line": 952,
+            "symbol": "Scala program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Scala program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "chosen at run time"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/8fab5f820c03b2ea43feeb60e8b5dee3",
+      "name": "TLS 1.2 settings: Java program, SslTransportLayerTest.java",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/network/SslTransportLayerTest.java",
+            "line": 1369,
+            "symbol": "Java program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Java program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "turned on in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.note",
+          "value": "the version that the program asks for: the library can allow others beside it"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/bfc81a62a4e370a70e51a6d89611bd7f",
+      "name": "TLS settings: Scala program, SocketServerTest.scala",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "core/src/test/scala/unit/kafka/network/SocketServerTest.scala",
+            "line": 201,
+            "symbol": "Scala program",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Scala program"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "chosen at run time"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/1126f3a1dc32f3a033487068eeff8b3e",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:1126f3a1dc32f3a033487068eeff8b3e6bb84f060af7df822a116fa75d210dda",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "1126f3a1dc32f3a033487068eeff8b3e6bb84f060af7df822a116fa75d210dda"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 91,
+            "additionalContext": "PEM block 3: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/3d93797c2c36ecef10ced9a3e47adc5d",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:3d93797c2c36ecef10ced9a3e47adc5dc5f8b340d94d60f66190a08a4940aa93",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "OpenSSH authorized_keys",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "3d93797c2c36ecef10ced9a3e47adc5dc5f8b340d94d60f66190a08a4940aa93"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/docker/ssh/authorized_keys",
+            "line": 15,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          },
+          {
+            "location": "tests/docker/ssh/id_rsa.pub",
+            "line": 1,
+            "additionalContext": "SSH public key (ssh-rsa)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.fingerprint",
+          "value": "SHA256:GAORs+Vmx4u7mRKxcXEs+os0D/08GkbVvnVlYkK33Yg"
+        },
+        {
+          "name": "qnsqy-cbom:ssh.keyType",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/46e45b8b7248992eb9abed72f3634b4c",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:46e45b8b7248992eb9abed72f3634b4c79a9b95d540e80393e4b2ebfc881a627",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "46e45b8b7248992eb9abed72f3634b4c79a9b95d540e80393e4b2ebfc881a627"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 67,
+            "additionalContext": "PEM block 2: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/a469001634325b8805275c6b7d37aedf",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:a469001634325b8805275c6b7d37aedf43990870d636fe481f171eb6cc64c3f0",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "a469001634325b8805275c6b7d37aedf43990870d636fe481f171eb6cc64c3f0"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 48,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "clients/src/test/java/org/apache/kafka/common/security/ssl/DefaultSslEngineFactoryTest.java",
+            "line": 114,
+            "additionalContext": "PEM block 4: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/certificate/d15724f3bb9e5395931ea427f50c2cce",
+        "crypto/certificate/d59e75b10eb947aa21596889d0dd595b",
+        "crypto/code/3des-cbc",
+        "crypto/code/dsa",
+        "crypto/code/ec",
+        "crypto/code/ec-p-256",
+        "crypto/code/ecdsa-p-256-sha-256",
+        "crypto/code/ecdsa-sha-256",
+        "crypto/code/hmac-sha-256",
+        "crypto/code/hmac-sha-512",
+        "crypto/code/jks-keyprotector-sha-1",
+        "crypto/code/md5",
+        "crypto/code/pkcs12-kdf-sha-1",
+        "crypto/code/rsa",
+        "crypto/code/rsa-2048",
+        "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/code/sha-1",
+        "crypto/code/sha-256",
+        "crypto/code/sha-512",
+        "crypto/code/unknown-chosen-at-run-time",
+        "crypto/library/pypi-pycrypto-open",
+        "crypto/protocol/kerberos/490a1af8615596d30984a3d62168f5c3",
+        "crypto/protocol/settings/0ca8bf2e8f61af86f8d2eda8232d6d5d",
+        "crypto/protocol/settings/4987ad395aa565593f09b55ac3b9c998",
+        "crypto/protocol/tls/4b9224805cf6f810eaa0f76a25986bc3",
+        "crypto/protocol/tls/4c8d4acf073789019ada2cb3d2431910",
+        "crypto/protocol/tls/593c0d82713d2bcc23f4264145c35e16",
+        "crypto/protocol/tls/712ecca29d52fcda8b6bb83518601b6e",
+        "crypto/protocol/tls/72557cbde6edeb6d8fd7076b82d16959",
+        "crypto/protocol/tls/76f5adba4c48f613c2572d16df6664f2",
+        "crypto/protocol/tls/8fab5f820c03b2ea43feeb60e8b5dee3",
+        "crypto/protocol/tls/bfc81a62a4e370a70e51a6d89611bd7f"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/d15724f3bb9e5395931ea427f50c2cce",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+        "crypto/public-key/46e45b8b7248992eb9abed72f3634b4c"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/d59e75b10eb947aa21596889d0dd595b",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/certificate/f0da0e111a87280252ffbc6f3553ef3f",
+        "crypto/public-key/1126f3a1dc32f3a033487068eeff8b3e"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/f0da0e111a87280252ffbc6f3553ef3f",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+        "crypto/public-key/a469001634325b8805275c6b7d37aedf"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/kerberos/490a1af8615596d30984a3d62168f5c3",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-cts",
+        "crypto/algorithm/hmac-sha-1"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/1126f3a1dc32f3a033487068eeff8b3e",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/3d93797c2c36ecef10ced9a3e47adc5d",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/46e45b8b7248992eb9abed72f3634b4c",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/a469001634325b8805275c6b7d37aedf",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    }
+  ]
+}

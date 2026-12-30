@@ -50,7 +50,7 @@ npx qnsqy-cbom scan haproxy --target-name HAProxy --target-version 3.5.0 --outpu
 | TLS | C program | [src/ssl_sock.c:4388](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/ssl_sock.c#L4388) |
 | TLS | C program | [src/ssl_sock.c:5159](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/ssl_sock.c#L5159) |
 | TLS | C program | [src/ssl_sock.c:5680](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/ssl_sock.c#L5680) |
-| TLS | TLS settings | [src/haload_init.c:519](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/haload_init.c#L519) |
+| TLS | code | [src/haload_init.c:519](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/haload_init.c#L519) |
 | TLS 1.0 | C program | [src/ssl_sock.c:2520](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/ssl_sock.c#L2520) |
 | TLS 1.0 | C program | [src/ssl_sock.c:2521](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/ssl_sock.c#L2521) |
 | TLS 1.0 | C program | [src/ssl_sock.c:2554](https://github.com/haproxy/haproxy/blob/cf7df90c5e5f6e0629cfe1626be938c5739a8385/src/ssl_sock.c#L2554) |

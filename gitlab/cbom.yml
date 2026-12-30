@@ -1,0 +1,55 @@
+# Writes the CBOM (Cryptography Bill of Materials) of a project: every algorithm,
+# key, certificate, protocol and cryptographic library, with its file and line.
+# It works as an include from an address and as a CI/CD component.
+# https://github.com/quantumsequrity/qnsqy-cbom (Apache-2.0)
+spec:
+  inputs:
+    stage:
+      description: The stage in which the job runs.
+      default: test
+    paths:
+      description: What to scan. Several paths are divided by spaces.
+      default: "."
+    fail-on:
+      description: The job fails when a finding is at or above this severity.
+      default: never
+      options: [never, critical, high, medium, low, info]
+    baseline:
+      description: The CBOM of an earlier day, a file in the project. With it, only new findings let the job fail.
+      default: ""
+---
+cbom:
+  stage: $[[ inputs.stage ]]
+  image: alpine:3.24
+  variables:
+    CBOM_PATHS: "$[[ inputs.paths ]]"
+    CBOM_FAIL_ON: "$[[ inputs.fail-on ]]"
+    CBOM_BASELINE: "$[[ inputs.baseline ]]"
+  before_script:
+    # One fixed version. Its SHA-256 comes from the signed list of the release.
+    - |
+      case "$(uname -m)" in
+        x86_64) system=linux-x86_64 sum=307f3950d947d11b5547bb4abc7be6e6a8366344c933adf94c7daf3fb3ee8410 ;;
+        aarch64) system=linux-aarch64 sum=022b4a124c4fa23f5f8574a6c33b9df8668cce1e98b09b638da9526cf4faca8f ;;
+        *) echo "There is no program for $(uname -m)."; exit 2 ;;
+      esac
+      wget -q -O /tmp/qnsqy-cbom.tar.gz "https://github.com/quantumsequrity/qnsqy-cbom/releases/download/v1.2.0/qnsqy-cbom-1.2.0-$system.tar.gz"
+      echo "$sum  /tmp/qnsqy-cbom.tar.gz" | sha256sum -c -
+      mkdir -p /tmp/qnsqy-cbom
+      tar -xzf /tmp/qnsqy-cbom.tar.gz -C /tmp/qnsqy-cbom --strip-components=1
+  script:
+    - |
+      set -- --output cbom.cdx.json --write html=cbom.html --write sarif=cbom.sarif --force
+      if [ -n "$CBOM_BASELINE" ]; then set -- "$@" --baseline "$CBOM_BASELINE"; fi
+      if [ "$CBOM_FAIL_ON" != never ]; then set -- "$@" --fail-on "$CBOM_FAIL_ON"; fi
+      /tmp/qnsqy-cbom/qnsqy-cbom scan "$@" -- $CBOM_PATHS
+  artifacts:
+    when: always
+    # A link in the merge request.
+    expose_as: CBOM
+    paths:
+      - cbom.html
+      - cbom.cdx.json
+      - cbom.sarif
+    reports:
+      cyclonedx: cbom.cdx.json

@@ -58,7 +58,7 @@ npx qnsqy-cbom scan netbird --target-name NetBird --target-version 0.86.1 --outp
 | Library | Version | Where |
 |---|---|---|
 | filippo.io/edwards25519 | v1.1.1 | [go.mod:169](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/go.mod#L169) |
-| github.com/cloudflare/circl | not named there | [go.mod:12](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/go.mod#L12) |
+| github.com/cloudflare/circl | another module stands in for it | [go.mod:12](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/go.mod#L12) |
 | github.com/flynn/noise | v1.1.0 | [go.mod:56](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/go.mod#L56) |
 | github.com/gliderlabs/ssh | v0.3.9-0.20250127223818-909fa952d4e4 | [go.mod:58](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/go.mod#L58) |
 | github.com/go-jose/go-jose | v4.1.4 | [go.mod:59](https://github.com/netbirdio/netbird/blob/dbbf6a730b75af45b6b62b0805b5ed6b14f14048/go.mod#L59) |

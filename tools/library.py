@@ -326,13 +326,16 @@ def walk(x):
 def objects(x): return [v for v in walk(x) if isinstance(v, dict)]
 
 
+SECRET = re.compile(r'private|secret|password|kerberos keys|TSIG key', re.I)
+
+
 def clean(doc):
     """The list without findings, private keys, unread keys and keystores, signatures, password hashes and switched-off checks."""
     out = [c for c in doc['components'] if private(c)]
     gone = {c['bom-ref'] for c in out}
     # Another entry does not tell the place of a private key or a password, and neither do the notes on files that were not read whole.
-    hidden = {(o['location'], o.get('line')) for c in out if re.search('private|secret|password', c['name'], re.I) for o in spots(c)}
-    files = {o['location'] for c in out if re.search('private|secret|password|keystore', c['name'], re.I) for o in spots(c)}
+    hidden = {(o['location'], o.get('line')) for c in out if SECRET.search(c['name']) for o in spots(c)}
+    files = {o['location'] for c in out if SECRET.search(c['name']) or re.search('keystore', c['name'], re.I) for o in spots(c)}
     kept, bare = [], {}
     for c in doc['components']:
         if c['bom-ref'] in gone: continue
@@ -551,20 +554,27 @@ def twins(*docs):
     return {name for name, several in packages.items() if len(several) > 1}
 
 
+SEEN_IN = {'settings': 'settings file', 'text': 'documentation', 'compiled-program': 'program'}
+
+
 def label(c, several=()):
     """How the tables name an entry: (kind, name, what tells two of the same name apart). None when they do not show it.
     A library whose name is one of "several" gets the name of its package, too."""
     name, version = c['name'], c.get('version') or ''
     if kind(c) == 'library':
         if version: short, shown, asked = re.sub(r' \(.*\)$', '', name).removesuffix(' ' + version).strip(), version, ''
-        elif m := ASKED.fullmatch(name): short, shown, asked = m[1], f'{m[2]} ({m[3]})' if m[2] else 'not named there', 'asked for'
+        elif m := ASKED.fullmatch(name):
+            other = 'another module stands in for it' if 'another one stands in for it' in name else 'not named there'
+            short, shown, asked = m[1], f'{m[2]} ({m[3]})' if m[2] else other, 'asked for'
         else: return None
         if short in several and (m := PACKED.fullmatch(name)): short += f' ({m[1]})'
         return 'library', short, shown, asked
     if kind(c) == 'algorithm' and not name.startswith('Unknown'): return 'algorithm', name, ''
     if kind(c) == 'protocol':
+        # Where the entry names no program, the list still says whether it is code or a settings file.
+        seen = next((SEEN_IN.get(q['value'], 'code') for q in c.get('properties', []) if q['name'] == 'qnsqy-cbom:seenIn'), 'code')
         m = re.match(r'^(\S+)(?: ([\d.]+))? settings: (.+?)(?:, [^,]+)?$', name)
-        return ('protocol', m[1], m[2] or '', m[3]) if m else ('protocol', name, '', '')
+        return ('protocol', m[1], m[2] or '', seen if m[3] == 'TLS settings' else m[3]) if m else ('protocol', name, '', seen)
     return None
 
 
@@ -643,7 +653,7 @@ def changes(p, before, now, program):
     old, new = (View(p, facts, docs[p['key']], touched, several) for _, facts, docs in (before, now))
     names = sorted(old.touched | new.touched, key=lambda n: (n[1].lower(), n))
     def those(sort, there, not_there): return [n for n in names if n[0] == sort and there.found.get(n) and not not_there.found.get(n)]
-    def shown(n): return plain(n[1]) + (f' {plain(n[2])}'.rstrip() + f', {plain(n[3] or "code")}' if n[0] == 'protocol' else '')
+    def shown(n): return plain(n[1]) + (f' {plain(n[2])}'.rstrip() + f', {plain(n[3])}' if n[0] == 'protocol' else '')
     fresh, gone = those('algorithm', new, old), those('algorithm', old, new)
     rows = []
     # One size in the place of another, such as RSA-3072 for RSA-2048, is the change that says most.
@@ -804,7 +814,7 @@ def page(p, facts, docs, change=''):
         versions = sorted(v for v in versions if v)
         return ' ' + ', '.join(versions[:-1]) + (' and ' if versions[:-1] else '') + versions[-1] if versions else ''
     same = collections.defaultdict(list)
-    for (at, n, by), versions in settings.items(): same[plain(n + listed(versions)), plain(by or 'code')].append(at)
+    for (at, n, by), versions in settings.items(): same[plain(n + listed(versions)), plain(by)].append(at)
     protocols = sorted((n, by, at) for (n, by), ats in same.items() for at in (['<br>'.join(sorted(ats)[:3]) + f'<br>and {len(ats) - 3} more'] if len(ats) > 5 else ats))
     certificates = []
     names = {c['bom-ref']: c['name'] for c in doc['components']}
@@ -860,7 +870,7 @@ Lists of the cryptography inside open-source projects: algorithms, certificates,
 npx qnsqy-cbom scan . --output cbom.json
 ```
 
-[qnsqy-cbom]({TOOL}) is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows.
+[qnsqy-cbom]({TOOL}) is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows. Such a list also goes into OWASP Dependency-Track 5: [how](DEPENDENCY-TRACK.md).
 
 ## About these files
 

@@ -48,6 +48,16 @@
       "tests": "{usual}|^website/|^blueprints/schema\\.json|^schema\\.yml|\\.spec\\."
     },
     {
+      "key": "boulder",
+      "name": "Boulder",
+      "repo": "letsencrypt/boulder",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "**/vendor/**"
+      ]
+    },
+    {
       "key": "caddy",
       "name": "Caddy",
       "repo": "caddyserver/caddy",
@@ -108,6 +118,13 @@
       "tests": "{usual}|^specs/"
     },
     {
+      "key": "coturn",
+      "name": "coturn",
+      "repo": "coturn/coturn",
+      "find": "release",
+      "tag": "{version}"
+    },
+    {
       "key": "databend",
       "name": "Databend",
       "repo": "databendlabs/databend",
@@ -144,6 +161,13 @@
       "key": "etcd",
       "name": "etcd",
       "repo": "etcd-io/etcd",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "flux",
+      "name": "Flux",
+      "repo": "fluxcd/flux2",
       "find": "release",
       "tag": "v{version}"
     },
@@ -233,6 +257,14 @@
       ]
     },
     {
+      "key": "istio",
+      "name": "Istio",
+      "repo": "istio/istio",
+      "find": "release",
+      "tag": "{version}",
+      "tests": "{usual}|^pkg/testcerts/"
+    },
+    {
       "key": "jellyfin",
       "name": "Jellyfin",
       "repo": "jellyfin/jellyfin",
@@ -246,6 +278,22 @@
       "find": "release",
       "tag": "jenkins-{version}",
       "version": "\\d+\\.\\d+\\.\\d+"
+    },
+    {
+      "key": "k3s",
+      "name": "K3s",
+      "repo": "k3s-io/k3s",
+      "find": "release",
+      "tag": "v{version}",
+      "version": "\\d+\\.\\d+\\.\\d+\\+k3s\\d+"
+    },
+    {
+      "key": "kafka",
+      "name": "Apache Kafka",
+      "repo": "apache/kafka",
+      "find": "tag",
+      "tag": "{version}",
+      "tests": "{usual}|/testFixtures/"
     },
     {
       "key": "keycloak",
@@ -279,6 +327,14 @@
       "tests": "{usual}|testcerts"
     },
     {
+      "key": "langfuse",
+      "name": "Langfuse",
+      "repo": "langfuse/langfuse",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|\\.servertest\\."
+    },
+    {
       "key": "lego",
       "name": "Lego",
       "repo": "go-acme/lego",
@@ -303,6 +359,13 @@
         "litellm/rust/crates/python-bridge/src/http.rs",
         "surface_tests.rs"
       ]
+    },
+    {
+      "key": "llama-cpp",
+      "name": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "find": "tag",
+      "tag": "b{version}"
     },
     {
       "key": "mail-archiver",
@@ -394,6 +457,13 @@
       "version": "\\d+\\.\\d*[02468]\\.\\d+"
     },
     {
+      "key": "ollama",
+      "name": "Ollama",
+      "repo": "ollama/ollama",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
       "key": "opencost",
       "name": "OpenCost",
       "repo": "opencost/opencost",
@@ -432,6 +502,14 @@
           "image": "ghcr.io/openlit/openlit:{version}"
         }
       ]
+    },
+    {
+      "key": "openvpn",
+      "name": "OpenVPN",
+      "repo": "OpenVPN/openvpn",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^doc/"
     },
     {
       "key": "postgresql",
@@ -537,6 +615,14 @@
       "find": "release",
       "tag": "v{version}",
       "tests": "{usual}|^(demo|complement|docker/complement)/"
+    },
+    {
+      "key": "teleport",
+      "name": "Teleport",
+      "repo": "gravitational/teleport",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^rfd/|/testenv/|mocku2f|/testuser\\."
     },
     {
       "key": "thunderid",

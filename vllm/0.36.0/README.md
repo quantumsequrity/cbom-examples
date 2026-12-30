@@ -28,10 +28,10 @@ npx qnsqy-cbom scan vllm --target-name vLLM --target-version 0.36.0 --output vll
 | Protocol | Set in | Where |
 |---|---|---|
 | TLS | Rust program | [rust/src/server/src/tls.rs:73](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/rust/src/server/src/tls.rs#L73) |
-| TLS | TLS settings | [vllm/entrypoints/launchers/api_server/entry.py:157](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/entrypoints/launchers/api_server/entry.py#L157) |
-| TLS | TLS settings | [vllm/entrypoints/launchers/dp_supervisor.py:370](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/entrypoints/launchers/dp_supervisor.py#L370) |
-| TLS | TLS settings | [vllm/entrypoints/launchers/render/entry.py:58](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/entrypoints/launchers/render/entry.py#L58) |
 | TLS | code | [rust/src/server/src/tls.rs:47](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/rust/src/server/src/tls.rs#L47) |
+| TLS | code | [vllm/entrypoints/launchers/api_server/entry.py:157](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/entrypoints/launchers/api_server/entry.py#L157) |
+| TLS | code | [vllm/entrypoints/launchers/dp_supervisor.py:370](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/entrypoints/launchers/dp_supervisor.py#L370) |
+| TLS | code | [vllm/entrypoints/launchers/render/entry.py:58](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/entrypoints/launchers/render/entry.py#L58) |
 | TLS 1.2 and 1.3 | shell script | [docker/Dockerfile.rocm:377](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/docker/Dockerfile.rocm#L377) |
 | TLS 1.2 and 1.3 | shell script | [docker/build_vllm_ppc64le.sh:153](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/docker/build_vllm_ppc64le.sh#L153) |
 | TLS 1.2 and 1.3 | shell script | [tools/build_rust.sh:18](https://github.com/vllm-project/vllm/blob/770a0d5eab903ce8c34f7fd24334cb190dabae94/tools/build_rust.sh#L18) |

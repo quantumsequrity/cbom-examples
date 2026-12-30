@@ -32,7 +32,7 @@ npx qnsqy-cbom scan kong --target-name "Kong Gateway" --target-version 3.9.5 --o
 | TLS | nginx | [kong/templates/nginx_kong_stream.lua:28](https://github.com/Kong/kong/blob/b8299857f4e3db3ab29cdcc7859b435909de43a1/kong/templates/nginx_kong_stream.lua#L28) |
 | TLS | nginx (connection to the upstream) | [kong/templates/nginx_kong.lua:33](https://github.com/Kong/kong/blob/b8299857f4e3db3ab29cdcc7859b435909de43a1/kong/templates/nginx_kong.lua#L33) |
 | TLS | nginx (connection to the upstream) | [kong/templates/nginx_kong_stream.lua:38](https://github.com/Kong/kong/blob/b8299857f4e3db3ab29cdcc7859b435909de43a1/kong/templates/nginx_kong_stream.lua#L38) |
-| TLS 1.2 and 1.3 | TLS settings | [kong/templates/kong_defaults.lua:58](https://github.com/Kong/kong/blob/b8299857f4e3db3ab29cdcc7859b435909de43a1/kong/templates/kong_defaults.lua#L58) |
+| TLS 1.2 and 1.3 | code | [kong/templates/kong_defaults.lua:58](https://github.com/Kong/kong/blob/b8299857f4e3db3ab29cdcc7859b435909de43a1/kong/templates/kong_defaults.lua#L58) |
 | TLS 1.2 and 1.3 | shell script | [Makefile:79](https://github.com/Kong/kong/blob/b8299857f4e3db3ab29cdcc7859b435909de43a1/Makefile#L79) |
 
 See [about these files](../../README.md#about-these-files).

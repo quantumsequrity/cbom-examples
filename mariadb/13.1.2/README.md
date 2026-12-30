@@ -37,6 +37,6 @@ npx qnsqy-cbom scan server --ignore sql/sql_lex.h --ignore client/mysqltest.cc -
 | Protocol | Set in | Where |
 |---|---|---|
 | TLS | C program | [vio/viosslfactories.c:503](https://github.com/MariaDB/server/blob/8d58226507635114bf4547ce4e10a61f3e578c00/vio/viosslfactories.c#L503) |
-| TLS | TLS settings | [support-files/wsrep_notify.sh:26](https://github.com/MariaDB/server/blob/8d58226507635114bf4547ce4e10a61f3e578c00/support-files/wsrep_notify.sh#L26) |
+| TLS | code | [support-files/wsrep_notify.sh:26](https://github.com/MariaDB/server/blob/8d58226507635114bf4547ce4e10a61f3e578c00/support-files/wsrep_notify.sh#L26) |
 
 See [about these files](../../README.md#about-these-files).

@@ -41,7 +41,7 @@ npx qnsqy-cbom scan zulip --target-name Zulip --target-version 13.5 --output zul
 
 | Protocol | Set in | Where |
 |---|---|---|
-| PostgreSQL client authentication | code | [puppet/kandra/files/postgresql/pg_hba.conf:102](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/puppet/kandra/files/postgresql/pg_hba.conf#L102) |
+| PostgreSQL client authentication | settings file | [puppet/kandra/files/postgresql/pg_hba.conf:102](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/puppet/kandra/files/postgresql/pg_hba.conf#L102) |
 | TLS | code | [zerver/lib/queue.py:88](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/zerver/lib/queue.py#L88)<br>[zerver/management/commands/email_server.py:59](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/zerver/management/commands/email_server.py#L59) |
 | TLS 1.2 and 1.3 | nginx | [puppet/zulip/templates/nginx.conf.template.erb:52](https://github.com/zulip/zulip/blob/64fa112d55f151116fdddbfc2d11c62925195c46/puppet/zulip/templates/nginx.conf.template.erb#L52) |
 

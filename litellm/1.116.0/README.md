@@ -60,9 +60,9 @@ npx qnsqy-cbom scan litellm --ignore litellm/rust/crates/python-bridge/src/http.
 |---|---|---|
 | TLS | code | [litellm/llms/custom_httpx/http_handler.py:558](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/llms/custom_httpx/http_handler.py#L558)<br>[litellm/llms/custom_httpx/http_handler.py:730](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/llms/custom_httpx/http_handler.py#L730)<br>[litellm/proxy/client/cli/commands/antigravity_forwarder.py:175](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/proxy/client/cli/commands/antigravity_forwarder.py#L175)<br>and 6 more |
 | TLS 1.2 | code | [litellm/llms/custom_httpx/http_handler.py:516](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/llms/custom_httpx/http_handler.py#L516) |
-| TLS 1.2 and 1.3 | TLS settings | [litellm/deploy/terraform/litellm/gcp/private_load_balancer.tf:90](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/deploy/terraform/litellm/gcp/private_load_balancer.tf#L90) |
+| TLS 1.2 and 1.3 | settings file | [litellm/deploy/terraform/litellm/gcp/private_load_balancer.tf:90](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/deploy/terraform/litellm/gcp/private_load_balancer.tf#L90) |
 | TLS 1.3 | code | [litellm/llms/custom_httpx/http_handler.py:522](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/llms/custom_httpx/http_handler.py#L522) |
-| Terraform listener | code | [litellm/deploy/terraform/litellm/aws/alb.tf:139](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/deploy/terraform/litellm/aws/alb.tf#L139) |
+| Terraform listener | settings file | [litellm/deploy/terraform/litellm/aws/alb.tf:139](https://github.com/BerriAI/litellm/blob/ebddb944097ff8699a4b6c9478b7f08287c2cbcb/litellm/deploy/terraform/litellm/aws/alb.tf#L139) |
 
 ## Libraries of cryptography
 

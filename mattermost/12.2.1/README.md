@@ -42,7 +42,7 @@ npx qnsqy-cbom scan mattermost --target-name Mattermost --target-version 12.2.1 
 
 | Protocol | Set in | Where |
 |---|---|---|
-| PostgreSQL connection | code | [server/build/docker-preview/config_docker.json:9](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/build/docker-preview/config_docker.json#L9) |
+| PostgreSQL connection | settings file | [server/build/docker-preview/config_docker.json:9](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/build/docker-preview/config_docker.json#L9) |
 | TLS 1.0, 1.1, 1.2 and 1.3 | Go program | [server/channels/app/server.go:1354](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/server.go#L1354) |
 | TLS 1.0, 1.1, 1.2 and 1.3 | Go program | [server/cmd/mmctl/commands/init.go:183](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/cmd/mmctl/commands/init.go#L183) |
 | TLS 1.1, 1.2 and 1.3 | Go program | [server/channels/app/server.go:1356](https://github.com/mattermost/mattermost/blob/24c611dff9a87901fda7f07051095b51b4dfe1da/server/channels/app/server.go#L1356) |

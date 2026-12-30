@@ -33,7 +33,7 @@ npx qnsqy-cbom scan nats-server --ignore test --target-name "NATS Server" --targ
 
 | Protocol | Set in | Where |
 |---|---|---|
-| TLS | TLS settings | [server/opts.go:994](https://github.com/nats-io/nats-server/blob/0045630c9d65e23d6173642b071d4c5d78d0de87/server/opts.go#L994) |
+| TLS | code | [server/opts.go:994](https://github.com/nats-io/nats-server/blob/0045630c9d65e23d6173642b071d4c5d78d0de87/server/opts.go#L994) |
 | TLS 1.2 and 1.3 | Go program | [server/leafnode.go:3795](https://github.com/nats-io/nats-server/blob/0045630c9d65e23d6173642b071d4c5d78d0de87/server/leafnode.go#L3795) |
 | TLS 1.2 and 1.3 | Go program | [server/leafnode.go:672](https://github.com/nats-io/nats-server/blob/0045630c9d65e23d6173642b071d4c5d78d0de87/server/leafnode.go#L672) |
 | TLS 1.2 and 1.3 | Go program | [server/opts.go:6039](https://github.com/nats-io/nats-server/blob/0045630c9d65e23d6173642b071d4c5d78d0de87/server/opts.go#L6039) |

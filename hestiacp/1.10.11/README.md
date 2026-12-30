@@ -40,8 +40,8 @@ npx qnsqy-cbom scan hestiacp --target-name HestiaCP --target-version 1.10.11 --o
 
 | Protocol | Set in | Where |
 |---|---|---|
-| BIND DNSSEC validation | code | [install/deb/bind/named.conf.options:17](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/install/deb/bind/named.conf.options#L17) |
-| PostgreSQL client authentication | code | [install/deb/postgresql/pg_hba.conf:5](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/install/deb/postgresql/pg_hba.conf#L5) |
+| BIND DNSSEC validation | settings file | [install/deb/bind/named.conf.options:17](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/install/deb/bind/named.conf.options#L17) |
+| PostgreSQL client authentication | settings file | [install/deb/postgresql/pg_hba.conf:5](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/install/deb/postgresql/pg_hba.conf#L5) |
 | TLS | vsftpd | [install/deb/vsftpd/vsftpd.conf:36](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/install/deb/vsftpd/vsftpd.conf#L36) |
 | TLS 1.2 and 1.3 | Dovecot | [install/common/dovecot/2.3/conf.d/10-ssl.conf:2](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/install/common/dovecot/2.3/conf.d/10-ssl.conf#L2) |
 | TLS 1.2 and 1.3 | Dovecot | [install/common/dovecot/2.4/conf.d/10-ssl.conf:6](https://github.com/hestiacp/hestiacp/blob/7f61ab55ac505503bb0ef685b8a920ad83094694/install/common/dovecot/2.4/conf.d/10-ssl.conf#L6) |
