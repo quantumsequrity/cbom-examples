@@ -1,0 +1,4257 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:80a45d28-7b4a-43eb-af22-f525e45f75b3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:12:12Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "TiKV",
+      "version": "8.5.8",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/tikv/tikv",
+          "comment": "https://github.com/tikv/tikv, commit a1fdd6a59bb9c8a282c15677e1894501a52425cf; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:12:12Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:12:12Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "1550"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "20"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "31920424"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "20"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "11"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "tikv"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "1352"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 1352 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "87"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 87 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/tikv/tikv"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "a1fdd6a59bb9c8a282c15677e1894501a52425cf"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "tikv: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "deny.toml:10: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "components/backup-stream/Cargo.toml:89: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "components/cloud/gcp_v2/Cargo.toml:21: names cryptography in a form that this tool does not read: a version of SSL or TLS"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "components/cloud/gcp_v2/src/credentials.rs:31: imports a cryptographic library, and this tool read no call of it: rustls"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "components/crypto/src/fips.rs:15: imports a cryptographic library, and this tool read no call of it: rust-openssl"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "components/crypto/src/rand.rs:5: imports a cryptographic library, and this tool read no call of it: rust-openssl"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "components/encryption/src/errors.rs:12: imports a cryptographic library, and this tool read no call of it: rust-openssl"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "components/raftstore/src/store/snap.rs:34: imports a cryptographic library, and this tool read no call of it: rust-openssl"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "src/server/errors.rs:9: imports a cryptographic library, and this tool read no call of it: rust-openssl"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "src/server/status_server/lite.rs:20: imports a cryptographic library, and this tool read no call of it: rust-openssl"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "tests/integrations/config/test-custom.toml:99: names cryptography in a form that this tool does not read: a TLS, cipher or key setting"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/test_util/data/ca.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          },
+          {
+            "location": "components/test_util/data/server.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-4096-enc",
+      "name": "RSA-PKCS1-1.5-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "algorithmFamily": "RSAES-PKCS1",
+          "parameterSetIdentifier": "4096",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "SECURITY.md",
+            "line": 47,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP subkey 2, expired at the time of the scan)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA key transport with the padding of PKCS #1 version 1.5 is disallowed after 2023 (SP 800-131A Rev. 2, Table 5)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-4096-sig",
+      "name": "RSA-PKCS1-1.5-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "4096",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "SECURITY.md",
+            "line": 47,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP primary key 1, expired at the time of the scan)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "2048",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/test_util/data/ca.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/test_util/data/server.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/1ab8aa19309ff7fcf8d958b5c95c7663",
+      "name": "CN=tikv_test_ca",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "55EE10DEEC3CC96D2C7AA1BDC9031F5EB4972C7B",
+          "subjectName": "CN=tikv_test_ca",
+          "issuerName": "CN=tikv_test_ca",
+          "notValidBefore": "2024-03-27T00:00:00Z",
+          "notValidAfter": "2124-03-27T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+          "subjectPublicKeyRef": "crypto/public-key/7d5b63c1e305a1b513847d9bde6dcfcd",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "pem",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "ac363e7769115bdbab71ecab837299660170051cbf0e9df66d1655ebb392ef45"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "be430e0c18b4eb8c54cedb1946c258fecb2d68ef"
+            },
+            {
+              "commonExtensionName": "authorityKeyIdentifier",
+              "commonExtensionValue": "be430e0c18b4eb8c54cedb1946c258fecb2d68ef"
+            },
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:TRUE, pathlen:0"
+            },
+            {
+              "commonExtensionName": "keyUsage",
+              "commonExtensionValue": "keyCertSign, cRLSign"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/7d5b63c1e305a1b513847d9bde6dcfcd"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/test_util/data/ca.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "1ab8aa19309ff7fcf8d958b5c95c7663cb1810779be77106f72c63e688f25f09"
+        },
+        {
+          "name": "qnsqy-cbom:key.usedForConfidentiality",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "c6b45ab670be68a7bcae848eaaf4badf37dbbbf036674ab29b0aa004ae7025a4"
+        },
+        {
+          "name": "qnsqy-cbom:x509.keyUsage",
+          "value": "keyCertSign, cRLSign"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "4867171200"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1711497600"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSignedBy",
+          "value": "signature"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "c6b45ab670be68a7bcae848eaaf4badf37dbbbf036674ab29b0aa004ae7025a4"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "ac363e7769115bdbab71ecab837299660170051cbf0e9df66d1655ebb392ef45"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/bcaeebde0beefe4e821e1cee6ece0cae",
+      "name": "CN=tikv-server",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "502BD59FB2D98E6EC50FEC5E01DE60D682854AB2",
+          "subjectName": "CN=tikv-server",
+          "issuerName": "CN=tikv_test_ca",
+          "notValidBefore": "2024-03-27T00:00:00Z",
+          "notValidAfter": "2124-03-27T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+          "subjectPublicKeyRef": "crypto/public-key/2cfd4d430a649bd194ba3bbe0c69deb5",
+          "certificateFormat": "X.509 (PEM)",
+          "certificateFileExtension": "pem",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "eb9b1da08523530b6f802328b8a4b23bf7ce9a9951b43fbd1aba0a9fec55177a"
+          },
+          "certificateState": [
+            {
+              "state": "active"
+            }
+          ],
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:FALSE"
+            },
+            {
+              "commonExtensionName": "keyUsage",
+              "commonExtensionValue": "digitalSignature, keyEncipherment"
+            },
+            {
+              "commonExtensionName": "extendedKeyUsage",
+              "commonExtensionValue": "serverAuth, clientAuth"
+            },
+            {
+              "commonExtensionName": "subjectAlternativeName",
+              "commonExtensionValue": "IP:172.16.5.40, IP:127.0.0.1"
+            },
+            {
+              "commonExtensionName": "subjectKeyIdentifier",
+              "commonExtensionValue": "6780024ab14c0051cfde24009598a1bb195393ae"
+            },
+            {
+              "commonExtensionName": "authorityKeyIdentifier",
+              "commonExtensionValue": "be430e0c18b4eb8c54cedb1946c258fecb2d68ef"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig"
+            },
+            {
+              "type": "publicKey",
+              "ref": "crypto/public-key/2cfd4d430a649bd194ba3bbe0c69deb5"
+            },
+            {
+              "type": "issuerCertificate",
+              "ref": "crypto/certificate/1ab8aa19309ff7fcf8d958b5c95c7663"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/test_util/data/server.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:x509.sha256",
+          "value": "bcaeebde0beefe4e821e1cee6ece0cae606c48911afd6d304bf76eb1a700477b"
+        },
+        {
+          "name": "qnsqy-cbom:key.usedForConfidentiality",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        },
+        {
+          "name": "qnsqy-cbom:x509.ca",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerLink",
+          "value": "by name and key identifier; the signature was not checked"
+        },
+        {
+          "name": "qnsqy-cbom:x509.issuerNameSha256",
+          "value": "c6b45ab670be68a7bcae848eaaf4badf37dbbbf036674ab29b0aa004ae7025a4"
+        },
+        {
+          "name": "qnsqy-cbom:x509.keyUsage",
+          "value": "digitalSignature, keyEncipherment"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notAfterUnix",
+          "value": "4867171200"
+        },
+        {
+          "name": "qnsqy-cbom:x509.notBeforeUnix",
+          "value": "1711497600"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfIssued",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.selfSigned",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:x509.signatureAlgorithmOid",
+          "value": "1.2.840.113549.1.1.11"
+        },
+        {
+          "name": "qnsqy-cbom:x509.subjectNameSha256",
+          "value": "54eaf56417dc68508056ff700cb6667e84cbd3c3feae9faa4a8698a055b7d654"
+        },
+        {
+          "name": "qnsqy-cbom:x509.tbsSha256",
+          "value": "eb9b1da08523530b6f802328b8a4b23bf7ce9a9951b43fbd1aba0a9fec55177a"
+        },
+        {
+          "name": "qnsqy-cbom:x509.version",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-128-ctr",
+      "name": "AES-128-CTR",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "mode": "ctr",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/encryption/src/io.rs",
+            "line": 480,
+            "symbol": "Cipher::aes_128_ctr",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-192-ctr",
+      "name": "AES-192-CTR",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "192",
+          "mode": "ctr",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/encryption/src/io.rs",
+            "line": 481,
+            "symbol": "Cipher::aes_192_ctr",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-256-ctr",
+      "name": "AES-256-CTR",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "ctr",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/encryption/src/io.rs",
+            "line": 482,
+            "symbol": "Cipher::aes_256_ctr",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/encryption/src/crypter.rs",
+            "line": 163,
+            "symbol": "symm::encrypt_aead",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/encryption/src/crypter.rs",
+            "line": 176,
+            "symbol": "symm::decrypt_aead",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/cloud/aws/src/s3.rs",
+            "line": 458,
+            "symbol": "compute",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 31,
+            "symbol": "MessageDigest::md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/test_util/data/generate_certs.sh",
+            "line": 18,
+            "symbol": "openssl genrsa",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/test_util/data/generate_certs.sh",
+            "line": 27,
+            "symbol": "openssl genrsa",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/cloud/azure/src/token_credentials/certificate_credentials.rs",
+            "line": 129,
+            "symbol": "hash::hash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 40,
+            "symbol": "MessageDigest::sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 153,
+            "symbol": "MessageDigest::sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 154,
+            "symbol": "MessageDigest::sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-224",
+      "name": "SHA-224",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "224",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "2.16.840.1.101.3.4.2.4"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 56,
+            "symbol": "MessageDigest::sha224",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/backup-stream/src/router.rs",
+            "line": 1850,
+            "symbol": "hash::Hasher::new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/cloud/azure/src/token_credentials/certificate_credentials.rs",
+            "line": 122,
+            "symbol": "sign::Signer::new",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/external_storage/src/lib.rs",
+            "line": 493,
+            "symbol": "hash::Hasher::new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/file_system/src/lib.rs",
+            "line": 533,
+            "symbol": "hash::hash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/file_system/src/lib.rs",
+            "line": 545,
+            "symbol": "hash::Hasher::new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/sst_importer/src/sst_importer.rs",
+            "line": 2539,
+            "symbol": "hash::Hasher::new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/sst_importer/src/sst_importer.rs",
+            "line": 2736,
+            "symbol": "hash::Hasher::new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/sst_importer/src/sst_importer.rs",
+            "line": 2780,
+            "symbol": "hash::Hasher::new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 55,
+            "symbol": "MessageDigest::sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/check-dashboards",
+            "line": 6,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "384",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 4
+        },
+        "oid": "2.16.840.1.101.3.4.2.2"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 57,
+            "symbol": "MessageDigest::sha384",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 58,
+            "symbol": "MessageDigest::sha512",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sm4-ctr",
+      "name": "SM4-CTR",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "ctr",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/encryption/src/io.rs",
+            "line": 486,
+            "symbol": "Cipher::sm4_ctr",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/tls",
+      "name": "TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/server/status_server/mod.rs",
+            "line": 1097,
+            "symbol": "SslAcceptor::mozilla_modern",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "src/server/status_server/mod.rs",
+            "line": 1747,
+            "symbol": "SslConnector::builder",
+            "additionalContext": "makes connections, the version is left to the library: call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/unknown-chosen-at-run-time",
+      "name": "Unknown (chosen at run time)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.0,
+                "value": "mentioned, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/tidb_query_expr/src/impl_encryption.rs",
+            "line": 165,
+            "symbol": "hash::hash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the call takes its algorithm from a variable, and the code does not say which one it is"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-aws-lc-fips-sys-0.13.13",
+      "name": "aws-lc-fips-sys 0.13.13 (crates.io)",
+      "version": "0.13.13",
+      "purl": "pkg:cargo/aws-lc-fips-sys@0.13.13",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 390,
+            "symbol": "aws-lc-fips-sys",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "aws-lc-fips-sys"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "aws-lc-fips-sys"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/aws-lc-fips-sys@0.13.13"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-aws-lc-rs-1.16.3",
+      "name": "aws-lc-rs 1.16.3 (crates.io)",
+      "version": "1.16.3",
+      "purl": "pkg:cargo/aws-lc-rs@1.16.3",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 404,
+            "symbol": "aws-lc-rs",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "aws-lc-rs"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "aws-lc-rs"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/aws-lc-rs@1.16.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-aws-lc-sys-0.40.0",
+      "name": "aws-lc-sys 0.40.0 (crates.io)",
+      "version": "0.40.0",
+      "purl": "pkg:cargo/aws-lc-sys@0.40.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 415,
+            "symbol": "aws-lc-sys",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "aws-lc-sys"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "aws-lc-sys"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/aws-lc-sys@0.40.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-hmac-0.12.1",
+      "name": "hmac 0.12.1 (crates.io)",
+      "version": "0.12.1",
+      "purl": "pkg:cargo/hmac@0.12.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 3681,
+            "symbol": "hmac",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "hmac"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "hmac"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/hmac@0.12.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-md-5-0.10.6",
+      "name": "md-5 0.10.6 (crates.io)",
+      "version": "0.10.6",
+      "purl": "pkg:cargo/md-5@0.10.6",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 4637,
+            "symbol": "md-5",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "md-5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "md-5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/md-5@0.10.6"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-md5-0.7.0",
+      "name": "md5 0.7.0 (crates.io)",
+      "version": "0.7.0",
+      "purl": "pkg:cargo/md5@0.7.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 4647,
+            "symbol": "md5",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/md5@0.7.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-md5-0.8.0",
+      "name": "md5 0.8.0 (crates.io)",
+      "version": "0.8.0",
+      "purl": "pkg:cargo/md5@0.8.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 4653,
+            "symbol": "md5",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/md5@0.8.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-md5-asked-0.7.0",
+      "name": "md5 0.7.0 (crates.io, asked for)",
+      "purl": "pkg:cargo/md5",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/cloud/aws/Cargo.toml",
+            "line": 38,
+            "symbol": "md5",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": "0.7.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-native-tls-0.2.12",
+      "name": "native-tls 0.2.12 (crates.io)",
+      "version": "0.2.12",
+      "purl": "pkg:cargo/native-tls@0.2.12",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 4871,
+            "symbol": "native-tls",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "native-tls"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "native-tls"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/native-tls@0.2.12"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-openssl-0.10.80",
+      "name": "rust-openssl 0.10.80 (crates.io package openssl)",
+      "version": "0.10.80",
+      "purl": "pkg:cargo/openssl@0.10.80",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 5195,
+            "symbol": "openssl",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "rust-openssl"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "openssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/openssl@0.10.80"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-openssl-asked-0.10.80",
+      "name": "rust-openssl 0.10.80 (crates.io package openssl, asked for)",
+      "purl": "pkg:cargo/openssl",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.toml",
+            "line": 457,
+            "symbol": "openssl",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "rust-openssl"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": "0.10.80"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "openssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/openssl"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-openssl-src-300.5.2+3.5.2",
+      "name": "openssl-src 300.5.2+3.5.2 (crates.io)",
+      "version": "300.5.2+3.5.2",
+      "purl": "pkg:cargo/openssl-src@300.5.2%2B3.5.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 5232,
+            "symbol": "openssl-src",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "openssl-src"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "openssl-src"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/openssl-src@300.5.2%2B3.5.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-openssl-sys-0.9.117",
+      "name": "openssl-sys 0.9.117 (crates.io)",
+      "version": "0.9.117",
+      "purl": "pkg:cargo/openssl-sys@0.9.117",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 5241,
+            "symbol": "openssl-sys",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "openssl-sys"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "openssl-sys"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/openssl-sys@0.9.117"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-openssl-sys-asked-0.9",
+      "name": "openssl-sys 0.9 (crates.io, asked for)",
+      "purl": "pkg:cargo/openssl-sys",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.toml",
+            "line": 458,
+            "symbol": "openssl-sys",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "openssl-sys"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": "0.9"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "openssl-sys"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/openssl-sys"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-ring-0.17.14",
+      "name": "ring 0.17.14 (crates.io)",
+      "version": "0.17.14",
+      "purl": "pkg:cargo/ring@0.17.14",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 6689,
+            "symbol": "ring",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "ring"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "ring"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/ring@0.17.14"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-rustls-0.23.40",
+      "name": "rustls 0.23.40 (crates.io)",
+      "version": "0.23.40",
+      "purl": "pkg:cargo/rustls@0.23.40",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 6805,
+            "symbol": "rustls",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "rustls"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "rustls"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/rustls@0.23.40"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-rustls-asked-0.23",
+      "name": "rustls 0.23 (crates.io, asked for)",
+      "purl": "pkg:cargo/rustls",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/cloud/gcp_v2/Cargo.toml",
+            "line": 21,
+            "symbol": "rustls",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "rustls"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": "0.23"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "rustls"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/rustls"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-rustls-webpki-0.103.13",
+      "name": "rustls-webpki 0.103.13 (crates.io)",
+      "version": "0.103.13",
+      "purl": "pkg:cargo/rustls-webpki@0.103.13",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 6852,
+            "symbol": "rustls-webpki",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "rustls-webpki"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "rustls-webpki"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/rustls-webpki@0.103.13"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-schannel-0.1.28",
+      "name": "schannel 0.1.28 (crates.io)",
+      "version": "0.1.28",
+      "purl": "pkg:cargo/schannel@0.1.28",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 6897,
+            "symbol": "schannel",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "schannel"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "schannel"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/schannel@0.1.28"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-security-framework-2.2.0",
+      "name": "security-framework 2.2.0 (crates.io)",
+      "version": "2.2.0",
+      "purl": "pkg:cargo/security-framework@2.2.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 6955,
+            "symbol": "security-framework",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "security-framework"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "security-framework"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/security-framework@2.2.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-security-framework-3.7.0",
+      "name": "security-framework 3.7.0 (crates.io)",
+      "version": "3.7.0",
+      "purl": "pkg:cargo/security-framework@3.7.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 6968,
+            "symbol": "security-framework",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "security-framework"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "security-framework"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/security-framework@3.7.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-security-framework-sys-2.17.0",
+      "name": "security-framework-sys 2.17.0 (crates.io)",
+      "version": "2.17.0",
+      "purl": "pkg:cargo/security-framework-sys@2.17.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 6981,
+            "symbol": "security-framework-sys",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "security-framework-sys"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "security-framework-sys"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/security-framework-sys@2.17.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-sha1-0.10.6",
+      "name": "sha1 0.10.6 (crates.io)",
+      "version": "0.10.6",
+      "purl": "pkg:cargo/sha1@0.10.6",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 7258,
+            "symbol": "sha1",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "sha1"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "sha1"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/sha1@0.10.6"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-sha1-0.6.1",
+      "name": "sha1 0.6.1 (crates.io)",
+      "version": "0.6.1",
+      "purl": "pkg:cargo/sha1@0.6.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 7249,
+            "symbol": "sha1",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "sha1"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "sha1"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/sha1@0.6.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-sha1_smol-1.0.1",
+      "name": "sha1_smol 1.0.1 (crates.io)",
+      "version": "1.0.1",
+      "purl": "pkg:cargo/sha1_smol@1.0.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 7269,
+            "symbol": "sha1_smol",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "sha1_smol"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "sha1_smol"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/sha1_smol@1.0.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/cargo-sha2-0.10.8",
+      "name": "sha2 0.10.8 (crates.io)",
+      "version": "0.10.8",
+      "purl": "pkg:cargo/sha2@0.10.8",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Cargo.lock",
+            "line": 7275,
+            "symbol": "sha2",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "sha2"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "sha2"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:cargo/sha2@0.10.8"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "crates.io"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/2cfd4d430a649bd194ba3bbe0c69deb5",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:2cfd4d430a649bd194ba3bbe0c69deb5d1930dd5fea18bfb7abb0e78024ab7dd",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "PKCS#8 (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "2cfd4d430a649bd194ba3bbe0c69deb5d1930dd5fea18bfb7abb0e78024ab7dd"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/test_util/data/server.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/365550cc5c75f20782eba995464762bc",
+      "name": "RSA-PKCS1-1.5-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:365550cc5c75f20782eba995464762bc5c57793437aa395cc672bb9b0452e7b6",
+          "state": "deactivated",
+          "algorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-4096-enc",
+          "creationDate": "2020-05-11T07:43:07Z",
+          "expirationDate": "2022-05-11T07:43:07Z",
+          "size": 4096,
+          "format": "OpenPGP public keys (armored)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "365550cc5c75f20782eba995464762bc5c57793437aa395cc672bb9b0452e7b6"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-4096-enc"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "SECURITY.md",
+            "line": 47,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP subkey 2, expired at the time of the scan)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:key.state.reason",
+          "value": "expired at the time of the scan, in OpenPGP"
+        },
+        {
+          "name": "qnsqy-cbom:key.usedForConfidentiality",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.expires",
+          "value": "2022-05-11T07:43:07Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.fingerprint",
+          "value": "2D44CCBF48D61B229E60577626312B49E85F3D68"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyFlags",
+          "value": "encrypt-communications, encrypt-storage"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyId",
+          "value": "26312B49E85F3D68"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyVersion",
+          "value": "4"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.primaryFingerprint",
+          "value": "E0396E0F114108F1C6723947CA8B1875E30CCCCC"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.role",
+          "value": "subkey"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureDate",
+          "value": "2020-05-11T07:43:07Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureHash",
+          "value": "SHA-256"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/7d5b63c1e305a1b513847d9bde6dcfcd",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:7d5b63c1e305a1b513847d9bde6dcfcd5187422112d9216e8378b5ed033309b8",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "X.509 SubjectPublicKeyInfo",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "7d5b63c1e305a1b513847d9bde6dcfcd5187422112d9216e8378b5ed033309b8"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "components/test_util/data/ca.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: CERTIFICATE"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/9021d9ae595beb8107870d883f27577f",
+      "name": "RSA-PKCS1-1.5-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:9021d9ae595beb8107870d883f27577f1351259b60526117c983d3159152f1ef",
+          "state": "deactivated",
+          "algorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-4096-sig",
+          "creationDate": "2020-05-11T07:43:07Z",
+          "expirationDate": "2022-05-11T07:43:07Z",
+          "size": 4096,
+          "format": "OpenPGP public keys (armored)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "9021d9ae595beb8107870d883f27577f1351259b60526117c983d3159152f1ef"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-4096-sig"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "SECURITY.md",
+            "line": 47,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP primary key 1, expired at the time of the scan)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:key.state.reason",
+          "value": "expired at the time of the scan, in OpenPGP"
+        },
+        {
+          "name": "qnsqy-cbom:key.usedForConfidentiality",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.expires",
+          "value": "2022-05-11T07:43:07Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.fingerprint",
+          "value": "E0396E0F114108F1C6723947CA8B1875E30CCCCC"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyFlags",
+          "value": "certify, sign"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyId",
+          "value": "CA8B1875E30CCCCC"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyVersion",
+          "value": "4"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.role",
+          "value": "primary key"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureDate",
+          "value": "2020-05-11T07:43:07Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureHash",
+          "value": "SHA-256"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/certificate/bcaeebde0beefe4e821e1cee6ece0cae",
+        "crypto/code/aes-128-ctr",
+        "crypto/code/aes-192-ctr",
+        "crypto/code/aes-256-ctr",
+        "crypto/code/aes-256-gcm",
+        "crypto/code/md5",
+        "crypto/code/rsa-2048",
+        "crypto/code/sha-1",
+        "crypto/code/sha-224",
+        "crypto/code/sha-256",
+        "crypto/code/sha-384",
+        "crypto/code/sha-512",
+        "crypto/code/sm4-ctr",
+        "crypto/code/tls",
+        "crypto/code/unknown-chosen-at-run-time",
+        "crypto/library/cargo-aws-lc-fips-sys-0.13.13",
+        "crypto/library/cargo-aws-lc-rs-1.16.3",
+        "crypto/library/cargo-aws-lc-sys-0.40.0",
+        "crypto/library/cargo-hmac-0.12.1",
+        "crypto/library/cargo-md-5-0.10.6",
+        "crypto/library/cargo-md5-0.7.0",
+        "crypto/library/cargo-md5-0.8.0",
+        "crypto/library/cargo-md5-asked-0.7.0",
+        "crypto/library/cargo-native-tls-0.2.12",
+        "crypto/library/cargo-openssl-0.10.80",
+        "crypto/library/cargo-openssl-asked-0.10.80",
+        "crypto/library/cargo-openssl-src-300.5.2+3.5.2",
+        "crypto/library/cargo-openssl-sys-0.9.117",
+        "crypto/library/cargo-openssl-sys-asked-0.9",
+        "crypto/library/cargo-ring-0.17.14",
+        "crypto/library/cargo-rustls-0.23.40",
+        "crypto/library/cargo-rustls-asked-0.23",
+        "crypto/library/cargo-rustls-webpki-0.103.13",
+        "crypto/library/cargo-schannel-0.1.28",
+        "crypto/library/cargo-security-framework-2.2.0",
+        "crypto/library/cargo-security-framework-3.7.0",
+        "crypto/library/cargo-security-framework-sys-2.17.0",
+        "crypto/library/cargo-sha1-0.10.6",
+        "crypto/library/cargo-sha1-0.6.1",
+        "crypto/library/cargo-sha1_smol-1.0.1",
+        "crypto/library/cargo-sha2-0.10.8",
+        "crypto/public-key/365550cc5c75f20782eba995464762bc",
+        "crypto/public-key/9021d9ae595beb8107870d883f27577f"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/1ab8aa19309ff7fcf8d958b5c95c7663",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
+        "crypto/public-key/7d5b63c1e305a1b513847d9bde6dcfcd"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/bcaeebde0beefe4e821e1cee6ece0cae",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/certificate/1ab8aa19309ff7fcf8d958b5c95c7663",
+        "crypto/public-key/2cfd4d430a649bd194ba3bbe0c69deb5"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/2cfd4d430a649bd194ba3bbe0c69deb5",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/365550cc5c75f20782eba995464762bc",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-4096-enc"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/7d5b63c1e305a1b513847d9bde6dcfcd",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/9021d9ae595beb8107870d883f27577f",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-4096-sig"
+      ]
+    }
+  ]
+}

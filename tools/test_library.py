@@ -2,7 +2,7 @@
 """Tests of library.py with hostile and with broken input. Nothing is fetched and nothing in the library is changed.
 
   python3 -I tools/test_library.py"""
-import contextlib, copy, importlib.util, io, json, pathlib, re, sys, tarfile, tempfile, types, unittest, unittest.mock, urllib.error
+import contextlib, copy, importlib.util, io, json, pathlib, re, sys, tarfile, tempfile, time, types, unittest, unittest.mock, urllib.error
 
 HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('library', HERE / 'library.py')
@@ -213,6 +213,63 @@ class Private(unittest.TestCase):
             L.clean(doc)
             self.assertEqual([c['bom-ref'] for c in doc['components']], ['rsa'], name)
 
+    # The name of a certificate, and what a public list says in its place.
+    ADDRESSES = {'C=HU, CN=Root CA 2009, Email=info@example.com': 'C=HU, CN=Root CA 2009, Email=(left out)', 'CN=x, Email=joe+work@example.com, C=US': 'CN=x, Email=(left out), C=US', 'EMAILADDRESS=JOE@EXAMPLE.COM, CN=x': 'EMAILADDRESS=(left out), CN=x',
+                 'CN=x/emailAddress=joe@example.com': 'CN=x/emailAddress=(left out)', 'E=joe@example.com': 'E=(left out)', 'MAIL=joe@example.com, CN=x': 'MAIL=(left out), CN=x', '1.2.840.113549.1.9.1=#16036a6f65, CN=x': '1.2.840.113549.1.9.1=(left out), CN=x',
+                 'CN=x, Email=a@example.com, Email=b@example.com': 'CN=x, Email=(left out), Email=(left out)', 'CN=joe+work@example.com, O=x': 'CN=(left out), O=x', 'CN=JOE.SMITH@EXAMPLE.COM': 'CN=(left out)', 'CN=joe@m\u00fcller.example': 'CN=(left out)', 'CN=j\u00f6e@xn--mller-kva.example': 'CN=(left out)',
+                 'CN=x, Email=joe.smi\u2026': 'CN=x, Email=(left out)', 'CN=x, E=joe.s': 'CN=x, E=(left out)', 'CN=x, emailAddress=joe.s': 'CN=x, emailAddress=(left out)', 'CN=x, MAIL=joe.s': 'CN=x, MAIL=(left out)', 'CN=joe@openssh.com': 'CN=(left out)', 'CN=joe@exam\u2026': 'CN=(left out)', 'CN=joe@': 'CN=(left out)', 'CN=Joe Smith <joe@example.com>, O=x': 'CN=Joe Smith <(left out)>, O=x', 'CN=joe%40example.com': 'CN=(left out)', 'CN=joe\uff20example.com': 'CN=(left out)',
+                 'O=mkcert development CA, OU=joe@laptop (Joe Smith), CN=mkcert joe@laptop (Joe Smith)': 'O=mkcert development CA, OU=(left out), CN=mkcert (left out)', 'CN=server joe@example.com': 'CN=server (left out)',
+                 'DNS:a.example, URI:mailto:joe@example.com, email:joe@example.com, email:b.smi': 'DNS:a.example, URI:mailto:(left out), email:(left out), email:(left out)'}
+    NO_ADDRESSES = ['C=US, O=A + B, Inc., CN=Email and more, E=', 'CN=localhost@1496330654', 'CN=127.0.0.1-ca@1721199115, O=x', 'URI:https://github.com/o/r/.github/workflows/release.yml@refs/heads/main', 'URI:https://github.com/o/r/.github/workflows/a.yml@' + 'a1' * 20, 'CN=x, Email=(left out)', '@cert-authority']
+
+    def test_mail_addresses_are_left_out_of_names(self):
+        for name, wanted in self.ADDRESSES.items():
+            self.assertEqual(L.without_address(name), wanted); self.assertEqual(L.without_address(wanted), wanted)
+        for name in self.NO_ADDRESSES: self.assertEqual(L.without_address(name), name)
+
+    def certificate(self, ref, name, **more):
+        made = entry(ref, name, 'certs/joe@example.com.pem', 'certificate', **more)
+        made['cryptoProperties']['certificateProperties'] = {'subjectName': name, 'issuerName': name, 'subjectPublicKeyRef': 'key/' + ref, 'certificateExtensions': [{'commonExtensionName': 'subjectAlternativeName', 'commonExtensionValue': 'email:joe@example.com, DNS:a.example'}]}
+        return made
+
+    def test_an_address_is_left_out_wherever_it_stands_and_nothing_else(self):
+        ssh = entry('key/1', 'RSA-2048 public key', 'alpine-devel@lists.example.org-1.rsa.pub', 'related-crypto-material', properties=[{'name': 'x', 'value': 'ssh-rsa-cert-v01@openssh.com'}])
+        ssh['evidence']['occurrences'][0]['additionalContext'] = 'SSH public key (ssh-rsa-cert-v01@openssh.com) of joe@laptop'
+        suites = 'chacha20-poly1305@openssh.com,hmac-sha2-256-etm@openssh.com,DEFAULT:@SECLEVEL=0'
+        doc = document(RIGHT, '1.0', self.certificate('cert/a/joe@example.com', 'CN=x, Email=joe@example.com', description='of joe@example.com'), self.certificate('cert/a/ann@example.com', 'CN=x, Email=ann@example.com'), ssh, entry('key/2', 'RSA-2048 public key', kind='related-crypto-material'),
+                       entry('s', 'SSH settings', kind='protocol', properties=[{'name': 'qnsqy-cbom:ssh.Ciphers', 'value': suites}, {'name': 'y', 'value': 'asks joe@example.com, not zoe.joe@example.com'}]),
+                       {'type': 'library', 'bom-ref': 'lib/@noble/hashes@1.4.0', 'name': '@noble/hashes 1.4.0 (npm)', 'version': '1.4.0', 'purl': 'pkg:npm/%40noble/hashes@1.4.0'})
+        doc['dependencies'] = [{'ref': 'cert/a/joe@example.com', 'dependsOn': ['key/1']}, {'ref': 'cert/a/ann@example.com', 'dependsOn': ['key/2', 'cert/a/joe@example.com']}]
+        doc['metadata']['properties'] = [{'name': 'qnsqy-cbom:scan.partlyReadPath', 'value': 'certs/joe@example.com: why'}, {'name': 'other', 'value': 'joe@example.com'}]
+        before = copy.deepcopy(doc); made = L.clean(doc); a, b, key, _, settings, library = made['components']
+        for c in (a, b):
+            self.assertEqual((c['name'], c['cryptoProperties']['certificateProperties']['subjectName'], c['cryptoProperties']['certificateProperties']['issuerName']), ('CN=x, Email=(left out)',) * 3)
+            self.assertEqual(c['cryptoProperties']['certificateProperties']['certificateExtensions'][0]['commonExtensionValue'], 'email:(left out), DNS:a.example')
+            self.assertEqual(c['evidence']['occurrences'][0]['location'], 'certs/joe@example.com.pem')
+        # Two certificates that differ only in the address stay two, and what leads to one of them still does.
+        self.assertEqual((a['bom-ref'], b['bom-ref'], a['description']), ('cert/a/(left out)-2', 'cert/a/(left out)', 'of (left out)'))
+        self.assertEqual(made['dependencies'], [{'ref': 'cert/a/(left out)-2', 'dependsOn': ['key/1']}, {'ref': 'cert/a/(left out)', 'dependsOn': ['key/2', 'cert/a/(left out)-2']}])
+        self.assertEqual(key['evidence']['occurrences'][0], {'location': 'alpine-devel@lists.example.org-1.rsa.pub', 'line': 1, 'additionalContext': 'SSH public key (ssh-rsa-cert-v01@openssh.com) of (left out)'})
+        self.assertEqual((key['properties'], library, settings['properties'][0]), (before['components'][2]['properties'], before['components'][5], before['components'][4]['properties'][0]))
+        self.assertEqual(settings['properties'][1]['value'], 'asks (left out), not zoe.joe@example.com')
+        self.assertEqual([q['value'] for q in made['metadata']['properties']], ['certs/joe@example.com: why', '(left out)'])
+        L.look(json.dumps(made), 'Right', '1.0', facts_of(RIGHT, '1.0'), TOOL)
+
+    def test_a_list_with_a_mail_address_is_stopped(self):
+        facts = facts_of(RIGHT, '1.0')
+        def stopped(c):
+            with self.assertRaisesRegex(L.Stop, 'a mail address is left', msg=c['name']): L.look(json.dumps(document(RIGHT, '1.0', c)), 'Right', '1.0', facts, TOOL)
+        for name in self.ADDRESSES:
+            stopped(entry('a', name, kind='certificate'))
+            if 'openssh.com' not in name: stopped(entry('a', name + ' public key', kind='related-crypto-material'))
+        for place in ('subjectName', 'issuerName'): c = entry('a', 'CN=x', kind='certificate'); c['cryptoProperties']['certificateProperties'] = {place: 'CN=joe@example.com'}; stopped(c)
+        for name in self.NO_ADDRESSES: L.look(json.dumps(document(RIGHT, '1.0', entry('a', name, 'joe@example.com.pem', 'certificate'))), 'Right', '1.0', facts, TOOL)
+        L.look(json.dumps(document(RIGHT, '1.0', entry('a', 'hmac-sha2-256-etm@openssh.com'), entry('b', 'ssh-rsa-cert-v01@openssh.com public key', kind='related-crypto-material'))), 'Right', '1.0', facts, TOOL)
+
+    def test_a_long_name_takes_no_long_time(self):
+        for name in ('a' * 300_000, 'Email=' + ' ' * 300_000, '@' * 300_000, 'a@b ' + 'a' * 300_000, 'a@' + '1' * 300_000 + 'x', 'E=' + ',a' * 150_000 + '=', 'a@b (' * 60_000, '"' * 300_000):
+            start = time.monotonic(); L.without_address(name); self.assertLess(time.monotonic() - start, 5, name[:9])
+
     def test_a_list_with_something_private_is_stopped(self):
         good, facts = document(RIGHT, '1.0', entry('a', 'SHA-256')), facts_of(RIGHT, '1.0')
         L.look(json.dumps(good), 'Right', '1.0', facts, TOOL)
@@ -273,8 +330,8 @@ class Pages(unittest.TestCase):
 
     def test_tests_are_left_out(self):
         facts = facts_of(RIGHT, '1.0', tests={'a.rs': [[10, 20], [30, 40]]})
-        text = self.shown(facts, *(entry(str(n), f'SHA-{n}', where, line=n) for n, where in ((1, 'a_test.go'), (2, 'tests/a.go'), (3, 'docs/a.md'), (5, 'a.rs'), (15, 'a.rs'), (25, 'a.rs'), (30, 'a.rs'), (41, 'a.rs'))))
-        self.assertEqual(re.findall(r'^\| (SHA-\d+) ', text, re.M), ['SHA-25', 'SHA-41', 'SHA-5'])
+        text = self.shown(facts, *(entry(str(n), f'SHA-{n}', where, line=n) for n, where in ((1, 'a_test.go'), (2, 'tests/a.go'), (3, 'docs/a.md'), (5, 'a.rs'), (15, 'a.rs'), (25, 'a.rs'), (30, 'a.rs'), (41, 'a.rs'), (50, 'a.spec.ts!/embedded-der-1'), (51, 'a.ts!/embedded-der-1'))))
+        self.assertEqual(re.findall(r'^\| (SHA-\d+) ', text, re.M), ['SHA-25', 'SHA-41', 'SHA-5', 'SHA-51'])
 
     def test_where_tests_stand_in_a_file(self):
         rust = ['use x;', '#[cfg(test)]', '#[allow(x)]', '// why', 'mod tests {', '    let a = r#"{', '}', '"#;', '}', '', 'fn real() {', '}', '#[cfg(test)]', 'use y;', '#[cfg(test)]', 'pub(crate) mod more {', '}', '']

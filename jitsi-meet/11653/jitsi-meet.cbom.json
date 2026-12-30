@@ -1,0 +1,5101 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:5687d301-c52a-4fc4-8f8c-62e4c0af73b3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:16:20Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      },
+      {
+        "phase": "post-build"
+      },
+      {
+        "phase": "operations"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Jitsi Meet",
+      "version": "11653",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/jitsi/jitsi-meet",
+          "comment": "https://github.com/jitsi/jitsi-meet, commit cdc7bb725d642d5a820887cc5e9b211577ceffe7; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:16:20Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:16:20Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "3622"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "39"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "146107547"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "253"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "7"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "jitsi-meet"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programFiles",
+        "value": "84"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programsNotTakenApart.WebAssembly module",
+        "value": "2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.programsReadBy",
+        "value": "Compiled programs: 84 files were read, by the names in their tables only. They say what a program can call and what is built in, not what it uses. What a program loads while it runs is not seen. Code without a name is looked for by the fixed tables of algorithms, in a file where no name tells an algorithm. Programs of other kinds were not taken apart, only searched for the version texts of libraries (WebAssembly module: 2)."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "2791"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 2791 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "14"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 14 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeNotRead.Windows batch",
+        "value": "2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/jitsi/jitsi-meet"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "cdc7bb725d642d5a820887cc5e9b211577ceffe7"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "jitsi-meet: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "react/features/stream-effects/virtual-background/vendor/tflite/tflite-simd.wasm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "react/features/stream-effects/virtual-background/vendor/tflite/tflite.wasm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "resources/extra-large-conference/prosody.cfg.lua.visitor.template:101: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "resources/prosody-plugins/mod_muc_jigasi_invite.lua:131: names cryptography in a form that this tool does not read: a function of a cryptographic library"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "resources/prosody-plugins/mod_muc_message_moderation.lua:294: names cryptography in a form that this tool does not read: a function of a cryptographic library"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "resources/prosody-plugins/mod_test_observer_http.lua:171: names cryptography in a form that this tool does not read: an algorithm"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "resources/prosody-plugins/mod_voice_agent_component.lua:283: names cryptography in a form that this tool does not read: a function of a cryptographic library"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "resources/prosody-plugins/token/util.lib.lua:355: names cryptography in a form that this tool does not read: a function of a cryptographic library"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "tests/prosody/docker/prosody.cfg.lua: holds the settings of a program that uses cryptography, and this tool found nothing there that it reads: Prosody"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128-gcm",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.6"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet-turn/turnserver.conf",
+            "line": 19,
+            "symbol": "coturn"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 78,
+            "symbol": "nginx"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 56,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet-turn/turnserver.conf",
+            "line": 19,
+            "symbol": "coturn"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 78,
+            "symbol": "nginx"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 56,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/chacha20-poly1305",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "ChaCha20",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet-turn/turnserver.conf",
+            "line": 19,
+            "symbol": "coturn"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 78,
+            "symbol": "nginx"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 56,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdhe",
+      "name": "ECDHE",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet-turn/turnserver.conf",
+            "line": 19,
+            "symbol": "coturn"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 78,
+            "symbol": "nginx"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 56,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet-turn/turnserver.conf",
+            "line": 19,
+            "symbol": "coturn"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 78,
+            "symbol": "nginx"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 56,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ffdhe",
+      "name": "FFDHE",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet-turn/turnserver.conf",
+            "line": 19,
+            "symbol": "coturn"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 78,
+            "symbol": "nginx"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 56,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "react/features/base/jwt/functions.web.test.ts",
+            "line": 60,
+            "symbol": "token 1"
+          },
+          {
+            "location": "react/features/base/jwt/functions.web.test.ts",
+            "line": 61,
+            "symbol": "token 2"
+          },
+          {
+            "location": "react/features/base/jwt/functions.web.test.ts",
+            "line": 90,
+            "symbol": "token 3"
+          },
+          {
+            "location": "react/features/base/jwt/functions.web.test.ts",
+            "line": 97,
+            "symbol": "token 4"
+          },
+          {
+            "location": "react/features/base/jwt/functions.web.test.ts",
+            "line": 106,
+            "symbol": "token 5"
+          },
+          {
+            "location": "react/features/base/jwt/functions.web.test.ts",
+            "line": 114,
+            "symbol": "token 6"
+          },
+          {
+            "location": "react/features/base/jwt/functions.web.test.ts",
+            "line": 115,
+            "symbol": "token 7"
+          },
+          {
+            "location": "react/features/base/jwt/functions.web.test.ts",
+            "line": 123,
+            "symbol": "token 8"
+          },
+          {
+            "location": "tests/prosody/lua/util_spec.lua",
+            "line": 278,
+            "symbol": "token 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 198-1 with an approved hash function"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.9,
+                "value": "family-only, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/lua/jwk_spec.lua",
+            "line": 124,
+            "additionalContext": "PEM block 1: PUBLIC KEY; public exponent: 3, which FIPS 186-5 does not allow for a new key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "family-only"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "legacy-use-only"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA with a public exponent of less than 2^16 or more than 2^256: signature verification only, no key transport (FIPS 186-5, section 5.4 (e) and appendix A.1.1; SP 800-56B Rev. 2, section 6.2.1)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/lua/luajwtjitsi_spec.lua",
+            "line": 122,
+            "additionalContext": "PEM block 2: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "legacy-use-only"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA below 2048 bits: signature verification only, no key transport (SP 800-131A Rev. 2, Tables 2 and 5)"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-16",
+      "name": "RSA-16",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "16",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/lua/jwk_spec.lua",
+            "line": 133,
+            "additionalContext": "PEM block 2: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA below 1024 bits is disallowed (SP 800-131A Rev. 2, Table 2)"
+        },
+        {
+          "name": "qnsqy-cbom:keyBits",
+          "value": "16"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/fixtures/test-asap-jwks.json",
+            "symbol": "JWK 1"
+          },
+          {
+            "location": "tests/prosody/fixtures/test-asap-public.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: PUBLIC KEY"
+          },
+          {
+            "location": "tests/prosody/fixtures/test-system-asap-public.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sig",
+      "name": "RSA-PKCS1-1.5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet-turn/turnserver.conf",
+            "line": 19,
+            "symbol": "coturn"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 78,
+            "symbol": "nginx"
+          },
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 56,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-gcm",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "react/features/e2ee/middleware.ts",
+            "line": 101,
+            "symbol": "subtle.importKey",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac",
+      "name": "HMAC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/lua/luajwtjitsi_spec.lua",
+            "line": 22,
+            "symbol": "openssl.hmac.new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "resources/prosody-plugins/luajwtjitsi.lib.lua",
+            "line": 89,
+            "symbol": "openssl.hmac.new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tests/prosody/helpers/jwt.js",
+            "line": 74,
+            "symbol": "sign",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-384",
+      "name": "HMAC-SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.10"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "resources/prosody-plugins/luajwtjitsi.lib.lua",
+            "line": 90,
+            "symbol": "openssl.hmac.new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-512",
+      "name": "HMAC-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "resources/prosody-plugins/luajwtjitsi.lib.lua",
+            "line": 91,
+            "symbol": "openssl.hmac.new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "debian/jitsi-meet-web-config.postinst",
+            "line": 208,
+            "symbol": "md5sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "react/features/base/redux/PersistenceRegistry.ts",
+            "line": 118,
+            "symbol": "md5.hex",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "react/features/calendar-sync/functions.any.ts",
+            "line": 60,
+            "symbol": "md5.hex",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "react/features/whiteboard/functions.test.ts",
+            "line": 272,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "react/features/whiteboard/functions.test.ts",
+            "line": 288,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "react/features/whiteboard/functions.ts",
+            "line": 110,
+            "symbol": "md5.hex",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/mod_auth_token_asap_spec.js",
+            "line": 68,
+            "symbol": "generateKeyPairSync",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "debian/jitsi-meet-web-config.postinst",
+            "line": 115,
+            "symbol": "openssl req",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/helpers/token.ts",
+            "line": 129,
+            "symbol": "sign",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tests/prosody/helpers/jwt.js",
+            "line": 103,
+            "symbol": "sign",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tests/prosody/helpers/jwt.js",
+            "line": 136,
+            "symbol": "sign",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "react/features/authentication/functions.web.test.ts",
+            "line": 211,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "react/features/authentication/functions.web.ts",
+            "line": 122,
+            "symbol": "subtle.digest",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-512-256",
+      "name": "SHA-512/256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512/256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.6"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "react/features/base/conference/functions.ts",
+            "line": 444,
+            "symbol": "js-sha512.sha512_256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/unknown-chosen-at-run-time",
+      "name": "Unknown (chosen at run time)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.0,
+                "value": "mentioned, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "resources/prosody-plugins/luajwtjitsi.lib.lua",
+            "line": 67,
+            "symbol": "openssl.digest.new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "resources/prosody-plugins/luajwtjitsi.lib.lua",
+            "line": 84,
+            "symbol": "openssl.digest.new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "tests/prosody/lua/luajwtjitsi_spec.lua",
+            "line": 31,
+            "symbol": "openssl.digest.new",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the call takes its algorithm from a variable, and the code does not say which one it is"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/gem-jwt-2.10.1",
+      "name": "ruby-jwt 2.10.1 (RubyGems package jwt)",
+      "version": "2.10.1",
+      "purl": "pkg:gem/jwt@2.10.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "Gemfile.lock",
+            "line": 238,
+            "symbol": "jwt",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "ruby-jwt"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jwt"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:gem/jwt@2.10.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "RubyGems"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm--noble-hashes-1.4.0",
+      "name": "@noble/hashes 1.4.0 (npm)",
+      "version": "1.4.0",
+      "purl": "pkg:npm/%40noble/hashes@1.4.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 4160,
+            "symbol": "@noble/hashes",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "@noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "@noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/%40noble/hashes@1.4.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm--peculiar-x509-1.14.3",
+      "name": "@peculiar/x509 1.14.3 (npm)",
+      "version": "1.14.3",
+      "purl": "pkg:npm/%40peculiar/x509@1.14.3",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 4364,
+            "symbol": "@peculiar/x509",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "@peculiar/x509"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "@peculiar/x509"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/%40peculiar/x509@1.14.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-blueimp-md5-2.19.0",
+      "name": "blueimp-md5 2.19.0 (npm)",
+      "version": "2.19.0",
+      "purl": "pkg:npm/blueimp-md5@2.19.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 9443,
+            "symbol": "blueimp-md5",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "blueimp-md5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "blueimp-md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/blueimp-md5@2.19.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-js-md5-0.0.0",
+      "name": "js-md5 0.0.0 (npm)",
+      "version": "0.0.0",
+      "purl": "pkg:npm/js-md5@0.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "react-native-sdk/package.json",
+            "line": 31,
+            "symbol": "js-md5",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "js-md5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "js-md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/js-md5@0.0.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-js-md5-0.6.1",
+      "name": "js-md5 0.6.1 (npm)",
+      "version": "0.6.1",
+      "purl": "pkg:npm/js-md5@0.6.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 14996,
+            "symbol": "js-md5",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "package.json",
+            "line": 75,
+            "symbol": "js-md5",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "js-md5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "js-md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/js-md5@0.6.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-js-md5-0.7.3",
+      "name": "js-md5 0.7.3 (npm)",
+      "version": "0.7.3",
+      "purl": "pkg:npm/js-md5@0.7.3",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 3655,
+            "symbol": "js-md5",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "package-lock.json",
+            "line": 3705,
+            "symbol": "js-md5",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "package-lock.json",
+            "line": 15418,
+            "symbol": "js-md5",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "tests/package-lock.json",
+            "line": 4679,
+            "symbol": "js-md5",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "js-md5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "js-md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/js-md5@0.7.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-js-sha512-0.0.0",
+      "name": "js-sha512 0.0.0 (npm)",
+      "version": "0.0.0",
+      "purl": "pkg:npm/js-sha512@0.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "react-native-sdk/package.json",
+            "line": 33,
+            "symbol": "js-sha512",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "js-sha512"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "js-sha512"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/js-sha512@0.0.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-js-sha512-0.8.0",
+      "name": "js-sha512 0.8.0 (npm)",
+      "version": "0.8.0",
+      "purl": "pkg:npm/js-sha512@0.8.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 15001,
+            "symbol": "js-sha512",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "package.json",
+            "line": 76,
+            "symbol": "js-sha512",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "js-sha512"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "js-sha512"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/js-sha512@0.8.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jsonwebtoken-9.0.2",
+      "name": "jsonwebtoken 9.0.2 (npm)",
+      "version": "9.0.2",
+      "purl": "pkg:npm/jsonwebtoken@9.0.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/package-lock.json",
+            "line": 4728,
+            "symbol": "jsonwebtoken",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "tests/package.json",
+            "line": 31,
+            "symbol": "jsonwebtoken",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jsonwebtoken@9.0.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jsonwebtoken-9.0.3",
+      "name": "jsonwebtoken 9.0.3 (npm)",
+      "version": "9.0.3",
+      "purl": "pkg:npm/jsonwebtoken@9.0.3",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/package-lock.json",
+            "line": 3540,
+            "symbol": "jsonwebtoken",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jsonwebtoken@9.0.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jsonwebtoken-asked--9.0.0-9720ea64ce6c",
+      "name": "jsonwebtoken ^9.0.0 (npm, asked for)",
+      "purl": "pkg:npm/jsonwebtoken",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/package.json",
+            "line": 17,
+            "symbol": "jsonwebtoken",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": "^9.0.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jwa-1.4.2",
+      "name": "jwa 1.4.2 (npm)",
+      "version": "1.4.2",
+      "purl": "pkg:npm/jwa@1.4.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/package-lock.json",
+            "line": 4806,
+            "symbol": "jwa",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jwa"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jwa"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jwa@1.4.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jwa-2.0.1",
+      "name": "jwa 2.0.1 (npm)",
+      "version": "2.0.1",
+      "purl": "pkg:npm/jwa@2.0.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/package-lock.json",
+            "line": 3574,
+            "symbol": "jwa",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jwa"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jwa"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jwa@2.0.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jws-3.2.3",
+      "name": "jws 3.2.3 (npm)",
+      "version": "3.2.3",
+      "purl": "pkg:npm/jws@3.2.3",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/package-lock.json",
+            "line": 4817,
+            "symbol": "jws",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jws"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jws"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jws@3.2.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jws-4.0.1",
+      "name": "jws 4.0.1 (npm)",
+      "version": "4.0.1",
+      "purl": "pkg:npm/jws@4.0.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/package-lock.json",
+            "line": 3585,
+            "symbol": "jws",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jws"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jws"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jws@4.0.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-md5-2.3.0",
+      "name": "md5 2.3.0 (npm)",
+      "version": "2.3.0",
+      "purl": "pkg:npm/md5@2.3.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/package-lock.json",
+            "line": 5160,
+            "symbol": "md5",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "tests/prosody/package-lock.json",
+            "line": 3767,
+            "symbol": "md5",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/md5@2.3.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-pkijs-3.4.0",
+      "name": "pkijs 3.4.0 (npm)",
+      "version": "3.4.0",
+      "purl": "pkg:npm/pkijs@3.4.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 18164,
+            "symbol": "pkijs",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "pkijs"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "pkijs"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/pkijs@3.4.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-selfsigned-5.5.0",
+      "name": "selfsigned 5.5.0 (npm)",
+      "version": "5.5.0",
+      "purl": "pkg:npm/selfsigned@5.5.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 20455,
+            "symbol": "selfsigned",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "selfsigned"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "selfsigned"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/selfsigned@5.5.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-ssh2-1.17.0",
+      "name": "ssh2 1.17.0 (npm)",
+      "version": "1.17.0",
+      "purl": "pkg:npm/ssh2@1.17.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/package-lock.json",
+            "line": 4857,
+            "symbol": "ssh2",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "ssh2"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "ssh2"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/ssh2@1.17.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-tweetnacl-0.14.5",
+      "name": "tweetnacl 0.14.5 (npm)",
+      "version": "0.14.5",
+      "purl": "pkg:npm/tweetnacl@0.14.5",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/package-lock.json",
+            "line": 5135,
+            "symbol": "tweetnacl",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "tweetnacl"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "tweetnacl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/tweetnacl@0.14.5"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "android/gradle/wrapper/gradle-wrapper.jar!/org/gradle/wrapper/PathAssembler.class",
+            "symbol": "MessageDigest.getInstance(\"MD5\")",
+            "additionalContext": "can call it: names MessageDigest.getInstance(\"MD5\") (Java class)"
+          },
+          {
+            "location": "twa/gradle/wrapper/gradle-wrapper.jar!/org/gradle/wrapper/PathAssembler.class",
+            "symbol": "MessageDigest.getInstance(\"MD5\")",
+            "additionalContext": "can call it: names MessageDigest.getInstance(\"MD5\") (Java class)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/program/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "binary-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "android/gradle/wrapper/gradle-wrapper.jar!/org/gradle/wrapper/Install.class",
+            "symbol": "MessageDigest.getInstance(\"SHA-256\")",
+            "additionalContext": "can call it: names MessageDigest.getInstance(\"SHA-256\") (Java class)"
+          },
+          {
+            "location": "twa/gradle/wrapper/gradle-wrapper.jar!/org/gradle/wrapper/Install.class",
+            "symbol": "MessageDigest.getInstance(\"SHA-256\")",
+            "additionalContext": "can call it: names MessageDigest.getInstance(\"SHA-256\") (Java class)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "compiled program"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "compiled-program"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/1bcf44d89c5c0e5d740591661aaed9a8",
+      "name": "TLS 1.2 settings: Apache httpd, jitsi-meet.example-apache",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 55,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.crt (no certificate was found there in this scan) | /etc/jitsi/meet/jitsi-meet.example.com.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Apache httpd"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.SSLHonorCipherOrder",
+          "value": "off"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.SSLSessionTickets",
+          "value": "off"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.note",
+          "value": "\"all\" is read as TLS 1.0 and later: what it stands for depends on the TLS library"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/7348c8405433399ef3a5b59b109f3051",
+      "name": "TLS settings: coturn, turnserver.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet-turn/turnserver.conf",
+            "line": 16,
+            "symbol": "coturn"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "coturn"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "no setting for the versions was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.off",
+          "value": "TLS 1.0, TLS 1.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/d62685f7731ab16424abfcb08025cab9",
+      "name": "TLS 1.3 settings: Apache httpd, jitsi-meet.example-apache",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example-apache",
+            "line": 55,
+            "symbol": "Apache httpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "the list of cipher suites in this file is for TLS 1.2 and earlier: the TLS library decides which ones TLS 1.3 uses, unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.crt (no certificate was found there in this scan) | /etc/jitsi/meet/jitsi-meet.example.com.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Apache httpd"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.SSLHonorCipherOrder",
+          "value": "off"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.SSLSessionTickets",
+          "value": "off"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.note",
+          "value": "\"all\" is read as TLS 1.0 and later: what it stands for depends on the TLS library"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/e0e3f7db71a5b9b7159bce6bab1ef26a",
+      "name": "TLS settings: App Transport Security, Info.plist",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "ios/app/src/Info.plist",
+            "line": 63,
+            "symbol": "App Transport Security"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:ats.exception",
+          "value": "connections without TLS are allowed"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "App Transport Security"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "no setting for the versions was found in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/e4073342146fdd83c7517a1b213049ac",
+      "name": "TLS 1.2 settings: nginx, jitsi-meet.example",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 77,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "server, line 71"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.crt (no certificate was found there in this scan) | /etc/jitsi/meet/jitsi-meet.example.com.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "nginx"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_prefer_server_ciphers",
+          "value": "off"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_session_tickets",
+          "value": "off"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/f4bde34db197264dcba4c07619f838fd",
+      "name": "TLS 1.3 settings: nginx, jitsi-meet.example",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.3,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.3,
+                "value": "mentioned, mentioned"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "doc/debian/jitsi-meet/jitsi-meet.example",
+            "line": 77,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "the list of cipher suites in this file is for TLS 1.2 and earlier: the TLS library decides which ones TLS 1.3 uses, unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "server, line 71"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.crt (no certificate was found there in this scan) | /etc/jitsi/meet/jitsi-meet.example.com.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/etc/jitsi/meet/jitsi-meet.example.com.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "nginx"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_prefer_server_ciphers",
+          "value": "off"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_session_tickets",
+          "value": "off"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/2eff33d5fb76bcda79089ad3dcdfefa1",
+      "name": "RSA-16 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:2eff33d5fb76bcda79089ad3dcdfefa1252268d6ec79568434cbea6c19c8ddce",
+          "algorithmRef": "crypto/algorithm/rsa-16",
+          "size": 16,
+          "format": "SubjectPublicKeyInfo (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "2eff33d5fb76bcda79089ad3dcdfefa1252268d6ec79568434cbea6c19c8ddce"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-16"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/lua/jwk_spec.lua",
+            "line": 133,
+            "additionalContext": "PEM block 2: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/3c8d4d2d94bd01b28b3c9c6e7d193905",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:3c8d4d2d94bd01b28b3c9c6e7d19390578bece6e404282613bfa43632336c0b3",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "JWK",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "3c8d4d2d94bd01b28b3c9c6e7d19390578bece6e404282613bfa43632336c0b3"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/fixtures/test-asap-jwks.json",
+            "symbol": "JWK 1"
+          },
+          {
+            "location": "tests/prosody/fixtures/test-asap-public.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:jwk.alg",
+          "value": "RS256"
+        },
+        {
+          "name": "qnsqy-cbom:jwk.kid",
+          "value": "test-asap-key"
+        },
+        {
+          "name": "qnsqy-cbom:jwk.use",
+          "value": "sig"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/be9ac79c68ca07d8330d2685a231a2af",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:be9ac79c68ca07d8330d2685a231a2afa5bd240d8fb3f9742ab96d3504880ebb",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "PKCS#8 (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "be9ac79c68ca07d8330d2685a231a2afa5bd240d8fb3f9742ab96d3504880ebb"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/fixtures/test-system-asap-public.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/db93e2f218eec15b61c677e2ad836c39",
+      "name": "RSA-1024 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:db93e2f218eec15b61c677e2ad836c39e140cae4089d92337e7a910d01fc1fcc",
+          "algorithmRef": "crypto/algorithm/rsa-1024",
+          "size": 1024,
+          "format": "PKCS#1 (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "db93e2f218eec15b61c677e2ad836c39e140cae4089d92337e7a910d01fc1fcc"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-1024"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/lua/luajwtjitsi_spec.lua",
+            "line": 122,
+            "additionalContext": "PEM block 2: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/fe26a62bb6beea829538ee010ebb3753",
+      "name": "RSA public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:fe26a62bb6beea829538ee010ebb3753a142ba0db38659260f613a41d2b94360",
+          "algorithmRef": "crypto/algorithm/rsa",
+          "format": "SubjectPublicKeyInfo (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "fe26a62bb6beea829538ee010ebb3753a142ba0db38659260f613a41d2b94360"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.9,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 0.9,
+                "value": "family-only, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "tests/prosody/lua/jwk_spec.lua",
+            "line": 124,
+            "additionalContext": "PEM block 1: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "family-only"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:key.publicExponent",
+          "value": "3"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/code/aes-gcm",
+        "crypto/code/hmac",
+        "crypto/code/hmac-sha-256",
+        "crypto/code/hmac-sha-384",
+        "crypto/code/hmac-sha-512",
+        "crypto/code/md5",
+        "crypto/code/rsa-2048",
+        "crypto/code/rsa-4096",
+        "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/code/sha-256",
+        "crypto/code/sha-512-256",
+        "crypto/code/unknown-chosen-at-run-time",
+        "crypto/library/gem-jwt-2.10.1",
+        "crypto/library/npm--noble-hashes-1.4.0",
+        "crypto/library/npm--peculiar-x509-1.14.3",
+        "crypto/library/npm-blueimp-md5-2.19.0",
+        "crypto/library/npm-js-md5-0.0.0",
+        "crypto/library/npm-js-md5-0.6.1",
+        "crypto/library/npm-js-md5-0.7.3",
+        "crypto/library/npm-js-sha512-0.0.0",
+        "crypto/library/npm-js-sha512-0.8.0",
+        "crypto/library/npm-jsonwebtoken-9.0.2",
+        "crypto/library/npm-jsonwebtoken-9.0.3",
+        "crypto/library/npm-jsonwebtoken-asked--9.0.0-9720ea64ce6c",
+        "crypto/library/npm-jwa-1.4.2",
+        "crypto/library/npm-jwa-2.0.1",
+        "crypto/library/npm-jws-3.2.3",
+        "crypto/library/npm-jws-4.0.1",
+        "crypto/library/npm-md5-2.3.0",
+        "crypto/library/npm-pkijs-3.4.0",
+        "crypto/library/npm-selfsigned-5.5.0",
+        "crypto/library/npm-ssh2-1.17.0",
+        "crypto/library/npm-tweetnacl-0.14.5",
+        "crypto/program/md5",
+        "crypto/program/sha-256",
+        "crypto/protocol/tls/1bcf44d89c5c0e5d740591661aaed9a8",
+        "crypto/protocol/tls/7348c8405433399ef3a5b59b109f3051",
+        "crypto/protocol/tls/d62685f7731ab16424abfcb08025cab9",
+        "crypto/protocol/tls/e0e3f7db71a5b9b7159bce6bab1ef26a",
+        "crypto/protocol/tls/e4073342146fdd83c7517a1b213049ac",
+        "crypto/protocol/tls/f4bde34db197264dcba4c07619f838fd",
+        "crypto/public-key/2eff33d5fb76bcda79089ad3dcdfefa1",
+        "crypto/public-key/fe26a62bb6beea829538ee010ebb3753"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/1bcf44d89c5c0e5d740591661aaed9a8",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/7348c8405433399ef3a5b59b109f3051",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/e4073342146fdd83c7517a1b213049ac",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/2eff33d5fb76bcda79089ad3dcdfefa1",
+      "dependsOn": [
+        "crypto/algorithm/rsa-16"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/3c8d4d2d94bd01b28b3c9c6e7d193905",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/be9ac79c68ca07d8330d2685a231a2af",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/db93e2f218eec15b61c677e2ad836c39",
+      "dependsOn": [
+        "crypto/algorithm/rsa-1024"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/fe26a62bb6beea829538ee010ebb3753",
+      "dependsOn": [
+        "crypto/algorithm/rsa"
+      ]
+    }
+  ]
+}

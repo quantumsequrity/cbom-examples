@@ -84,6 +84,26 @@
       "tests": "{usual}|(^|/)\\.yarn/"
     },
     {
+      "key": "cilium",
+      "name": "Cilium",
+      "repo": "cilium/cilium",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "**/vendor/**"
+      ],
+      "tests": "{usual}|^Documentation/"
+    },
+    {
+      "key": "clickhouse",
+      "name": "ClickHouse",
+      "repo": "ClickHouse/ClickHouse",
+      "find": "release",
+      "tag": "v{version}",
+      "version": "\\d+(\\.\\d+){3}-(stable|lts)",
+      "tests": "{usual}|^ci/|^utils/"
+    },
+    {
       "key": "cloudstack",
       "name": "Apache CloudStack",
       "repo": "apache/cloudstack",
@@ -141,11 +161,25 @@
       "package": "databend-v{version}-nightly-x86_64-unknown-linux-gnu.tar.gz"
     },
     {
+      "key": "dcm4chee-arc",
+      "name": "dcm4chee-arc-light",
+      "repo": "dcm4che/dcm4chee-arc-light",
+      "find": "release",
+      "tag": "{version}"
+    },
+    {
       "key": "dex",
       "name": "Dex",
       "repo": "dexidp/dex",
       "find": "release",
       "tag": "v{version}"
+    },
+    {
+      "key": "dify",
+      "name": "Dify",
+      "repo": "langgenius/dify",
+      "find": "release",
+      "tag": "{version}"
     },
     {
       "key": "envoy",
@@ -280,6 +314,14 @@
       "version": "\\d+\\.\\d+\\.\\d+"
     },
     {
+      "key": "jitsi-meet",
+      "name": "Jitsi Meet",
+      "repo": "jitsi/jitsi-meet",
+      "find": "release",
+      "tag": "stable/jitsi-meet_{version}",
+      "tests": "{usual}|/debug\\.keystore$"
+    },
+    {
       "key": "k3s",
       "name": "K3s",
       "repo": "k3s-io/k3s",
@@ -368,6 +410,14 @@
       "tag": "b{version}"
     },
     {
+      "key": "localai",
+      "name": "LocalAI",
+      "repo": "mudler/LocalAI",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|/(sshtest|mailtest|oauthtest|oauthtokentest)/"
+    },
+    {
       "key": "mail-archiver",
       "name": "Mail-Archiver",
       "repo": "s1t5/mail-archiver",
@@ -401,6 +451,29 @@
       "find": "release",
       "tag": "v{version}",
       "tests": "{usual}|^server/build/docker/|^server/docker-compose|\\.github/|\\.spec\\."
+    },
+    {
+      "key": "medplum",
+      "name": "Medplum",
+      "repo": "medplum/medplum",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
+      "key": "milvus",
+      "name": "Milvus",
+      "repo": "milvus-io/milvus",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^configs/cert/"
+    },
+    {
+      "key": "mlflow",
+      "name": "MLflow",
+      "repo": "mlflow/mlflow",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|(^|/)\\.?yarn/releases/"
     },
     {
       "key": "moby",
@@ -464,6 +537,13 @@
       "tag": "v{version}"
     },
     {
+      "key": "open-webui",
+      "name": "Open WebUI",
+      "repo": "open-webui/open-webui",
+      "find": "release",
+      "tag": "v{version}"
+    },
+    {
       "key": "opencost",
       "name": "OpenCost",
       "repo": "opencost/opencost",
@@ -490,6 +570,15 @@
       ]
     },
     {
+      "key": "openemr",
+      "name": "OpenEMR",
+      "repo": "openemr/openemr",
+      "find": "release",
+      "tag": "v{version}",
+      "version": "\\d+(_\\d+){2,3}",
+      "tests": "{usual}|^docker/library/|^Documentation/|^ci/"
+    },
+    {
       "key": "openlit",
       "name": "OpenLIT",
       "repo": "openlit/openlit",
@@ -504,12 +593,28 @@
       ]
     },
     {
+      "key": "opensearch",
+      "name": "OpenSearch",
+      "repo": "opensearch-project/OpenSearch",
+      "find": "release",
+      "tag": "{version}",
+      "tests": "{usual}|/internalClusterTest/|/testnode\\."
+    },
+    {
       "key": "openvpn",
       "name": "OpenVPN",
       "repo": "OpenVPN/openvpn",
       "find": "release",
       "tag": "v{version}",
       "tests": "{usual}|^doc/"
+    },
+    {
+      "key": "pgbouncer",
+      "name": "PgBouncer",
+      "repo": "pgbouncer/pgbouncer",
+      "find": "release",
+      "tag": "pgbouncer_{version}",
+      "version": "\\d+(_\\d+){2}"
     },
     {
       "key": "postgresql",
@@ -531,6 +636,14 @@
       "find": "release",
       "tag": "v{version}",
       "tests": "{usual}|testutil"
+    },
+    {
+      "key": "pulsar",
+      "name": "Apache Pulsar",
+      "repo": "apache/pulsar",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^pip/"
     },
     {
       "key": "qdrant",
@@ -594,11 +707,41 @@
       ]
     },
     {
+      "key": "rocket-chat",
+      "name": "Rocket.Chat",
+      "repo": "RocketChat/Rocket.Chat",
+      "find": "release",
+      "tag": "{version}",
+      "tests": "{usual}|^\\.yarn/|/docker-compose/|^development/"
+    },
+    {
       "key": "rustdesk",
       "name": "RustDesk",
       "repo": "rustdesk/rustdesk",
       "find": "release",
       "tag": "{version}"
+    },
+    {
+      "key": "rustdesk-server",
+      "name": "RustDesk Server",
+      "repo": "rustdesk/rustdesk-server",
+      "find": "release",
+      "tag": "{version}"
+    },
+    {
+      "key": "server-configs-apache",
+      "name": "Apache Server Configs",
+      "repo": "h5bp/server-configs-apache",
+      "find": "release",
+      "tag": "{version}"
+    },
+    {
+      "key": "squid",
+      "name": "Squid",
+      "repo": "squid-cache/squid",
+      "find": "release",
+      "tag": "SQUID_{version}",
+      "version": "\\d+(_\\d+){1,3}"
     },
     {
       "key": "step-ca",
@@ -617,6 +760,14 @@
       "tests": "{usual}|^(demo|complement|docker/complement)/"
     },
     {
+      "key": "tailscale",
+      "name": "Tailscale",
+      "repo": "tailscale/tailscale",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|^tempfork/sshtest/|^tstest/"
+    },
+    {
       "key": "teleport",
       "name": "Teleport",
       "repo": "gravitational/teleport",
@@ -632,6 +783,13 @@
       "tag": "v{version}",
       "folder": "backend",
       "what": "the backend"
+    },
+    {
+      "key": "tikv",
+      "name": "TiKV",
+      "repo": "tikv/tikv",
+      "find": "release",
+      "tag": "v{version}"
     },
     {
       "key": "tinypilot",
@@ -685,11 +843,30 @@
       "tests": "{usual}|^\\.buildkite/"
     },
     {
+      "key": "wazuh",
+      "name": "Wazuh",
+      "repo": "wazuh/wazuh",
+      "find": "release",
+      "tag": "v{version}",
+      "ignore": [
+        "packages/**/cacert.pem"
+      ],
+      "tests": "{usual}|^ruleset/"
+    },
+    {
       "key": "weaviate",
       "name": "Weaviate",
       "repo": "weaviate/weaviate",
       "find": "release",
       "tag": "v{version}"
+    },
+    {
+      "key": "zitadel",
+      "name": "ZITADEL",
+      "repo": "zitadel/zitadel",
+      "find": "release",
+      "tag": "v{version}",
+      "tests": "{usual}|/acceptance/|/integration/"
     },
     {
       "key": "zulip",

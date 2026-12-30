@@ -1,0 +1,3902 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:7b0a9d11-1d4a-4790-b62d-da64c2c0862b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T04:14:15Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      },
+      {
+        "phase": "operations"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "Medplum",
+      "version": "5.3.1",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/medplum/medplum",
+          "comment": "https://github.com/medplum/medplum, commit 87a80a0c8fdbbb35d6d8c080f522f382e610203a; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T04:14:15Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T04:14:15Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "6073"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "60"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "209173029"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "524"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "7"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "11"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "medplum"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "3592"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 3592 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "54"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 54 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/medplum/medplum"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "87a80a0c8fdbbb35d6d8c080f522f382e610203a"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "medplum: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "packages/definitions/src/fhir/r4/dataelements.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "packages/definitions/src/fhir/r4/extension-definitions.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "packages/definitions/src/fhir/r4/profiles-others.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "packages/definitions/src/fhir/r4/profiles-resources.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "packages/definitions/src/fhir/r4/v2-tables.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "packages/definitions/src/fhir/r4/v3-codesystems.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyReadPath",
+        "value": "packages/definitions/src/fhir/r4/valuesets.json"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "examples/medplum-demo-bots/src/sftp-utils.test.ts:3: imports a cryptographic library, and this tool read no call of it: ssh2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "examples/medplum-demo-bots/src/adt-transfer-listener/adt-sftp-listener.test.ts:21: imports a cryptographic library, and this tool read no call of it: ssh2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "examples/medplum-demo-bots/src/adt-transfer-listener/adt-sftp-listener.ts:6: imports a cryptographic library, and this tool read no call of it: ssh2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "examples/medplum-demo-bots/src/lab-integration/receive-oru-message.test.ts:15: imports a cryptographic library, and this tool read no call of it: ssh2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "examples/medplum-demo-bots/src/lab-integration/receive-oru-message.ts:28: imports a cryptographic library, and this tool read no call of it: ssh2"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "packages/server/src/auth/google.test.ts:6: imports a cryptographic library, and this tool read no call of it: jose"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "packages/server/src/auth/setpassword.test.ts:8: imports a cryptographic library, and this tool read no call of it: bcrypt"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "packages/server/src/oauth/introspect.ts:6: imports a cryptographic library, and this tool read no call of it: jose"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "packages/server/src/oauth/utils.test.ts:6: imports a cryptographic library, and this tool read no call of it: bcrypt"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "packages/server/src/ws/subscriptions.ts:16: imports a cryptographic library, and this tool read no call of it: jose"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "terraform/gcp/cdn.tf:29: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/docs/static/medplum-security-public.asc",
+            "line": 1,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP primary key 1)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 EdDSA on edwards25519 (SP 800-186)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/mock/src/client.test.ts",
+            "line": 344,
+            "symbol": "token 1"
+          },
+          {
+            "location": "packages/react-hooks/src/MedplumProvider/MedplumProvider.test.tsx",
+            "line": 104,
+            "symbol": "token 1"
+          },
+          {
+            "location": "packages/react-hooks/src/MedplumProvider/MedplumProvider.test.tsx",
+            "line": 196,
+            "symbol": "token 2"
+          },
+          {
+            "location": "packages/react-hooks/src/MedplumProvider/MedplumProvider.test.tsx",
+            "line": 244,
+            "symbol": "token 3"
+          },
+          {
+            "location": "packages/react-hooks/src/MedplumProvider/MedplumProvider.test.tsx",
+            "line": 298,
+            "symbol": "token 4"
+          },
+          {
+            "location": "packages/react-hooks/src/MedplumProvider/MedplumProvider.test.tsx",
+            "line": 303,
+            "symbol": "token 5"
+          },
+          {
+            "location": "packages/server/src/oauth/middleware.test.ts",
+            "line": 139,
+            "symbol": "token 1"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2197,
+            "symbol": "token 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 198-1 with an approved hash function"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "protected-data"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/docs/content/docs/self-hosting/aws-cdk-settings.md",
+            "line": 32,
+            "additionalContext": "PEM block 1: PUBLIC KEY"
+          },
+          {
+            "location": "terraform/azure/kms.tf",
+            "line": 10,
+            "symbol": "Azure Key Vault"
+          },
+          {
+            "location": "terraform/azure/kms.tf",
+            "line": 56,
+            "symbol": "Azure Key Vault"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file, settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/docs/static/medplum-security-public.asc",
+            "line": 1,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP subkey 2)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "X25519 and X448 key agreement are not SP 800-56A Rev. 3 schemes"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/server/src/fhir/operations/smarthealth.test.ts",
+            "line": 761,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealth.test.ts",
+            "line": 1035,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealthlinks.ts",
+            "line": 406,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/bcrypt",
+      "name": "bcrypt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "bcrypt",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/server/src/auth/changepassword.ts",
+            "line": 46,
+            "symbol": "bcrypt.compare",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/auth/utils.ts",
+            "line": 404,
+            "symbol": "bcrypt.compare",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/auth/utils.ts",
+            "line": 656,
+            "symbol": "bcrypt.hash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealthlinks.ts",
+            "line": 461,
+            "symbol": "bcrypt.compare",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/utils.ts",
+            "line": 332,
+            "symbol": "bcrypt.genSaltSync",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/utils.ts",
+            "line": 333,
+            "symbol": "bcrypt.compare",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/utils.ts",
+            "line": 399,
+            "symbol": "bcrypt.compare",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdsa-p-256-sha-256",
+      "name": "ECDSA-P-256-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/server/src/auth/exchange.test.ts",
+            "line": 385,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/auth/exchange.test.ts",
+            "line": 389,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/auth/external.test.ts",
+            "line": 579,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/auth/external.test.ts",
+            "line": 600,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 128,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 142,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 173,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 191,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 212,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 227,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 305,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 323,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 488,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 508,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 525,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 545,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 567,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/external.test.ts",
+            "line": 586,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/util/url.test.ts",
+            "line": 455,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/util/url.test.ts",
+            "line": 457,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/ecdsa-p-384-sha-384",
+      "name": "ECDSA-P-384-SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-384",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/server/src/fhir/operations/smarthealth.test.ts",
+            "line": 132,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealth.test.ts",
+            "line": 1057,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/auth-strategies.test.ts",
+            "line": 597,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/auth-strategies.test.ts",
+            "line": 599,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/keys.test.ts",
+            "line": 87,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 1892,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 1894,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 1918,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 1920,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 1944,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 1946,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 1978,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 1980,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2012,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2014,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2046,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2048,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2080,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2082,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2112,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2114,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2143,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 2145,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "examples/medplum-photon-integration/src/bots/utils.ts",
+            "line": 147,
+            "symbol": "createHmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/cli/src/utils.ts",
+            "line": 305,
+            "symbol": "createHmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/refresh-token-grant.test.ts",
+            "line": 152,
+            "symbol": "createHmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/workers/subscription.test.ts",
+            "line": 546,
+            "symbol": "createHmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/workers/subscription.test.ts",
+            "line": 637,
+            "symbol": "createHmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/workers/subscription.test.ts",
+            "line": 693,
+            "symbol": "createHmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/workers/subscription.ts",
+            "line": 978,
+            "symbol": "createHmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/server/src/cloud/aws/storage.test.ts",
+            "line": 238,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/cloud/aws/storage.ts",
+            "line": 49,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "examples/medplum-demo-bots/src/epic/epic-query-patient.test.ts",
+            "line": 42,
+            "symbol": "generateKeyPairSync",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/cli/src/aws/init.ts",
+            "line": 438,
+            "symbol": "generateKeyPairSync",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/config/utils.ts",
+            "line": 77,
+            "symbol": "generateKeyPairSync",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/test.setup.ts",
+            "line": 595,
+            "symbol": "generateKeyPairSync",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/test.setup.ts",
+            "line": 619,
+            "symbol": "generateKeyPairSync",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/server/src/oauth/auth-strategies.test.ts",
+            "line": 389,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/auth-strategies.test.ts",
+            "line": 391,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/keys.test.ts",
+            "line": 108,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/keys.test.ts",
+            "line": 110,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-pkcs1-1.5-sha-384-sig",
+      "name": "RSA-PKCS1-1.5-SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.12"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "examples/medplum-demo-bots/src/epic/epic-query-patient.ts",
+            "line": 47,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/server/src/fhircast/utils.ts",
+            "line": 213,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "examples/medplum-token-exchange-demo/src/get-external-token.ts",
+            "line": 71,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/cli/src/auth.test.ts",
+            "line": 142,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/core/src/crypto.ts",
+            "line": 21,
+            "symbol": "subtle.digest",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/docs/scripts/lib/docx-reproducible.mjs",
+            "line": 112,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/docs/scripts/render-mermaid.mjs",
+            "line": 38,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/auth/preauthorize.ts",
+            "line": 59,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/mcp/server-card.ts",
+            "line": 33,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.test.ts",
+            "line": 3127,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.ts",
+            "line": 796,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/utils.ts",
+            "line": 1849,
+            "symbol": "createHash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/storage/presign.ts",
+            "line": 33,
+            "symbol": "createSign",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/storage/routes.ts",
+            "line": 81,
+            "symbol": "createVerify",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/storage/routes.ts",
+            "line": 87,
+            "symbol": "createVerify",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/build-agent-installer-linux.sh",
+            "line": 25,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/build-agent-installer-linux.sh",
+            "line": 28,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/build-agent-installer-win64.sh",
+            "line": 38,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/build-agent-installer-win64.sh",
+            "line": 41,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/build-agent-macos.sh",
+            "line": 28,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/build-agent-macos.sh",
+            "line": 31,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/build-deb.sh",
+            "line": 355,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "scripts/build-deb.sh",
+            "line": 358,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": ".github/actions/install-npm/action.yml",
+            "line": 13,
+            "symbol": "sha512sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/unknown-chosen-at-run-time",
+      "name": "Unknown (chosen at run time)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen",
+            "decrypt",
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.0,
+                "value": "mentioned, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/cli/src/utils.ts",
+            "line": 315,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/auth/external.ts",
+            "line": 543,
+            "symbol": "jwtVerify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/auth/google.ts",
+            "line": 105,
+            "symbol": "jwtVerify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealthcards.ts",
+            "line": 212,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealthcards.ts",
+            "line": 230,
+            "symbol": "compactVerify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealthcards.ts",
+            "line": 426,
+            "symbol": "importJWK",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealthcards.ts",
+            "line": 436,
+            "symbol": "importJWK",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/fhir/operations/smarthealthlinks.ts",
+            "line": 414,
+            "symbol": "compactDecrypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/keys.ts",
+            "line": 147,
+            "symbol": "generateKeyPair",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/keys.ts",
+            "line": 298,
+            "symbol": "setProtectedHeader",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/keys.ts",
+            "line": 333,
+            "symbol": "jwtVerify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/token.ts",
+            "line": 1030,
+            "symbol": "jwtVerify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/utils.ts",
+            "line": 1239,
+            "symbol": "jwtVerify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/oauth/utils.ts",
+            "line": 1256,
+            "symbol": "jwtVerify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "packages/server/src/util/url.test.ts",
+            "line": 466,
+            "symbol": "jwtVerify",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the call takes its algorithm from a variable, and the code does not say which one it is"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm--noble-hashes-1.8.2",
+      "name": "@noble/hashes 1.8.2 (npm)",
+      "version": "1.8.2",
+      "purl": "pkg:npm/%40noble/hashes@1.8.2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 4940,
+            "symbol": "@noble/hashes",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "@noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "@noble/hashes"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/%40noble/hashes@1.8.2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-bcrypt-6.0.0",
+      "name": "bcrypt 6.0.0 (npm)",
+      "version": "6.0.0",
+      "purl": "pkg:npm/bcrypt@6.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 10681,
+            "symbol": "bcrypt",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "packages/server/package.json",
+            "line": 74,
+            "symbol": "bcrypt",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "bcrypt"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "bcrypt"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/bcrypt@6.0.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-crypto-js-4.2.0",
+      "name": "crypto-js 4.2.0 (npm)",
+      "version": "4.2.0",
+      "purl": "pkg:npm/crypto-js@4.2.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 11941,
+            "symbol": "crypto-js",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "crypto-js"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:library.notMaintained",
+          "value": "npm marks it as deprecated: its development has been discontinued"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "crypto-js"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/crypto-js@4.2.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jose-6.3.1",
+      "name": "jose 6.3.1 (npm)",
+      "version": "6.3.1",
+      "purl": "pkg:npm/jose@6.3.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 16914,
+            "symbol": "jose",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "packages/bot-layer/package.json",
+            "line": 30,
+            "symbol": "jose",
+            "additionalContext": "package file: asked for in exactly this version"
+          },
+          {
+            "location": "packages/server/package.json",
+            "line": 92,
+            "symbol": "jose",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jose"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jose"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jose@6.3.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jose-asked--5.10.0-ec1732bb2abb",
+      "name": "jose ^5.10.0 (npm, asked for)",
+      "purl": "pkg:npm/jose",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/bot-layer/package.json",
+            "line": 48,
+            "symbol": "jose",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jose"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": "^5.10.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jose"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jose"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jsonwebtoken-9.0.3",
+      "name": "jsonwebtoken 9.0.3 (npm)",
+      "version": "9.0.3",
+      "purl": "pkg:npm/jsonwebtoken@9.0.3",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 17132,
+            "symbol": "jsonwebtoken",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jsonwebtoken"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jsonwebtoken@9.0.3"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jwa-2.0.1",
+      "name": "jwa 2.0.1 (npm)",
+      "version": "2.0.1",
+      "purl": "pkg:npm/jwa@2.0.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 17226,
+            "symbol": "jwa",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jwa"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jwa"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jwa@2.0.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-jws-4.0.1",
+      "name": "jws 4.0.1 (npm)",
+      "version": "4.0.1",
+      "purl": "pkg:npm/jws@4.0.1",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 17237,
+            "symbol": "jws",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "jws"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "jws"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/jws@4.0.1"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-ssh2-1.17.0",
+      "name": "ssh2 1.17.0 (npm)",
+      "version": "1.17.0",
+      "purl": "pkg:npm/ssh2@1.17.0",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 23317,
+            "symbol": "ssh2",
+            "additionalContext": "package file: settled in this version"
+          },
+          {
+            "location": "packages/bot-layer/package.json",
+            "line": 34,
+            "symbol": "ssh2",
+            "additionalContext": "package file: asked for in exactly this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "ssh2"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "ssh2"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/ssh2@1.17.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-ssh2-asked--1.11.0-d033eeae4535",
+      "name": "ssh2 ^1.11.0 (npm, asked for)",
+      "purl": "pkg:npm/ssh2",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/bot-layer/package.json",
+            "line": 52,
+            "symbol": "ssh2",
+            "additionalContext": "package file: asked for; which version is taken is settled when the program is built"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "ssh2"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.askedFor",
+          "value": "^1.11.0"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "ssh2"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/ssh2"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/npm-tweetnacl-0.14.5",
+      "name": "tweetnacl 0.14.5 (npm)",
+      "version": "0.14.5",
+      "purl": "pkg:npm/tweetnacl@0.14.5",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "package-lock.json",
+            "line": 24608,
+            "symbol": "tweetnacl",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "tweetnacl"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "tweetnacl"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:npm/tweetnacl@0.14.5"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "npm"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/0e2ff0aa0b6ba2b986506cd42487975b",
+      "name": "TLS 1.2 settings: TLS settings, cdn.tf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "terraform/azure/cdn.tf",
+            "line": 90,
+            "symbol": "TLS settings"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "tls, line 88"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "TLS settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/2f1407383456827ef57d9acbb8884d44",
+      "name": "TLS 1.2 settings: shell script, download-geoip.sh",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "scripts/download-geoip.sh",
+            "line": 42,
+            "symbol": "shell script",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "shell script"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/693495078482b5b59db09a89cff5a8e4",
+      "name": "TLS 1.3 settings: shell script, download-geoip.sh",
+      "description": "The TLS settings that one place of a program sets for one protocol version. Whether this code ever runs is not known. What the program leaves unset, or sets in another way, is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "scripts/download-geoip.sh",
+            "line": 42,
+            "symbol": "shell script",
+            "additionalContext": "setting in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "shell script"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/8d17acbe3100c7ea77020f1d3d0fe6a6",
+      "name": "TLS 1.2 settings: TLS settings, network.tf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "terraform/gcp/network.tf",
+            "line": 144,
+            "symbol": "TLS settings"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "resource \"google_compute_ssl_policy\" \"ssl-policy\", line 140"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "TLS settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/b092db864f26680b037efa9834801691",
+      "name": "TLS 1.3 settings: TLS settings, network.tf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "terraform/gcp/network.tf",
+            "line": 144,
+            "symbol": "TLS settings"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "resource \"google_compute_ssl_policy\" \"ssl-policy\", line 140"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "TLS settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/e229fa2f2b9cbda9d7aa248d52ab860d",
+      "name": "TLS 1.3 settings: TLS settings, redis.tf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "terraform/azure/redis.tf",
+            "line": 26,
+            "symbol": "TLS settings"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "resource \"azurerm_redis_cache\" \"medplum_cache\", line 18"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "TLS settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/f78e72d0a46fcfc2f4df1a61fc4066ab",
+      "name": "TLS 1.3 settings: TLS settings, cdn.tf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "terraform/azure/cdn.tf",
+            "line": 90,
+            "symbol": "TLS settings"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "tls, line 88"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "TLS settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/fccbe5d3a666db9d7411b175e0bd5924",
+      "name": "TLS 1.2 settings: TLS settings, redis.tf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "terraform/azure/redis.tf",
+            "line": 26,
+            "symbol": "TLS settings"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "no setting for the cipher suites was found in this file: the TLS library's default applies unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "resource \"azurerm_redis_cache\" \"medplum_cache\", line 18"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "TLS settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/77c84c4c7cd64142f4e33e726f5bbe27",
+      "name": "x25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:77c84c4c7cd64142f4e33e726f5bbe2721e76be5358e83a607e5efcaae2b9159",
+          "algorithmRef": "crypto/algorithm/x25519",
+          "creationDate": "2026-02-28T18:06:17Z",
+          "expirationDate": "2027-02-28T18:06:17Z",
+          "size": 255,
+          "format": "OpenPGP public keys (armored)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "77c84c4c7cd64142f4e33e726f5bbe2721e76be5358e83a607e5efcaae2b9159"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/x25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/docs/static/medplum-security-public.asc",
+            "line": 1,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP subkey 2)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:key.usedForConfidentiality",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.expires",
+          "value": "2027-02-28T18:06:17Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.fingerprint",
+          "value": "46FEE976A60B138E9F977B0F8B55E5F4D4A7767A"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyFlags",
+          "value": "encrypt-communications, encrypt-storage"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyId",
+          "value": "8B55E5F4D4A7767A"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyVersion",
+          "value": "4"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.primaryFingerprint",
+          "value": "85A1FB97A38F277C43C8AD5C5D9369172E41F38D"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.role",
+          "value": "subkey"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureDate",
+          "value": "2026-02-28T18:06:17Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureHash",
+          "value": "SHA-512"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/bb71497c43f92e31a9a609cd3faefb65",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:bb71497c43f92e31a9a609cd3faefb653127d26d63e8671ad289416b6eb97ef4",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "SubjectPublicKeyInfo (PEM)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "bb71497c43f92e31a9a609cd3faefb653127d26d63e8671ad289416b6eb97ef4"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/docs/content/docs/self-hosting/aws-cdk-settings.md",
+            "line": 32,
+            "additionalContext": "PEM block 1: PUBLIC KEY"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/cbab57202c3516462baa3a9cd0d7f4d7",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:cbab57202c3516462baa3a9cd0d7f4d716fbdff813e1d5eaffc307068a4f2ded",
+          "algorithmRef": "crypto/algorithm/ed25519",
+          "creationDate": "2026-02-28T18:06:17Z",
+          "expirationDate": "2027-02-28T18:06:17Z",
+          "size": 255,
+          "format": "OpenPGP public keys (armored)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "cbab57202c3516462baa3a9cd0d7f4d716fbdff813e1d5eaffc307068a4f2ded"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "packages/docs/static/medplum-security-public.asc",
+            "line": 1,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP primary key 1)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:key.usedForConfidentiality",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.expires",
+          "value": "2027-02-28T18:06:17Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.fingerprint",
+          "value": "85A1FB97A38F277C43C8AD5C5D9369172E41F38D"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyFlags",
+          "value": "certify, sign"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyId",
+          "value": "5D9369172E41F38D"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyVersion",
+          "value": "4"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.role",
+          "value": "primary key"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureDate",
+          "value": "2026-02-28T18:06:17Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureHash",
+          "value": "SHA-512"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/code/aes-256-gcm",
+        "crypto/code/bcrypt",
+        "crypto/code/ecdsa-p-256-sha-256",
+        "crypto/code/ecdsa-p-384-sha-384",
+        "crypto/code/hmac-sha-256",
+        "crypto/code/md5",
+        "crypto/code/rsa-2048",
+        "crypto/code/rsa-pkcs1-1.5-sha-256-sig",
+        "crypto/code/rsa-pkcs1-1.5-sha-384-sig",
+        "crypto/code/sha-1",
+        "crypto/code/sha-256",
+        "crypto/code/sha-512",
+        "crypto/code/unknown-chosen-at-run-time",
+        "crypto/library/npm--noble-hashes-1.8.2",
+        "crypto/library/npm-bcrypt-6.0.0",
+        "crypto/library/npm-crypto-js-4.2.0",
+        "crypto/library/npm-jose-6.3.1",
+        "crypto/library/npm-jose-asked--5.10.0-ec1732bb2abb",
+        "crypto/library/npm-jsonwebtoken-9.0.3",
+        "crypto/library/npm-jwa-2.0.1",
+        "crypto/library/npm-jws-4.0.1",
+        "crypto/library/npm-ssh2-1.17.0",
+        "crypto/library/npm-ssh2-asked--1.11.0-d033eeae4535",
+        "crypto/library/npm-tweetnacl-0.14.5",
+        "crypto/protocol/tls/0e2ff0aa0b6ba2b986506cd42487975b",
+        "crypto/protocol/tls/2f1407383456827ef57d9acbb8884d44",
+        "crypto/protocol/tls/693495078482b5b59db09a89cff5a8e4",
+        "crypto/protocol/tls/8d17acbe3100c7ea77020f1d3d0fe6a6",
+        "crypto/protocol/tls/b092db864f26680b037efa9834801691",
+        "crypto/protocol/tls/e229fa2f2b9cbda9d7aa248d52ab860d",
+        "crypto/protocol/tls/f78e72d0a46fcfc2f4df1a61fc4066ab",
+        "crypto/protocol/tls/fccbe5d3a666db9d7411b175e0bd5924",
+        "crypto/public-key/77c84c4c7cd64142f4e33e726f5bbe27",
+        "crypto/public-key/bb71497c43f92e31a9a609cd3faefb65",
+        "crypto/public-key/cbab57202c3516462baa3a9cd0d7f4d7"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/77c84c4c7cd64142f4e33e726f5bbe27",
+      "dependsOn": [
+        "crypto/algorithm/x25519"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/bb71497c43f92e31a9a609cd3faefb65",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/cbab57202c3516462baa3a9cd0d7f4d7",
+      "dependsOn": [
+        "crypto/algorithm/ed25519"
+      ]
+    }
+  ]
+}

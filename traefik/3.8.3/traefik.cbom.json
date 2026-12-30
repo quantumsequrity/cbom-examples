@@ -12701,7 +12701,7 @@
         "certificateProperties": {
           "serialNumber": "10",
           "subjectName": "CN=localhost",
-          "issuerName": "C=FR, ST=France, L=Lyon, O=Zenika, CN=test, Email=test@zenika.com",
+          "issuerName": "C=FR, ST=France, L=Lyon, O=Zenika, CN=test, Email=(left out)",
           "notValidBefore": "2016-07-06T13:33:12Z",
           "notValidAfter": "2026-07-04T13:33:12Z",
           "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-1-sig",
@@ -13571,13 +13571,13 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "crypto/certificate/3eedf6345af9a39773b1342265c32528",
-      "name": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=*.cheese.org, CN=*.cheese.com, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Cheese org state, ST=Cheese com state, Email=cert@cheese.org, Email=cert@scheese.com",
+      "name": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=*.cheese.org, CN=*.cheese.com, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Cheese org state, ST=Cheese com state, Email=(left out), Email=(left out)",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "serialNumber": "01",
-          "subjectName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=*.cheese.org, CN=*.cheese.com, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Cheese org state, ST=Cheese com state, Email=cert@cheese.org, Email=cert@scheese.com",
-          "issuerName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=Simple Signing CA, CN=Simple Signing CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Signing State, ST=Signing State 2, Email=simple@signing.com, Email=simple2@signing.com",
+          "subjectName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=*.cheese.org, CN=*.cheese.com, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Cheese org state, ST=Cheese com state, Email=(left out), Email=(left out)",
+          "issuerName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=Simple Signing CA, CN=Simple Signing CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Signing State, ST=Signing State 2, Email=(left out), Email=(left out)",
           "notValidBefore": "2018-12-06T11:10:16Z",
           "notValidAfter": "2020-12-05T11:10:16Z",
           "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-1-sig",
@@ -13617,7 +13617,7 @@
             },
             {
               "commonExtensionName": "subjectAlternativeName",
-              "commonExtensionValue": "DNS:*.cheese.org, DNS:*.cheese.net, DNS:*.cheese.com, IP:10.0.1.0, IP:10.0.1.2, email:test@cheese.org, email:test@cheese.net"
+              "commonExtensionValue": "DNS:*.cheese.org, DNS:*.cheese.net, DNS:*.cheese.com, IP:10.0.1.0, IP:10.0.1.2, email:(left out), email:(left out)"
             }
           ],
           "relatedCryptographicAssets": [
@@ -13747,7 +13747,7 @@
         "certificateProperties": {
           "serialNumber": "5458D0E064FCBE527B4219463DC23258DAC0BD94",
           "subjectName": "C=FR, ST=Some-State, O=Cheese",
-          "issuerName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=Simple Signing CA, CN=Simple Signing CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Signing State, ST=Signing State 2, Email=simple@signing.com, Email=simple2@signing.com",
+          "issuerName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=Simple Signing CA, CN=Simple Signing CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Signing State, ST=Signing State 2, Email=(left out), Email=(left out)",
           "notValidBefore": "2018-12-06T11:10:36Z",
           "notValidAfter": "2021-09-25T11:10:36Z",
           "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-sig",
@@ -15540,13 +15540,13 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "crypto/certificate/70a63de1989fcfff502232104039e025",
-      "name": "C=FR, ST=France, L=Lyon, O=Zenika, CN=test, Email=test@zenika.com",
+      "name": "C=FR, ST=France, L=Lyon, O=Zenika, CN=test, Email=(left out)",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "serialNumber": "00EF10B9D37F82F1AA",
-          "subjectName": "C=FR, ST=France, L=Lyon, O=Zenika, CN=test, Email=test@zenika.com",
-          "issuerName": "C=FR, ST=France, L=Lyon, O=Zenika, CN=test, Email=test@zenika.com",
+          "subjectName": "C=FR, ST=France, L=Lyon, O=Zenika, CN=test, Email=(left out)",
+          "issuerName": "C=FR, ST=France, L=Lyon, O=Zenika, CN=test, Email=(left out)",
           "notValidBefore": "2016-07-06T09:10:52Z",
           "notValidAfter": "2026-07-04T09:10:52Z",
           "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256-2048-sig",
@@ -17703,13 +17703,13 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "crypto/certificate/b762b02a3650d50ba96b4e7b231650a4",
-      "name": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=Simple Signing CA, CN=Simple Signing CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Signing State, ST=Signing State 2, Email=simple@signing.com, Email=simple2@signing.com",
+      "name": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=Simple Signing CA, CN=Simple Signing CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Signing State, ST=Signing State 2, Email=(left out), Email=(left out)",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "serialNumber": "02",
-          "subjectName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=Simple Signing CA, CN=Simple Signing CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Signing State, ST=Signing State 2, Email=simple@signing.com, Email=simple2@signing.com",
-          "issuerName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Cheese Section, OU=Cheese Section 2, CN=Simple Root CA, CN=Simple Root CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Root State, ST=Root State 2, Email=root@signing.com, Email=root2@signing.com",
+          "subjectName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Simple Signing Section, OU=Simple Signing Section 2, CN=Simple Signing CA, CN=Simple Signing CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Signing State, ST=Signing State 2, Email=(left out), Email=(left out)",
+          "issuerName": "DC=org, DC=cheese, O=Cheese, O=Cheese 2, OU=Cheese Section, OU=Cheese Section 2, CN=Simple Root CA, CN=Simple Root CA 2, C=FR, C=US, L=TOULOUSE, L=LYON, ST=Root State, ST=Root State 2, Email=(left out), Email=(left out)",
           "notValidBefore": "2018-12-06T11:10:09Z",
           "notValidAfter": "2028-12-05T11:10:09Z",
           "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-1-sig",

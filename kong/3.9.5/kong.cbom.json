@@ -2112,12 +2112,12 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "crypto/certificate/00f02e877dd4191945b85a8276ddc211",
-      "name": "C=US, ST=California, O=Kong Testing, CN=foo@example.com",
+      "name": "C=US, ST=California, O=Kong Testing, CN=(left out)",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "serialNumber": "2001",
-          "subjectName": "C=US, ST=California, O=Kong Testing, CN=foo@example.com",
+          "subjectName": "C=US, ST=California, O=Kong Testing, CN=(left out)",
           "issuerName": "C=US, ST=California, O=Kong Testing, CN=Kong Testing Intermidiate CA",
           "notValidBefore": "2019-05-02T20:03:11Z",
           "notValidAfter": "2029-04-28T20:03:11Z",
@@ -2163,7 +2163,7 @@
             },
             {
               "commonExtensionName": "subjectAlternativeName",
-              "commonExtensionValue": "email:foo@example.com, email:bar@example.com"
+              "commonExtensionValue": "email:(left out), email:(left out)"
             }
           ],
           "relatedCryptographicAssets": [

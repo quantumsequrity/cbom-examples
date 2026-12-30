@@ -35,9 +35,9 @@ Add an entry to `projects.json` and run `one` with its key.
 
 ## What is left out
 
-A list in this library holds no findings, private keys, keystores, password hashes, signatures and switched-off checks, and it does not name the places of private keys and passwords. The pages also leave out tests, examples and documentation. Everything else stands in the list as the program wrote it. When something in it is wrong, that is a fault of the program: [tell us](https://github.com/quantumsequrity/qnsqy-cbom/issues), and the next version of the program corrects the list.
+A list in this library holds no findings, private keys, keystores, password hashes, signatures, switched-off checks and mail addresses, and it does not name the places of private keys and passwords. Where the name of a certificate has a mail address in it, the list says "(left out)" there. The pages also leave out tests, examples and documentation. Everything else stands in the list as the program wrote it. When something in it is wrong, that is a fault of the program: [tell us](https://github.com/quantumsequrity/qnsqy-cbom/issues), and the next version of the program corrects the list.
 
-Before a list comes in, it is checked against the official schema of CycloneDX, and it is refused when a private key, a password hash, a signature or a finding is left in it.
+Before a list comes in, it is checked against the official schema of CycloneDX, and it is refused when a private key, a password hash, a signature, a finding or a mail address is left in it.
 
 ## Every night
 

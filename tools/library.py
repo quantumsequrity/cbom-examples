@@ -373,7 +373,57 @@ def clean(doc):
             x['properties'] = [q for q in x['properties'] if not says(q)]
             if not x['properties']: del x['properties']
     if any(isinstance(x, str) and x in gone for x in walk(doc)): raise Stop('an entry that was left out is still named in the list')
+    leave_out_addresses(doc)
     return doc
+
+
+# A mail address of a person can stand in the name of a certificate. Nobody needs it to read a list of cryptography.
+# MAIL is a field made for one, whatever stands in it, because a name can be cut before its "@". ADDRESS is every other one, with the name of its
+# owner behind it when it stands there: joe@laptop (Joe Smith). No address is "localhost@1496330654", a host and a time as Kubernetes writes them,
+# and neither is "release.yml@refs/heads/main", a workflow on GitHub. Each pattern takes one look at a character, however long a name is.
+LEFT_OUT = '(left out)'
+MAIL = re.compile(r'(?<![^\s,/+;])((?:(?:OID\.)?(?:1\.2\.840\.113549\.1\.9\.1|0\.9\.2342\.19200300\.100\.1\.3)|E|E-?mail|EmailAddress|Mail|RFC822Mailbox)\s*+=|(?:E-?mail|RFC822(?: ?Name)?)\s*+:)\s*+((?:[^,/+;]|[,/+;](?!\s*+[\w.-]++\s*+[=:]))++)', re.I)
+ADDRESS = re.compile(r'(?<![^\s,;:=<>()"/\\])(?:"[^"]*+"|[^\s,;:=<>()"/\\]+)(?:[@\uff20\ufe6b]|%40)(?!\d++(?![^\s,;:=<>()"/\\])|refs/|[0-9a-f]{40}(?![^\s,;:=<>()"/\\]))[^\s,;:=<>()"/\\]*+(?: \([^()]*+\))?', re.I)
+# An algorithm of SSH has a name of the same form: hmac-sha2-256-etm@openssh.com.
+SSH_NAME = re.compile(r'[a-z0-9.-]+@(?:openssh\.com|libssh\.org)')
+
+
+def without_address(text, found=None, ssh=False):
+    """The text with "(left out)" in the place of each mail address. The addresses go into FOUND. With SSH, its names of algorithms stay."""
+    def out(what):
+        if ssh and SSH_NAME.fullmatch(what): return what
+        if found is not None: found.add(what)
+        return LEFT_OUT
+    return ADDRESS.sub(lambda m: out(m[0]), MAIL.sub(lambda m: m[1] + out(m[2]), text))
+
+
+def mapped(x, f, but):
+    """X with F applied to every text in it. What stands under a key of BUT stays, and so does a note on a path."""
+    if isinstance(x, str): return f(x)
+    if isinstance(x, list): return [mapped(v, f, but) for v in x]
+    if not isinstance(x, dict) or x.get('name') in ('qnsqy-cbom:scan.notUnderstoodPath', 'qnsqy-cbom:scan.partlyReadPath'): return x
+    return {k: v if k in but else mapped(v, f, but) for k, v in x.items()}
+
+
+def without_addresses(c, found=None, refs=()):
+    """A certificate or a public key without the mail addresses in its texts. Paths and references stay."""
+    if kind(c) not in ('certificate', 'related-crypto-material'): return c
+    return mapped(c, lambda s: s if s in refs else without_address(s, found, kind(c) != 'certificate'), ('location',))
+
+
+def leave_out_addresses(doc):
+    """Takes the mail addresses out of certificates and keys, and out of each other text of the list in which one of them stands."""
+    found, refs = set(), {c['bom-ref'] for c in doc['components']}
+    doc['components'] = [without_addresses(c, found, refs) for c in doc['components']]
+    found = sorted((re.escape(a) for a in found if ADDRESS.search(a)), key=len, reverse=True)
+    if not found: return
+    same = re.compile(rf"(?<![\w.+@-])(?:{'|'.join(found)})(?![\w@-])")
+    # An entry keeps a reference of its own, also when two differ only in the address.
+    new = {}
+    for ref in sorted(refs):
+        if (to := same.sub(LEFT_OUT, ref)) != ref:
+            new[ref] = next(x for n in range(1, len(refs) + 2) if (x := to + (f'-{n}' if n > 1 else '')) not in refs and x not in new.values())
+    for k, v in doc.items(): doc[k] = mapped(v, lambda s: new.get(s) or same.sub(LEFT_OUT, s), ('location', 'purl'))
 
 
 LEFT = re.compile(r'PRIVATE KEY|-----BEGIN|keystore format|SIGNATURE not read|\$2[aby]\$|\$[156]\$|"vulnerabilities"|"annotations"|:finding"|weakVersion"')
@@ -390,6 +440,7 @@ def look(text, name, version, facts, tool):
     doc = json.loads(text)
     if any(private(c) for c in doc['components']): raise Stop('a private entry is left in the list')
     if not doc['components']: raise Stop('the list is empty')
+    if any(without_addresses(c) != c for c in doc['components']): raise Stop('a mail address is left in the list')
     made, what = doc['metadata']['tools']['components'][0], doc['metadata']['component']
     if doc.get('bomFormat') != 'CycloneDX' or (made['name'], made['version'], made['hashes'][0]['content']) != ('qnsqy-cbom', facts['tool'], tool['program'] if facts['tool'] == tool['version'] else made['hashes'][0]['content']):
         raise Stop('the list was not made by the released program')
@@ -508,7 +559,7 @@ class Places:
         seen = {}
         for o in (o for c in entries for o in spots(c)):
             path, line = o['location'], o.get('line')
-            if self.tests.search(path) or line and any(first <= line <= last for first, last in self.within.get(path, ())): continue
+            if self.tests.search(OFFSET.sub('', path)) or line and any(first <= line <= last for first, last in self.within.get(path, ())): continue
             seen.setdefault((path, line), o)
         return list(seen.values())
 
@@ -877,7 +928,7 @@ npx qnsqy-cbom scan . --output cbom.json
 ## About these files
 
 * Each list was made from the public source or package of the project, with the command on its page.
-* Findings, private keys, keystores, password hashes, signatures and switched-off checks are left out of the files here. You see them when you run the tool yourself.
+* Findings, private keys, keystores, password hashes, signatures, switched-off checks and mail addresses are left out of the files here. You see them when you run the tool yourself.
 * The projects did not make or check these files.
 * You maintain one of these projects, or want yours in the list? [Open an issue]({SITE}quantumsequrity/cbom-examples/issues).
 """
