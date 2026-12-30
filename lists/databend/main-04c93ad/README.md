@@ -7,7 +7,9 @@ The cryptography in the source of [Databend](https://github.com/databendlabs/dat
 Make it yourself:
 
 ```
-git clone --depth 1 https://github.com/databendlabs/databend
+git init databend
+git -C databend fetch --depth 1 https://github.com/databendlabs/databend 04c93ad8cf9276a5055adf2863c10eb4ce9db466
+git -C databend checkout FETCH_HEAD
 npx qnsqy-cbom scan databend --target-name Databend --target-version main-04c93ad --output databend.cbom.json
 ```
 

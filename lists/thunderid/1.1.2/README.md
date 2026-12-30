@@ -8,8 +8,7 @@ Make it yourself:
 
 ```
 git clone --depth 1 --branch v1.1.2 https://github.com/thunder-id/thunderid
-cd thunderid
-npx qnsqy-cbom scan backend --target-name ThunderID --target-version 1.1.2 --output thunderid.cbom.json
+npx qnsqy-cbom scan thunderid/backend --target-name ThunderID --target-version 1.1.2 --output thunderid.cbom.json
 ```
 
 ## Algorithms

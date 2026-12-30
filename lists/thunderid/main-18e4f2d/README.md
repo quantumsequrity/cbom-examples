@@ -7,9 +7,10 @@ The cryptography in the backend of [ThunderID](https://github.com/thunder-id/thu
 Make it yourself:
 
 ```
-git clone --depth 1 https://github.com/thunder-id/thunderid
-cd thunderid
-npx qnsqy-cbom scan backend --target-name ThunderID --target-version main-18e4f2d --output thunderid.cbom.json
+git init thunderid
+git -C thunderid fetch --depth 1 https://github.com/thunder-id/thunderid 18e4f2dd8ec4859fefee475d0e208f8d01b05e48
+git -C thunderid checkout FETCH_HEAD
+npx qnsqy-cbom scan thunderid/backend --target-name ThunderID --target-version main-18e4f2d --output thunderid.cbom.json
 ```
 
 ## Algorithms

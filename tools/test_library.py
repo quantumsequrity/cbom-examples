@@ -392,6 +392,24 @@ class Pages(unittest.TestCase):
         text = L.page({**RIGHT, **more}, facts, {'right': document(RIGHT, '1.0', *entries)})
         return re.search(r'^\*\*\[right\.cbom\.json\].* is the list as a CycloneDX 1\.7 file\. (.*)$', text, re.M)[1]
 
+    def test_the_commands_fetch_what_the_list_was_made_from(self):
+        def commands(facts): return re.search(r'^Make it yourself:\n\n```\n(.*?)\n```$', L.page(RIGHT, facts, {'right': document(RIGHT, facts['version'], entry('a', 'RSA'))}), re.M | re.S)[1].split('\n')
+        tag, scan = facts_of(RIGHT, '1.0'), 'npx qnsqy-cbom scan {} --target-name Right --target-version {} --output right.cbom.json'
+        self.assertEqual(commands(tag), ['git clone --depth 1 --branch v1.0 https://github.com/some/right', scan.format('right', '1.0')])
+        # A branch has another commit tomorrow, and the version in the command names the one of the list.
+        branch = {k: v for k, v in tag.items() if k != 'tag'} | {'branch': 'main', 'version': 'main-aaaaaaa'}
+        there = ['git init right', 'git -C right fetch --depth 1 https://github.com/some/right ' + 'a' * 40, 'git -C right checkout FETCH_HEAD']
+        self.assertEqual(commands(branch), [*there, scan.format('right', 'main-aaaaaaa')])
+        # npx stops in the folder of a project that asks for pnpm. So no command goes in there.
+        self.assertEqual(commands({**branch, 'folder': 'backend'}), [*there, scan.format('right/backend', 'main-aaaaaaa')])
+        # And so it stands on every page of the library.
+        for p in L.load()['projects']:
+            for folder, facts in L.lists(p['key']):
+                if 'commit' not in facts: continue
+                text = (folder / 'README.md').read_text(encoding='utf-8')
+                self.assertIn(f"\ngit clone --depth 1 --branch {facts['tag']} {L.address(facts['repo'])}\n" if 'tag' in facts else f" fetch --depth 1 {L.address(facts['repo'])} {facts['commit']}\n", text, folder)
+                self.assertNotIn('\ncd ', text, folder)
+
     def test_a_page_says_what_its_tables_leave_out(self):
         facts, code, test = facts_of(RIGHT, '1.0'), entry('a', 'SHA-256'), entry('b', 'DES', 'a_test.go')
         self.assertEqual(self.told(facts, code), 'The tables below name everything in it.')

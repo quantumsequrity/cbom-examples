@@ -7,7 +7,9 @@ The cryptography in the source of [Apache CloudStack](https://github.com/apache/
 Make it yourself:
 
 ```
-git clone --depth 1 https://github.com/apache/cloudstack
+git init cloudstack
+git -C cloudstack fetch --depth 1 https://github.com/apache/cloudstack 2358f5ff7aca13e06aeb68eba1ecb69efede8b5a
+git -C cloudstack checkout FETCH_HEAD
 npx qnsqy-cbom scan cloudstack --target-name "Apache CloudStack" --target-version main-2358f5f --output cloudstack.cbom.json
 ```
 

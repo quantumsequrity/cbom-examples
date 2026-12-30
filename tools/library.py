@@ -968,10 +968,12 @@ def page(p, facts, docs, change=''):
         get, target = f"curl -LO {address(facts['repo'])}/releases/download/{facts['tag']}/{facts['package']}", facts['package']
         if 'unpack' in facts: get, target = f"{get}\nmkdir {key}\ntar -xf {facts['package']} -C {key}", key
     else:
-        name = facts['repo'].split('/')[1]
+        name, at = facts['repo'].split('/')[1], address(facts['repo'])
         of = f"{p.get('what', 'the source')} of {link} " + (f"(`{facts['branch']}`, {day(datetime.date.fromisoformat(facts['date']))})" if 'branch' in facts else version)
-        get = f"git clone --depth 1 {'' if 'branch' in facts else '--branch ' + facts['tag'] + ' '}{address(facts['repo'])}" + (f'\ncd {name}' if 'folder' in facts else '')
-        target = facts.get('folder', name)
+        # A tag stays where it is. A branch moves on, so the commands ask for the commit of the list and not for the newest one.
+        get = f"git clone --depth 1 --branch {facts['tag']} {at}" if 'tag' in facts else f"git init {name}\ngit -C {name} fetch --depth 1 {at} {facts['commit']}\ngit -C {name} checkout FETCH_HEAD"
+        # The commands stay outside of the project: npx reads the package.json of the folder that it is in, and one that asks for pnpm stops it.
+        target = f"{name}/{facts['folder']}" if 'folder' in facts else name
     entries = collections.defaultdict(list)
     for c in doc['components']:
         what = label(c)
