@@ -1,0 +1,5901 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:4cd9c377-0cd8-49d2-8df0-688c02564156",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T03:46:57Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      },
+      {
+        "phase": "operations"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qnsqy-cbom",
+          "version": "1.2.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "file",
+      "bom-ref": "qnsqy-cbom/scan",
+      "name": "HestiaCP",
+      "version": "1.10.11",
+      "description": "What was scanned. The components of this document are the cryptographic assets found in it.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/hestiacp/hestiacp",
+          "comment": "https://github.com/hestiacp/hestiacp, commit 7f61ab55ac505503bb0ef685b8a920ad83094694; changes that were not committed are not seen"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qnsqy-cbom:scan.started",
+        "value": "2026-12-30T03:46:57Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.finished",
+        "value": "2026-12-30T03:46:57Z"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesExamined",
+        "value": "1615"
+      },
+      {
+        "name": "qnsqy-cbom:scan.filesWithAssets",
+        "value": "37"
+      },
+      {
+        "name": "qnsqy-cbom:scan.bytesRead",
+        "value": "9450597"
+      },
+      {
+        "name": "qnsqy-cbom:scan.linksNotFollowed",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.specialFilesSkipped",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.binaryNotSearched",
+        "value": "89"
+      },
+      {
+        "name": "qnsqy-cbom:scan.ignored",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.partlyRead",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstood",
+        "value": "17"
+      },
+      {
+        "name": "qnsqy-cbom:scan.unreadable",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.internalErrors",
+        "value": "0"
+      },
+      {
+        "name": "qnsqy-cbom:scan.complete",
+        "value": "no"
+      },
+      {
+        "name": "qnsqy-cbom:fips.sources",
+        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
+      },
+      {
+        "name": "qnsqy-cbom:scan.root",
+        "value": "hestiacp"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeFiles",
+        "value": "1094"
+      },
+      {
+        "name": "qnsqy-cbom:scan.codeReadBy",
+        "value": "Program code: 1094 files were read, by their calls of cryptographic functions and their settings of TLS and SSH only. Whether a call ever runs is not known. Cryptography behind a function of the program's own, a macro, reflection or a name put together at run time is not seen."
+      },
+      {
+        "name": "qnsqy-cbom:scan.packageFiles",
+        "value": "10"
+      },
+      {
+        "name": "qnsqy-cbom:scan.packagesReadBy",
+        "value": "Package files: 10 files were read, for cryptographic libraries only. No other package in them is listed. Which algorithms a program takes from a library is not known from its name."
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.archives",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.deep",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.oneFileSystem",
+        "value": "false"
+      },
+      {
+        "name": "qnsqy-cbom:scan.option.recursive",
+        "value": "true"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.repository",
+        "value": "https://github.com/hestiacp/hestiacp"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.commit",
+        "value": "7f61ab55ac505503bb0ef685b8a920ad83094694"
+      },
+      {
+        "name": "qnsqy-cbom:scan.source.note",
+        "value": "hestiacp: changes that were not committed are not seen"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/hst-install-debian.sh:1570: names cryptography in a form that this tool does not read: a cipher suite"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/hst-install-ubuntu.sh:1608: names cryptography in a form that this tool does not read: a cipher suite"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/apache2/unassigned.conf:13: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/bind/named.conf: holds the settings of a program that uses cryptography, and this tool found nothing there that it reads: BIND"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/proftpd/proftpd.conf: holds the settings of a program that uses cryptography, and this tool found nothing there that it reads: ProFTPD"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/mail/apache2/default.stpl:8: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/mail/apache2/disabled.stpl:7: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/mail/apache2/rainloop.stpl:8: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/mail/apache2/snappymail.stpl:8: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/web/apache2/default.stpl:32: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/web/apache2/hosting.stpl:39: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/web/apache2/phpcgi.stpl:36: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/web/apache2/phpfcgid.stpl:37: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/web/apache2/www-data.stpl:33: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/web/apache2/php-fpm/default.stpl:28: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/deb/templates/web/nginx/proxy_ip.tpl:18: names cryptography in a form that this tool does not read: a setting that turns TLS on, or a certificate or key"
+      },
+      {
+        "name": "qnsqy-cbom:scan.notUnderstoodPath",
+        "value": "install/upgrade/versions/1.8.0.sh:61: names cryptography in a form that this tool does not read: a cipher suite"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128-cbc",
+      "name": "AES-128-CBC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "mode": "cbc",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.2"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 197 in a mode of the SP 800-38 series"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128-gcm",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.6"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "install/deb/vsftpd/vsftpd.conf",
+            "line": 36,
+            "symbol": "vsftpd"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 77,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 197 in a mode of the SP 800-38 series"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-cbc",
+      "name": "AES-256-CBC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "cbc",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 197 in a mode of the SP 800-38 series"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "install/deb/vsftpd/vsftpd.conf",
+            "line": 36,
+            "symbol": "vsftpd"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 77,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 197 in a mode of the SP 800-38 series"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/chacha20-poly1305",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "ChaCha20",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "install/deb/vsftpd/vsftpd.conf",
+            "line": 36,
+            "symbol": "vsftpd"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 77,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "ChaCha20-Poly1305 is not on the CMVP approved lists"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdhe",
+      "name": "ECDHE",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "install/deb/vsftpd/vsftpd.conf",
+            "line": 36,
+            "symbol": "vsftpd"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "ECDH is approved in SP 800-56A Rev. 3 schemes on SP 800-186 curves; the curve was not read"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "install/deb/vsftpd/vsftpd.conf",
+            "line": 36,
+            "symbol": "vsftpd"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "ECDSA is approved on SP 800-186 curves with len(n) of at least 224 bits (FIPS 186-5, SP 800-131A Rev. 2); the curve was not read"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ffdh-4096",
+      "name": "FFDH-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "parameterSetIdentifier": "4096",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/ssl/dhparam.pem",
+            "line": 1,
+            "additionalContext": "PEM block 1: DH PARAMETERS"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "finite-field Diffie-Hellman is approved in SP 800-56A Rev. 3 schemes with its approved (safe-prime) groups; the group was not checked"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "parameters"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ffdhe",
+      "name": "FFDHE",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "install/deb/vsftpd/vsftpd.conf",
+            "line": 36,
+            "symbol": "vsftpd"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "finite-field Diffie-Hellman is approved in SP 800-56A Rev. 3 schemes with its approved (safe-prime) groups; the group was not checked"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 198-1 with an approved hash function"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-384",
+      "name": "HMAC-SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.10"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 198-1 with an approved hash function"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/postgresql/pg_hba.conf",
+            "line": 5,
+            "symbol": "PostgreSQL client authentication"
+          },
+          {
+            "location": "install/deb/postgresql/pg_hba.conf",
+            "line": 8,
+            "symbol": "PostgreSQL client authentication"
+          },
+          {
+            "location": "install/deb/postgresql/pg_hba.conf",
+            "line": 11,
+            "symbol": "PostgreSQL client authentication"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "not on the CMVP approved lists"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/test.bats!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          },
+          {
+            "location": "test/test.bats!/embedded-der-2",
+            "offset": 0,
+            "additionalContext": "DER structure 1; public exponent: an even number, with which an RSA key protects nothing"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA is approved with a modulus of at least 2048 bits and an odd public exponent above 2^16 and below 2^256 (FIPS 186-5, section 5.4 (e) and appendix A.1.1; SP 800-56B Rev. 2, section 6.2.1); in some of these places the exponent is another one"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "2294"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-2048-enc",
+      "name": "RSA-PKCS1-1.5-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "algorithmFamily": "RSAES-PKCS1",
+          "parameterSetIdentifier": "2048",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/deb_signing.key",
+            "line": 1,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP subkey 2)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA key transport with the padding of PKCS #1 version 1.5 is disallowed after 2023 (SP 800-131A Rev. 2, Table 5)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-2048-sig",
+      "name": "RSA-PKCS1-1.5-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "2048",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/deb_signing.key",
+            "line": 1,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP primary key 1)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "approved"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sig",
+      "name": "RSA-PKCS1-1.5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          },
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          },
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          },
+          {
+            "location": "install/deb/vsftpd/vsftpd.conf",
+            "line": 36,
+            "symbol": "vsftpd"
+          },
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "conditional"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/bcrypt",
+      "name": "bcrypt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "bcrypt",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "web/reset/index.php",
+            "line": 47,
+            "symbol": "password_hash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/reset/index.php",
+            "line": 48,
+            "symbol": "password_hash",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/phpmyadmin/hestia-sso.php",
+            "line": 131,
+            "symbol": "hash_hmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/templates/pages/list_db.php",
+            "line": 190,
+            "symbol": "hash_hmac",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "not-applicable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/v-get-sys-timezone",
+            "line": 36,
+            "symbol": "md5sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-get-sys-timezone",
+            "line": 37,
+            "symbol": "md5sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "install/upgrade/versions/1.00.0-190618.sh",
+            "line": 75,
+            "symbol": "md5sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "install/upgrade/versions/1.00.0-190618.sh",
+            "line": 83,
+            "symbol": "md5sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/add/key/index.php",
+            "line": 61,
+            "symbol": "md5",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/v-add-mail-domain",
+            "line": 150,
+            "symbol": "openssl genrsa",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-add-mail-domain-dkim",
+            "line": 63,
+            "symbol": "openssl genrsa",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/rsa-4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/v-add-letsencrypt-user",
+            "line": 98,
+            "symbol": "openssl genrsa",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-ssl-cert",
+            "line": 130,
+            "symbol": "openssl genrsa",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:nist-ir-8547",
+          "value": "deprecated after 2030; disallowed after 2035"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "web/templates/pages/list_search.php",
+            "line": 80,
+            "symbol": "sha1",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "reduced"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": ".github/scripts/release/prepare-packages.py",
+            "line": 75,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/scripts/release/publish.sh",
+            "line": 355,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": ".github/scripts/release/publish.sh",
+            "line": 358,
+            "symbol": "sha256sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-add-letsencrypt-domain",
+            "line": 64,
+            "symbol": "openssl dgst",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-add-letsencrypt-domain",
+            "line": 325,
+            "symbol": "openssl dgst",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-add-letsencrypt-user",
+            "line": 46,
+            "symbol": "openssl dgst",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-add-letsencrypt-user",
+            "line": 120,
+            "symbol": "openssl dgst",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-ssl-cert",
+            "line": 156,
+            "symbol": "openssl req",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-ssl-cert",
+            "line": 172,
+            "symbol": "openssl req",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-ssl-cert",
+            "line": 184,
+            "symbol": "openssl x509",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-ssl-cert",
+            "line": 192,
+            "symbol": "openssl x509",
+            "additionalContext": "in a signature, the kind of its key not in the call: call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/sha-384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "384",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 4
+        },
+        "oid": "2.16.840.1.101.3.4.2.2"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.8,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.8,
+                "value": "mentioned, referenced"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/v-add-user-composer",
+            "line": 138,
+            "symbol": "sha384sum",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "referenced"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "resistant"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/code/unknown-chosen-at-run-time",
+      "name": "Unknown (chosen at run time)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 0.0,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 0.0,
+                "value": "mentioned, unresolved"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "bin/v-generate-password-hash",
+            "line": 30,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-password-hash",
+            "line": 33,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-password-hash",
+            "line": 35,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-password-hash",
+            "line": 39,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "bin/v-generate-password-hash",
+            "line": 41,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/api/index.php",
+            "line": 135,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/api/index.php",
+            "line": 139,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/api/index.php",
+            "line": 141,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/api/index.php",
+            "line": 167,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/login/index.php",
+            "line": 153,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/login/index.php",
+            "line": 157,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/login/index.php",
+            "line": 159,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          },
+          {
+            "location": "web/login/index.php",
+            "line": 184,
+            "symbol": "crypt",
+            "additionalContext": "call in source code; whether it ever runs is not known"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "mentioned"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "unresolved"
+        },
+        {
+          "name": "qnsqy-cbom:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "qnsqy-cbom:fips",
+          "value": "not-determined"
+        },
+        {
+          "name": "qnsqy-cbom:fips.basis",
+          "value": "the algorithm was not read from the file's structure"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "call in source code"
+        },
+        {
+          "name": "qnsqy-cbom:read.reason",
+          "value": "the call takes its algorithm from a variable, and the code does not say which one it is"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/composer-phpseclib-phpseclib-2.0.55",
+      "name": "phpseclib 2.0.55 (Packagist package phpseclib/phpseclib)",
+      "version": "2.0.55",
+      "purl": "pkg:composer/phpseclib/phpseclib@2.0.55",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/filemanager/filegator/composer.lock",
+            "line": 751,
+            "symbol": "phpseclib/phpseclib",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "phpseclib"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "phpseclib/phpseclib"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:composer/phpseclib/phpseclib@2.0.55"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Packagist"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto/library/composer-symfony-password-hasher-v6.4.32",
+      "name": "symfony/password-hasher v6.4.32 (Packagist)",
+      "version": "v6.4.32",
+      "purl": "pkg:composer/symfony/password-hasher@v6.4.32",
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1.0,
+                "value": "read, declared"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/filemanager/filegator/composer.lock",
+            "line": 1375,
+            "symbol": "symfony/password-hasher",
+            "additionalContext": "package file: settled in this version"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "declared"
+        },
+        {
+          "name": "qnsqy-cbom:library",
+          "value": "symfony/password-hasher"
+        },
+        {
+          "name": "qnsqy-cbom:found.by",
+          "value": "package file"
+        },
+        {
+          "name": "qnsqy-cbom:package.name",
+          "value": "symfony/password-hasher"
+        },
+        {
+          "name": "qnsqy-cbom:package.purl",
+          "value": "pkg:composer/symfony/password-hasher@v6.4.32"
+        },
+        {
+          "name": "qnsqy-cbom:package.registry",
+          "value": "Packagist"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "package-list"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/settings/7c8ca45b81bb1e424eb91a999f981920",
+      "name": "PostgreSQL client authentication",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "relatedCryptographicAssets": [
+            {
+              "type": "passwordHash",
+              "ref": "crypto/algorithm/md5"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/postgresql/pg_hba.conf",
+            "line": 5,
+            "symbol": "PostgreSQL client authentication"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:passwordHash.lowestCost",
+          "value": "1"
+        },
+        {
+          "name": "qnsqy-cbom:postgresql.entries",
+          "value": "3"
+        },
+        {
+          "name": "qnsqy-cbom:postgresql.method",
+          "value": "md5"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/settings/8c9a06b8cede49a7311adf99c02cbe10",
+      "name": "BIND DNSSEC validation",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/bind/named.conf.options",
+            "line": 17,
+            "symbol": "BIND DNSSEC validation"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:dnssec.validation",
+          "value": "on, with the trust anchors of BIND"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/009d15909b7d540903c04cfc6cc1f468",
+      "name": "TLS 1.2 settings: Exim, exim4.conf.4.94.template",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/exim/exim4.conf.4.94.template",
+            "line": 69,
+            "symbol": "Exim"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "chosen by GnuTLS from the words of the priority text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.priority",
+          "value": "PERFORMANCE:-RSA:-VERS-ALL:+VERS-TLS1.2:+VERS-TLS1.3:%SERVER_PRECEDENCE"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Exim"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/051c7980b20596cfba45d94921d8c1d8",
+      "name": "TLS 1.2 settings: Dovecot, 10-ssl.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xAA"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x23"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x27"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x67"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x24"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x28"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x6B"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/usr/local/hestia/ssl/certificate.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA256"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/usr/local/hestia/ssl/certificate.crt (no certificate was found there in this scan) | /usr/local/hestia/ssl/certificate.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/usr/local/hestia/ssl/certificate.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Dovecot"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/0de4fb3f3b04e2dadf4adca15fdf6729",
+      "name": "TLS 1.2 settings: nginx, nginx.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xAA"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x23"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x27"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x67"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x24"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x28"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x6B"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA256"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "http, line 17"
+        },
+        {
+          "name": "qnsqy-cbom:tls.groups",
+          "value": "auto"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "nginx"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_dhparam",
+          "value": "/etc/ssl/dhparam.pem"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_prefer_server_ciphers",
+          "value": "on"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_session_tickets",
+          "value": "on"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/51f322d9256e314b604272d864b8ce65",
+      "name": "TLS 1.3 settings: ProFTPD, tls.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "the list of cipher suites in this file is for TLS 1.2 and earlier: the TLS library decides which ones TLS 1.3 uses, unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "ProFTPD"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/6be9b47be730d1185862e529e25ca829",
+      "name": "TLS 1.3 settings: Exim, exim4.conf.4.94.template",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/exim/exim4.conf.4.94.template",
+            "line": 69,
+            "symbol": "Exim"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "chosen by GnuTLS from the words of the priority text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.priority",
+          "value": "PERFORMANCE:-RSA:-VERS-ALL:+VERS-TLS1.2:+VERS-TLS1.3:%SERVER_PRECEDENCE"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Exim"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/72061d1e1cab473487602b138d29e80a",
+      "name": "TLS 1.2 settings: ProFTPD, tls.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xAA"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x23"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x27"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x67"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x24"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x28"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x6B"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/proftpd/tls.conf",
+            "line": 16,
+            "symbol": "ProFTPD"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA256"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "ProFTPD"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/79dd9daaefc824d1b6fa20aa9995aac6",
+      "name": "TLS 1.2 settings: nginx, nginx.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xAA"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x23"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x27"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x67"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x24"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x28"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x6B"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/usr/local/hestia/ssl/certificate.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA256"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "http, line 16"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/usr/local/hestia/ssl/certificate.crt (no certificate was found there in this scan) | /usr/local/hestia/ssl/certificate.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.groups",
+          "value": "auto"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/usr/local/hestia/ssl/certificate.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "nginx"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.Options",
+          "value": "PrioritizeChaCha"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_dhparam",
+          "value": "/etc/ssl/dhparam.pem"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_prefer_server_ciphers",
+          "value": "on"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_session_tickets",
+          "value": "on"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/84558e7619236f0f4f9acffe26cb75f9",
+      "name": "TLS 1.3 settings: Exim, exim4.conf.template",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/exim/exim4.conf.template",
+            "line": 69,
+            "symbol": "Exim"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "chosen by GnuTLS from the words of the priority text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.priority",
+          "value": "PERFORMANCE:-RSA:-VERS-ALL:+VERS-TLS1.2:+VERS-TLS1.3:%SERVER_PRECEDENCE"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Exim"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/9d56ecc71ed29ec19297629825d45ca9",
+      "name": "TLS settings: vsftpd, vsftpd.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xAA"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/vsftpd/vsftpd.conf",
+            "line": 36,
+            "symbol": "vsftpd"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384:DHE-RSA-CHACHA20-POLY1305"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "vsftpd"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "no setting for the versions was found in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/ab121d89e83f86017a91d0a3eb04ff6c",
+      "name": "TLS 1.3 settings: Dovecot, 10-ssl.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/usr/local/hestia/ssl/certificate.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "the list of cipher suites in this file is for TLS 1.2 and earlier: the TLS library decides which ones TLS 1.3 uses, unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/usr/local/hestia/ssl/certificate.crt (no certificate was found there in this scan) | /usr/local/hestia/ssl/certificate.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/usr/local/hestia/ssl/certificate.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Dovecot"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/abbb91d56cb71253bee4217d21656d88",
+      "name": "TLS 1.3 settings: nginx, nginx.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x01"
+              ]
+            },
+            {
+              "name": "TLS_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x03"
+              ]
+            },
+            {
+              "name": "TLS_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x02"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "src/deb/nginx/nginx.conf",
+            "line": 76,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/usr/local/hestia/ssl/certificate.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites13",
+          "value": "TLS_AES_128_GCM_SHA256:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_256_GCM_SHA384"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "http, line 16"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/usr/local/hestia/ssl/certificate.crt (no certificate was found there in this scan) | /usr/local/hestia/ssl/certificate.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.groups",
+          "value": "auto"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "the file leaves the groups to the TLS library (auto)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/usr/local/hestia/ssl/certificate.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "nginx"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.Options",
+          "value": "PrioritizeChaCha"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_dhparam",
+          "value": "/etc/ssl/dhparam.pem"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_prefer_server_ciphers",
+          "value": "on"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_session_tickets",
+          "value": "on"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/ac205c54bee7a4cde89e1ed963d7d0e7",
+      "name": "TLS 1.3 settings: Exim, exim4.conf.4.95.template",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/exim/exim4.conf.4.95.template",
+            "line": 71,
+            "symbol": "Exim"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "chosen by GnuTLS from the words of the priority text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.priority",
+          "value": "PERFORMANCE:-RSA:-VERS-ALL:+VERS-TLS1.2:+VERS-TLS1.3:%SERVER_PRECEDENCE"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Exim"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/b87552c8523f3f9331802e0f53bb0ee9",
+      "name": "TLS 1.2 settings: Exim, exim4.conf.template",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/exim/exim4.conf.template",
+            "line": 69,
+            "symbol": "Exim"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "chosen by GnuTLS from the words of the priority text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.priority",
+          "value": "PERFORMANCE:-RSA:-VERS-ALL:+VERS-TLS1.2:+VERS-TLS1.3:%SERVER_PRECEDENCE"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Exim"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/e18bcd78ee9e943f60c9cf6b645d97f3",
+      "name": "TLS 1.3 settings: Dovecot, 10-ssl.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.4/conf.d/10-ssl.conf",
+            "line": 6,
+            "symbol": "Dovecot"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/usr/local/hestia/ssl/certificate.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "the list of cipher suites in this file is for TLS 1.2 and earlier: the TLS library decides which ones TLS 1.3 uses, unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/usr/local/hestia/ssl/certificate.crt (no certificate was found there in this scan) | /usr/local/hestia/ssl/certificate.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/usr/local/hestia/ssl/certificate.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Dovecot"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/e6eca8abd4b9980500f16b9f3eaefc45",
+      "name": "TLS 1.3 settings: nginx, nginx.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/nginx/nginx.conf",
+            "line": 85,
+            "symbol": "nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "the list of cipher suites in this file is for TLS 1.2 and earlier: the TLS library decides which ones TLS 1.3 uses, unless they are set elsewhere"
+        },
+        {
+          "name": "qnsqy-cbom:tls.context",
+          "value": "http, line 17"
+        },
+        {
+          "name": "qnsqy-cbom:tls.groups",
+          "value": "auto"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "the file leaves the groups to the TLS library (auto)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "nginx"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_dhparam",
+          "value": "/etc/ssl/dhparam.pem"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_prefer_server_ciphers",
+          "value": "on"
+        },
+        {
+          "name": "qnsqy-cbom:tls.setting.ssl_session_tickets",
+          "value": "on"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/f0c4c2230958b7f0aaed14aeb6ad5215",
+      "name": "TLS 1.2 settings: Dovecot, 10-ssl.conf",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2B"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2F"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9E"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA9"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xA8"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/chacha20-poly1305"
+              ],
+              "identifiers": [
+                "0xCC",
+                "0xAA"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x2C"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x30"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-gcm"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x9F"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x23"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x27"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-128-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x67"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/ecdsa",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x24"
+              ]
+            },
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-384"
+              ],
+              "identifiers": [
+                "0xC0",
+                "0x28"
+              ]
+            },
+            {
+              "name": "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256",
+              "algorithms": [
+                "crypto/algorithm/ffdhe",
+                "crypto/algorithm/rsa-pkcs1-1.5-sig",
+                "crypto/algorithm/aes-256-cbc",
+                "crypto/algorithm/hmac-sha-256"
+              ],
+              "identifiers": [
+                "0x00",
+                "0x6B"
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/common/dovecot/2.3/conf.d/10-ssl.conf",
+            "line": 2,
+            "symbol": "Dovecot"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.certificateFile",
+          "value": "/usr/local/hestia/ssl/certificate.crt"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherList",
+          "value": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA256"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "named in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.filesNotLinked",
+          "value": "/usr/local/hestia/ssl/certificate.crt (no certificate was found there in this scan) | /usr/local/hestia/ssl/certificate.key (no private key was found there in this scan)"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyFile",
+          "value": "/usr/local/hestia/ssl/certificate.key"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Dovecot"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "from the lowest version this file allows upward"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/f3136f0bd23917f70de1397ed0c7bfac",
+      "name": "TLS 1.2 settings: Exim, exim4.conf.4.95.template",
+      "description": "The TLS settings one block of a configuration file sets for one protocol version. What the file leaves unset is decided by the TLS library and is not listed.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, configured"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/exim/exim4.conf.4.95.template",
+            "line": 71,
+            "symbol": "Exim"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "configured"
+        },
+        {
+          "name": "qnsqy-cbom:kind",
+          "value": "protocol-settings"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "settings"
+        },
+        {
+          "name": "qnsqy-cbom:tls.cipherSuites.source",
+          "value": "chosen by GnuTLS from the words of the priority text"
+        },
+        {
+          "name": "qnsqy-cbom:tls.keyExchange.default",
+          "value": "no setting for the groups was found in this file"
+        },
+        {
+          "name": "qnsqy-cbom:tls.priority",
+          "value": "PERFORMANCE:-RSA:-VERS-ALL:+VERS-TLS1.2:+VERS-TLS1.3:%SERVER_PRECEDENCE"
+        },
+        {
+          "name": "qnsqy-cbom:tls.product",
+          "value": "Exim"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions",
+          "value": "TLS 1.2, TLS 1.3"
+        },
+        {
+          "name": "qnsqy-cbom:tls.versions.basis",
+          "value": "listed in this file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/000f11c351515e0a5fbf80f59cf12882",
+      "name": "RSA-PKCS1-1.5-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:000f11c351515e0a5fbf80f59cf12882f9cf08e4f2cfe89a9e04368371a92e81",
+          "algorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-2048-enc",
+          "creationDate": "2013-09-29T12:14:41Z",
+          "size": 2048,
+          "format": "OpenPGP public keys (armored)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "000f11c351515e0a5fbf80f59cf12882f9cf08e4f2cfe89a9e04368371a92e81"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-2048-enc"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/deb_signing.key",
+            "line": 1,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP subkey 2)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:key.usedForConfidentiality",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.expires",
+          "value": "never"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.fingerprint",
+          "value": "1E35FDC5BDE602A8BC06D7782FD2CE33F1CAC490"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyFlags",
+          "value": "encrypt-communications, encrypt-storage"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyId",
+          "value": "2FD2CE33F1CAC490"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyVersion",
+          "value": "4"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.primaryFingerprint",
+          "value": "C29C802552C33D6149B8D32642C5B2130A1F7714"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.role",
+          "value": "subkey"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureDate",
+          "value": "2013-09-29T12:14:41Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureHash",
+          "value": "SHA-1"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/6105a4eafb75ea547e1c5e0a8bf41923",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:6105a4eafb75ea547e1c5e0a8bf419230ca390f1f2fc15fafdbd61e2c014ad47",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "SubjectPublicKeyInfo (DER)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "6105a4eafb75ea547e1c5e0a8bf419230ca390f1f2fc15fafdbd61e2c014ad47"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/test.bats!/embedded-der-1",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "2294"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/830a01e76b26ce8f1d5bf126c48c837c",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:830a01e76b26ce8f1d5bf126c48c837c81f7c5cc11668b9715c3af13adcc0fa1",
+          "algorithmRef": "crypto/algorithm/rsa-2048",
+          "size": 2048,
+          "format": "SubjectPublicKeyInfo (DER)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "830a01e76b26ce8f1d5bf126c48c837c81f7c5cc11668b9715c3af13adcc0fa1"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "test/test.bats!/embedded-der-2",
+            "offset": 0,
+            "additionalContext": "DER structure 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:embedded.outerLine",
+          "value": "2297"
+        },
+        {
+          "name": "qnsqy-cbom:key.publicExponent",
+          "value": "an even number"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/public-key/da12f625fbd9542f76f9ad03b0a9e769",
+      "name": "RSA-PKCS1-1.5-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "SHA256:da12f625fbd9542f76f9ad03b0a9e769049e930633ddda8b2067dcf42ce84cfd",
+          "algorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-2048-sig",
+          "creationDate": "2013-09-29T12:14:41Z",
+          "size": 2048,
+          "format": "OpenPGP public keys (armored)",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "da12f625fbd9542f76f9ad03b0a9e769049e930633ddda8b2067dcf42ce84cfd"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-pkcs1-1.5-2048-sig"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "install/deb/deb_signing.key",
+            "line": 1,
+            "additionalContext": "PEM block 1: PGP PUBLIC KEY BLOCK (OpenPGP primary key 1)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:key.usedForConfidentiality",
+          "value": "false"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.expires",
+          "value": "never"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.fingerprint",
+          "value": "C29C802552C33D6149B8D32642C5B2130A1F7714"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyFlags",
+          "value": "certify, sign"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyId",
+          "value": "42C5B2130A1F7714"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.keyVersion",
+          "value": "4"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.role",
+          "value": "primary key"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureDate",
+          "value": "2013-09-29T12:14:41Z"
+        },
+        {
+          "name": "qnsqy-cbom:openpgp.selfSignatureHash",
+          "value": "SHA-1"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qnsqy-cbom/scan",
+      "dependsOn": [
+        "crypto/algorithm/ffdh-4096",
+        "crypto/code/bcrypt",
+        "crypto/code/hmac-sha-256",
+        "crypto/code/md5",
+        "crypto/code/rsa",
+        "crypto/code/rsa-4096",
+        "crypto/code/sha-1",
+        "crypto/code/sha-256",
+        "crypto/code/sha-384",
+        "crypto/code/unknown-chosen-at-run-time",
+        "crypto/library/composer-phpseclib-phpseclib-2.0.55",
+        "crypto/library/composer-symfony-password-hasher-v6.4.32",
+        "crypto/protocol/settings/7c8ca45b81bb1e424eb91a999f981920",
+        "crypto/protocol/settings/8c9a06b8cede49a7311adf99c02cbe10",
+        "crypto/protocol/tls/009d15909b7d540903c04cfc6cc1f468",
+        "crypto/protocol/tls/051c7980b20596cfba45d94921d8c1d8",
+        "crypto/protocol/tls/0de4fb3f3b04e2dadf4adca15fdf6729",
+        "crypto/protocol/tls/51f322d9256e314b604272d864b8ce65",
+        "crypto/protocol/tls/6be9b47be730d1185862e529e25ca829",
+        "crypto/protocol/tls/72061d1e1cab473487602b138d29e80a",
+        "crypto/protocol/tls/79dd9daaefc824d1b6fa20aa9995aac6",
+        "crypto/protocol/tls/84558e7619236f0f4f9acffe26cb75f9",
+        "crypto/protocol/tls/9d56ecc71ed29ec19297629825d45ca9",
+        "crypto/protocol/tls/ab121d89e83f86017a91d0a3eb04ff6c",
+        "crypto/protocol/tls/abbb91d56cb71253bee4217d21656d88",
+        "crypto/protocol/tls/ac205c54bee7a4cde89e1ed963d7d0e7",
+        "crypto/protocol/tls/b87552c8523f3f9331802e0f53bb0ee9",
+        "crypto/protocol/tls/e18bcd78ee9e943f60c9cf6b645d97f3",
+        "crypto/protocol/tls/e6eca8abd4b9980500f16b9f3eaefc45",
+        "crypto/protocol/tls/f0c4c2230958b7f0aaed14aeb6ad5215",
+        "crypto/protocol/tls/f3136f0bd23917f70de1397ed0c7bfac",
+        "crypto/public-key/000f11c351515e0a5fbf80f59cf12882",
+        "crypto/public-key/6105a4eafb75ea547e1c5e0a8bf41923",
+        "crypto/public-key/830a01e76b26ce8f1d5bf126c48c837c",
+        "crypto/public-key/da12f625fbd9542f76f9ad03b0a9e769"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/settings/7c8ca45b81bb1e424eb91a999f981920",
+      "dependsOn": [
+        "crypto/algorithm/md5"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/051c7980b20596cfba45d94921d8c1d8",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-cbc",
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-cbc",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/hmac-sha-256",
+        "crypto/algorithm/hmac-sha-384",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/0de4fb3f3b04e2dadf4adca15fdf6729",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-cbc",
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-cbc",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/hmac-sha-256",
+        "crypto/algorithm/hmac-sha-384",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/72061d1e1cab473487602b138d29e80a",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-cbc",
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-cbc",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/hmac-sha-256",
+        "crypto/algorithm/hmac-sha-384",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/79dd9daaefc824d1b6fa20aa9995aac6",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-cbc",
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-cbc",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/hmac-sha-256",
+        "crypto/algorithm/hmac-sha-384",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/9d56ecc71ed29ec19297629825d45ca9",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/abbb91d56cb71253bee4217d21656d88",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305"
+      ]
+    },
+    {
+      "ref": "crypto/protocol/tls/f0c4c2230958b7f0aaed14aeb6ad5215",
+      "dependsOn": [
+        "crypto/algorithm/aes-128-cbc",
+        "crypto/algorithm/aes-128-gcm",
+        "crypto/algorithm/aes-256-cbc",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/chacha20-poly1305",
+        "crypto/algorithm/ecdhe",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ffdhe",
+        "crypto/algorithm/hmac-sha-256",
+        "crypto/algorithm/hmac-sha-384",
+        "crypto/algorithm/rsa-pkcs1-1.5-sig"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/000f11c351515e0a5fbf80f59cf12882",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-2048-enc"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/6105a4eafb75ea547e1c5e0a8bf41923",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/830a01e76b26ce8f1d5bf126c48c837c",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/public-key/da12f625fbd9542f76f9ad03b0a9e769",
+      "dependsOn": [
+        "crypto/algorithm/rsa-pkcs1-1.5-2048-sig"
+      ]
+    }
+  ]
+}
