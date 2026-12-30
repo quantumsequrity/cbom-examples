@@ -57,7 +57,7 @@ For the last but one line, Section 7.3 of [RFC9381] names three options. One is 
 2. **cLen.**
    * P-384: with 24, a proof has 49 + 24 + 48 = 121 octets. With 16 it has 113, and uniqueness stays at about 128 bits.
    * P-521: with 33, a proof has 67 + 33 + 66 = 166 octets. With 32 it has 165, and uniqueness is at 256 bits by the rule, still the strength of the curve.
-   * The key transparency protocol writes the length of a proof and of an output into its suites (draft-ietf-keytrans-protocol-06, Section 11.1). They would be VRF.Np = 121 and VRF.Nh = 48 for P-384, and 166 and 64 for P-521.
+   * The key transparency protocol writes the length of a proof into its suites (draft-ietf-keytrans-protocol-06, Sections 11.1 and 17.1). VRF.Np would be 121 for P-384 and 166 for P-521. The output has 48 and 64 octets, before a suite truncates it: today's suite with Ed25519 takes 32 of 64.
 
 3. **Ed448.** Versions 00 and 01 of draft-irtf-cfrg-vrf had a note about such a suite. It needs more than other parameters:
    * Nonce: Section 5.4.2.2 of RFC 9381 takes octets 32 to 63 of Hash(SK). Ed448 (RFC 8032, Section 5.2.6) takes octets 57 to 113 of SHAKE256(SK, 114), and puts dom4(F, C) in front of the input of the second hash.
