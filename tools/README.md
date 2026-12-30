@@ -16,7 +16,7 @@ python3 -I tools/test_site.py              # test the website with hostile input
 
 ## Add a project
 
-Add an entry to `projects.json` and one to [`web/about.json`](web/about.json), and run `one` with its key. The second one is for the website: a few words on what the project is, and what brings its TLS (`Go`, `OpenSSL`, `Java`, or nothing when it is something else).
+Add an entry to `projects.json` and one to [`web/about.json`](web/about.json), and run `one` with its key. The second one is for the website: a few words on what the project is, and what brings its TLS (`Go`, `OpenSSL`, `Java`, or nothing when it is something else). `Go` stands with the version in the `go.mod` of the project, such as `Go 1.27`, because a program keeps what that version does, however new the Go is that builds it.
 
 | Field | Meaning |
 |---|---|
@@ -47,6 +47,8 @@ Before a list comes in, it is checked against the official schema of CycloneDX, 
 ## The website
 
 [`site.py`](site.py) makes a website from the lists: a page for each project, for each algorithm and for each library, the index of the search field, and the facts that a search for data reads (schema.org `Dataset`). It writes into the folder `site`, which is not kept in git. The same lists give the same files, byte for byte. The style, the script of the search field, the icon and the words on the projects stand in [`web`](web).
+
+A source can name a post-quantum algorithm at a place that is not in its list. Where we have looked that up, the place stands under `further` in [`web/about.json`](web/about.json), with the commit of the list, and the website leads to it. When such a project has a newer list, or its list has a post-quantum name itself, `test_site.py` stops and names the entry: look at the source again, then change the entry or take it away.
 
 To see it on your own device:
 

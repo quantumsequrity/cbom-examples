@@ -118,15 +118,24 @@ FAMILIES = {'ML-KEM': r'(?i).*ML-?KEM.*', 'ML-DSA': r'(?i).*ML-?DSA.*', 'SLH-DSA
 # The same for a library that has other names in the packages of a language, or a package for each language.
 BRANDS = {'OpenSSL': r'OpenSSL \(vcpkg\)|openssl-(src|sys) .*|rust-openssl .*|pyOpenSSL .*|Ruby OpenSSL .*', 'Bouncy Castle': r'Bouncy Castle .+', 'AWS-LC': r'aws-lc-.+'}
 
+# What the file of a source lacks. The words lead to the list of it on the start page.
+LEFT_OUT = 'what else we leave out'
+
 # In an image: a file that a later layer replaces, and a program that is linked with a library but does not hold it.
 NOT_THERE = re.compile(L.LATER.pattern + '|is linked with')
 
 # A value that a variable sets, such as "$ssl_cipher" or args.ssl_ciphers, is code and no name of an algorithm.
 FROM_A_VARIABLE = re.compile(r'Unknown \((?:.*\$.*|(?=\w*[._])[A-Za-z_]\w*(?:\.\w+)*)\)', re.S)
-BY_A_VARIABLE = 'set by a variable at run time'
+BY_A_VARIABLE = 'a value from a variable'
 
 # A group for TLS. ECDHE with its curve stands only where a program or a settings file names its groups, and so do those beside it.
 GROUP = re.compile(r'(?i)ECDHE-.+|x25519|x448|FFDHE-\d+|.*MLKEM.*')
+
+# The versions of a protocol, in their order. Three or more that follow each other are told as "TLS 1.0 to 1.3".
+STEPS = {'SSL': ['2.0', '3.0'], 'TLS': ['1.0', '1.1', '1.2', '1.3'], 'DTLS': ['1.0', '1.2', '1.3']}
+
+# Where the tables of a page do not look. Which of these places a source has stands on its page.
+OUTSIDE = 'outside of places such as tests, examples and documentation'
 
 # A library that the tool does not know has only the name of its file, and that says nothing alone.
 ONLY_A_FILE = re.compile(r'\S+\.(?:so|a|dll|dylib)\S*')
@@ -184,10 +193,13 @@ class Version:
         # A value from a variable has a row of its own here, so that its code does not stand in the sentence.
         def told(doc): return {**doc, 'components': [{**c, 'name': L.CHOSEN} if FROM_A_VARIABLE.fullmatch(c['name']) else c for c in doc['components']]}
         self.aside = '' if self.image else L.on_the_tables(p, self.where, told(self.docs[p['key']])).replace('everything in it.', 'everything in the file.')
+        # The file lacks what every list here leaves out, wherever it stands.
+        self.aside = re.sub(r'The file has all of it(?:, and also (.*?), which the tables do not show)?\.', lambda m: f'The file has all of that, except for private keys, signatures and {LEFT_OUT}.' + (f' It also has {m[1]}, which the tables do not show.' if m[1] else ''), self.aside)
+        self.partly = 'leave out' in self.aside
         self.entries = [(key, c) for key, doc in self.docs.items() for c in doc['components']]
         self.find_algorithms(); self.find_libraries()
         if not self.image: self.find_calls(); self.find_settings(); self.find_certificates()
-        self.find_groups()
+        self.find_groups(); self.find_elsewhere()
 
     def real(self, c):
         """The places of an entry that the tables show, and in an image those that no later layer replaces."""
@@ -201,10 +213,15 @@ class Version:
         """Name -> places, and for each name the rows of the index that it stands in, its kinds, and whether it is post-quantum."""
         entries = collections.defaultdict(list)
         self.rows, self.kinds, self.quantum = collections.defaultdict(dict), collections.defaultdict(set), set()
+        # For each file: every name in it, wherever it stands, and those that the page shows.
+        self.every, self.within, self.anywhere = collections.defaultdict(set), collections.defaultdict(set), {'algorithms': set(), 'libraries': set()}
         for key, c in self.entries:
             what = L.label(c)
-            if not what or what[0] != 'algorithm' or not self.real(c): continue
+            if not what or what[0] != 'algorithm': continue
+            self.every[key].add(what[1]); self.anywhere['algorithms'].update(short(row) for row, _ in L.rows_of(c))
+            if not self.real(c): continue
             name = short(what[1])
+            self.within[key].add(name)
             entries[name].append((key, c))
             for row, _ in L.rows_of(c): self.rows[name][short(row)] = None
             self.kinds[name].add(c['cryptoProperties'].get('algorithmProperties', {}).get('primitive', 'unknown'))
@@ -216,6 +233,7 @@ class Version:
         several, found = L.twins(*self.docs.values()), []
         for key, c in self.entries:
             what = L.label(c, several)
+            if what and what[0] == 'library': self.anywhere['libraries'].add(short(L.library_of(c)[0]))
             if what and what[0] == 'library' and self.real(c): found.append((what, L.library_of(c), (key, c)))
         settled = {what[1] for what, _, _ in found if not what[3]}
         self.libraries = [(short(what[1]), short(what[2]), short(of[0]), self.places([entry])) for what, of, entry in sorted(found, key=lambda r: r[0][1].lower()) if not what[3] or what[1] not in settled]
@@ -228,7 +246,7 @@ class Version:
             self.held[short(name)] = versions, self.places([entry for v, asked, entry in those if v in said])
 
     def find_calls(self):
-        """The calls of a source whose algorithm is chosen at run time, and the values that a variable sets: call -> places."""
+        """The calls of a source whose algorithm the list does not name, and the values that come from a variable: call -> places."""
         found = [(o, FROM_A_VARIABLE.fullmatch(c['name'])) for _, c in self.entries if self.source and (c['name'] == L.CHOSEN or FROM_A_VARIABLE.fullmatch(c['name'])) for o in self.real(c) if o.get('symbol')]
         self.calls = collections.defaultdict(list)
         for o, variable in sorted(found, key=lambda x: (L.natural(x[0]['location']), x[0].get('line') or 0)):
@@ -236,18 +254,40 @@ class Version:
             if not variable or at not in those: those.append(at)
 
     def find_groups(self):
-        """The groups for TLS that the list of a source shows. Where there are some, a program does not take those that its library offers."""
+        """The files in which the list of a source shows groups for TLS: the first place in each, and the names there. They hold for what is set in that file, and not for the whole project."""
         those = [c for _, c in self.entries if self.source and L.kind(c) == 'algorithm' and GROUP.fullmatch(c['name']) and self.real(c)]
-        asked = {a.get('ref') for _, c in self.entries if L.kind(c) == 'protocol' and self.real(c) for a in c['cryptoProperties'].get('protocolProperties', {}).get('relatedCryptographicAssets', []) if a.get('type') == 'keyExchange'}
-        files = {o['location'] for c in those if c['name'].startswith('ECDHE-') for o in self.real(c)}
-        self.groups = [name for name in sorted({short(c['name']) for c in those if c['bom-ref'] in asked or files & {o['location'] for o in self.real(c)}}, key=L.natural) if name in self.algorithms]
+        files, asked = {o['location'] for c in those if c['name'].startswith('ECDHE-') for o in self.real(c)}, collections.defaultdict(set)
+        for _, c in self.entries:
+            if L.kind(c) != 'protocol': continue
+            for a in c['cryptoProperties'].get('protocolProperties', {}).get('relatedCryptographicAssets', []):
+                if a.get('type') == 'keyExchange': asked[a.get('ref')] |= {o['location'] for o in self.real(c)}
+        found = collections.defaultdict(list)
+        for c in those:
+            for o in self.real(c):
+                if o['location'] in files | asked[c['bom-ref']]: found[o['location']].append((int(o.get('line') or 0), short(c['name']), place(self.facts, o)))
+        self.groups = {min(at, key=lambda x: x[0])[2]: sorted({name for _, name, _ in at}, key=L.natural) for _, at in sorted(found.items(), key=lambda x: L.natural(x[0]))}
+
+    def find_elsewhere(self):
+        """What the file has only where the tables do not look: the post-quantum names, and the libraries when the tables have none. Each time the names, and the words for these places."""
+        def only(those, names):
+            spots = [o for c in those for o in L.spots(c)]
+            apart = 'without a place' if not spots else 'in files that a later layer replaces' if self.image else 'in ' + self.where.told({self.where.why(o) for o in spots})
+            return (sorted(names, key=L.natural), apart) if names else ()
+        those = [c for _, c in self.entries if L.after_quantum(c) and (L.label(c) or [''])[0] == 'algorithm' and short(c['name']) not in self.quantum]
+        self.elsewhere = only(those, {short(c['name']) for c in those})
+        those = [c for _, c in self.entries if (L.label(c) or [''])[0] == 'library' and not self.held]
+        self.unheld = only(those, {short(' '.join(filter(None, L.library_of(c)[:2]))) for c in those})
 
     def find_settings(self):
         """Settings of TLS and other protocols: (name with its versions, where it is set, places)."""
-        at, same = collections.defaultdict(set), collections.defaultdict(list)
+        at, same, self.protocols = collections.defaultdict(set), collections.defaultdict(list), collections.defaultdict(set)
         for entry in self.entries:
             what = L.label(entry[1])
-            if what and what[0] == 'protocol' and (places := self.places([entry])): at[tuple(places), what[1], what[3]].add(what[2])
+            if what and what[0] == 'protocol' and (places := self.places([entry])):
+                at[tuple(places), what[1], what[3]].add(what[2])
+                # The version can stand in the name: TLS 1.2.
+                name, version = re.fullmatch(r'((?:SSL|TLS|DTLS)(?= )|.*?)(?: ([\d.]+))?', what[1], re.S).groups() if not what[2] else what[1:3]
+                self.protocols[short(name)].add(version or '')
         for (places, name, by), versions in at.items(): same[short(f"{name} {listed(sorted(filter(None, versions)))}".strip()), short(by)] += places
         self.settings = [(name, by, list(dict.fromkeys(places))) for (name, by), places in sorted(same.items(), key=lambda x: x[0])]
 
@@ -264,10 +304,12 @@ class Version:
 
 
 class Project:
-    """A row of the table of projects: the newest version, and those before it."""
-    def __init__(self, p, about, versions):
-        self.key, self.name, self.versions, self.new = p['key'], p['name'], versions, versions[0]
-        self.about, *self.tls = about.get(p['key'], [p.get('about', ''), 'Go', 'OpenSSL'])
+    """A row of the table of projects: the newest version, and those before it. FURTHER: places in its source that its list does not have."""
+    def __init__(self, p, about, versions, further=()):
+        self.key, self.name, self.versions, self.new, self.further = p['key'], p['name'], versions, versions[0], further
+        self.about, *tls = about.get(p['key'], [p.get('about', ''), 'Go', 'OpenSSL'])
+        # "Go 1.23" is what its go.mod asks for. Before 1.24 the program does not offer the hybrid, however new the Go is that builds it.
+        self.tls = [name for name, _, version in (x.partition(' ') for x in tls) if not version or L.number(version) >= [1, 24]]
         self.source, self.address = self.new.source, f"projects/{p['key']}/"
         # Its page says little. It stays for readers, and a search engine is asked not to list it.
         self.thin = not self.new.algorithms
@@ -278,8 +320,9 @@ class Project:
 
 
 class Topic:
-    """An algorithm, a library, or a family of them, with a page of its own. FOUND: project -> name in the list -> places, or versions and places."""
-    def __init__(self, sort, name): self.sort, self.name, self.found, self.kinds, self.quantum, self.members, self.named = sort, name, {}, set(), False, set(), set()
+    """An algorithm, a library, or a family of them, with a page of its own. FOUND: project -> name in the list -> places, or versions and places.
+    ANYWHERE: the projects whose file has it, places such as tests included."""
+    def __init__(self, sort, name): self.sort, self.name, self.found, self.kinds, self.quantum, self.members, self.named, self.anywhere = sort, name, {}, set(), False, set(), set(), set()
 
     def of(self, source): return {p: at for p, at in self.found.items() if p.source == source}
 
@@ -289,20 +332,27 @@ class Topic:
         return len({p.new.facts['repo'] for p in self.found})
 
 
+def looked_up(entry, facts):
+    """A post-quantum name in a source, at a place that is not in its list: (name, place). Somebody has looked at it, in the commit that stands beside it in web/about.json."""
+    return entry['name'], place({'repo': facts['repo'], 'commit': entry['commit']}, {'location': entry['file'], 'line': entry['line']})
+
+
 def by_name(projects): return sorted(projects, key=lambda p: (p.name.lower(), p.new.image, not p.source, p.key))
 
 
 class Site:
     """Everything in the library, put in order for the pages."""
     def __init__(self, table, root=L.LISTS):
-        about = json.loads((WEB / 'about.json').read_text(encoding='utf-8'))
+        words = json.loads((WEB / 'about.json').read_text(encoding='utf-8'))
         self.projects = []
         for p in table['projects']:
             try: versions = [Version(p, folder, facts, table['tool']) for folder, facts in L.lists(p['key'], root)]
             except L.Stop as e: raise L.Stop(f"{p['key']}: {e}")
-            if versions: self.projects.append(Project(p, about, versions))
+            # A place that was looked up in another version says nothing about this one.
+            if versions: self.projects.append(Project(p, words['projects'], versions, [looked_up(x, versions[0].facts) for x in words['further'] if (x['project'], x['commit']) == (p['key'], versions[0].facts.get('commit'))]))
         if not self.projects: raise L.Stop('there is no list')
         self.projects = by_name(self.projects)
+        self.further = [p for p in self.projects if p.further]
         self.tool = table['tool']['version']
         self.sources = sum(p.source for p in self.projects)
         self.inside = len(self.projects) - self.sources
@@ -328,6 +378,11 @@ class Site:
                     t.found.setdefault(p, {})[name] = held
                     if topic != name: t.members.add(name)
                     else: t.named.add(p.source)
+        for p in self.projects:
+            for topics, sort, families in ((self.algorithms, 'algorithms', FAMILIES), (self.libraries, 'libraries', BRANDS)):
+                for name in p.new.anywhere[sort]:
+                    for topic in {name, *family(name, families)} & topics.keys(): topics[topic].anywhere.add(p)
+            if p.new.quantum or p.new.elsewhere: self.quantum.anywhere.add(p)
         for topics in (self.algorithms, self.libraries):
             words = addresses({name: t.projects for name, t in topics.items()})
             for name, t in topics.items(): t.address = f'{t.sort}/{words[name]}/'
@@ -361,6 +416,12 @@ def files(places, lines=12):
     def one(x, text): return link(text, x.to) if x.to else text
     return [fill('<span>{}{}{}</span>', one(those[0], fill('<i>{}</i><b>{}{}</b>', folder, file, those[0].more) if folder else fill('<b>{}{}</b>', file, those[0].more)),
                  join(fill(' {}', one(x, fill('<b>{}</b>', x.more.strip()))) for x in those[1:lines]), f' and {len(those) - lines} more' if len(those) > lines else '') for (folder, file), those in by.items()]
+
+
+def path(x, line=True):
+    """A place in a sentence: its folder is quiet, and it leads to the place."""
+    name = fill('<code><i>{}</i>{}{}</code>', x.folder, Html('<wbr>') if x.folder else '', x.file + (x.more if line else ''))
+    return link(name, x.to) if x.to else name
 
 
 def cell(places, more='', most=3, all_=60):
@@ -500,7 +561,7 @@ def ask(question, answer, facts, words, more=Html(), below=Html()):
     A fact is (its name, the part of the page with all of it, the content)."""
     facts = join(fill('<div><dt>{}</dt><dd>{}</dd></div>\n', link(name, '#' + at) if at else name, content) for name, at, content in facts if content)
     return fill('<div class="ask">\n<h1>{}</h1>\n<div class="a"><p class="answer">{}</p>\n{}{}</div>\n<div class="q">{}{}</div>\n</div>\n',
-                question, answer, fill('<dl>\n{}</dl>\n', facts) if facts else '', more, join(paragraph(w) for w in words if w), below)
+                question, whole(answer), fill('<dl>\n{}</dl>\n', facts) if facts else '', more, join(paragraph(w) for w in words if w), below)
 
 
 def kept(text):
@@ -508,12 +569,18 @@ def kept(text):
     return Html(re.sub(r'(?:[\w.-]+ )?\([^()]{1,16}\)', lambda m: m[0].replace(' ', '&nbsp;'), safe(text)))
 
 
-ONE = re.compile(r'(?<=\d) (?=(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})|(?<=\bFIPS) (?=\d)')
+ONE = re.compile(r'(?<=\d) (?=(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})|(?<=\bFIPS) (?=\d)'
+                 r'|(?<=\d) (?=algorithm|librar|certificate|public key|container image|list|source|project|place)')
+
+
+def whole(text):
+    """The same words, but no line ends between a number and what it counts, a day and its month, or FIPS and its number."""
+    return Html(ONE.sub('&nbsp;', safe(text)))
 
 
 def tied(text):
-    """The same words, and the last three of them in one line: a text does not end with a word alone. A day stays with its month, and FIPS with its number."""
-    parts = re.split(r'(<[^>]*>| )', ONE.sub('&nbsp;', safe(text)))
+    """The same words, and the last three of them in one line: a text does not end with a word alone."""
+    parts = re.split(r'(<[^>]*>| )', whole(text))
     gaps = [n for n, part in enumerate(parts) if part == ' '][-2:]
     # What is long, or holds a box of its own, may still break there.
     if sum(len(html.unescape(part)) for part in parts[gaps[0]:] if not part.startswith('<')) < 27 if gaps else False:
@@ -561,21 +628,37 @@ def by_itself(names): return f'{listed(BY_ITSELF[x] for x in names)} {"offers" i
 AFTER = re.compile(r'(?i)ml-?kem|ml-?dsa|slh-?dsa|kyber|dilithium|sphincs|x-?wing')
 
 
-def none_named(p, brings=(), groups=()):
-    """What a page says when a list names no post-quantum algorithm. It speaks of the list alone, because a source can name what its list does not have.
-    BRINGS: libraries that carry such a name. GROUPS: what the list shows for TLS, and then nothing is said on what a library offers."""
-    several = len(p.new.files) > 1
-    first = f'The {"lists name" if several else "list names"} ' + (fill('no such algorithm, but {}: {}.', 'a library' if len(brings) == 1 else 'libraries', row_of(brings)) if brings else 'none.')
-    rest = 'The source can still name one' if p.source else f'The {p.what.split()[-1]} can still hold one'
-    if groups: return fill('{} For TLS it shows these groups: {}. {}.', first, row_of(groups), rest)
-    return fill('{} {}', first, kept(f'{rest}{", and " + by_itself(p.tls) if p.tls and not brings else "."}'))
+def only_there(name, names, apart):
+    """What a list has only at places that the tables leave out: The list names some only in tests: a, b."""
+    return fill('{} {} only {}: {}.', name, 'one' if len(names) == 1 else 'some', inline(apart), row_of(names))
+
+
+def none_named(p, brings=(), lead=str):
+    """What a page says when its tables name no post-quantum algorithm. Each sentence is about the whole list or about a place that it names, because a source can name what its list does not have.
+    BRINGS: libraries that carry such a name. LEAD: makes a link from the name of a group."""
+    v, several = p.new, len(p.new.files) > 1
+    name, also = ('The lists name', ' They also name') if several else ('The list names', ' It also names')
+    held = fill('{}: {}.', 'a library' if len(brings) == 1 else 'libraries', row_of(brings))
+    if v.elsewhere: said = only_there(name, *v.elsewhere) + (fill('{} {}', also, held) if brings else '')
+    elif brings: said = fill('{} no such algorithm, but {}', name, held)
+    else: said = safe(name + ' none.')
+    if v.groups:
+        first, *more = v.groups
+        names = sorted({name for names in v.groups.values() for name in names}, key=L.natural)
+        said += fill(' For TLS it shows groups in {}{}: {}.', path(first, False), f' and {many(len(more), "more file")}' if more else '', row_of(map(lead, names)))
+    offers = by_itself(p.tls) if p.tls and not brings else ''
+    if p.further:
+        said += fill(' The source names one at a place that is not in the list: {}.', join((fill('{} in {}', what, path(where)) for what, where in p.further), ', '))
+        return said + kept(f' {offers}') if offers else said
+    can = 'the source can still name one' if p.source else f'the {p.what.split()[-1]} can still hold one'
+    return said + kept(f' {"Elsewhere " + can if v.groups or v.elsewhere else can[0].upper() + can[1:]}{", and " + offers if offers else "."}')
 
 
 # What the lists cannot say. The beginning of the first sentence stands in library.py too, and its second half speaks of these three names.
 GOES_TOO = kept(by_itself(BY_ITSELF))
 MISSING = kept(L.MISSING[:L.MISSING.index('Go (from')]) + GOES_TOO
 IN_TLS = ('ML-KEM', 'ML-KEM-768', 'X25519MLKEM768')
-COUNTS = 'The newest list of each project counts, without tests, examples and documentation.'
+COUNTS = 'The newest list of each project counts, without places such as tests, examples and documentation.'
 WITHOUT = 'A name in the code does not say what it is used for, or that it ever runs.'
 # For a library in a package or an image: what the lists hold, and where the rest stands.
 def of_openssl(lists): return fill('The {} OpenSSL and its version. What a version brings stands in the {}, such as X25519, Ed25519 and TLS 1.3, and from 3.5 on ML-KEM, ML-DSA and SLH-DSA.', lists, link('release notes of OpenSSL', 'https://github.com/openssl/openssl/blob/master/NEWS.md'))
@@ -605,24 +688,26 @@ def start(site):
     ways = [('Load it into OWASP Dependency-Track 5', '/blob/main/docs/DEPENDENCY-TRACK.md'), ('Make one in a GitLab pipeline', '/blob/main/docs/GITLAB.md'), ('Keep it beside an image in Harbor', '/blob/main/docs/HARBOR.md'),
             ('Test how a program matches names of algorithms', '/tree/main/names'), ('See SSH keys, a certificate and settings in a list', '/tree/main/ssh')]
     about = ['Each list was made from the public source, package or container image of the project, with the command on its page.',
-             'A place in a source is a file with its line. In a package or an image it can be the file alone.',
+             'A place in a source is a file, most often with its line. In a package or an image it can be the file alone.',
              'A name in a list is a fact and no verdict. It does not say what an algorithm is used for. And what a list does not name can still be in the project.',
-             'The page of a source leaves out places such as tests, examples and documentation, and says which. The file holds them.',
-             'The number of algorithms counts every size and mode. In a package or an image it also counts what the libraries inside bring.',
+             'The page of a source leaves out places such as tests, examples and documentation, and says which. The file has them.',
+             'The number of algorithms is that of the tables on the page. It counts every size and mode, and in a package or an image also what the libraries inside bring.',
              'Left out are findings, private keys, keystores, password hashes, signatures, switched-off checks, mail addresses and what a certificate marks as the name of a person. You see them when you run the tool yourself.',
              fill('An open-source project is missing here? {}.', link('Tell us its address', ADD))]
-    main = ask(fill('Which cryptography does an {} project use?', Html('<span class="k">open-source</span>')), f'Look it up in {many(site.lists, "list")}, with file and line.', [],
-               [f'This library holds lists of the cryptography inside {n}: algorithms, certificates, public keys, TLS settings and libraries, each with its place in the code. Such a list is called a Cryptography Bill of Materials (CBOM).'],
+    more = fill(' ({})', link(f'at least {len(site.further)} do', page.to(site.quantum.address) + '#more')) if site.further else ''
+    main = ask(fill('Which cryptography does an {} project use?', Html('<span class="k">open-source</span>')), f'Look it up in {many(site.lists, "list")}, with the places where it stands.', [],
+               [f'This library holds lists of the cryptography inside {n}: algorithms, certificates, public keys, TLS settings and libraries, with the places where they stand. Such a list is called a Cryptography Bill of Materials (CBOM).'],
                search(page, True) + fill('<p class="examples">For example: {}</p>\n<noscript><p>The search field needs JavaScript. Without it, all projects stand below, and there are pages with {} and {}.</p></noscript>\n',
                                          join(examples, ' '), link('all algorithms', page.to('algorithms/')), link('all libraries', page.to('libraries/')))) \
-        + section('projects', 'All projects', table(head, map(row, site.projects), 'all'), site.repositories, ('Each row shows the newest list of the source, or of what stands below the name.' + (f' {listed(twice)} {"has" if len(twice) == 1 else "have"} two rows.' if twice else ''), fill('An empty field at the end says that the list names none. The source can still name one, and {}', GOES_TOO))) \
+        + section('projects', 'All projects', table(head, map(row, site.projects), 'all'), site.repositories, ('Each row shows the newest list of the source, or of what stands below the name.' + (f' {listed(twice)} {"has" if len(twice) == 1 else "have"} two rows.' if twice else ''),
+                                                                                                         fill('An empty field at the end says that the list names none {}. The source can still name one{}, and {}', OUTSIDE, more, GOES_TOO))) \
         + fill('<div class="end">\n<section id="about"><h2>About these files</h2>\n<ul>{}</ul></section>\n<section id="use"><h2>Use a list</h2>\n{}<ul>{}</ul></section>\n'
                '<section id="own"><h2>Make a list of your own project</h2>\n{}{}</section>\n</div>\n',
                join(fill('<li>{}</li>\n', tied(words)) for words in about if words), paragraph('Each file is JSON in the form of CycloneDX 1.7.'), join(fill('<li>{}</li>\n', link(tied(words), REPO + at)) for words, at in ways),
-               paragraph(fill('With {}. It is open source {} and works fully offline, on Linux, macOS and Windows:', TOOL_LINK, Html('<span class="k">(Apache-2.0)</span>'))), commands([SCAN]))
+               paragraph(fill('With {}. It is open source {} and the scan works offline, on Linux, macOS and Windows:', TOOL_LINK, Html('<span class="k">(Apache-2.0)</span>'))), commands([SCAN]))
     facts = {'@context': 'https://schema.org', '@type': 'DataCatalog', 'name': 'CBOM examples', 'url': HOME, 'license': LICENSE, 'creator': MAKER,
-             'description': f'{many(site.lists, "list")} of the cryptography inside {n}, each entry with its place in the code, in the form of CycloneDX 1.7.'}
-    return frame(page, f'CBOM examples: the cryptography inside {n}', f'Which cryptography does an open-source project use? {many(site.lists, "list")} from {n} with algorithms, certificates, TLS settings and libraries, by file and line. Find who names ML-KEM, AES or OpenSSL.', main, facts, True)
+             'description': f'{many(site.lists, "list")} of the cryptography inside {n}, with the places where it stands, in the form of CycloneDX 1.7.'}
+    return frame(page, f'CBOM examples: the cryptography inside {n}', f'Which cryptography does an open-source project use? {many(site.lists, "list")} from {n} with algorithms, certificates, TLS settings and libraries, and the places where they stand. Find who names ML-KEM, AES or OpenSSL.', main, facts, True)
 
 
 def moment(iso): return fill('<time datetime="{}">{}</time>', iso, iso)
@@ -635,6 +720,23 @@ def base(facts):
     return f"{facts['package'] if 'package' in facts else 'tag ' + facts['tag']} of {facts['repo']}", f"{at}/releases/tag/{urllib.parse.quote(facts['tag'])}"
 
 
+def to_type(lines, facts):
+    """The commands of a page, for a reader who types them later. A branch moves on, so they fetch the commit of the list and not the newest one.
+    And they stay outside of the project: npx reads the package.json of the folder that it is in, and one that asks for pnpm stops it."""
+    name, at = facts['repo'].split('/')[1], L.address(facts['repo'])
+    clone = f'git clone --depth 1 {at}'
+    if 'branch' in facts and clone in lines: lines = [x for line in lines for x in ([f'git init {name}', f"git -C {name} fetch --depth 1 {at} {facts['commit']}", f'git -C {name} checkout FETCH_HEAD'] if line == clone else [line])]
+    if 'folder' in facts and f'cd {name}' in lines: lines = [line.replace(f" scan {facts['folder']} ", f" scan {name}/{facts['folder']} ", 1) for line in lines if line != f'cd {name}']
+    return lines
+
+
+def with_versions(name, versions):
+    """Every version of a protocol in the settings of a project, each once: TLS 1.0 to 1.3, or TLS 1.0 and 1.2."""
+    steps = STEPS.get(name, [])
+    run = len(versions) > 2 and versions[0] in steps and versions == steps[steps.index(versions[0]):][:len(versions)]
+    return f'{name} {versions[0]} to {versions[-1]}' if run else f'{name} {listed(versions)}'.strip()
+
+
 def by_weight(v):
     """The names in a version, those after the quantum computer in front, and then those with the most places."""
     return sorted(v.algorithms, key=lambda n: (n not in v.quantum, -len(v.algorithms[n]), L.natural(n)))
@@ -642,9 +744,12 @@ def by_weight(v):
 
 def dataset(p, v, key, name, version, file):
     """One list in the words of schema.org, so that a search for data finds it."""
-    names, at = by_weight(v), HOME + urllib.parse.quote(f'{v.at}/{key}.cbom.json')
+    names, every, at = [name for name in by_weight(v) if name in v.within[key]], len(v.every[key]), HOME + urllib.parse.quote(f'{v.at}/{key}.cbom.json')
+    # The file has more names than its page shows, and both numbers stand there.
+    count = (many(every, 'algorithm') + (f', {len(names)} of them {"outside of files that a later layer replaces" if v.image else OUTSIDE}' if every > len(names) else '')) if every else 'no algorithm'
+    first = f': {listed(names)}, {"each " if len(names) > 1 else ""}with its place' if 0 < len(names) < 7 else f', among them {listed(names[:6])}, each with its place' if names else ''
     return {'@context': 'https://schema.org', '@type': 'Dataset', '@id': at, 'name': f'{name} {version}: Cryptography Bill of Materials (CBOM)',
-            'description': f'The cryptography in the {p.what} of {name} {version}{", " + p.about if p.about else ""}: ' + (f'{many(len(names), "algorithm")}, among them {listed(names[:6])}, each with its place' if len(names) > 6 else f'{listed(names)}, each with its place' if names else 'no algorithm') + ', as a CycloneDX 1.7 file in JSON.',
+            'description': f'The cryptography in the {"container image" if v.image else p.what} of {name} {version}{", " + p.about if p.about else ""}: {count}{first}, as a CycloneDX 1.7 file in JSON.',
             'url': HOME + p.address, 'version': version, 'license': LICENSE, 'creator': MAKER, 'isAccessibleForFree': True, 'datePublished': v.facts['made'], 'isBasedOn': base(v.facts)[1],
             'keywords': ['CBOM', 'cryptography', 'CycloneDX', name, *names[:20]], 'includedInDataCatalog': {'@type': 'DataCatalog', 'name': 'CBOM examples', 'url': HOME},
             'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/vnd.cyclonedx+json', 'contentUrl': at, 'contentSize': size(file.stat().st_size)}]}
@@ -671,15 +776,15 @@ def project(site, p):
         # The more names, the fewer files stand behind a click for each of them: the page of a very big project stays below a megabyte.
         most = max(12, min(60, 2400 // max(1, count)))
         names = [(p.anchors[name], [[page.algorithm(v, name), f'{len(places):,}', cell(places, all_=most)]]) for name, places in v.algorithms.items()]
-        parts.append(('algorithms', 'Algorithms', table([('Algorithm', 'n'), ('Places', 'c'), ('Where', 'p')], names, 'where'), count, 'A name leads to the other projects that have it.'))
+        parts.append(('algorithms', 'Algorithms', table([('Algorithm', 'n'), ('Places', 'c'), ('Where', 'p')], names, 'where'), count, 'A name leads to all projects that have it.'))
         if v.certificates: parts.append(('certificates', 'Certificates', table([('Name', 'n'), ('Key', 'v'), ('Signed with', 'v'), ('Valid until', 'd'), ('Where', 'p')], rows([*c[:4], cell(c[4])] for c in v.certificates), 'where'), len(v.certificates), ''))
         if v.settings:
             title = 'TLS settings' if all(name.startswith('TLS') for name, _, _ in v.settings) else 'Settings of TLS and other protocols'
             parts.append(('settings', title, table([('Protocol', 'n'), ('Set in', 'v'), ('Where', 'p')], rows([name, by, cell(places)] for name, by, places in v.settings), 'where'), None, ''))
         if v.libraries: parts.append(('libraries', 'Libraries of cryptography', table([('Library', 'n'), ('Version', 'v'), ('Where', 'p')], rows([link(name, known(of)) if known(of) else name, version, cell(places)] for name, version, of, places in v.libraries), 'where'), None, ''))
         if v.calls:
-            parts.append(('calls', 'Chosen at run time', table([('Call', 'n'), ('Places', 'c'), ('Where', 'p')], rows([call if call == BY_A_VARIABLE else fill('<code>{}</code>', call), f'{len(places):,}', cell(places)] for call, places in v.calls.items()), 'where'), None,
-                          'Which algorithm is used here is settled while the program runs. Most often it comes from a variable, a setting or a key. In the file these places stand under "Unknown (chosen at run time)"' + (', and a value from a variable under "Unknown" with its code.' if BY_A_VARIABLE in v.calls else '.')))
+            parts.append(('calls', 'Calls whose algorithm the list does not name', table([('Call', 'n'), ('Places', 'c'), ('Where', 'p')], rows([call if call == BY_A_VARIABLE else fill('<code>{}</code>', call), f'{len(places):,}', cell(places)] for call, places in v.calls.items()), 'where'), None,
+                          'Most often it comes from a variable, a setting or a key. In the file these places stand under the name "Unknown (chosen at run time)"' + (', and a value from a variable under "Unknown" with its code.' if BY_A_VARIABLE in v.calls else '.')))
     first = parts[0][0]
     # How to read the table of an image stands above it.
     if v.reading: parts[0] = (*parts[0][:4], inline(v.reading[0].replace('the tool found algorithms in the file but not whose they are: it is', 'the file does not say whose algorithms it holds: it is')))
@@ -693,11 +798,14 @@ def project(site, p):
                 join((fill('{} ({})', link(f'{key}.cbom.json', page.to(urllib.parse.quote(f'{x.at}/{key}.cbom.json')), ' download'), size(file.stat().st_size)) for key, _, _, file in x.files), Html('<br>'))]
     parts.append(('versions', 'Versions in this library', table([('Version', 'n'), ('Made from', 'p'), ('Its date', 'd'), ('List made', 'd'), ('CycloneDX file', 'g')], rows(map(version, p.versions)), 'versions'), None, ''))
     make = re.search(r'^Make it yourself:\n\n```\n(.*?)\n```$', v.page, re.M | re.S)
-    if make: parts.append(('make', 'Make the same list', commands(make[1].split('\n')), None, fill('{} is open source and works offline. The command with its name makes the list, and those before it fetch what it reads.', TOOL_LINK)))
+    own = 'Make these lists yourself' if several else 'Make this list yourself'
+    if make: parts.append(('make', own, commands(to_type(make[1].split('\n'), facts)), None, fill('{} with the name {} makes {} list, and those before it fetch what it reads. Yours can have more in it, because we {}.', *(('Each command', TOOL_LINK, 'a') if several else ('The command', TOOL_LINK, 'the')), link('leave some things out', page.to('') + '#about'))))
     # The question and its answer.
-    said = f'{many(count, "algorithm") if count else "no algorithm"}{" and " + many(len(v.held), "library") if v.held else ""}'
-    said = f'{"lists name" if several else "list names"} {said}'
-    question, answer = f'Which cryptography does {p.name} use?' if v.source else f'Which cryptography is in the {re.sub("^[0-9]+ ", "", p.what)} of {p.name}?', f'Its {said}.'
+    names, number = 'The lists name' if several else 'The list names', many(count, 'algorithm') if count else 'no algorithm'
+    # An image also has libraries whose version stands nowhere.
+    books = f" and {many(len(v.held), 'library')}{'' if not v.image else ' with its version' if len(v.held) == 1 else ' with their versions'}" if v.held else ''
+    without = ', without files that a later layer replaces' if v.image and len(set().union(*v.every.values())) > count else ''
+    question, answer = f'Which cryptography does {p.name} use?' if v.source else f'Which cryptography is in the {re.sub("^[0-9]+ ", "", p.what)} of {p.name}?', f'{names.replace("The", "Its") if v.image else "The tables below name"} {number}{books}{without}.'
     after = row_of(page.algorithm(v, name) for name in sorted(v.quantum, key=L.natural))
     def lead(name): return link(name, '#' + p.anchors[name]) if not v.image else page.algorithm(v, name)
     def holding(name, versions):
@@ -706,26 +814,29 @@ def project(site, p):
         return link(text, known(name)) if known(name) else text
     # An algorithm that only the name of a library tells is not told as missing, and no page says that a source names none.
     brings = [holding(name, versions) for name, (versions, _) in v.held.items() if AFTER.search(name)]
-    after = after or none_named(p, brings, [lead(name) for name in v.groups])
+    after = after or none_named(p, brings, lead)
     calls = sum(map(len, v.calls.values())) if v.source else 0
     # The page in the repository tells where the list of a program ends. This one tells what it holds, and where the rest stands.
     holds = [x for x, sign in ((of_openssl('lists name' if several else 'list names'), 'OpenSSL brings'), (MODULES, 'module of a Go program')) if any(sign in y for y in v.unseen)]
     silent = [re.sub(r'^Programs in it that name none of their cryptographic functions: (\d+)\. .*$', r'Programs in it that do not name their cryptographic functions: \1. Of those the list has the algorithms with fixed numbers of their own, such as SHA-256. The rest stands in the source.', x) for x in v.silent]
-    settings = [] if v.image else list(dict.fromkeys(name for name, _, _ in v.settings))
-    settings = [name for name in settings if re.search(r'\d', name)] or [f'{listed(settings)}, without a version' for _ in settings[:1]]
+    protocols = {} if v.image else {name: sorted(filter(None, versions), key=L.natural) for name, versions in sorted(v.protocols.items())}
+    protocols = [with_versions(name, versions) for name, versions in protocols.items() if versions or re.search(r'\d', name)] or [f'{listed(protocols)}, without a version' for _ in list(protocols)[:1]]
     files = join((fill('<p>{} <span class="k">{}</span></p>\n', link(fill('Download {}', f'{key}.cbom.json'), page.to(urllib.parse.quote(f'{v.at}/{key}.cbom.json')), ' class="button" download'), size(file.stat().st_size)) for key, _, _, file in v.files))
-    ways = [('Page on GitHub', on_github(v.at)), *([('Make the same list', '#make')] if make else []), *([('What changed', '#changes')] if m else []), *([(many(len(p.versions), 'version'), '#versions')] if len(p.versions) > 1 else [])]
+    ways = [('Page on GitHub', on_github(v.at)), *([(own, '#make')] if make else []), *([('What changed', '#changes')] if m else []), *([(many(len(p.versions), 'version'), '#versions')] if len(p.versions) > 1 else [])]
     fact = [('Algorithms', first if v.image else 'algorithms', few(map(lead, by_weight(v) if v.image else v.algorithms), 14 if v.image else 80, '#' + first)),
             ('Post-quantum', '', after),
-            ('Libraries', first if v.image else 'libraries' if v.held else '', few((holding(name, versions) for name, (versions, _) in v.held.items()), 12, '#' + (first if v.image else 'libraries')) if v.held else f'The list names none. It takes them from files such as go.mod and Cargo.lock, and {p.name} can still link with one.' if v.source else 'The list names none. One can still be inside.'),
-            ('Protocols', 'settings', row_of(settings) if not v.image else ''),
-            ('Run time', 'calls', f'The list has {many(calls, "place")} where the source chooses the algorithm while it runs.' if calls else ''),
+            ('Libraries', first if v.image else 'libraries' if v.held else '', few((holding(name, versions) for name, (versions, _) in v.held.items()), 12, '#' + (first if v.image else 'libraries')) if v.held else fill('{} {}', only_there(names, *v.unheld) if v.unheld else names + ' none.', f'It takes them from files such as go.mod and Cargo.lock, and {p.name} can still link with one.' if v.source else 'One can still be inside.')),
+            ('Protocols', 'settings', row_of(protocols) if not v.image else ''),
+            ('Not named', 'calls', f'The list has {many(calls, "place")} whose algorithm it does not name.' if calls else ''),
             ('About this list' if not several else 'About these lists', '', join(map(paragraph, holds)))]
-    words = [f'{p.name} {v.shown}{": " + p.about if p.about else ""}. Read from its {p.part if v.source else p.what} on {day(facts["made"])}. ' + (f'The list holds what the tool found, so something that is missing here can still be in {p.name}.' if v.source else f'Everything inside counts, libraries included. {p.name} may use a part of it.' if v.image else ''), inline(v.aside), *silent]
+    before, sign, behind = v.aside.partition(LEFT_OUT)
+    aside = inline(before) + (link(sign, page.to('') + '#about') if sign else '') + inline(behind)
+    words = [f'{p.name} {v.shown}{": " + p.about if p.about else ""}. Read from its {p.part if v.source else p.what} on {day(facts["made"])}. ' + (f'The list holds what the tool found, so something that is missing here can still be in {p.name}.' if v.source else f'Everything inside counts, libraries included. {p.name} may use a part of it.' if v.image else ''), aside, *silent]
     main = ask(question, answer, fact, words, below=files + fill('<p class="ways">{}</p>\n', join((link(words, to) for words, to in ways), ' '))) + join(section(at, title, content, n, word) for at, title, content, n, word in parts)
-    top = by_weight(v)
-    names = f', {"among them " if count > 5 else ""}{listed(top[:5])}, {"each with file and line" if v.source else "with the files that hold them"}' if count else ''
-    description = f'{p.name} {v.shown}{", " + p.about if p.about else ""}: its {said}{names}. The CBOM to download, in CycloneDX 1.7.'
+    top, where = by_weight(v), OUTSIDE if v.partly else f'in the {p.what}'
+    such = f', among them {listed(top[:5])},' if count > 5 else f' ({listed(top)})' if count else ''
+    at = '' if not count else (', each with its place' if count + len(v.held) > 1 else ', with its place') if v.source else ' and files' if v.image and v.held else ', with the files that hold them'
+    description = f'{p.name} {v.shown}{", " + p.about if p.about else ""}: {names.replace("The", "its") + " " if v.image else ""}{number}{such}{books}{without if v.image else " " + where}{at}. The CBOM to download, in CycloneDX 1.7.'
     return frame(page, f'{question} CBOM of {v.shown}', description, main, [dataset(p, x, *file) for x in p.versions for file in x.files], thin=p.thin, of=v.at)
 
 
@@ -755,10 +866,12 @@ def in_openssl(t): return t.quantum or t.sort == 'post-quantum' or t.name.lower(
 
 
 def answer_of(site, t):
-    """How many lists have it, as a sentence. How many sources have it is another question: a list can lack what its source names."""
+    """How many lists have it, as a sentence. How many sources have it is another question: a list can lack what its source names.
+    The tables leave out places such as tests. Where a list has it only there, the number is one that the lists have at least."""
     source, inside = len(t.of(True)), len(t.of(False))
     n, of = (source, many(site.sources, 'source')) if source else (inside, f'{site.inside} packages and images')
-    return f'The {"list" if n == 1 else "lists"} of {n} of {of} {"names" if n == 1 else "name"} it.'
+    least = 'at least ' if sum(p.source == bool(source) for p in t.anywhere) > n else ''
+    return f'The {"list" if n == 1 else "lists"} of {least}{n} of {of} {"names" if n == 1 else "name"} it.'
 
 
 def facts_of(t):
@@ -773,7 +886,7 @@ def some(found, most=4):
 
 # A name that needs more words than its kind. Where the last three come from stands in FIPS 203, FIPS 204 and FIPS 205.
 KNOWN = {'EC': 'a key on an elliptic curve, where the place does not say which algorithm uses it', 'ML-KEM': 'the post-quantum key encapsulation mechanism of FIPS 203, derived from CRYSTALS-Kyber', 'ML-DSA': 'the post-quantum signature algorithm of FIPS 204, derived from CRYSTALS-Dilithium',
-         'SLH-DSA': 'the post-quantum signature algorithm of FIPS 205, based on SPHINCS+'}
+         'SLH-DSA': 'the post-quantum signature algorithm of FIPS 205, based on SPHINCS+', 'JKS-KeyProtector': 'the way in which a Java keystore of the type JKS protects its keys'}
 PASSWORDS = re.compile(r'Argon2(i|d|id)?|bcrypt|scrypt|yescrypt|\w+crypt')
 
 
@@ -781,12 +894,18 @@ def kinds(t, sentence=0):
     """What an algorithm is, in the words for it in the lists: a few for a table, or one for a SENTENCE."""
     if t.kinds == {'kdf'} and PASSWORDS.fullmatch(t.name): return [('hashing passwords', 'a function for hashing passwords')[sentence]]
     if sentence and t.name in KNOWN: return [KNOWN[t.name]]
-    if t.name == 'EC': return ['key on an elliptic curve']
+    if t.name in ('EC', 'JKS-KeyProtector'): return ['key on an elliptic curve' if t.name == 'EC' else 'protection of keys']
     if re.fullmatch(r'RSA(-\d+)?|RSA-PKCS1-1\.5', t.name): return [('signature, public-key encryption', 'an algorithm for signatures and for public-key encryption')[sentence]]
     # A family such as ML-KEM has its hybrids too, but they are not what it is. And AES is a block cipher, whatever its modes do.
     if sentence and 'block-cipher' in t.kinds: return [KINDS['block-cipher'][1]]
     those = [KINDS[kind][sentence] for kind in KINDS if kind in t.kinds and not (kind == 'combiner' and 'kem' in t.kinds)]
     return [re.sub('^an? ', 'a post-quantum ', text) if sentence and t.quantum and 'post-quantum' not in text else text for text in dict.fromkeys(those)]
+
+
+def further(page, name):
+    """A sentence on the sources that have this name at a place that is not in their list, with a link to them."""
+    n = sum(any(name in (what, *family(what)) for what, _ in p.further) for p in page.site.further)
+    return fill(' At least {} {} it {}.', many(n, 'more source'), 'names' if n == 1 else 'name', link(f'at a place that is not in {"its" if n == 1 else "their"} list', page.to(page.site.quantum.address) + '#more')) if n else ''
 
 
 def algorithm(site, t):
@@ -796,10 +915,10 @@ def algorithm(site, t):
     rest = sorted((o for o in site.algorithms.values() if o is not t and o not in near and o.quantum == t.quantum and (o.kinds & t.kinds) - {'unknown'}), key=lambda o: (-o.projects, L.natural(o.name)))
     near += rest[:max(0, 8 - len(near))]
     words = [(f'{t.name} is {those[0]}. ' if len(those) == 1 else '') + (f'All its names count here, such as {listed(sorted(t.members, key=lambda n: (-site.algorithms[n].projects, L.natural(n)))[:2])}. ' if len(t.members) > 1 else '') + COUNTS,
-             fill('{} A project that is missing here can still name and use it{}', WITHOUT, ': ' + GOES_TOO if t.name in IN_TLS else ', for example through a library.')]
+             fill('{} A project that is missing here can still name and use it{}{}', WITHOUT, ': ' + GOES_TOO if t.name in IN_TLS else ', for example through a library.', further(page, t.name))]
     n = t.projects
     seen_in = ' and '.join(filter(None, ['in the source' if t.of(True) else '', 'in a package or an image' if t.of(False) else '']))
-    return frame(page, f'Which projects use {t.name}? In the {"list" if n == 1 else "lists"} of {many(n, "open-source project")}', f'{some(t.found)}: {t.name} {seen_in}, in the {"list" if n == 1 else "lists"} of {many(n, "open-source project")}, each with {"version, file and line" if t.of(True) else "version and file"}.',
+    return frame(page, f'Which projects use {t.name}? In the {"list" if n == 1 else "lists"} of {many(n, "open-source project")}', f'{some(t.found)}: {t.name} {seen_in}, in the {"list" if n == 1 else "lists"} of {many(n, "open-source project")}, each with its version and place.',
                  ask(fill('Which projects use {}?', breakable(t.name)), answer_of(site, t), [*facts_of(t), ('Related names', '', counted(page, near))], words) + holders(page, t))
 
 
@@ -808,9 +927,12 @@ def quantum(site):
     page, source = Page(site, t.address), t.of(True)
     by = sorted((o for o in site.algorithms.values() if o.quantum), key=lambda o: (o.name not in FAMILIES, -len(o.of(True)), L.natural(o.name)))
     names = listed(o.name for o in by if o.name in FAMILIES) or 'ML-KEM, ML-DSA and SLH-DSA'
+    more = site.further
+    rows = [(f'more-{p.key}', [[*([(holder(page, p), len(p.further))] if not n else []), what, cell([where])] for n, (what, where) in enumerate(p.further)]) for p in more]
     words = [f'The names are {names}, alone or in a hybrid such as X25519MLKEM768. {COUNTS} A name in the code does not say that it is switched on.', MISSING]
-    return frame(page, f'Which open-source projects use post-quantum cryptography? {names}', f'{some(source, 6)} name ML-KEM, ML-DSA or a hybrid such as X25519MLKEM768 in their source. Each place with version, file and line.',
-                 ask(fill('Which projects use {} cryptography?', Html('<span class="k">post-quantum</span>')), answer_of(site, t), [*facts_of(t), ('Name by name', '', counted(page, by))], words) + holders(page, t))
+    return frame(page, f'Which open-source projects use post-quantum cryptography? {names}', f'{some(source, 6)} name ML-KEM, ML-DSA or a hybrid such as X25519MLKEM768 in their source, each with its version and place.',
+                 ask(fill('Which projects use {} cryptography?', Html('<span class="k">post-quantum</span>')), answer_of(site, t), [*facts_of(t), ('More sources', 'more', fill('At least {} {} one at a place that is not in {} list: {}', many(len(more), 'more source'), *(('names', 'its') if len(more) == 1 else ('name', 'their')), row_of(link(p.name, f'#more-{p.key}') for p in more)) if more else ''), ('Name by name', '', counted(page, by))], words)
+                 + holders(page, t) + (section('more', 'More sources that name one', table([('Project', 'n'), ('Name in the source', 'b'), ('Where', 'p')], rows, 'who'), len(more), 'These places are not in the lists of the projects. We looked them up in the source, and there can be more.') if more else ''))
 
 
 def library(site, t):
@@ -833,8 +955,8 @@ def library(site, t):
     words = [(f'The packages that bring it to a language count here too, such as {listed(sorted(t.members, key=lambda n: (-site.libraries[n].projects, L.natural(n)))[:2])}. ' if t.name in t.members or t.name == 'OpenSSL' else f'All its packages count here, such as {listed(sorted(t.members, key=lambda n: (-site.libraries[n].projects, L.natural(n)))[:2])}. ' if t.members else '')
              + COUNTS + (' Where no file of a project settles the version, the range that it asks for stands there, such as >= 2.1.' if ranges else ''),
              'The lists take the libraries of a source from files such as go.mod, Cargo.lock and package-lock.json. A project that links with this one in another way is missing here.']
-    n = t.projects
-    return frame(page, f'Which projects use {t.name}? In the {"list" if n == 1 else "lists"} of {many(n, "open-source project")}, with {"its version" if n == 1 else "versions"}', f'{some(t.found)}: the library {t.name} in the {"list" if n == 1 else "lists"} of {many(n, "open-source project")}, each with its version and the file that names it.',
+    n, told = t.projects, any(versions for names in t.found.values() for versions, _ in names.values())
+    return frame(page, f'Which projects use {t.name}? In the {"list" if n == 1 else "lists"} of {many(n, "open-source project")}{f", with {'its version' if n == 1 else 'versions'}" if told else ""}', f'{some(t.found)}: the library {t.name} in the {"list" if n == 1 else "lists"} of {many(n, "open-source project")}, with the files that name it{" and the versions there" if told else ""}.',
                  ask(fill('Which projects use {}?', breakable(t.name)), answer_of(site, t), [*facts_of(t), ('Versions', '', row_of((fill('{}{}', v, fill(' <i>({} projects)</i>', counts[v]) if counts[v] > 1 else '') for v in top[:10]), f' and {len(top) - 10} more' if len(top) > 10 else '')),
                                                                                              ('Related libraries', '', counted(page, near[:8]))], words) + main)
 
@@ -853,14 +975,15 @@ def overview(site, sort):
     named, more, rest = sum(True in t.named for t in topics), sum(t.named == {False} for t in topics), sorted((t.name for t in topics if not t.named), key=L.natural)
     total = f'The lists of packages and images name {more} more.' + (f' {many(len(rest), "row")} {"gathers" if len(rest) == 1 else "gather"} the {"sizes" if algorithms else "packages"} of a family: {listed(rest)}.' if rest else '') + f' Together these are the {many(len(topics), "row")} below. {COUNTS}'
     def top(those, n): return counted(page, [t for t in those if t.of(True)][:n], lambda t: len(t.of(True)))
+    least = 'at least ' if len(set().union(*(p.new.anywhere[sort] for p in site.projects if p.source))) > named else ''
     if algorithms:
         after, before = [t for t in most if t.quantum], [t for t in most if not t.quantum]
-        return frame(page, 'Which algorithms do open-source projects use? From AES to ML-KEM', f'{many(named + more, "algorithm")} in the lists of {many(site.repositories, "open-source project")}, among them {listed(t.name for t in before[:5])}. Each name leads to the projects that have it, with file and line.',
-                     ask(fill('Which algorithms do {} projects use?', Html('<span class="k">open-source</span>')), f'The lists of {many(site.sources, "source")} name {many(named, "algorithm")}.', [('In most sources', '', top(before, 12)), ('Post-quantum', 'post-quantum', top(after, 12))],
-                         [total, 'A name such as AES, RSA or ML-KEM counts all its sizes. Each name leads to the projects that have it, with file and line.'])
+        return frame(page, 'Which algorithms do open-source projects use? From AES to ML-KEM', f'{many(named + more, "algorithm")} in the lists of {many(site.repositories, "open-source project")}, {OUTSIDE}, among them {listed(t.name for t in before[:5])}. Each name leads to the projects that have it, with the places.',
+                     ask(fill('Which algorithms do {} projects use?', Html('<span class="k">open-source</span>')), f'The lists of {many(site.sources, "source")} name {least}{many(named, "algorithm")}.', [('In most sources', '', top(before, 12)), ('Post-quantum', 'post-quantum', top(after, 12))],
+                         [total, 'A name such as AES, RSA or ML-KEM counts all its sizes. Each name leads to the projects that have it, with the places.'])
                      + part('post-quantum', 'Post-quantum algorithms', after, MISSING) + part('other', 'Other algorithms', before))
-    return frame(page, 'Which cryptographic libraries do open-source projects use?', f'{many(named + more, "library")} of cryptography in the lists of {many(site.repositories, "open-source project")}, among them {listed(t.name for t in most[:4])}. Each name leads to the projects that have it, with version and file.',
-                 ask(fill('Which cryptographic libraries do {} projects use?', Html('<span class="k">open-source</span>')), f'The lists of {many(site.sources, "source")} name {many(named, "library")}.', [('In most sources', '', top(most, 14))],
+    return frame(page, 'Which cryptographic libraries do open-source projects use?', f'{many(named + more, "library")} of cryptography in the lists of {many(site.repositories, "open-source project")}, {OUTSIDE}, among them {listed(t.name for t in most[:4])}. Each name leads to the projects that have it, with the versions and the files.',
+                 ask(fill('Which cryptographic libraries do {} projects use?', Html('<span class="k">open-source</span>')), f'The lists of {many(site.sources, "source")} name {least}{many(named, "library")}.', [('In most sources', '', top(most, 14))],
                      [total, 'The lists take the libraries of a source from files such as go.mod, Cargo.lock and package-lock.json. A library that a project links with in another way is missing here.']) + part('all', 'All libraries', topics))
 
 

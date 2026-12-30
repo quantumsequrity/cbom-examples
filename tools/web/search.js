@@ -59,6 +59,28 @@
       .map(one => one.entry);
   }
 
+  // How many letters are wrong, missing or too many when somebody begins to type this name.
+  function mistakes(word, name) {
+    let row = [...name, ''].map((_, n) => n);
+    [...word].forEach((letter, i) => {
+      const next = [i + 1];
+      for (let n = 1; n <= name.length; n++) next.push(Math.min(row[n] + 1, next[n - 1] + 1, row[n - 1] + (letter === name[n - 1] ? 0 : 1)));
+      row = next;
+    });
+    return Math.min(...row);
+  }
+
+  // The names for a word with a typing mistake: one letter in a word of four or more, two from eight on.
+  function similar(text) {
+    const those = words(text).filter(word => !empty.has(word));
+    const far = entry => Math.max(...those.map(word => {
+      const least = Math.min(...[entry.key, ...entry.parts].map(name => mistakes(word, name)));
+      return least <= (word.length < 4 ? 0 : word.length < 8 ? 1 : 2) ? least : 9;
+    }));
+    return those.length ? entries.map(entry => ({entry, off: far(entry)})).filter(one => one.off < 9)
+      .sort((a, b) => a.off - b.off || a.entry.rank - b.entry.rank || b.entry.n - a.entry.n || a.entry.name.length - b.entry.name.length).map(one => one.entry) : [];
+  }
+
   function close() { box.hidden = true; }
 
   function show() {
@@ -68,8 +90,8 @@
       load().then(() => { if (entries) show(); else { said.textContent = 'The names could not be loaded. Load the page again, or use the tables.'; list.replaceChildren(); box.hidden = false; } });
       return;
     }
-    const found = search(text), first = found.slice(0, 12);
-    said.textContent = found.length > first.length ? `${found.length} names fit. These ${first.length} fit best.` : found.length ? `${found.length} ${found.length === 1 ? 'name fits' : 'names fit'}.`
+    const exact = search(text), found = exact.length ? exact : similar(text), first = found.slice(0, 12);
+    said.textContent = found.length && !exact.length ? `No name here is written like that. ${first.length === 1 ? 'This one is' : 'These are'} close to it.` : found.length > first.length ? `${found.length} names fit. These ${first.length} fit best.` : found.length ? `${found.length} ${found.length === 1 ? 'name fits' : 'names fit'}.`
       : words(text).every(word => empty.has(word)) ? 'Type the name of a project, an algorithm or a library.' : 'No name here fits. It can still be in a project: the lists hold what the tool found.';
     list.replaceChildren(...first.map(entry => {
       const row = document.createElement('li'), way = document.createElement('a'), name = document.createElement('b'), note = document.createElement('span');
