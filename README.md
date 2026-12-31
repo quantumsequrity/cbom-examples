@@ -31,7 +31,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | Project | Version | Algorithms |
 |---|---|---|
 | [age](lists/age/1.4.0) | 1.4.0 | ML-KEM-768, ML-KEM-768-X25519, MLKEM768-P256 |
-| [Artifact Keeper](lists/artifact-keeper/1.13.7) | 1.13.7 | ML-KEM-768, X25519MLKEM768 |
+| [Artifact Keeper](lists/artifact-keeper/1.13.8) | 1.13.8 | ML-KEM-768, X25519MLKEM768 |
 | [Authelia](lists/authelia/4.39.28) | 4.39.28 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
 | [authentik](lists/authentik/2026.11.1) | 2026.11.1 | ML-DSA-44, ML-DSA-65, ML-DSA-87, ML-KEM-768, X25519MLKEM768 |
 | [Boulder](lists/boulder/0.20261214.0) | 0.20261214.0 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
@@ -63,7 +63,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Apache Server Configs](lists/server-configs-apache/6.0.0) | 6.0.0 | [server-configs-apache.cbom.json](lists/server-configs-apache/6.0.0/server-configs-apache.cbom.json) |  |
 | [Apache Tomcat](lists/tomcat/11.0.30) | 11.0.30 | [tomcat.cbom.json](lists/tomcat/11.0.30/tomcat.cbom.json) |  |
 | [Argo CD](lists/argo-cd/3.6.7) | 3.6.7 | [argo-cd.cbom.json](lists/argo-cd/3.6.7/argo-cd.cbom.json) |  |
-| [Artifact Keeper](lists/artifact-keeper/1.13.7) | 1.13.7 | [artifact-keeper.cbom.json](lists/artifact-keeper/1.13.7/artifact-keeper.cbom.json) | [1.13.6](lists/artifact-keeper/1.13.6)<br>[1.13.5](lists/artifact-keeper/1.13.5) |
+| [Artifact Keeper](lists/artifact-keeper/1.13.8) | 1.13.8 | [artifact-keeper.cbom.json](lists/artifact-keeper/1.13.8/artifact-keeper.cbom.json) | [1.13.7](lists/artifact-keeper/1.13.7)<br>[1.13.6](lists/artifact-keeper/1.13.6)<br>[1.13.5](lists/artifact-keeper/1.13.5) |
 | [Authelia](lists/authelia/4.39.28) | 4.39.28 | [authelia.cbom.json](lists/authelia/4.39.28/authelia.cbom.json) |  |
 | [authentik](lists/authentik/2026.11.1) | 2026.11.1 | [authentik.cbom.json](lists/authentik/2026.11.1/authentik.cbom.json) |  |
 | [Boulder](lists/boulder/0.20261214.0) | 0.20261214.0 | [boulder.cbom.json](lists/boulder/0.20261214.0/boulder.cbom.json) |  |
@@ -114,7 +114,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Lego](lists/lego/5.10.3) | 5.10.3 | [lego.cbom.json](lists/lego/5.10.3/lego.cbom.json) |  |
 | [Linkerd](lists/linkerd/2.20) | 2.20 | [linkerd.cbom.json](lists/linkerd/2.20/linkerd.cbom.json) |  |
 | [LiteLLM](lists/litellm/1.116.0) | 1.116.0 | [litellm.cbom.json](lists/litellm/1.116.0/litellm.cbom.json) |  |
-| [llama.cpp](lists/llama-cpp/13849) | 13849 | [llama-cpp.cbom.json](lists/llama-cpp/13849/llama-cpp.cbom.json) | [13810](lists/llama-cpp/13810) |
+| [llama.cpp](lists/llama-cpp/13853) | 13853 | [llama-cpp.cbom.json](lists/llama-cpp/13853/llama-cpp.cbom.json) | [13849](lists/llama-cpp/13849)<br>[13810](lists/llama-cpp/13810) |
 | [LocalAI](lists/localai/5.3.1) | 5.3.1 | [localai.cbom.json](lists/localai/5.3.1/localai.cbom.json) |  |
 | [Mail-Archiver](lists/mail-archiver/2612.1) | 2612.1 | [mail-archiver.cbom.json](lists/mail-archiver/2612.1/mail-archiver.cbom.json) |  |
 | [MariaDB Server](lists/mariadb/13.1.2) | 13.1.2 | [mariadb.cbom.json](lists/mariadb/13.1.2/mariadb.cbom.json) |  |
