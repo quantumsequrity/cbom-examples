@@ -2,7 +2,7 @@
 
 Lists of the cryptography inside open-source projects: algorithms, certificates, public keys, TLS settings and libraries, each with its place in the code. Such a list is called a Cryptography Bill of Materials (CBOM).
 
-Find an algorithm or a library: [INDEX.md](INDEX.md).
+**Look up a project, an algorithm or a library:** https://quantumsequrity.github.io/cbom-examples/ . The same on one page: [INDEX.md](INDEX.md).
 
 Make a list of your own project with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom). It is open source (Apache-2.0) and works fully offline, on Linux, macOS and Windows:
 
