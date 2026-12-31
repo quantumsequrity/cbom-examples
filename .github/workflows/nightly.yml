@@ -7,8 +7,11 @@
 name: Newer versions
 
 on:
+  # Two times, because GitHub starts such runs late or drops them when it is busy. A second run in one night only
+  # makes the same lists again.
   schedule:
     - cron: '23 2 * * *'
+    - cron: '47 9 * * *'
   workflow_dispatch:
     inputs:
       project:
