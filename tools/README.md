@@ -62,3 +62,7 @@ python3 -I -m http.server 8000 --bind 127.0.0.1 --directory site
 ## Every night
 
 [A workflow](../.github/workflows/nightly.yml) looks for newer versions, scans each project in a job of its own, checks the lists again, with [cyclonedx-cli](https://github.com/CycloneDX/cyclonedx-cli) too, and pushes them to the branch `nightly`. A person looks at that branch before it comes into `main`. A project that fails is left out, the others go on, and the next night tries it again.
+
+## A new version of qnsqy-cbom
+
+Put its number and the two SHA-256 into `tool` in `projects.json`. The next night makes the list of the newest version of each project again. Started by hand with `older`, the workflow makes the lists of the older versions again, too.

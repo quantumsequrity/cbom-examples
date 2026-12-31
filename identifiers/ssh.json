@@ -1,0 +1,1001 @@
+{
+  "family": "ssh",
+  "description": "Secure Shell (SSH) provides remote login and other secure services over a network. The composition is that of the transport layer: the names that client and server can offer in SSH_MSG_KEXINIT. The signature slot holds the algorithms of the host key.",
+  "standard": [
+    {
+      "name": "RFC4253",
+      "url": "https://doi.org/10.17487/RFC4253"
+    },
+    {
+      "name": "IANA SSH Protocol Parameters",
+      "url": "https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml"
+    }
+  ],
+  "version": [
+    {
+      "version": "2.0",
+      "standard": [
+        {
+          "name": "RFC4253",
+          "url": "https://doi.org/10.17487/RFC4253"
+        },
+        {
+          "name": "RFC4344",
+          "url": "https://doi.org/10.17487/RFC4344"
+        },
+        {
+          "name": "RFC4345",
+          "url": "https://doi.org/10.17487/RFC4345"
+        },
+        {
+          "name": "RFC4419",
+          "url": "https://doi.org/10.17487/RFC4419"
+        },
+        {
+          "name": "RFC4432",
+          "url": "https://doi.org/10.17487/RFC4432"
+        },
+        {
+          "name": "RFC4462",
+          "url": "https://doi.org/10.17487/RFC4462"
+        },
+        {
+          "name": "RFC5647",
+          "url": "https://doi.org/10.17487/RFC5647"
+        },
+        {
+          "name": "RFC5656",
+          "url": "https://doi.org/10.17487/RFC5656"
+        },
+        {
+          "name": "RFC6187",
+          "url": "https://doi.org/10.17487/RFC6187"
+        },
+        {
+          "name": "RFC6668",
+          "url": "https://doi.org/10.17487/RFC6668"
+        },
+        {
+          "name": "RFC8268",
+          "url": "https://doi.org/10.17487/RFC8268"
+        },
+        {
+          "name": "RFC8308",
+          "url": "https://doi.org/10.17487/RFC8308"
+        },
+        {
+          "name": "RFC8332",
+          "url": "https://doi.org/10.17487/RFC8332"
+        },
+        {
+          "name": "RFC8709",
+          "url": "https://doi.org/10.17487/RFC8709"
+        },
+        {
+          "name": "RFC8731",
+          "url": "https://doi.org/10.17487/RFC8731"
+        },
+        {
+          "name": "RFC8732",
+          "url": "https://doi.org/10.17487/RFC8732"
+        },
+        {
+          "name": "RFC9941",
+          "url": "https://doi.org/10.17487/RFC9941"
+        },
+        {
+          "name": "RFC10042",
+          "url": "https://doi.org/10.17487/RFC10042"
+        },
+        {
+          "name": "draft-harrison-sshm-mlkem-04",
+          "url": "https://datatracker.ietf.org/doc/draft-harrison-sshm-mlkem/04/"
+        },
+        {
+          "name": "draft-ietf-sshm-composite-sigs-00",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/00/"
+        },
+        {
+          "name": "draft-josefsson-ssh-chacha20-poly1305-openssh-01",
+          "url": "https://datatracker.ietf.org/doc/draft-josefsson-ssh-chacha20-poly1305-openssh/01/"
+        },
+        {
+          "name": "draft-sfluhrer-ssh-mldsa-08",
+          "url": "https://datatracker.ietf.org/doc/draft-sfluhrer-ssh-mldsa/08/"
+        },
+        {
+          "name": "OpenSSH 10.7p2",
+          "url": "https://github.com/openssh/openssh-portable/tree/V_10_7_P2"
+        }
+      ],
+      "composition": [
+        {
+          "role": "key-exchange",
+          "selection": "one-of",
+          "selectedBy": "negotiation",
+          "selectingParty": "client",
+          "algorithmSet": [
+            {
+              "name": "diffie-hellman-group-exchange-sha1",
+              "algorithms": [
+                "FFDHE",
+                "SHA-1"
+              ]
+            },
+            {
+              "name": "diffie-hellman-group-exchange-sha256",
+              "algorithms": [
+                "FFDHE",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "diffie-hellman-group1-sha1",
+              "algorithms": [
+                "FFDHE-modp1024",
+                "SHA-1"
+              ]
+            },
+            {
+              "name": "diffie-hellman-group14-sha1",
+              "algorithms": [
+                "FFDHE-modp2048",
+                "SHA-1"
+              ]
+            },
+            {
+              "name": "diffie-hellman-group14-sha256",
+              "algorithms": [
+                "FFDHE-modp2048",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "diffie-hellman-group15-sha512",
+              "algorithms": [
+                "FFDHE-modp3072",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "diffie-hellman-group16-sha512",
+              "algorithms": [
+                "FFDHE-modp4096",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "diffie-hellman-group17-sha512",
+              "algorithms": [
+                "FFDHE-modp6144",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "diffie-hellman-group18-sha512",
+              "algorithms": [
+                "FFDHE-modp8192",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "ecdh-sha2-nistp256",
+              "algorithms": [
+                "ECDHE-secp256r1",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "ecdh-sha2-nistp384",
+              "algorithms": [
+                "ECDHE-secp384r1",
+                "SHA-384"
+              ]
+            },
+            {
+              "name": "ecdh-sha2-nistp521",
+              "algorithms": [
+                "ECDHE-secp521r1",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "ecmqv-sha2",
+              "algorithms": [
+                "ECMQV"
+              ]
+            },
+            {
+              "name": "gss-group1-sha1-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "FFDHE-modp1024",
+                "SHA-1"
+              ]
+            },
+            {
+              "name": "gss-group14-sha1-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "FFDHE-modp2048",
+                "SHA-1"
+              ]
+            },
+            {
+              "name": "gss-gex-sha1-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "FFDHE",
+                "SHA-1"
+              ]
+            },
+            {
+              "name": "gss-group14-sha256-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "FFDHE-modp2048",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "gss-group15-sha512-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "FFDHE-modp3072",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "gss-group16-sha512-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "FFDHE-modp4096",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "gss-group17-sha512-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "FFDHE-modp6144",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "gss-group18-sha512-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "FFDHE-modp8192",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "gss-nistp256-sha256-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "ECDHE-secp256r1",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "gss-nistp384-sha384-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "ECDHE-secp384r1",
+                "SHA-384"
+              ]
+            },
+            {
+              "name": "gss-nistp521-sha512-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "ECDHE-secp521r1",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "gss-curve25519-sha256-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "x25519",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "gss-curve448-sha512-toWM5Slw5Ew8Mqkay+al2g==",
+              "algorithms": [
+                "x448",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "rsa1024-sha1",
+              "algorithms": [
+                "RSA-OAEP-SHA-1-MGF1-SHA-1",
+                "SHA-1"
+              ]
+            },
+            {
+              "name": "rsa2048-sha256",
+              "algorithms": [
+                "RSA-OAEP-SHA-256-MGF1-SHA-256",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "curve25519-sha256",
+              "algorithms": [
+                "x25519",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "curve448-sha512",
+              "algorithms": [
+                "x448",
+                "SHA-512"
+              ]
+            },
+            {
+              "name": "sntrup761x25519-sha512"
+            },
+            {
+              "name": "mlkem768nistp256-sha256",
+              "algorithms": [
+                "ML-KEM-768",
+                "ECDHE-secp256r1",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "mlkem1024nistp384-sha384",
+              "algorithms": [
+                "ML-KEM-1024",
+                "ECDHE-secp384r1",
+                "SHA-384"
+              ]
+            },
+            {
+              "name": "mlkem768x25519-sha256",
+              "algorithms": [
+                "ML-KEM-768",
+                "x25519",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "mlkem512-sha256",
+              "algorithms": [
+                "ML-KEM-512",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "mlkem768-sha256",
+              "algorithms": [
+                "ML-KEM-768",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "mlkem1024-sha384",
+              "algorithms": [
+                "ML-KEM-1024",
+                "SHA-384"
+              ]
+            },
+            {
+              "name": "curve25519-sha256@libssh.org",
+              "algorithms": [
+                "x25519",
+                "SHA-256"
+              ]
+            },
+            {
+              "name": "sntrup761x25519-sha512@openssh.com"
+            }
+          ]
+        },
+        {
+          "role": "signature",
+          "selection": "one-of",
+          "selectedBy": "negotiation",
+          "selectingParty": "client",
+          "algorithmSet": [
+            {
+              "name": "ssh-dss",
+              "algorithms": [
+                "DSA-SHA-1"
+              ]
+            },
+            {
+              "name": "ssh-rsa",
+              "algorithms": [
+                "RSA-PKCS1-1.5-SHA-1"
+              ]
+            },
+            {
+              "name": "rsa-sha2-256",
+              "algorithms": [
+                "RSA-PKCS1-1.5-SHA-256"
+              ]
+            },
+            {
+              "name": "rsa-sha2-512",
+              "algorithms": [
+                "RSA-PKCS1-1.5-SHA-512"
+              ]
+            },
+            {
+              "name": "pgp-sign-rsa",
+              "algorithms": [
+                "RSA-PKCS1-1.5"
+              ]
+            },
+            {
+              "name": "pgp-sign-dss",
+              "algorithms": [
+                "DSA"
+              ]
+            },
+            {
+              "name": "null"
+            },
+            {
+              "name": "ecdsa-sha2-nistp256",
+              "algorithms": [
+                "ECDSA-secp256r1-SHA-256"
+              ]
+            },
+            {
+              "name": "ecdsa-sha2-nistp384",
+              "algorithms": [
+                "ECDSA-secp384r1-SHA-384"
+              ]
+            },
+            {
+              "name": "ecdsa-sha2-nistp521",
+              "algorithms": [
+                "ECDSA-secp521r1-SHA-512"
+              ]
+            },
+            {
+              "name": "x509v3-ssh-dss",
+              "algorithms": [
+                "DSA-SHA-1"
+              ]
+            },
+            {
+              "name": "x509v3-ssh-rsa",
+              "algorithms": [
+                "RSA-PKCS1-1.5-SHA-1"
+              ]
+            },
+            {
+              "name": "x509v3-rsa2048-sha256",
+              "algorithms": [
+                "RSA-PKCS1-1.5-SHA-256"
+              ]
+            },
+            {
+              "name": "x509v3-ecdsa-sha2-nistp256",
+              "algorithms": [
+                "ECDSA-secp256r1-SHA-256"
+              ]
+            },
+            {
+              "name": "x509v3-ecdsa-sha2-nistp384",
+              "algorithms": [
+                "ECDSA-secp384r1-SHA-384"
+              ]
+            },
+            {
+              "name": "x509v3-ecdsa-sha2-nistp521",
+              "algorithms": [
+                "ECDSA-secp521r1-SHA-512"
+              ]
+            },
+            {
+              "name": "ssh-ed25519",
+              "algorithms": [
+                "Ed25519"
+              ]
+            },
+            {
+              "name": "ssh-ed448",
+              "algorithms": [
+                "Ed448"
+              ]
+            },
+            {
+              "name": "ssh-mldsa-44",
+              "algorithms": [
+                "ML-DSA-44"
+              ]
+            },
+            {
+              "name": "ssh-mldsa-65",
+              "algorithms": [
+                "ML-DSA-65"
+              ]
+            },
+            {
+              "name": "ssh-mldsa-87",
+              "algorithms": [
+                "ML-DSA-87"
+              ]
+            },
+            {
+              "name": "ssh-mldsa44-ed25519",
+              "algorithms": [
+                "ML-DSA-44-Ed25519-SHA-512"
+              ]
+            },
+            {
+              "name": "ssh-mldsa87-p384",
+              "algorithms": [
+                "ML-DSA-87-ECDSA-secp384r1-SHA-512"
+              ]
+            },
+            {
+              "name": "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+              "algorithms": [
+                "ECDSA-secp256r1-SHA-256"
+              ]
+            },
+            {
+              "name": "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+              "algorithms": [
+                "ECDSA-secp384r1-SHA-384"
+              ]
+            },
+            {
+              "name": "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+              "algorithms": [
+                "ECDSA-secp521r1-SHA-512"
+              ]
+            },
+            {
+              "name": "ssh-ed25519-cert-v01@openssh.com",
+              "algorithms": [
+                "Ed25519"
+              ]
+            },
+            {
+              "name": "ssh-mldsa44-ed25519-cert",
+              "algorithms": [
+                "ML-DSA-44-Ed25519-SHA-512"
+              ]
+            },
+            {
+              "name": "ssh-mldsa87-p384-cert",
+              "algorithms": [
+                "ML-DSA-87-ECDSA-secp384r1-SHA-512"
+              ]
+            },
+            {
+              "name": "ssh-rsa-cert-v01@openssh.com",
+              "algorithms": [
+                "RSA-PKCS1-1.5-SHA-1"
+              ]
+            },
+            {
+              "name": "rsa-sha2-256-cert-v01@openssh.com",
+              "algorithms": [
+                "RSA-PKCS1-1.5-SHA-256"
+              ]
+            },
+            {
+              "name": "rsa-sha2-512-cert-v01@openssh.com",
+              "algorithms": [
+                "RSA-PKCS1-1.5-SHA-512"
+              ]
+            },
+            {
+              "name": "sk-ssh-ed25519@openssh.com",
+              "algorithms": [
+                "Ed25519"
+              ]
+            },
+            {
+              "name": "sk-ssh-ed25519-cert-v01@openssh.com",
+              "algorithms": [
+                "Ed25519"
+              ]
+            },
+            {
+              "name": "sk-ecdsa-sha2-nistp256@openssh.com",
+              "algorithms": [
+                "ECDSA-secp256r1-SHA-256"
+              ]
+            },
+            {
+              "name": "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+              "algorithms": [
+                "ECDSA-secp256r1-SHA-256"
+              ]
+            },
+            {
+              "name": "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+              "algorithms": [
+                "ECDSA-secp256r1-SHA-256"
+              ]
+            },
+            {
+              "name": "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+              "algorithms": [
+                "ECDSA-secp256r1-SHA-256"
+              ]
+            },
+            {
+              "name": "sk-ecdsa-sha2-nistp384@openssh.com",
+              "algorithms": [
+                "ECDSA-secp384r1-SHA-384"
+              ]
+            },
+            {
+              "name": "sk-ecdsa-sha2-nistp384-cert-v01@openssh.com",
+              "algorithms": [
+                "ECDSA-secp384r1-SHA-384"
+              ]
+            },
+            {
+              "name": "webauthn-sk-ecdsa-sha2-nistp384@openssh.com",
+              "algorithms": [
+                "ECDSA-secp384r1-SHA-384"
+              ]
+            },
+            {
+              "name": "webauthn-sk-ecdsa-sha2-nistp384-cert-v01@openssh.com",
+              "algorithms": [
+                "ECDSA-secp384r1-SHA-384"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "encryption",
+          "selection": "one-of",
+          "selectedBy": "negotiation",
+          "selectingParty": "client",
+          "algorithmSet": [
+            {
+              "name": "3des-cbc",
+              "algorithms": [
+                "3DES-168-CBC"
+              ]
+            },
+            {
+              "name": "blowfish-cbc",
+              "algorithms": [
+                "Blowfish-128-CBC"
+              ]
+            },
+            {
+              "name": "twofish-cbc",
+              "algorithms": [
+                "Twofish-256-CBC"
+              ]
+            },
+            {
+              "name": "twofish256-cbc",
+              "algorithms": [
+                "Twofish-256-CBC"
+              ]
+            },
+            {
+              "name": "aes256-cbc",
+              "algorithms": [
+                "AES-256-CBC"
+              ]
+            },
+            {
+              "name": "serpent256-cbc",
+              "algorithms": [
+                "Serpent-256-CBC"
+              ]
+            },
+            {
+              "name": "twofish192-cbc",
+              "algorithms": [
+                "Twofish-192-CBC"
+              ]
+            },
+            {
+              "name": "aes192-cbc",
+              "algorithms": [
+                "AES-192-CBC"
+              ]
+            },
+            {
+              "name": "serpent192-cbc",
+              "algorithms": [
+                "Serpent-192-CBC"
+              ]
+            },
+            {
+              "name": "twofish128-cbc",
+              "algorithms": [
+                "Twofish-128-CBC"
+              ]
+            },
+            {
+              "name": "aes128-cbc",
+              "algorithms": [
+                "AES-128-CBC"
+              ]
+            },
+            {
+              "name": "serpent128-cbc",
+              "algorithms": [
+                "Serpent-128-CBC"
+              ]
+            },
+            {
+              "name": "arcfour",
+              "algorithms": [
+                "RC4-128"
+              ]
+            },
+            {
+              "name": "idea-cbc",
+              "algorithms": [
+                "IDEA-CBC"
+              ]
+            },
+            {
+              "name": "cast128-cbc",
+              "algorithms": [
+                "CAST5-128-CBC"
+              ]
+            },
+            {
+              "name": "none"
+            },
+            {
+              "name": "des-cbc",
+              "algorithms": [
+                "DES-56-CBC"
+              ]
+            },
+            {
+              "name": "arcfour128",
+              "algorithms": [
+                "RC4-128"
+              ]
+            },
+            {
+              "name": "arcfour256",
+              "algorithms": [
+                "RC4-256"
+              ]
+            },
+            {
+              "name": "aes128-ctr",
+              "algorithms": [
+                "AES-128-CTR"
+              ]
+            },
+            {
+              "name": "twofish128-ctr",
+              "algorithms": [
+                "Twofish-128-CTR"
+              ]
+            },
+            {
+              "name": "serpent128-ctr",
+              "algorithms": [
+                "Serpent-128-CTR"
+              ]
+            },
+            {
+              "name": "aes192-ctr",
+              "algorithms": [
+                "AES-192-CTR"
+              ]
+            },
+            {
+              "name": "twofish192-ctr",
+              "algorithms": [
+                "Twofish-192-CTR"
+              ]
+            },
+            {
+              "name": "serpent192-ctr",
+              "algorithms": [
+                "Serpent-192-CTR"
+              ]
+            },
+            {
+              "name": "aes256-ctr",
+              "algorithms": [
+                "AES-256-CTR"
+              ]
+            },
+            {
+              "name": "twofish256-ctr",
+              "algorithms": [
+                "Twofish-256-CTR"
+              ]
+            },
+            {
+              "name": "serpent256-ctr",
+              "algorithms": [
+                "Serpent-256-CTR"
+              ]
+            },
+            {
+              "name": "3des-ctr",
+              "algorithms": [
+                "3DES-168-CTR"
+              ]
+            },
+            {
+              "name": "blowfish-ctr",
+              "algorithms": [
+                "Blowfish-256-CTR"
+              ]
+            },
+            {
+              "name": "idea-ctr",
+              "algorithms": [
+                "IDEA-CTR"
+              ]
+            },
+            {
+              "name": "cast128-ctr",
+              "algorithms": [
+                "CAST5-128-CTR"
+              ]
+            },
+            {
+              "name": "AEAD_AES_128_GCM",
+              "algorithms": [
+                "AES-128-GCM-128-96"
+              ]
+            },
+            {
+              "name": "AEAD_AES_256_GCM",
+              "algorithms": [
+                "AES-256-GCM-128-96"
+              ]
+            },
+            {
+              "name": "chacha20-poly1305",
+              "algorithms": [
+                "ChaCha20",
+                "Poly1305"
+              ]
+            },
+            {
+              "name": "aes128-gcm@openssh.com",
+              "algorithms": [
+                "AES-128-GCM-128-96"
+              ]
+            },
+            {
+              "name": "aes256-gcm@openssh.com",
+              "algorithms": [
+                "AES-256-GCM-128-96"
+              ]
+            },
+            {
+              "name": "chacha20-poly1305@openssh.com",
+              "algorithms": [
+                "ChaCha20",
+                "Poly1305"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "integrity",
+          "selection": "one-of",
+          "selectedBy": "negotiation",
+          "selectingParty": "client",
+          "algorithmSet": [
+            {
+              "name": "hmac-sha1",
+              "algorithms": [
+                "HMAC-SHA-1-160"
+              ]
+            },
+            {
+              "name": "hmac-sha1-96",
+              "algorithms": [
+                "HMAC-SHA-1-96"
+              ]
+            },
+            {
+              "name": "hmac-md5",
+              "algorithms": [
+                "HMAC-MD5-128"
+              ]
+            },
+            {
+              "name": "hmac-md5-96",
+              "algorithms": [
+                "HMAC-MD5-96"
+              ]
+            },
+            {
+              "name": "none"
+            },
+            {
+              "name": "AEAD_AES_128_GCM",
+              "algorithms": [
+                "AES-128-GCM-128-96"
+              ]
+            },
+            {
+              "name": "AEAD_AES_256_GCM",
+              "algorithms": [
+                "AES-256-GCM-128-96"
+              ]
+            },
+            {
+              "name": "hmac-sha2-256",
+              "algorithms": [
+                "HMAC-SHA-256-256"
+              ]
+            },
+            {
+              "name": "hmac-sha2-512",
+              "algorithms": [
+                "HMAC-SHA-512-512"
+              ]
+            },
+            {
+              "name": "umac-64@openssh.com",
+              "algorithms": [
+                "UMAC-64"
+              ]
+            },
+            {
+              "name": "umac-128@openssh.com",
+              "algorithms": [
+                "UMAC-128"
+              ]
+            },
+            {
+              "name": "hmac-sha1-etm@openssh.com",
+              "algorithms": [
+                "HMAC-SHA-1-160"
+              ]
+            },
+            {
+              "name": "hmac-sha1-96-etm@openssh.com",
+              "algorithms": [
+                "HMAC-SHA-1-96"
+              ]
+            },
+            {
+              "name": "hmac-sha2-256-etm@openssh.com",
+              "algorithms": [
+                "HMAC-SHA-256-256"
+              ]
+            },
+            {
+              "name": "hmac-sha2-512-etm@openssh.com",
+              "algorithms": [
+                "HMAC-SHA-512-512"
+              ]
+            },
+            {
+              "name": "hmac-md5-etm@openssh.com",
+              "algorithms": [
+                "HMAC-MD5-128"
+              ]
+            },
+            {
+              "name": "hmac-md5-96-etm@openssh.com",
+              "algorithms": [
+                "HMAC-MD5-96"
+              ]
+            },
+            {
+              "name": "umac-64-etm@openssh.com",
+              "algorithms": [
+                "UMAC-64"
+              ]
+            },
+            {
+              "name": "umac-128-etm@openssh.com",
+              "algorithms": [
+                "UMAC-128"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

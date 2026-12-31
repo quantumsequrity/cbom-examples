@@ -236,6 +236,19 @@ def lacking(p, tool, today):
     return version, ref
 
 
+def outdated(p, tool, but=None):
+    """Tag or commit of each list that another version of the program made, without the one that is made again anyway."""
+    refs = [facts['tag'] if 'tag' in facts else facts['commit'] for _, facts in lists(p['key']) if facts['tool'] != tool['version']]
+    return [ref for ref in refs if ref != but]
+
+
+def of_branch(p, ref):
+    """The project as it was for a list of a branch that stands beside the lists of its releases."""
+    if ref is None or p['find'] == 'branch' or not COMMIT.fullmatch(ref): return p
+    branch = next((facts['branch'] for _, facts in lists(p['key']) if 'branch' in facts and facts['commit'] == ref), None)
+    return {**p, 'find': 'branch', 'branch': branch} if branch else p
+
+
 # ---------------------------------------------------------------- fetch and scan
 
 def fetch(p, version, ref, work):
@@ -1055,9 +1068,13 @@ Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK
 
 To test how a program matches names of algorithms: [all names in these lists](names/README.md).
 
+What 479 names from JOSE, SSH and object identifiers stand for, and which name of the CycloneDX registry fits each one: [a table](identifiers/README.md).
+
 Which TLS groups and which curves for signature keys 116 projects have in their code, and which documents of CFRG go above 128 bits: [four tables](groups/README.md).
 
 Test vectors for suites above 128 bits: [HPKE and others](vectors/README.md).
+
+Files to practise with, from our free course on such lists: [a small made-up shop](practice/README.md).
 
 How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/README.md).
 
@@ -1274,7 +1291,7 @@ def take(table, folder, program, also):
     done = failed = 0
     for p in table['projects']:
         # GitHub gives each job a folder of its own, so that one project cannot bring a list of another.
-        for source in sorted([*(folder / f"list-{p['key']}" / p['key']).glob('*/source.json'), *(folder / p['key']).glob('*/source.json')]):
+        for source in sorted([*(folder / f"list-{p['key']}" / p['key']).glob('*/source.json'), *folder.glob(f"list-{p['key']}~*/{p['key']}/*/source.json"), *(folder / p['key']).glob('*/source.json')]):
             try: facts = accept(p, source.parent, table['tool'], program, also)
             except Exception as e: failed += 1; say(p['key'], e); continue
             put(source.parent, LISTS / p['key'] / facts['version'], [key for key, _, _ in files(p, facts)])
@@ -1300,6 +1317,7 @@ def words(given=None):
     a.add_argument('--out', type=pathlib.Path, default=LISTS, help='one: write into this folder and not into the library')
     a.add_argument('--tool', type=pathlib.Path, help='the program qnsqy-cbom. Without it the released one is loaded and checked')
     a.add_argument('--also', type=pathlib.Path, help='take, check: the program cyclonedx-cli, for a second check of each list')
+    a.add_argument('--older', action='store_true', help='newer: also the lists of older versions that another version of the program made')
     a.add_argument('--matrix', type=pathlib.Path, help='newer: add the result to this file, as "due=" with JSON for GitHub')
     a.add_argument('--trace', action='store_true', help='show where an error comes from. This can show names out of a scanned project')
     return a.parse_intermixed_args(given)
@@ -1330,7 +1348,9 @@ def run(a, table, holder):
         with concurrent.futures.ThreadPoolExecutor(8) as several: answers = list(several.map(search, some))
         for p, found in zip(some, answers):
             if isinstance(found, Exception): failed += 1; say(p['key'], found); continue
-            if found: due.append({'key': p['key'], 'ref': found[1]}); print(f"{p['key']}: {found[0]}")
+            if found: due.append({'key': p['key'], 'ref': found[1], 'list': p['key']}); print(f"{p['key']}: {found[0]}")
+            for n, ref in enumerate(outdated(p, tool, found and found[1]) if a.older else (), 1):
+                due.append({'key': p['key'], 'ref': ref, 'list': f"{p['key']}~{n}"}); print(f"{p['key']}: an older list again")
         print(f'{len(due)} to do, {failed} left out')
         # GitHub starts at most 256 jobs from one table. The rest comes the next night.
         if a.matrix:
@@ -1339,7 +1359,7 @@ def run(a, table, holder):
     if a.command == 'one':
         p = some[0]
         try:
-            version = one(p, tool, program, a.out, a.ref)
+            version = one(of_branch(p, a.ref), tool, program, a.out, a.ref)
             if a.out == LISTS: write_pages(p, tool, program); write_front()
         except Exception as e: say(p['key'], e); return 1
         print(f"{p['key']} {version}: the list is made and checked")
