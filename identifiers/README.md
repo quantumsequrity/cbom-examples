@@ -14,6 +14,8 @@ All of it is from 30 December 2026.
 * **SSH**: all 106 names for key exchange, public keys, ciphers and MACs in the lists of IANA, and 39 more that OpenSSH 10.7 has.
 * **Object identifiers**: all 98 in the register of NIST for hash functions, ciphers, signatures and ML-KEM, all 55 and all 35 in the two lists of IANA for certificates and for S/MIME, and 79 from PKCS #1, #5 and #12 and from the RFCs for X.509 and CMS.
 
+NIST's [table of transitions](https://csrc.nist.gov/projects/crypto-transitions/timelines) of 30 December 2026 comes with a [data file](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.json) that names algorithms by object identifier, by their names at IANA and by the registry of CycloneDX. All 98 object identifiers and 31 names of JOSE in it have a row here, in the same family. NIST gives the short name, `AES-GCM`, this table the name of the one identifier, `AES-128-GCM`.
+
 ## Where they belong
 
 | | Alias | Alias with parameters | Protocol-specific mapping | No algorithm name | All |
@@ -64,7 +66,7 @@ Names of the registry with a ` + ` between them are parts. `A128CBC-HS256` is on
 python3 -I identifiers/check.py FOLDER
 ```
 
-It loads the official lists, the documents and both branches of the registry (`master` and `2.0-dev`) into FOLDER. Then it looks whether the lists and the table have the same names, whether each identifier stands in the section that its row names, whether each number follows from its definition, and whether each name fits a pattern of the registry. No program can check what an identifier means. That was read in the documents, twice, the second time without sight of the first.
+It loads the official lists, the data file of NIST, the documents and both branches of the registry (`master` and `2.0-dev`) into FOLDER. Then it looks whether the lists and the table have the same names, whether each identifier stands in the section that its row names, whether each number follows from its definition, and whether each name fits a pattern of the registry. No program can check what an identifier means. That was read in the documents, twice, the second time without sight of the first.
 
 ## What it does not say
 

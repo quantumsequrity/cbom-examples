@@ -31,6 +31,7 @@ LISTS = {"JOSE": "jose/web-signature-encryption-algorithms.csv", "SSH key exchan
 NUMBERS = {"OID, IANA PKIX": ("1.3.6.1.5.5.7.6.", "smi-numbers/smi-numbers-1.3.6.1.5.5.7.6.csv"),
            "OID, IANA S/MIME": ("1.2.840.113549.1.9.16.3.", "smi-numbers/security-smime-3.csv")}
 NIST = "https://csrc.nist.gov/projects/computer-security-objects-register/algorithm-registration"
+TRANSITIONS = "https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.json"
 NO_TEXT = {"FIPS 46-3"}  # a scan without text
 
 
@@ -315,6 +316,22 @@ def main():
     wrong += [f"OpenSSH: {name} has no row" for name in official if name not in known]
     wrong += [f"OpenSSH: {name} is not in its source" for name in ours if name not in official]
     print(f"SSH, OpenSSH 10.7: {len(official)} names in its source, {len(ours)} rows for those that IANA does not have")
+
+    # NIST's table of transitions names an algorithm by its number, its name in JOSE and its family in the registry
+    theirs, here = {}, {}
+    for record in json.loads(load(folder, TRANSITIONS))["records"]:
+        ids = record.get("identifiers", {})
+        for one in ids.get("oid", []) + [one for one in ids.get("iana", []) if one["registry"] == "jose-alg"]:
+            theirs.setdefault(one["value"], set()).update(name["family"] for name in ids.get("cyclonedx", []))
+    for row in rows:
+        if row["list"].startswith(("OID", "JOSE")):
+            here.setdefault(row["identifier"], []).append(row)
+    for name, group in theirs.items():
+        if name not in here:
+            wrong.append(f"transitions of NIST: {name} has no row")
+        elif group and not any(row["denotes"] == "key of any use" or group & set(re.split(r" \+ | or ", row["family"])) for row in here[name]):
+            wrong.append(f"transitions of NIST: {name} is {sorted(group)} there, {[row['family'] for row in here[name]]} here")
+    print(f"Transitions of NIST: {len(theirs)} numbers and names of JOSE, {sum(name in here for name in theirs)} of them have a row")
 
     # 4. every identifier stands in the document that the row names, and every number follows from its definition
     counted = 0
