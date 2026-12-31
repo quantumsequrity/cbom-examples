@@ -331,7 +331,7 @@ These are programs together with their libraries. A library such as OpenSSL brin
 [ansible]: lists/ansible/2.22.1
 [apisix]: lists/apisix/3.21.0
 [argo-cd]: lists/argo-cd/3.6.7
-[artifact-keeper]: lists/artifact-keeper/1.13.6
+[artifact-keeper]: lists/artifact-keeper/1.13.7
 [authelia]: lists/authelia/4.39.28
 [authentik]: lists/authentik/2026.11.1
 [boulder]: lists/boulder/0.20261214.0
@@ -341,7 +341,7 @@ These are programs together with their libraries. A library such as OpenSSL brin
 [certbot]: lists/certbot/5.12.1
 [chroma]: lists/chroma/1.5.9
 [cilium]: lists/cilium/1.20.6
-[clickhouse]: lists/clickhouse/26.12.11.7-stable
+[clickhouse]: lists/clickhouse/26.12.12.6-stable
 [cloudstack]: lists/cloudstack/main-2358f5f
 [codex]: lists/codex/0.180.0
 [containerd]: lists/containerd/2.4.4
@@ -383,13 +383,13 @@ These are programs together with their libraries. A library such as OpenSSL brin
 [lego]: lists/lego/5.10.3
 [linkerd]: lists/linkerd/2.20
 [litellm]: lists/litellm/1.116.0
-[llama-cpp]: lists/llama-cpp/13810
+[llama-cpp]: lists/llama-cpp/13849
 [localai]: lists/localai/5.3.1
 [mail-archiver]: lists/mail-archiver/2612.1
 [mariadb]: lists/mariadb/13.1.2
 [mastodon]: lists/mastodon/5.0.4
 [mattermost]: lists/mattermost/12.2.1
-[medplum]: lists/medplum/5.3.1
+[medplum]: lists/medplum/5.3.2
 [milvus]: lists/milvus/3.0.8
 [mlflow]: lists/mlflow/3.19.0
 [moby]: lists/moby/29.10.2

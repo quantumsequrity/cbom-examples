@@ -31,7 +31,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | Project | Version | Algorithms |
 |---|---|---|
 | [age](lists/age/1.4.0) | 1.4.0 | ML-KEM-768, ML-KEM-768-X25519, MLKEM768-P256 |
-| [Artifact Keeper](lists/artifact-keeper/1.13.6) | 1.13.6 | ML-KEM-768, X25519MLKEM768 |
+| [Artifact Keeper](lists/artifact-keeper/1.13.7) | 1.13.7 | ML-KEM-768, X25519MLKEM768 |
 | [Authelia](lists/authelia/4.39.28) | 4.39.28 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
 | [authentik](lists/authentik/2026.11.1) | 2026.11.1 | ML-DSA-44, ML-DSA-65, ML-DSA-87, ML-KEM-768, X25519MLKEM768 |
 | [Boulder](lists/boulder/0.20261214.0) | 0.20261214.0 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
@@ -63,7 +63,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Apache Server Configs](lists/server-configs-apache/6.0.0) | 6.0.0 | [server-configs-apache.cbom.json](lists/server-configs-apache/6.0.0/server-configs-apache.cbom.json) |  |
 | [Apache Tomcat](lists/tomcat/11.0.30) | 11.0.30 | [tomcat.cbom.json](lists/tomcat/11.0.30/tomcat.cbom.json) |  |
 | [Argo CD](lists/argo-cd/3.6.7) | 3.6.7 | [argo-cd.cbom.json](lists/argo-cd/3.6.7/argo-cd.cbom.json) |  |
-| [Artifact Keeper](lists/artifact-keeper/1.13.6) | 1.13.6 | [artifact-keeper.cbom.json](lists/artifact-keeper/1.13.6/artifact-keeper.cbom.json) | [1.13.5](lists/artifact-keeper/1.13.5) |
+| [Artifact Keeper](lists/artifact-keeper/1.13.7) | 1.13.7 | [artifact-keeper.cbom.json](lists/artifact-keeper/1.13.7/artifact-keeper.cbom.json) | [1.13.6](lists/artifact-keeper/1.13.6)<br>[1.13.5](lists/artifact-keeper/1.13.5) |
 | [Authelia](lists/authelia/4.39.28) | 4.39.28 | [authelia.cbom.json](lists/authelia/4.39.28/authelia.cbom.json) |  |
 | [authentik](lists/authentik/2026.11.1) | 2026.11.1 | [authentik.cbom.json](lists/authentik/2026.11.1/authentik.cbom.json) |  |
 | [Boulder](lists/boulder/0.20261214.0) | 0.20261214.0 | [boulder.cbom.json](lists/boulder/0.20261214.0/boulder.cbom.json) |  |
@@ -73,7 +73,7 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Certbot](lists/certbot/5.12.1) | 5.12.1 | [certbot.cbom.json](lists/certbot/5.12.1/certbot.cbom.json) |  |
 | [Chroma](lists/chroma/1.5.9) | 1.5.9 | [chroma.cbom.json](lists/chroma/1.5.9/chroma.cbom.json) |  |
 | [Cilium](lists/cilium/1.20.6) | 1.20.6 | [cilium.cbom.json](lists/cilium/1.20.6/cilium.cbom.json) |  |
-| [ClickHouse](lists/clickhouse/26.12.11.7-stable) | 26.12.11.7-stable | [clickhouse.cbom.json](lists/clickhouse/26.12.11.7-stable/clickhouse.cbom.json) |  |
+| [ClickHouse](lists/clickhouse/26.12.12.6-stable) | 26.12.12.6-stable | [clickhouse.cbom.json](lists/clickhouse/26.12.12.6-stable/clickhouse.cbom.json) | [26.12.11.7-stable](lists/clickhouse/26.12.11.7-stable) |
 | [Codex CLI](lists/codex/0.180.0) | 0.180.0 | [codex.cbom.json](lists/codex/0.180.0/codex.cbom.json) |  |
 | [containerd](lists/containerd/2.4.4) | 2.4.4 | [containerd.cbom.json](lists/containerd/2.4.4/containerd.cbom.json) |  |
 | [CoreDNS](lists/coredns/1.15.0) | 1.15.0 | [coredns.cbom.json](lists/coredns/1.15.0/coredns.cbom.json) |  |
@@ -114,13 +114,13 @@ From the newest list of each source, without tests, examples and documentation. 
 | [Lego](lists/lego/5.10.3) | 5.10.3 | [lego.cbom.json](lists/lego/5.10.3/lego.cbom.json) |  |
 | [Linkerd](lists/linkerd/2.20) | 2.20 | [linkerd.cbom.json](lists/linkerd/2.20/linkerd.cbom.json) |  |
 | [LiteLLM](lists/litellm/1.116.0) | 1.116.0 | [litellm.cbom.json](lists/litellm/1.116.0/litellm.cbom.json) |  |
-| [llama.cpp](lists/llama-cpp/13810) | 13810 | [llama-cpp.cbom.json](lists/llama-cpp/13810/llama-cpp.cbom.json) |  |
+| [llama.cpp](lists/llama-cpp/13849) | 13849 | [llama-cpp.cbom.json](lists/llama-cpp/13849/llama-cpp.cbom.json) | [13810](lists/llama-cpp/13810) |
 | [LocalAI](lists/localai/5.3.1) | 5.3.1 | [localai.cbom.json](lists/localai/5.3.1/localai.cbom.json) |  |
 | [Mail-Archiver](lists/mail-archiver/2612.1) | 2612.1 | [mail-archiver.cbom.json](lists/mail-archiver/2612.1/mail-archiver.cbom.json) |  |
 | [MariaDB Server](lists/mariadb/13.1.2) | 13.1.2 | [mariadb.cbom.json](lists/mariadb/13.1.2/mariadb.cbom.json) |  |
 | [Mastodon](lists/mastodon/5.0.4) | 5.0.4 | [mastodon.cbom.json](lists/mastodon/5.0.4/mastodon.cbom.json) |  |
 | [Mattermost](lists/mattermost/12.2.1) | 12.2.1 | [mattermost.cbom.json](lists/mattermost/12.2.1/mattermost.cbom.json) |  |
-| [Medplum](lists/medplum/5.3.1) | 5.3.1 | [medplum.cbom.json](lists/medplum/5.3.1/medplum.cbom.json) |  |
+| [Medplum](lists/medplum/5.3.2) | 5.3.2 | [medplum.cbom.json](lists/medplum/5.3.2/medplum.cbom.json) | [5.3.1](lists/medplum/5.3.1) |
 | [Milvus](lists/milvus/3.0.8) | 3.0.8 | [milvus.cbom.json](lists/milvus/3.0.8/milvus.cbom.json) |  |
 | [MLflow](lists/mlflow/3.19.0) | 3.19.0 | [mlflow.cbom.json](lists/mlflow/3.19.0/mlflow.cbom.json) |  |
 | [Moby](lists/moby/29.10.2) | 29.10.2 | [moby.cbom.json](lists/moby/29.10.2/moby.cbom.json) |  |
