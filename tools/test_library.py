@@ -109,8 +109,34 @@ class Failures(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t, changed(api=releases, load=lambda: {'tool': TOOL, 'projects': [WRONG, RIGHT]}, ROOT=pathlib.Path(t)):
             out = pathlib.Path(t) / 'matrix'
             code, said = self.run_main('newer', '--matrix', str(out))
-            self.assertEqual((code, out.read_text()), (0, 'due=[{"key": "right", "ref": "v1.0"}]\n'))
+            self.assertEqual((code, out.read_text()), (0, 'due=[{"key": "right", "ref": "v1.0", "list": "right"}]\n'))
             self.assertIn('wrong: left out, no release that fits the table', said)
+
+    def test_a_new_program_makes_the_older_lists_again_when_asked(self):
+        def releases(path): return [{'tag_name': 'v1.2', 'draft': False, 'prerelease': False}]
+        real = L.lists
+        with tempfile.TemporaryDirectory() as t, changed(api=releases, load=lambda: {'tool': TOOL, 'projects': [RIGHT]}, ROOT=pathlib.Path(t), LISTS=pathlib.Path(t) / 'lists', lists=lambda key: real(key, L.LISTS)):
+            for version in ('1.0', '1.1', '1.2'): store(L.LISTS, RIGHT, version, document(RIGHT, version, entry('a', 'SHA-256')), facts_of(RIGHT, version) | {'tool': '0.9.0' if version != '1.1' else TOOL['version']})
+            beside = {k: v for k, v in facts_of(RIGHT, 'main-aaaaaaa').items() if k != 'tag'} | {'branch': 'main', 'commit': 'a' * 40, 'tool': '0.9.0', 'date': '2020-01-01'}
+            store(L.LISTS, RIGHT, 'main-aaaaaaa', document(RIGHT, 'main-aaaaaaa', entry('a', 'SHA-256')), beside)
+            out = pathlib.Path(t) / 'matrix'
+            for more, refs in (((), ['v1.2']), (('--older',), ['v1.2', 'v1.0', 'a' * 40])):
+                out.unlink(missing_ok=True)
+                code, _ = self.run_main('newer', *more, '--matrix', str(out))
+                due = json.loads(out.read_text().removeprefix('due='))
+                self.assertEqual((code, [d['ref'] for d in due]), (0, refs))
+                self.assertEqual([d['list'] for d in due], ['right', 'right~1', 'right~2'][:len(refs)])
+            # The commit of such a list is fetched as a branch, any other commit is refused as before.
+            self.assertEqual((L.of_branch(RIGHT, 'a' * 40)['find'], L.of_branch(RIGHT, 'a' * 40)['branch']), ('branch', 'main'))
+            for ref in ('b' * 40, 'v1.0', None): self.assertIs(L.of_branch(RIGHT, ref), RIGHT)
+
+    def test_older_lists_come_in_from_jobs_of_their_own(self):
+        with tempfile.TemporaryDirectory() as t, changed(LISTS=pathlib.Path(t) / 'library', valid=lambda file, program: None):
+            came = pathlib.Path(t) / 'came'
+            for n, version in (('', '1.2'), ('~1', '1.0')): store(came / f'list-right{n}', RIGHT, version, document(RIGHT, version, entry('a', 'SHA-256')), facts_of(RIGHT, version))
+            store(came / 'list-wrong~1', RIGHT, '9.0', document(RIGHT, '9.0', entry('a', 'SHA-1')), facts_of(RIGHT, '9.0'))
+            quiet(L.take, {'tool': TOOL, 'projects': [WRONG, RIGHT]}, came, lambda: 'program', None)
+            self.assertEqual(sorted(f.name for f in (L.LISTS / 'right').iterdir()), ['1.0', '1.2'])
 
     def test_a_scan_that_fails_leaves_nothing_behind_and_says_no_name(self):
         def fetch(p, version, ref, work): (work / 'x').mkdir(); return work, 'x', facts_of(p, version)

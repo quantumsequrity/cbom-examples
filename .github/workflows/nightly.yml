@@ -17,6 +17,9 @@ on:
       project:
         description: The key of one project. Empty means all
         type: string
+      older:
+        description: After a new version of qnsqy-cbom, make the lists of older versions again, too
+        type: boolean
 
 permissions: {}
 
@@ -41,10 +44,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PROJECT: ${{ inputs.project }}
-        run: python3 -I tools/library.py newer ${PROJECT:+"$PROJECT"} --matrix "$GITHUB_OUTPUT"
+          OLDER: ${{ inputs.older && '--older' || '' }}
+        run: python3 -I tools/library.py newer ${PROJECT:+"$PROJECT"} ${OLDER:+"$OLDER"} --matrix "$GITHUB_OUTPUT"
 
   scan:
-    name: Scan ${{ matrix.key }}
+    name: Scan ${{ matrix.list }}
     needs: find
     if: needs.find.outputs.due != '[]'
     runs-on: ubuntu-24.04
@@ -68,7 +72,7 @@ jobs:
         run: python3 -I tools/library.py one "$KEY" --ref "$REF" --out "$RUNNER_TEMP/lists"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: list-${{ matrix.key }}
+          name: list-${{ matrix.list }}
           path: ${{ runner.temp }}/lists
           if-no-files-found: error
           retention-days: 3
