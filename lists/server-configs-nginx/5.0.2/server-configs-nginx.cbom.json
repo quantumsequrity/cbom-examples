@@ -101,10 +101,6 @@
         "value": "no"
       },
       {
-        "name": "qnsqy-cbom:fips.sources",
-        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
-      },
-      {
         "name": "qnsqy-cbom:scan.root",
         "value": "server-configs-nginx"
       },
@@ -210,14 +206,6 @@
           "value": "unknown"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "AES (FIPS 197) is approved in the modes of the SP 800-38 series; the mode was not read"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         }
@@ -280,14 +268,6 @@
           "value": "resistant"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "ChaCha20-Poly1305 is not on the CMVP approved lists"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         }
@@ -342,22 +322,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "ECDH is approved in SP 800-56A Rev. 3 schemes on SP 800-186 curves; the curve was not read"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -418,22 +382,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "SP 800-56A Rev. 3 (ECC CDH) on an SP 800-186 curve"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         }
@@ -490,22 +438,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "SP 800-56A Rev. 3 (ECC CDH) on an SP 800-186 curve"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -577,14 +509,6 @@
           "value": "post-quantum"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 203 (every parameter set)"
-        },
-        {
           "name": "qnsqy-cbom:part.of",
           "value": "X25519MLKEM768"
         },
@@ -653,22 +577,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "X25519 and X448 key agreement are not SP 800-56A Rev. 3 schemes"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         }
@@ -732,14 +640,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "hybrid"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "a hybrid: its post-quantum part may be FIPS-approved and its classical part may not be; FIPS 140-3 IG D.S lets a hybrid run in an approved mode only with an approved key-derivation step and no security claimed for a part that is not approved"
         },
         {
           "name": "qnsqy-cbom:seenIn",

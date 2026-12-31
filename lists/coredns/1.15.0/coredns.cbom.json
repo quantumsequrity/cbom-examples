@@ -101,10 +101,6 @@
         "value": "no"
       },
       {
-        "name": "qnsqy-cbom:fips.sources",
-        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
-      },
-      {
         "name": "qnsqy-cbom:scan.root",
         "value": "coredns"
       },
@@ -303,22 +299,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 186-5 on an SP 800-186 curve"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file, protected-data"
         }
@@ -389,22 +369,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file"
         }
@@ -473,18 +437,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "legacy-use-only"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "signatures over SHA-1: verification only; SHA-1 is disallowed for digital signature generation (SP 800-131A Rev. 2, Table 8)"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file"
         }
@@ -547,22 +499,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "mentioned"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -639,18 +575,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "legacy-use-only"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA below 2048 bits: signature verification only (SP 800-131A Rev. 2, Table 2)"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -736,22 +660,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file"
         }
@@ -814,22 +722,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -896,14 +788,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "reduced"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -977,14 +861,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "resistant"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 180-4"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -1605,22 +1481,6 @@
           "value": "referenced"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -1685,14 +1545,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "reduced"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -1767,22 +1619,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "referenced"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -1871,14 +1707,6 @@
           "value": "resistant"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -1951,14 +1779,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "resistant"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -2438,10 +2258,6 @@
           "value": "RSASHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:kind",
           "value": "protocol-settings"
         },
@@ -2519,14 +2335,6 @@
           "value": "RSASHA1"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForDelegation",
-          "value": "RECOMMENDED"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "MUST NOT"
-        },
-        {
           "name": "qnsqy-cbom:kind",
           "value": "protocol-settings"
         },
@@ -2602,14 +2410,6 @@
         {
           "name": "qnsqy-cbom:dnssec.mnemonic",
           "value": "RSASHA1"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForDelegation",
-          "value": "MUST NOT"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "MUST NOT"
         },
         {
           "name": "qnsqy-cbom:kind",
@@ -2762,14 +2562,6 @@
           "value": "ECDSAP256SHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForDelegation",
-          "value": "RECOMMENDED"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:kind",
           "value": "protocol-settings"
         },
@@ -2845,14 +2637,6 @@
         {
           "name": "qnsqy-cbom:dnssec.mnemonic",
           "value": "ECDSAP256SHA256"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForDelegation",
-          "value": "RECOMMENDED"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
         },
         {
           "name": "qnsqy-cbom:kind",
@@ -3875,10 +3659,6 @@
           "value": "ECDSAP256SHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:dnssec.role",
           "value": "key-signing key (KSK)"
         },
@@ -3957,10 +3737,6 @@
         {
           "name": "qnsqy-cbom:dnssec.mnemonic",
           "value": "RSASHA1"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "MUST NOT"
         },
         {
           "name": "qnsqy-cbom:dnssec.role",
@@ -4108,10 +3884,6 @@
           "value": "ECDSAP256SHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:dnssec.role",
           "value": "zone-signing key (ZSK)"
         },
@@ -4190,10 +3962,6 @@
         {
           "name": "qnsqy-cbom:dnssec.mnemonic",
           "value": "RSASHA256"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
         },
         {
           "name": "qnsqy-cbom:dnssec.role",
@@ -4280,10 +4048,6 @@
           "value": "RSASHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:dnssec.role",
           "value": "key-signing key (KSK)"
         },
@@ -4362,10 +4126,6 @@
         {
           "name": "qnsqy-cbom:dnssec.mnemonic",
           "value": "RSASHA256"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
         },
         {
           "name": "qnsqy-cbom:dnssec.role",
@@ -4459,10 +4219,6 @@
           "value": "ECDSAP256SHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:dnssec.role",
           "value": "key-signing key (KSK)"
         },
@@ -4541,10 +4297,6 @@
         {
           "name": "qnsqy-cbom:dnssec.mnemonic",
           "value": "ECDSAP256SHA256"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
         },
         {
           "name": "qnsqy-cbom:dnssec.role",
@@ -4699,10 +4451,6 @@
           "value": "RSASHA1"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "MUST NOT"
-        },
-        {
           "name": "qnsqy-cbom:dnssec.role",
           "value": "zone-signing key (ZSK)"
         },
@@ -4783,10 +4531,6 @@
           "value": "ECDSAP256SHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:dnssec.role",
           "value": "zone-signing key (ZSK)"
         },
@@ -4865,10 +4609,6 @@
         {
           "name": "qnsqy-cbom:dnssec.mnemonic",
           "value": "RSASHA256"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
         },
         {
           "name": "qnsqy-cbom:dnssec.role",
@@ -4955,10 +4695,6 @@
           "value": "RSASHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:dnssec.role",
           "value": "zone-signing key (ZSK)"
         },
@@ -5039,10 +4775,6 @@
           "value": "ECDSAP256SHA256"
         },
         {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
-        },
-        {
           "name": "qnsqy-cbom:dnssec.role",
           "value": "key-signing key (KSK)"
         },
@@ -5121,10 +4853,6 @@
         {
           "name": "qnsqy-cbom:dnssec.mnemonic",
           "value": "RSASHA256"
-        },
-        {
-          "name": "qnsqy-cbom:dnssec.registry.useForSigning",
-          "value": "RECOMMENDED"
         },
         {
           "name": "qnsqy-cbom:dnssec.role",

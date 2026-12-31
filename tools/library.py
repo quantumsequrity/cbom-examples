@@ -349,9 +349,9 @@ def kind(c): return c['type'] if c['type'] != 'cryptographic-asset' else c['cryp
 
 
 def private(c):
-    """Keys, keystores, signatures, password hashes, and a check that is switched off."""
+    """Keys, keystores, signatures, password hashes, and a check or a signature that is switched off."""
     if kind(c) == 'related-crypto-material': return not re.search(r'public key', c['name'], re.I)
-    return bool(re.search(r'switched off|^Unknown \(.*\b(private key|keystore|signature)\b.* not read\)$', c['name'], re.I))
+    return bool(re.search(r'switched off|^JWT without a signature$|^Unknown \(.*\b(private key|keystore|signature)\b.* not read\)$', c['name'], re.I))
 
 
 def spots(c): return c.get('evidence', {}).get('occurrences', [])
@@ -369,9 +369,38 @@ def objects(x): return [v for v in walk(x) if isinstance(v, dict)]
 
 SECRET = re.compile(r'private|secret|password|kerberos keys|TSIG key', re.I)
 
+# A public list names, it does not judge. RATES are the remarks with which the program says how good an algorithm, a setting or a library is, or by which rule:
+# they go. NAMES are the remarks that say what stands in a file. A remark in neither of the two goes as well, and the log names it: a new version of the
+# program can bring new ones, and somebody has to look at them first.
+RATES = re.compile(r'finding|protocol\.(?:weakVersion|noEncryption)|nist[-.].+|fips(?:\..+)?|library\.(?:notMaintained|support)(?:\..+)?|tls\.permits\..+|tls\.switch\..+|tls\.setting\.notInEffect|'
+                   r'tls\.cipherList\.selectNothing|database\..+|jose\.unsecured|ats(?:\..+)?|java\.tls\.notDisabled|key\.curve\.form|signature\.pss\.note|passwordHash\.lowestCost|dnssec\.registry\..+|'
+                   r'kerberos\.linesRefused')
+NAMES = re.compile(r'aws\.securityPolicy(?:\.content)?|basis|dnssec\.(?:algorithm|digestType|mnemonic|role|validation|nsec3\.\w+)|embedded\.outerLine|encryption|evidence|file\.(?:encoding|sizeBytes)|found\.by|'
+                   r'gnutls\.takenAway|hash\.chosenAtRunTime|java\.tls\.disabledAlgorithms|jwk\.(?:alg|kid|use)|kerberos\.(?:enctypes|setting\.\w+)|key\.(?:publicExponent|size|state\.reason|usedForConfidentiality)|'
+                   r'keyBits|kind|library(?:\.(?:fileNumber|sha256))?|managed|occurrences\.total|openpgp\.(?:expires|fingerprint|keyFlags|keyId|keyVersion|primaryFingerprint|role|selfSignature\w+|policy\.\w+)|'
+                   r'openssl\.(?:defaultProperties|legacyProvider)|openvpn\.(?:dataCiphers|mode)|package\.(?:askedFor|fromElsewhere|name|purl|registry)|part\.of|parts|passwordHash\.scheme|placeholder\.reason|'
+                   r'policy\.mode|postgresql\.(?:entries|method)|protection\.kdf\.iterations|protocol\.name|quantum|read(?:\.reason)?|scan\..+|seenIn|signature\.pss\.(?:maskFunction|saltLength)|ssh\.[A-Z]\w*(?:\.change)?|'
+                   r'ssh\.(?:certificate(?:\.validBeforeUnix)?|context|fingerprint|include|keyExchange\.default|keyType|securityKey|side)|subgroup\.sizeBits|tagBits|tls\.setting\.[A-Za-z_-]+|'
+                   r'tls\.(?:certificateFile|cipherList(?:\.(?:excluded|securityLevel|selectors))?|cipherSuites(?:13|\.(?:notRecognised|note|source))?|context|filesNotLinked|groups(?:\.(?:notRecognised|note))?|'
+                   r'keyExchange\.default|keyFile|maxVersion|passedOn|priority|product|signatureSchemes(?:\.note)?|versions(?:\.(?:basis|notRecognised|note|off))?)|x509\.\w+')
+NOT_SORTED = collections.Counter()
+# The program writes this behind the number of a public exponent.
+JUDGED = re.compile(r'(public exponent: \d+), which FIPS 186-5 does not allow for a new key')
+
+
+def rates(q):
+    """Whether a remark judges, or is one that nobody has sorted yet."""
+    ours, name = q.get('name', '').startswith('qnsqy-cbom:'), q.get('name', '').removeprefix('qnsqy-cbom:')
+    if not ours: return False
+    if RATES.fullmatch(name) or (name, q.get('value')) == ('quantum', 'vulnerable'): return True
+    if name in ('encryption', 'dnssec.validation') and re.search(r'^off\b|\bnone\b', str(q.get('value'))): return True
+    if NAMES.fullmatch(name): return False
+    NOT_SORTED[name] += 1
+    return True
+
 
 def clean(doc):
-    """The list without findings, private keys, unread keys and keystores, signatures, password hashes and switched-off checks."""
+    """The list without private keys, unread keys and keystores, signatures, password hashes and switched-off checks, and without all that judges."""
     out = [c for c in doc['components'] if private(c)]
     gone = {c['bom-ref'] for c in out}
     # Another entry does not tell the place of a private key or a password, and neither do the notes on files that were not read whole.
@@ -407,12 +436,13 @@ def clean(doc):
                     if not e[k]: del e[k]
     for k in ('vulnerabilities', 'annotations', 'compositions'): doc.pop(k, None)
     def says(q):
-        if q.get('name') in ('qnsqy-cbom:finding', 'qnsqy-cbom:protocol.weakVersion'): return True
+        if rates(q): return True
         return q.get('name') in ('qnsqy-cbom:scan.partlyReadPath', 'qnsqy-cbom:scan.notUnderstoodPath') and any(q['value'] == f or q['value'].startswith(f + ':') for f in files)
     for x in objects(doc):
         if isinstance(x.get('properties'), list):
             x['properties'] = [q for q in x['properties'] if not says(q)]
             if not x['properties']: del x['properties']
+        if isinstance(x.get('additionalContext'), str): x['additionalContext'] = JUDGED.sub(r'\1', x['additionalContext'])
     if any(isinstance(x, str) and x in gone for x in walk(doc)): raise Stop('an entry that was left out is still named in the list')
     leave_out_addresses(doc)
     return doc
@@ -488,6 +518,7 @@ def look(text, name, version, facts, tool):
     if LEFT.search(text): raise Stop('something is left in the list that does not belong in public')
     doc = json.loads(text)
     if any(private(c) for c in doc['components']): raise Stop('a private entry is left in the list')
+    if any(rates(q) for x in objects(doc) for q in x.get('properties') or []) or JUDGED.search(text): raise Stop('a remark that judges is left in the list')
     if not doc['components']: raise Stop('the list is empty')
     if any(without_addresses(c) != c for c in doc['components']): raise Stop('a mail address or the name of a person is left in the list')
     made, what = doc['metadata']['tools']['components'][0], doc['metadata']['component']
@@ -1086,7 +1117,7 @@ How SSH keys, a certificate and settings look in CycloneDX: [an example](ssh/REA
 ## About these files
 
 * Each list was made from the public source or package of the project, with the command on its page.
-* Findings, private keys, keystores, password hashes, signatures, switched-off checks, mail addresses and what a certificate marks as the name of a person are left out of the files here. You see them when you run the tool yourself.
+* These files name, they do not judge: how the tool rates an algorithm, a setting or a library is left out. Left out, too, are private keys, keystores, password hashes, signatures, mail addresses and what a certificate marks as the name of a person.
 * The projects did not make or check these files.
 * You maintain one of these projects, or want yours in the list? [Open an issue]({SITE}quantumsequrity/cbom-examples/issues).
 """
@@ -1240,6 +1271,7 @@ def one(p, tool, program, out, ref=None):
             at, target, facts = fetch(p, version, ref, work)
             docs[p['key']] = scan(p['name'], version, facts, at, target, work, program())
         for doc in docs.values(): clean(doc)
+        if NOT_SORTED: print('left out, because nobody has said yet whether they name or judge:', ', '.join(f'{name} ({n})' for name, n in sorted(NOT_SORTED.items())), flush=True)
         first = next(iter(docs.values()))['metadata']
         facts |= {'made': first['timestamp'][:10], 'tool': first['tools']['components'][0]['version']}
         if 'commit' in facts:

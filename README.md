@@ -177,6 +177,6 @@ From the newest list of each source, without tests, examples and documentation. 
 ## About these files
 
 * Each list was made from the public source or package of the project, with the command on its page.
-* Findings, private keys, keystores, password hashes, signatures, switched-off checks, mail addresses and what a certificate marks as the name of a person are left out of the files here. You see them when you run the tool yourself.
+* These files name, they do not judge: how the tool rates an algorithm, a setting or a library is left out. Left out, too, are private keys, keystores, password hashes, signatures, mail addresses and what a certificate marks as the name of a person.
 * The projects did not make or check these files.
 * You maintain one of these projects, or want yours in the list? [Open an issue](https://github.com/quantumsequrity/cbom-examples/issues).

@@ -230,6 +230,31 @@ class Private(unittest.TestCase):
         self.assertNotIn('vulnerabilities', doc); self.assertNotIn('b.pem', json.dumps(doc)); self.assertNotIn('finding', json.dumps(doc))
         L.look(json.dumps(doc), 'Right', '1.0', facts_of(RIGHT, '1.0'), TOOL)
 
+    def test_a_list_names_and_does_not_judge(self):
+        judging = [('finding', 'weak'), ('protocol.weakVersion', 'TLS 1.0'), ('quantum', 'vulnerable'), ('nist-ir-8547', 'deprecated after 2030'), ('nist-transition', 'disallowed after 2027'), ('fips', 'not-approved'), ('fips.basis', 'x'),
+                   ('library.support', 'ended'), ('library.notMaintained', 'x'), ('tls.permits.weak', 'RC4'), ('tls.permits.null.oldSoftware', 'x'), ('tls.setting.notInEffect', 'line 3'), ('tls.cipherList.selectNothing', 'x'), ('database.tls', 'off: x'),
+                   ('protocol.noEncryption', 'x'), ('ats.exception', 'x'), ('encryption', 'off'), ('encryption', 'none, the data is stored in the clear'), ('encryption', 'AES-CBC; none, the data is stored in the clear'), ('dnssec.validation', 'off'), ('dnssec.registry.useForSigning', 'MUST NOT')]
+        naming = [('quantum', 'resistant'), ('quantum', 'post-quantum'), ('quantum', 'unknown'), ('library.fileNumber', '1'), ('tls.versions', 'TLS 1.0, TLS 1.2'), ('tls.setting.SSLHonorCipherOrder', 'on'), ('encryption', 'a key service, whose algorithm the file does not name'),
+                  ('dnssec.validation', 'on'), ('key.state.reason', 'revoked, in OpenPGP'), ('ssh.KexAlgorithms.change', 'removed from the OpenSSH default list'), ('scan.codeNotRead.C shell', '5')]
+        remarks = lambda those: [{'name': 'qnsqy-cbom:' + name, 'value': value} for name, value in those]
+        doc = document(RIGHT, '1.0', entry('rsa', 'RSA', 'e.go', properties=remarks(judging + naming) + [{'name': 'cdx:other', 'value': 'x'}]), entry('jwt', 'JWT without a signature', 'f.go'))
+        doc['components'][0]['evidence']['occurrences'][0]['additionalContext'] = 'public exponent: 3, which FIPS 186-5 does not allow for a new key'
+        facts = facts_of(RIGHT, '1.0')
+        for name, value in judging:
+            one = document(RIGHT, '1.0', entry('rsa', 'RSA', 'e.go', properties=remarks([(name, value)])))
+            with self.assertRaises(L.Stop, msg=name): L.look(json.dumps(one), 'Right', '1.0', facts, TOOL)
+        with self.assertRaises(L.Stop): L.look(json.dumps(document(RIGHT, '1.0', entry('jwt', 'JWT without a signature'))), 'Right', '1.0', facts, TOOL)
+        L.clean(doc)
+        self.assertEqual([c['bom-ref'] for c in doc['components']], ['rsa'])
+        self.assertEqual(doc['components'][0]['properties'], remarks(naming) + [{'name': 'cdx:other', 'value': 'x'}])
+        self.assertEqual(doc['components'][0]['evidence']['occurrences'][0]['additionalContext'], 'public exponent: 3')
+        L.look(json.dumps(doc), 'Right', '1.0', facts, TOOL)
+
+    def test_a_remark_that_nobody_has_sorted_stays_out_and_is_named(self):
+        doc = document(RIGHT, '1.0', entry('rsa', 'RSA', 'e.go', properties=[{'name': 'qnsqy-cbom:brandNew', 'value': 'x'}]))
+        L.NOT_SORTED.clear(); L.clean(doc)
+        self.assertNotIn('properties', doc['components'][0]); self.assertEqual(dict(L.NOT_SORTED), {'brandNew': 1}); L.NOT_SORTED.clear()
+
     def test_what_names_an_entry_that_is_left_out(self):
         public = entry('pub', 'EC-P-224 public key', 'a_test.go', 'related-crypto-material', line=9)
         public['cryptoProperties']['relatedCryptoMaterialProperties'] = {'algorithmRef': 'curve', 'relatedCryptographicAssets': [{'type': 'algorithm', 'ref': 'curve'}]}
@@ -660,7 +685,7 @@ class Index(unittest.TestCase):
     IMAGE = {**RIGHT, 'key': 'right-image', 'images': [{'key': 'right-image', 'name': 'Right', 'image': 'example.com/right/right:{version}'}]}
 
     def algorithm(self, name, where='a.go', primitive='unknown', said=None, quantum='vulnerable', **more):
-        made = entry(name + where, name, where, properties=[{'name': 'qnsqy-cbom:quantum', 'value': quantum}])
+        made = entry(name + where, name, where, **({} if quantum == 'vulnerable' else {'properties': [{'name': 'qnsqy-cbom:quantum', 'value': quantum}]}))
         made['cryptoProperties']['algorithmProperties'] = {'primitive': primitive, **more}
         if said: made['evidence']['occurrences'][0]['additionalContext'] = said
         return made

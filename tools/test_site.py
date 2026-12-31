@@ -269,7 +269,7 @@ class Content(Page):
     def test_one_project_with_two_lists_counts_once(self):
         site, files = made((SOURCE, [algorithm('SHA-256')]), ({**PACKAGE, 'name': 'Right'}, [algorithm('SHA-256', 'a.rpm!/x')]))
         self.assertEqual((site.algorithms['SHA-256'].projects, site.repositories, len(site.projects)), (1, 1, 2))
-        self.assertIn('Which projects use SHA-256? In the list of 1 open-source project', files['algorithms/sha-256/index.html'].decode())
+        self.assertIn('Which projects name SHA-256? In the list of 1 open-source project', files['algorithms/sha-256/index.html'].decode())
         # One number everywhere: the table counts projects, and the sentence above it tells of the second row.
         said = self.words(files, 'index.html')
         self.assertIn('inside 1 open-source project:', said); self.assertIn('All projects 1 ', said); self.assertIn('Right has two rows', said)
@@ -381,7 +381,7 @@ class Content(Page):
             self.assertEqual(S.with_versions(name, versions), said)
         def setting(n, name, version=None): return {**T.entry(f'p{n}', name, f'{n}.go'), 'cryptoProperties': {'assetType': 'protocol', 'protocolProperties': {'type': 'tls', **({'version': version} if version else {})}}}
         page = Read(made((SOURCE, [algorithm('SHA-256'), *(setting(n, *x) for n, x in enumerate((('TLS 1.2 settings: a',  '1.2'), ('TLS 1.0 settings: b', '1.0'), ('TLS 1.1 settings: b', '1.1'), ('TLS 1.2 settings: b', '1.2'), ('TLS settings: c',))))]))[1]['projects/right/index.html'].decode())
-        self.assertEqual(field(page, 'Protocols'), 'TLS 1.0 to 1.2')
+        self.assertEqual(field(page, 'Protocols'), 'TLS 1.0 to 1.2 (named in the code)')
 
     def test_a_folder_with_something_else_is_not_touched(self):
         _, files = made((SOURCE, [algorithm('SHA-256')]))

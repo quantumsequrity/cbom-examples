@@ -101,10 +101,6 @@
         "value": "no"
       },
       {
-        "name": "qnsqy-cbom:fips.sources",
-        "value": "FIPS approval of each algorithm: NIST CMVP approved security functions and SSP establishment methods (the SP 800-140C and SP 800-140D lists, read 2026-10-08) and SP 800-131A Rev. 2. It names the algorithm, not a validated implementation, and is not a statement of quantum resistance."
-      },
-      {
         "name": "qnsqy-cbom:scan.root",
         "value": "cloudstack"
       },
@@ -291,14 +287,6 @@
           "value": "reduced"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "legacy-use-only"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "Triple DES: since 2024-01-01 three-key TDEA only for decryption, unwrapping or CMAC verification; two-key TDEA encryption is disallowed (CMVP SP 800-140C list, SP 800-131A Rev. 2 Table 1)"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file, settings"
         }
@@ -357,14 +345,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "unknown"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "AES (FIPS 197) is approved in the modes of the SP 800-38 series; the mode was not read"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -430,14 +410,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "reduced"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 197 in a mode of the SP 800-38 series"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -506,14 +478,6 @@
           "value": "reduced"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 197 in a mode of the SP 800-38 series"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         }
@@ -577,14 +541,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "resistant"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 197 in a mode of the SP 800-38 series"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -653,14 +609,6 @@
           "value": "resistant"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 197 in a mode of the SP 800-38 series"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         }
@@ -721,14 +669,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "unknown"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 197 in a mode of the SP 800-38 series"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -803,18 +743,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "legacy-use-only"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "DSA: signature verification only; FIPS 186-5 no longer approves DSA signature generation"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file, settings"
         }
@@ -869,22 +797,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "ECDH is approved in SP 800-56A Rev. 3 schemes on SP 800-186 curves; the curve was not read"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -942,22 +854,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "ECDSA is approved on SP 800-186 curves with len(n) of at least 224 bits (FIPS 186-5, SP 800-131A Rev. 2); the curve was not read"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -1025,22 +921,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 186-5 EdDSA on edwards25519 (SP 800-186)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file"
         }
@@ -1095,22 +975,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "finite-field Diffie-Hellman is approved in SP 800-56A Rev. 3 schemes with its approved (safe-prime) groups; the group was not checked"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -1170,14 +1034,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "not-applicable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 198-1 with an approved hash function"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -1240,14 +1096,6 @@
           "value": "not-applicable"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 198-1 with an approved hash function"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         }
@@ -1306,14 +1154,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "not-applicable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 198-1 with an approved hash function"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -1381,22 +1221,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -1502,18 +1326,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "legacy-use-only"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA below 2048 bits: signature verification only, no key transport (SP 800-131A Rev. 2, Tables 2 and 5)"
         },
         {
           "name": "qnsqy-cbom:embedded.outerLine",
@@ -1640,22 +1452,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA is approved with a modulus of at least 2048 bits and an odd public exponent above 2^16 and below 2^256 (FIPS 186-5, section 5.4 (e) and appendix A.1.1; SP 800-56B Rev. 2, section 6.2.1); in some of these places the exponent is another one"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:embedded.outerLine",
           "value": "55"
         },
@@ -1740,22 +1536,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:embedded.outerLine",
           "value": "61"
         },
@@ -1819,18 +1599,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA below 1024 bits is disallowed (SP 800-131A Rev. 2, Table 2)"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file"
         }
@@ -1887,22 +1655,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA key transport with the padding of PKCS #1 version 1.5 is disallowed after 2023 (SP 800-131A Rev. 2, Table 5)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -2001,18 +1753,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "legacy-use-only"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "signatures over SHA-1: verification only; SHA-1 is disallowed for digital signature generation (SP 800-131A Rev. 2, Table 8)"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file"
         }
@@ -2089,22 +1829,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "legacy-use-only"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "signatures over SHA-1: verification only; SHA-1 is disallowed for digital signature generation (SP 800-131A Rev. 2, Table 8)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file"
         }
@@ -2168,18 +1892,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA below 1024 bits is disallowed (SP 800-131A Rev. 2, Table 2)"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -2254,22 +1966,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "legacy-use-only"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "signatures over SHA-1: verification only; SHA-1 is disallowed for digital signature generation (SP 800-131A Rev. 2, Table 8)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -2348,22 +2044,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:embedded.outerLine",
           "value": "55"
         },
@@ -2437,22 +2117,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "present"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "approved"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "FIPS 186-5 signatures, SP 800-56B Rev. 2 key establishment; modulus of at least 2048 bits (SP 800-131A Rev. 2)"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:seenIn",
@@ -2544,22 +2208,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "key-or-certificate-file"
         }
@@ -2618,22 +2266,6 @@
           "value": "present"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "conditional"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "RSA is approved with a modulus of at least 2048 bits (FIPS 186-5, SP 800-56B Rev. 2, SP 800-131A Rev. 2); the size was not read"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:seenIn",
           "value": "settings"
         }
@@ -2687,14 +2319,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "unknown"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:read",
@@ -5138,14 +4762,6 @@
           "value": "unknown"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -5214,14 +4830,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "resistant"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -5314,14 +4922,6 @@
           "value": "unknown"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -5398,14 +4998,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "unknown"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -5504,14 +5096,6 @@
           "value": "reduced"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -5578,14 +5162,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "reduced"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -5668,14 +5244,6 @@
           "value": "reduced"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -5744,24 +5312,8 @@
           "value": "referenced"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:keyBits",
           "value": "256"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -5826,14 +5378,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "not-applicable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -5909,14 +5453,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "not-applicable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -6140,14 +5676,6 @@
           "value": "not-applicable"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -6225,14 +5753,6 @@
           "value": "not-applicable"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -6296,14 +5816,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "not-applicable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -6409,14 +5921,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "not-applicable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -6725,14 +6229,6 @@
           "value": "reduced"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -6797,14 +6293,6 @@
           "value": "not-applicable"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -6867,14 +6355,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "not-applicable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -6960,14 +6440,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "unknown"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -7066,22 +6538,6 @@
           "value": "referenced"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -7142,22 +6598,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "referenced"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -7222,22 +6662,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "referenced"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -7309,22 +6733,6 @@
           "value": "referenced"
         },
         {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -7387,22 +6795,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "referenced"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -7472,22 +6864,6 @@
         {
           "name": "qnsqy-cbom:evidence",
           "value": "referenced"
-        },
-        {
-          "name": "qnsqy-cbom:quantum",
-          "value": "vulnerable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
-          "name": "qnsqy-cbom:nist-ir-8547",
-          "value": "deprecated after 2030; disallowed after 2035"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -7592,14 +6968,6 @@
           "value": "reduced"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -7696,14 +7064,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "resistant"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -7858,14 +7218,6 @@
           "value": "resistant"
         },
         {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
-        },
-        {
           "name": "qnsqy-cbom:found.by",
           "value": "call in source code"
         },
@@ -7969,14 +7321,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "not-applicable"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -8312,14 +7656,6 @@
         {
           "name": "qnsqy-cbom:quantum",
           "value": "unknown"
-        },
-        {
-          "name": "qnsqy-cbom:fips",
-          "value": "not-determined"
-        },
-        {
-          "name": "qnsqy-cbom:fips.basis",
-          "value": "the algorithm was not read from the file's structure"
         },
         {
           "name": "qnsqy-cbom:found.by",
@@ -11169,10 +10505,6 @@
           "value": "configured"
         },
         {
-          "name": "qnsqy-cbom:encryption",
-          "value": "off"
-        },
-        {
           "name": "qnsqy-cbom:kind",
           "value": "protocol-settings"
         },
@@ -12328,10 +11660,6 @@
           "value": "SSLv2Hello, SSLv3, DH keySize < 128, RSA keySize < 128, DES keySize < 128, SHA1 keySize < 128, MD5 keySize < 128, RC4"
         },
         {
-          "name": "qnsqy-cbom:java.tls.notDisabled",
-          "value": "TLSv1, TLSv1.1, 3DES_EDE_CBC, anon, NULL"
-        },
-        {
           "name": "qnsqy-cbom:kind",
           "value": "protocol-settings"
         },
@@ -12900,10 +12228,6 @@
           "value": "SSLv2Hello, SSLv3, DH keySize < 128, RSA keySize < 128, DES keySize < 128, SHA1 keySize < 128, MD5 keySize < 128, RC4"
         },
         {
-          "name": "qnsqy-cbom:java.tls.notDisabled",
-          "value": "TLSv1, TLSv1.1, 3DES_EDE_CBC, anon, NULL"
-        },
-        {
           "name": "qnsqy-cbom:kind",
           "value": "protocol-settings"
         },
@@ -13259,10 +12583,6 @@
         {
           "name": "qnsqy-cbom:java.tls.disabledAlgorithms",
           "value": "SSLv2Hello, SSLv3, DH keySize < 128, RSA keySize < 128, DES keySize < 128, SHA1 keySize < 128, MD5 keySize < 128, RC4"
-        },
-        {
-          "name": "qnsqy-cbom:java.tls.notDisabled",
-          "value": "TLSv1, TLSv1.1, 3DES_EDE_CBC, anon, NULL"
         },
         {
           "name": "qnsqy-cbom:kind",
@@ -13698,10 +13018,6 @@
         {
           "name": "qnsqy-cbom:java.tls.disabledAlgorithms",
           "value": "SSLv2Hello, SSLv3, DH keySize < 128, RSA keySize < 128, DES keySize < 128, SHA1 keySize < 128, MD5 keySize < 128, RC4"
-        },
-        {
-          "name": "qnsqy-cbom:java.tls.notDisabled",
-          "value": "TLSv1, TLSv1.1, 3DES_EDE_CBC, anon, NULL"
         },
         {
           "name": "qnsqy-cbom:kind",
