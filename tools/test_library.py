@@ -723,7 +723,7 @@ class Index(unittest.TestCase):
         after = [self.algorithm('ML-KEM-768', quantum='post-quantum'), self.algorithm('ML-KEM-1024', quantum='post-quantum'), self.algorithm('X25519MLKEM768', quantum='hybrid'), self.algorithm('AES-256-GCM')]
         test, layer = self.algorithm('ML-DSA-44', 'tests/a.go', quantum='post-quantum'), self.algorithm('ML-DSA-65', 'right-image.tar!/' + 'a' * 64 + '.tar!/bin/x', quantum='post-quantum', said='is built in')
         text = self.made((WRONG, '1.0', [test, self.algorithm('SHA-256')]), (RIGHT, '2.0', [*after, test]), (RIGHT, '1.0', [self.algorithm('ML-DSA-87', quantum='post-quantum')]), (self.IMAGE, '1.0', [layer]), ({**RIGHT, 'key': 'first', 'name': 'A first'}, '3.0', after[:1]), front=True)
-        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '(docs/HARBOR.md)', '(names/README.md)', '(groups/README.md)', '(vectors/README.md)', '(ssh/README.md)', '\n## Lists that name a post-quantum algorithm\n', L.OTHERS, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
+        parts = ['# CBOM examples\n', '(INDEX.md)', 'npx qnsqy-cbom scan . --output cbom.json', '(docs/DEPENDENCY-TRACK.md)', '(docs/GITLAB.md)', '(docs/HARBOR.md)', '(names/README.md)', '(identifiers/README.md)', '(groups/README.md)', '(vectors/README.md)', '(ssh/README.md)', '\n## Lists that name a post-quantum algorithm\n', L.OTHERS, '\n## All projects\n', '\n## About these files\n', '* The projects did not make or check these files.\n']
         self.assertEqual([text.count(part) for part in parts], [1] * len(parts))
         self.assertEqual(sorted(parts, key=text.index), parts)
         self.assertIn('\n\nFrom the newest list of each source, without tests, examples and documentation. The page of a project says where each one stands and what it leaves out. ' + L.OTHERS, text)
@@ -740,7 +740,7 @@ class Index(unittest.TestCase):
     def test_every_link_leads_somewhere(self):
         def anchors(text): return {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in re.findall(r'^#+ (.+)$', text, re.M)}
         root, seen = HERE.parent, 0
-        for page in sorted([*root.glob('*.md'), *root.glob('docs/*.md'), *root.glob('tools/*.md'), *root.glob('names/*.md'), *root.glob('groups/*.md'), *root.glob('vectors/*.md'), *root.glob('vectors/*/*.md'), *root.glob('ssh/*.md'), *root.glob('*/*/README.md'), *root.glob('lists/*/*/README.md')]):
+        for page in sorted([*root.glob('*.md'), *root.glob('docs/*.md'), *root.glob('tools/*.md'), *root.glob('names/*.md'), *root.glob('identifiers/*.md'), *root.glob('groups/*.md'), *root.glob('vectors/*.md'), *root.glob('vectors/*/*.md'), *root.glob('ssh/*.md'), *root.glob('*/*/README.md'), *root.glob('lists/*/*/README.md')]):
             text = page.read_text(encoding='utf-8')
             for link in re.findall(r'\]\((?!https://)([^)]*)\)', text) + re.findall(r'^\[[\w-]+\]: (.+)$', text, re.M):
                 name, _, part = link.partition('#'); at = (page.parent / name).resolve() if name else page; seen += 1

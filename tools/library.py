@@ -1055,6 +1055,8 @@ Such a list also goes into OWASP Dependency-Track 5: [how](docs/DEPENDENCY-TRACK
 
 To test how a program matches names of algorithms: [all names in these lists](names/README.md).
 
+What 479 names from JOSE, SSH and object identifiers stand for, and which name of the CycloneDX registry fits each one: [a table](identifiers/README.md).
+
 Which TLS groups and which curves for signature keys 116 projects have in their code, and which documents of CFRG go above 128 bits: [four tables](groups/README.md).
 
 Test vectors for suites above 128 bits: [HPKE and others](vectors/README.md).
