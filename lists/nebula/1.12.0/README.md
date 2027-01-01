@@ -1,6 +1,6 @@
 # Nebula 1.12.0
 
-The cryptography in the source of [Nebula](https://github.com/slackhq/nebula) 1.12.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [Nebula](https://github.com/slackhq/nebula) 1.12.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[nebula.cbom.json](nebula.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folder `.github`. The file has these places, too.
 

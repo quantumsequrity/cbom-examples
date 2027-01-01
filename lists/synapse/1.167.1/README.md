@@ -1,6 +1,6 @@
 # Synapse 1.167.1
 
-The cryptography in the source of [Synapse](https://github.com/element-hq/synapse) 1.167.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [Synapse](https://github.com/element-hq/synapse) 1.167.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[synapse.cbom.json](synapse.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, documentation and the folders `.github` and `scripts-dev`. The file has these places too, and also 1 public key, which the tables do not show.
 

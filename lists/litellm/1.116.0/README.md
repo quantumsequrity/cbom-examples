@@ -1,6 +1,6 @@
 # LiteLLM 1.116.0
 
-The cryptography in the source of [LiteLLM](https://github.com/BerriAI/litellm) 1.116.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [LiteLLM](https://github.com/BerriAI/litellm) 1.116.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[litellm.cbom.json](litellm.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests and the folders `scripts` and `.github`. The file has these places too, and also 1 public key, `Unknown (XSalsa20)` and `Unknown (XSalsa20-Poly1305)`, which the tables do not show. The scan did not read `litellm/rust/crates/python-bridge/src/http.rs` and `surface_tests.rs`.
 

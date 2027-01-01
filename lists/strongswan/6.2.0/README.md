@@ -1,6 +1,6 @@
 # strongSwan 6.2.0
 
-The cryptography in the source of [strongSwan](https://github.com/strongswan/strongswan) 6.2.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [strongSwan](https://github.com/strongswan/strongswan) 6.2.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[strongswan.cbom.json](strongswan.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, documentation and the folder `scripts`. The file has these places too, and also 1 certificate and 1 public key, which the tables do not show. The scan did not read `testing`, `src/libcharon/plugins/vici/vici_control.c` and `src/libcharon/plugins/vici/vici_query.c`.
 

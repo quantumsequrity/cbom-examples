@@ -1,6 +1,6 @@
 # OpenCost 1.122.0
 
-The cryptography in the three container images of [OpenCost](https://github.com/opencost/opencost) 1.122.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026. Each image is the one for Linux on x86-64 with this digest:
+The cryptography in the three container images of [OpenCost](https://github.com/opencost/opencost) 1.122.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027. Each image is the one for Linux on x86-64 with this digest:
 
 | Image | Made on | Digest | CycloneDX file |
 |---|---|---|---|

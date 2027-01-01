@@ -1,6 +1,6 @@
 # RabbitMQ 4.4.2
 
-The cryptography in the official container image of [RabbitMQ](https://github.com/rabbitmq/rabbitmq-server) 4.4.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026. It is the one for Linux on x86-64 with this digest:
+The cryptography in the official container image of [RabbitMQ](https://github.com/rabbitmq/rabbitmq-server) 4.4.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027. It is the one for Linux on x86-64 with this digest:
 
 | Image | Made on | Digest | CycloneDX file |
 |---|---|---|---|

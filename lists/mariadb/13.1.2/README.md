@@ -1,6 +1,6 @@
 # MariaDB Server 13.1.2
 
-The cryptography in the source of [MariaDB Server](https://github.com/MariaDB/server) 13.1.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [MariaDB Server](https://github.com/MariaDB/server) 13.1.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[mariadb.cbom.json](mariadb.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places too, and also `Unknown ("$ssl_cipher") (the character $ could not be placed))`, `Unknown ($(trim_string (the character $ could not be placed))` and `Unknown (${WSREP_NOTIFY_SSL_CIPHER-} (the character $ could not be placed))`, which the tables do not show. The scan did not read `sql/sql_lex.h` and `client/mysqltest.cc`.
 

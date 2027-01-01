@@ -1,6 +1,6 @@
 # RustDesk Server 1.1.16
 
-The cryptography in the source of [RustDesk Server](https://github.com/rustdesk/rustdesk-server) 1.1.16, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [RustDesk Server](https://github.com/rustdesk/rustdesk-server) 1.1.16, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[rustdesk-server.cbom.json](rustdesk-server.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything in it.
 

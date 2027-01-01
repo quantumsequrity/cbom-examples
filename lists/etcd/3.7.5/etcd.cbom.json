@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:2318048c-4f6e-43c0-a26d-d997dd7fb241",
+  "serialNumber": "urn:uuid:f8122c63-1902-4fb1-8152-adc45cbe4cb7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-30T03:43:45Z",
+    "timestamp": "2027-01-01T19:36:19Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,11 +16,11 @@
         {
           "type": "application",
           "name": "qnsqy-cbom",
-          "version": "1.2.0",
+          "version": "1.2.1",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "3704180f609d19a490a89f07f33c6ed9f6ab613c7e53a74c6195f09796a755e9"
+              "content": "6837e324b560240822276d8d53cf81b181d819db3459616f74c8fc858aa31567"
             }
           ]
         }
@@ -43,11 +43,11 @@
     "properties": [
       {
         "name": "qnsqy-cbom:scan.started",
-        "value": "2026-12-30T03:43:45Z"
+        "value": "2027-01-01T19:36:19Z"
       },
       {
         "name": "qnsqy-cbom:scan.finished",
-        "value": "2026-12-30T03:43:45Z"
+        "value": "2027-01-01T19:36:19Z"
       },
       {
         "name": "qnsqy-cbom:scan.filesExamined",
@@ -59,7 +59,7 @@
       },
       {
         "name": "qnsqy-cbom:scan.bytesRead",
-        "value": "15250061"
+        "value": "15250053"
       },
       {
         "name": "qnsqy-cbom:scan.linksNotFollowed",
@@ -456,6 +456,54 @@
         {
           "name": "qnsqy-cbom:seenIn",
           "value": "program-code"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ec-p-256",
+      "name": "EC-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "ellipticCurve": "nist/P-256",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1.0,
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1.0,
+                "value": "read, present"
+              }
+            ]
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qnsqy-cbom:managed",
+          "value": "true"
+        },
+        {
+          "name": "qnsqy-cbom:basis",
+          "value": "read"
+        },
+        {
+          "name": "qnsqy-cbom:evidence",
+          "value": "present"
+        },
+        {
+          "name": "qnsqy-cbom:seenIn",
+          "value": "key-or-certificate-file"
         }
       ]
     },
@@ -6988,6 +7036,10 @@
             {
               "type": "algorithm",
               "ref": "crypto/algorithm/ecdsa-p-256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ec-p-256"
             }
           ]
         }
@@ -7818,6 +7870,7 @@
     {
       "ref": "crypto/public-key/a42028c9dca37d65f56b95c8acd22e8f",
       "dependsOn": [
+        "crypto/algorithm/ec-p-256",
         "crypto/algorithm/ecdsa-p-256"
       ]
     },

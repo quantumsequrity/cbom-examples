@@ -1,6 +1,6 @@
 # OpenSearch 3.10.1
 
-The cryptography in the source of [OpenSearch](https://github.com/opensearch-project/OpenSearch) 3.10.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [OpenSearch](https://github.com/opensearch-project/OpenSearch) 3.10.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[opensearch.cbom.json](opensearch.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places too, and also 2 public keys, `Unknown (PBE)`, `Unknown (PEM block DSA PARAMETERS not read)` and `Unknown (PEM block EC PARAMETERS not read)`, which the tables do not show.
 

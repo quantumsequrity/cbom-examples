@@ -1,6 +1,6 @@
 # Istio 1.32.2
 
-The cryptography in the source of [Istio](https://github.com/istio/istio) 1.32.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [Istio](https://github.com/istio/istio) 1.32.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[istio.cbom.json](istio.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples and the folder `scripts`. The file has these places, too.
 

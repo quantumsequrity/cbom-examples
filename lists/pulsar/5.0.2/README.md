@@ -1,6 +1,6 @@
 # Apache Pulsar 5.0.2
 
-The cryptography in the source of [Apache Pulsar](https://github.com/apache/pulsar) 5.0.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [Apache Pulsar](https://github.com/apache/pulsar) 5.0.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[pulsar.cbom.json](pulsar.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples, documentation and the folder `.github`. The file has these places, too.
 

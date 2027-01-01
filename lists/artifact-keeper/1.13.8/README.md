@@ -1,6 +1,6 @@
 # Artifact Keeper 1.13.8
 
-The cryptography in the source of [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) 1.13.8, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 31 December 2026.
+The cryptography in the source of [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) 1.13.8, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[artifact-keeper.cbom.json](artifact-keeper.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks, examples, documentation and the folders `scripts` and `.github`. The file has these places too, and also 5 certificates, 11 public keys and `Unknown (a JOSE algorithm that is not registered)`, which the tables do not show.
 

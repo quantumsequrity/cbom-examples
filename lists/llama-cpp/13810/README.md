@@ -1,6 +1,6 @@
 # llama.cpp 13810
 
-The cryptography in the source of [llama.cpp](https://github.com/ggml-org/llama.cpp) 13810, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [llama.cpp](https://github.com/ggml-org/llama.cpp) 13810, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[llama-cpp.cbom.json](llama-cpp.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, examples and the folders `scripts` and `.github`. The file has these places, too.
 

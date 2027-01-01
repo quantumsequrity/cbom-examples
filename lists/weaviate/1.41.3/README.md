@@ -1,6 +1,6 @@
 # Weaviate 1.41.3
 
-The cryptography in the source of [Weaviate](https://github.com/weaviate/weaviate) 1.41.3, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [Weaviate](https://github.com/weaviate/weaviate) 1.41.3, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[weaviate.cbom.json](weaviate.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places, too.
 

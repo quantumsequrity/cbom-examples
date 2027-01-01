@@ -1,6 +1,6 @@
 # Nginx Server Configs 5.0.2
 
-The cryptography in the source of [Nginx Server Configs](https://github.com/h5bp/server-configs-nginx) 5.0.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [Nginx Server Configs](https://github.com/h5bp/server-configs-nginx) 5.0.2, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[server-configs-nginx.cbom.json](server-configs-nginx.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything in it. The scan did not read `CHANGELOG.md`.
 

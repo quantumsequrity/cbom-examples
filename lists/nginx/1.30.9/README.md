@@ -1,6 +1,6 @@
 # nginx 1.30.9
 
-The cryptography in the source of [nginx](https://github.com/nginx/nginx) 1.30.9, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [nginx](https://github.com/nginx/nginx) 1.30.9, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[nginx.cbom.json](nginx.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything in it.
 

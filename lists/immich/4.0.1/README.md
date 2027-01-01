@@ -1,6 +1,6 @@
 # Immich 4.0.1
 
-The cryptography in the source of [Immich](https://github.com/immich-app/immich) 4.0.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [Immich](https://github.com/immich-app/immich) 4.0.1, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[immich.cbom.json](immich.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests. The file has these places too, and also 4 public keys, which the tables do not show.
 

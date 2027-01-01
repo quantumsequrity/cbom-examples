@@ -1,6 +1,6 @@
 # Wazuh 5.0.0
 
-The cryptography in the source of [Wazuh](https://github.com/wazuh/wazuh) 5.0.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [Wazuh](https://github.com/wazuh/wazuh) 5.0.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[wazuh.cbom.json](wazuh.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below leave out tests, benchmarks, examples, documentation, the rules for checking other systems and the folder `.github`. The file has these places too, and also 1 certificate, 1 public key and `Unknown (PEM block CERTIFICATE not read)`, which the tables do not show. The scan did not read `packages/**/cacert.pem`.
 

@@ -1,6 +1,6 @@
 # TinyPilot 2.5.0
 
-The cryptography in the source of [TinyPilot](https://github.com/tiny-pilot/tinypilot) 2.5.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.0 on 30 December 2026.
+The cryptography in the source of [TinyPilot](https://github.com/tiny-pilot/tinypilot) 2.5.0, listed with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom) 1.2.1 on 1 January 2027.
 
 **[tinypilot.cbom.json](tinypilot.cbom.json)** is the list as a CycloneDX 1.7 file. The tables below name everything in it.
 
