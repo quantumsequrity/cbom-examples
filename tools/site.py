@@ -544,7 +544,9 @@ def frame(page, title, description, main, facts=None, home=False, thin=False, of
     ways = [('Projects', ''), ('Algorithms', 'algorithms/'), ('Post-quantum', 'post-quantum/'), ('Libraries', 'libraries/')]
     ways = join(link(name, page.to(at), ' aria-current="page"' if at == page.at else '') for name, at in ways)
     return fill(FRAME, POLICY, title, description, where, title, description, Html(page.file('icon.svg')), Html(page.file('style.css')), Html(page.file('search.js')), data(facts) if facts else '',
-                Html(page.to('')), ways, '' if home else search(page), main, paragraph(fill('The projects did not make or check these files. Their names only say what was read. You maintain one of them and want its page changed or taken away? Then {}.', link('tell us in an issue', CHANGE + (f'&page={urllib.parse.quote(on_github(of), safe="")}' if of else '')))),
+                Html(page.to('')), ways, '' if home else search(page), main,
+                (Html() if page.at == '404.html' else paragraph(fill('Did this page help you? {}, the scanner behind it, is open source. Give it a star, or share it with someone who needs it.', TOOL_LINK), 'help'))
+                + paragraph(fill('The projects did not make or check these files. Their names only say what was read. You maintain one of them and want its page changed or taken away? Then {}.', link('tell us in an issue', CHANGE + (f'&page={urllib.parse.quote(on_github(of), safe="")}' if of else '')))),
                 paragraph(fill('Lists and pages by {}, under the {}. They are made with {} and kept in {}. This site sets no cookies and counts no visitors.', link('Quantum Sequrity', COMPANY), link('Apache License 2.0', REPO + '/blob/main/LICENSE'), TOOL_LINK, link('a repository on GitHub', REPO))))
 
 

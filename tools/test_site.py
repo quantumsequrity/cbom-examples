@@ -167,6 +167,7 @@ class Page(unittest.TestCase):
             self.assertEqual((page.text.count('<title>'), page.text.count('<h1>'), len(page.ids)), (1, 1, len(set(page.ids))), (note, at))
             self.assertEqual([attrs for tag, attrs in page.tags if tag == 'script' and 'src' not in attrs and attrs != {'type': 'application/ld+json'}], [], at)
             self.assertIn('The projects did not make or check these files.', page.plain(), at)
+            self.assertEqual(page.plain().count('is open source. Give it a star, or share it with someone who needs it.'), 0 if at == '404.html' else 1, at)
             self.assertEqual(sum(to.startswith(S.CHANGE) for to in page.all('a', 'href')), 1, at)
             here = S.HOME + ('' if at == 'index.html' else at.removesuffix('index.html'))
             self.assertEqual(page.all('link', 'href')[0] if page.tags and 'canonical' in page.all('link', 'rel') else None, None if at == '404.html' else here)

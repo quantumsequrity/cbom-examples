@@ -180,3 +180,5 @@ From the newest list of each source, without tests, examples and documentation. 
 * These files name, they do not judge: how the tool rates an algorithm, a setting or a library is left out. Left out, too, are private keys, keystores, password hashes, signatures, mail addresses and what a certificate marks as the name of a person.
 * The projects did not make or check these files.
 * You maintain one of these projects, or want yours in the list? [Open an issue](https://github.com/quantumsequrity/cbom-examples/issues).
+
+Did a list help you? [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom), the scanner that makes them, is open source. Give it a star, or share it with someone who needs it.
